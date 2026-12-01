@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EodoF2eEzuI9BU3cPibxJ63pksUxQ",
+  "object": "chat.completion",
+  "created": 1795738135,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Containers close in last-opened-first-closed order, and each closing lid must match its own container; mismatches or unfinished nesting are rejected.\",\n  \"mapping\": \"A search invocation is a container, and its uniquely identified return event is its lid. Searching a smaller interval opens a nested invocation. Its result must be finalized before the enclosing invocation can return. An explicit interpreter matches each return event against the latest open invocation and propagates the membership result through those matched closures.\",\n  \"plan\": \"Schedule entry and return events on a stack. Each entry records whether its midpoint matches and, if necessary, schedules a nested search of the only possible interval. Each return verifies its matching invocation, closes it, and computes its result using the completed child result. Return the root result only after all invocations have closed.\",\n  \"reason\": \"The matched LIFO closures implement actual nested search returns and result propagation, rather than unrelated validation. Inputs remain unchanged; runtime and auxiliary space are O(log(n + 1)).\"\n}\n```\n\n```python\ndef binary_search(item_list, item):\n    events = [(\"enter\", (0, len(item_list)))]\n    opened = []\n    result = False\n\n    while events:\n        action, payload = events.pop()\n\n        if action == \"enter\":\n            low, high = payload\n            matched = False\n            child = None\n\n            if low < high:\n                middle = (low + high) // 2\n                value = item_list[middle]\n                if value == item:\n                    matched = True\n                elif item < value:\n                    child = (low, middle)\n                else:\n                    child = (middle + 1, high)\n\n            # Each invocation has its own identity and matching return lid.\n            frame = (object(), matched, child is not None)\n            opened.append(frame)\n            events.append((\"return\", frame))\n\n            if child is not None:\n                events.append((\"enter\", child))\n\n        else:\n            if not opened or opened[-1] is not payload:\n                return False\n\n            frame = opened.pop()\n            _, matched, has_child = frame\n            result = matched or (has_child and result)\n\n    if opened:\n        return False\n    return result\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 747,
+    "completion_tokens": 795,
+    "total_tokens": 1542,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 308,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

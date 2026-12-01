@@ -1,0 +1,27 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "40e9bff5e0d3e08c96af4f36d87a562902a1aba561e24e6e75b19b289bdb2658",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": false,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "binary_search_tails": "Both versions specify identical tails state, lower-bound search, replacement or append, strictness, output, and complexity. However, routing slots and route costs merely rename the LIS state; no independently meaningful routing mechanism supports the analogy.",
+    "quadratic_endpoint_dp": "Build-job dependency depth provides a recognizable computing-source mechanism corresponding to endpoint DP. Both versions specify initialization to 1, scanning all earlier smaller values, the same recurrence, and identical boundary conditions and complexity.",
+    "compressed_prefix_max": "Compression, Fenwick-tree naming, zero initialization, prefix query through r-1, maximum update, and output match exactly. Telemetry channels and recorded maxima largely relabel the target computation rather than supply an independent telemetry mechanism."
+  },
+  "issues": [
+    "Reject the set: the routing-table and telemetry analogies are predominantly renamed target algorithms, not distinct source mechanisms.",
+    "The three candidate algorithms are distinct from one another, but that does not establish distinct source-to-target mechanisms within their analogy presentations.",
+    "This is provisional LLM review, not human approval."
+  ],
+  "utc": "2026-11-27T21:20:56.371055+00:00"
+}

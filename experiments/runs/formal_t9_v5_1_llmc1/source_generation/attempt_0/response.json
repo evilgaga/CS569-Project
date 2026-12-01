@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeFQDU4BOme2BzhIQvTpHS5ZZjga",
+  "object": "chat.completion",
+  "created": 1795739820,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"source_domain\": \"computing\",\n  \"source_title\": \"Dual-FIFO Command Coalescing\",\n  \"description\": \"Objects: Two bounded FIFO command traces carry exact command tags; a scheduler tracks consumed positions and accumulated coalescing credits. Relations: Commands retain their original order, and only identical tags can share an issue slot. Actions: Consume either head alone without credit, or consume identical heads together for one credit. Maximize total credits using a position grid; exhausted traces contribute no further credits.\",\n  \"core_mechanism\": \"Each grid node represents consumed positions in both traces. Single-command consumption advances one coordinate with zero reward; joint issue advances both coordinates with unit reward and requires identical tags. All transitions move forward, so the grid is acyclic. Store the greatest attainable reward at each node, combining competing paths by maximum. The terminal node gives the optimal credit count; retaining only adjacent grid frontiers suffices when only the count is needed.\",\n  \"mapping_rationale\": \"The bounded command traces correspond to the specified string prefixes, and command tags correspond to Unicode code points compared exactly. FIFO ordering enforces subsequence order. Consuming a command alone omits a character, while joint issue selects one matching character from each prefix. Consequently, maximizing joint-issue credits gives the longest common subsequence length. An empty trace permits no joint issues and therefore yields zero.\"\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 451,
+    "completion_tokens": 410,
+    "total_tokens": 861,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 114,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

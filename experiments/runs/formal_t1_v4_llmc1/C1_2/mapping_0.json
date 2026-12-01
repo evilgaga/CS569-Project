@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Heapify a private queue snapshot, then repeatedly remove its minimum timestamp until the dispatch budget or queue is exhausted, preserving duplicate records and leaving the original queue unchanged.",
+  "mapping": "Input integers serve as event timestamps, list1 is the original queue, and n is the dispatch budget. A copied minimum heap retains repeated values as separate entries. Each removal dispatches the earliest remaining timestamp, producing the required ascending list.",
+  "plan": "Return an empty list when n is zero. Otherwise copy list1, heapify the copy, and pop its minimum min(n, len(list1)) times into the result. This takes O(len(list1) + min(n, len(list1)) log(len(list1) + 1)) time and O(len(list1)) space.",
+  "reason": "The heap's minimum-removal invariant directly produces the smallest values in ascending order without mutating the input."
+}

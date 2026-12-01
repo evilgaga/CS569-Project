@@ -1,0 +1,18 @@
+{
+  "id": "LLM_T6_C1_01",
+  "domain": "computing",
+  "provenance": "llm-generated-independent-context",
+  "description": "Objects: A circular DMA queue contains immutable descriptors and a distinguished read head. Relations: Two head positions are observationally equivalent when traversing one complete lap produces exactly identical descriptor sequences, comparing every field. Actions: Advance a probe head one slot at a time, stopping at the first positive displacement equivalent to the original head; report zero for an empty queue.",
+  "title": "Phase equivalence in a circular DMA descriptor queue",
+  "core_mechanism": "A circular queue can have multiple observationally equivalent phases when its descriptor layout repeats. Probe successive positive head displacements and compare complete lap traces without changing the queue. The first equivalent phase gives the minimum recurrence distance. Returning to the original head after one full lap guarantees termination for every nonempty queue.",
+  "mapping_rationale": "Descriptor slots correspond to Unicode code points, and advancing the read head corresponds to a left rotation. Exact equality of complete traversal traces corresponds to exact, case-sensitive string equality without normalization. The earliest positive equivalent phase supplies the required minimum distance, while a full lap remains a valid fallback. An empty queue has no positive phase displacement and receives the designated zero result.",
+  "provider": "OpenAI",
+  "model": "gpt-6.1-sol",
+  "response_id": "chatcmpl-EodzT9LmQKDkq4EokHn24oQTtx6eo",
+  "request_path": "runs\\formal_t6_v5_llmc1\\source_generation\\attempt_0\\request.json",
+  "response_path": "runs\\formal_t6_v5_llmc1\\source_generation\\attempt_0\\response.json",
+  "source_response_sha256": "a568ea06d1141c66777d848d944505531c8d7f960cfc51d3e97265d6f558f7e8",
+  "generation_attempt": 0,
+  "word_count": 60,
+  "utc": "2026-11-27T00:20:40.043684+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EocwKyRavreg3JwD7UgEHeztzAzVM",
+  "object": "chat.completion",
+  "created": 1795734792,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Containers close strictly in last-opened-first-closed order, and each offered lid must match the latest open container's type. A mismatch or unfinished enclosure is rejected.\",\n  \"mapping\": \"Represent each Unicode code point as three byte-typed nested containers. Each forbidden character supplies a corresponding sequence of three lids, indexed in a trie. For each input character, open its three containers and follow matching trie lids, closing only the latest container. A complete closure means the character occurs in second_string and is removed. A missing matching lid leaves an unfinished enclosure, so the character survives.\",\n  \"plan\": \"Build a three-level trie of forbidden code points, with lid sequences ordered from the highest byte to the lowest. For each input character, stack its bytes in the opposite order. Repeatedly look up the latest open container's matching lid and pop only when found. Discard the character only if the stack becomes empty; otherwise append it. Join surviving characters in their original order.\",\n  \"reason\": \"Fixed-width three-byte encodings uniquely represent every Python Unicode code point. Therefore complete, properly matched LIFO closure occurs exactly for forbidden characters. Runtime is linear in the total input lengths, with constant-depth stack storage.\"\n}\n```\n\n```python\ndef remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n\n    lids = {}\n    for char in second_string:\n        value = ord(char)\n        node = lids\n        for byte in (value >> 16, (value >> 8) & 255, value & 255):\n            child = node.get(byte)\n            if child is None:\n                child = {}\n                node[byte] = child\n            node = child\n\n    result = []\n    for char in string:\n        value = ord(char)\n        containers = [value & 255, (value >> 8) & 255, value >> 16]\n        node = lids\n\n        while containers:\n            matching_lid = node.get(containers[-1])\n            if matching_lid is None:\n                break\n            containers.pop()\n            node = matching_lid\n\n        if containers:\n            result.append(char)\n\n    return \"\".join(result)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 727,
+    "completion_tokens": 781,
+    "total_tokens": 1508,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 301,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

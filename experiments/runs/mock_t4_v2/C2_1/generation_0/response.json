@@ -1,0 +1,12 @@
+{
+  "kind": "mock",
+  "model": "handwritten_fixture",
+  "choices": [
+    {
+      "message": {
+        "content": "Mock fixture, no model call.\n```python\ndef check_expression(exp):\n stack=[]\n pairs={')':'(',']':'[','}':'{'}\n for c in exp:\n  if c in '([{': stack.append(c)\n  elif not stack or stack.pop()!=pairs[c]: return False\n return not stack\n```"
+      }
+    }
+  ],
+  "usage": null
+}

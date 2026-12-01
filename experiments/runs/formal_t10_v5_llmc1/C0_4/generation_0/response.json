@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeQCE22CLDtgz849X0vadJjlvIPp",
+  "object": "chat.completion",
+  "created": 1795740488,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Maintain the smallest possible ending value for increasing subsequences of each length. Use binary search to replace the first ending value greater than or equal to each number, ensuring duplicates never extend a subsequence. This takes O(n log n) time and O(n) space without modifying the input.\n\n```python\nfrom bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 338,
+    "completion_tokens": 130,
+    "total_tokens": 468,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoczR0DXnfeLPXzTatl0ACElbffb6",
+  "object": "chat.completion",
+  "created": 1795734985,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"The row recurrence compares skipping a plot with planting it plus the best solution ending before its neighbor: DP[i, j] = max(DP[i-1, j], value[i] + DP[i-2, j-1]).\",\n  \"mapping\": \"Each distinct word becomes a plot whose harvest is its frequency, with zero-harvest separator plots between words. Thus any subset of words can coexist while adjacent plots still cannot both be planted. A planting budget selects exactly min(4, distinct words) plots. Scores maximize total frequency, then minimize summed first-occurrence positions. Because word frequencies are positive, an optimum never needs a separator. Maximizing frequency selects the highest-frequency words; the secondary score resolves boundary ties by first occurrence.\",\n  \"plan\": \"Count tokens and record first-occurrence order without changing the input. Process the interleaved word and separator plots using two rolling dynamic-programming rows, indexed by planting count. Each state stores its score and selected word indices. Compare skipping against planting using the row two positions back, preserving the neighbor exclusion. Sort the selected words by decreasing frequency and first occurrence, then return their counts.\",\n  \"reason\": \"The neighbor-excluding planting recurrence directly computes the optimal subset used in the result. Separators make every word subset feasible without removing that recurrence.\"\n}\n```\n\n```python\ndef count_common(words):\n    counts = {}\n    first = {}\n    for position, word in enumerate(words):\n        if word not in counts:\n            counts[word] = 0\n            first[word] = position\n        counts[word] += 1\n\n    tokens = list(counts)\n    n = len(tokens)\n    if not n:\n        return []\n\n    limit = min(4, n)\n    # State: (frequency total, negative position total, selected indices).\n    base = [(0, 0, ())] + [None] * limit\n    two_back = base\n    one_back = base\n\n    for plot in range(2 * n - 1):\n        is_word = plot % 2 == 0\n        index = plot // 2\n        if is_word:\n            word = tokens[index]\n            value = counts[word]\n            position_score = -first[word]\n        else:\n            value = 0\n            position_score = 0\n\n        current = one_back.copy()\n        for planted in range(1, limit + 1):\n            previous = two_back[planted - 1]\n            if previous is None:\n                continue\n\n            selected = previous[2]\n            if is_word:\n                selected = selected + (index,)\n            candidate = (\n                previous[0] + value,\n                previous[1] + position_score,\n                selected,\n            )\n            incumbent = current[planted]\n            if incumbent is None or candidate[:2] > incumbent[:2]:\n                current[planted] = candidate\n\n        two_back, one_back = one_back, current\n\n    selected = one_back[limit][2]\n    selected = sorted(\n        selected,\n        key=lambda i: (-counts[tokens[i]], first[tokens[i]]),\n    )\n    return [(tokens[i], counts[tokens[i]]) for i in selected]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 880,
+    "completion_tokens": 1111,
+    "total_tokens": 1991,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 423,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

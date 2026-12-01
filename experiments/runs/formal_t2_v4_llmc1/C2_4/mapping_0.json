@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Binary search maintains two boundaries around an alphabetically ordered section. Comparing its middle entry with the sought value eliminates the half that cannot contain it, until a match is found or the section is empty.",
+  "mapping": "The sorted distinct characters of second_string form the directory. Each character of string is a sought entry. Unicode code-point ordering supplies the ordering relationship, and two index boundaries serve as page markers. A character survives exactly when binary search exhausts its candidate section without finding a match.",
+  "plan": "Sort the unique characters of second_string. For each character of string, use bisect_left to perform binary search in that directory, then check whether the resulting position contains the character. Append only absent characters and join them in their original order. Return string directly when either input is empty.",
+  "reason": "Binary-search membership directly determines which characters survive, preserving case sensitivity, Unicode code points, order, and repeated surviving occurrences."
+}

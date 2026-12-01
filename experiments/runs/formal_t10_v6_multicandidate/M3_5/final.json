@@ -1,0 +1,77 @@
+{
+  "task": "T10",
+  "condition": "M3",
+  "trial": 5,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "T10_B5_A1",
+  "source_id": "T10_B5_A1",
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "T10_B5_A1",
+    "evaluations": [
+      {
+        "id": "T10_B5_A3",
+        "mechanism": "Compute each position's best subsequence length by scanning earlier positions with strictly smaller values.",
+        "fit_reason": "Position order preserves subsequence order, strict comparisons exclude equal values, and the maximum cached depth is the required integer. An empty input returns zero without mutation.",
+        "time_complexity": "O(n^2) for the described predecessor scanning.",
+        "space_complexity": "O(n) auxiliary depth storage.",
+        "python_cost": "Predicted substantial Python-loop and comparison overhead at length 10000; modest at length 100. No sorting or library setup is needed.",
+        "applicable_regimes": "Correct for random duplicates, decreasing inputs, and increasing inputs at both lengths, but scans quadratically in every family.",
+        "rejection_or_advantage": "Simple exact recurrence, but inspecting every predecessor performs unnecessary work compared with maintaining minimal terminal representatives."
+      },
+      {
+        "id": "T10_B5_A1",
+        "mechanism": "Maintain the smallest attainable terminal value for each subsequence length; locate the first terminal at least as large as each incoming value and replace it, or append.",
+        "fit_reason": "Processing in input order preserves subsequence order. Lower-bound replacement prevents equal values from extending a subsequence. The representative count is the answer; empty input naturally yields zero.",
+        "time_complexity": "O(n log(L+1)), where L is the LIS length; O(n) on decreasing inputs.",
+        "space_complexity": "O(L) auxiliary representative storage.",
+        "python_cost": "Standard-library bisect_left performs binary searches without a Python-level search loop. Predicted low overhead from one search and one replacement or append per element.",
+        "applicable_regimes": "Random duplicates use lower-bound replacement; decreasing inputs keep one representative; increasing inputs append throughout. Efficient for both public lengths.",
+        "rejection_or_advantage": "Avoids quadratic predecessor scans, coordinate sorting, rank dictionaries, and Python-level tree traversals while directly maintaining the information needed for the length."
+      },
+      {
+        "id": "T10_B5_A2",
+        "mechanism": "Compress values into ordered ranks, query a prefix-maximum index below each value's rank, then update that rank with the new subsequence length.",
+        "fit_reason": "Sequential processing enforces input order, and querying strictly lower ranks excludes equal values. The maximum score gives the required integer without mutating the input.",
+        "time_complexity": "O(n + m log m + n log(m+1)), where m is the number of distinct values.",
+        "space_complexity": "O(m) auxiliary storage for compression, ranks, and the prefix index.",
+        "python_cost": "Predicted overhead includes distinct-value collection, sorting, dictionary lookups, and Python-level index query/update loops.",
+        "applicable_regimes": "Correct for random duplicates, decreasing inputs, and increasing inputs at both lengths. Many duplicates reduce index size; distinct monotone inputs retain full compression and traversal costs.",
+        "rejection_or_advantage": "Efficient asymptotically, but coordinate compression and general prefix aggregation are unnecessary when only the LIS length is requested."
+      }
+    ],
+    "ranking": [
+      "T10_B5_A1",
+      "T10_B5_A2",
+      "T10_B5_A3"
+    ],
+    "selection_reason": "Select T10_B5_A1 because its minimal-terminal invariant exactly supports strict LIS length with efficient processing across every public workload family. Standard-library lower-bound search avoids Python-level tree traversal, and decreasing inputs require only constant-size representative storage. These are predicted cost advantages, not measured benchmarks. The other sources fit semantically but add quadratic scanning or unnecessary coordinate-index machinery.",
+    "selected_core": "Maintain sorted minimal terminal values indexed by subsequence length minus one. For each value, find the first terminal greater than or equal to it. Replace that terminal, or append if none exists. Return the number of terminals.",
+    "mapping": "Incoming jobs correspond to array elements in original order. Pipeline depth corresponds to subsequence length. A representative terminal requirement is the smallest known ending value for that length. Replacing the first representative not smaller than the current value preserves extension opportunities without allowing equality to increase length.",
+    "plan": "Use standard-library bisect_left with a fresh local representative list. Iterate through arr without modifying it, replacing or appending according to the lower-bound index. Return the list length as an integer, naturally returning zero for empty input. Use no I/O or external state."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:55:49.075265+00:00"
+}

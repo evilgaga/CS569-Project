@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxP6i7YQkZNbvjGUK3e4hKnidk2S",
+  "object": "chat.completion",
+  "created": 1795813456,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"myers_edit_frontier\",\n      \"strategy\": \"Compute LCS length through a shortest insertion/deletion edit path using Myers frontiers.\",\n      \"mechanism\": \"Preserve prefix semantics and the empty/disjoint decisions from C1–C3. Replace their core actions with furthest-reaching edit diagonals and greedy equal-code-point runs. A shortest insertion/deletion distance d gives LCS length (m+n-d)//2. Unlike the supplied methods, the frontier is indexed by edit distance and diagonal, not DP columns or matching-position tails.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if set(a).isdisjoint(b):\\n        return 0\\n\\n    frontier = {1: 0}\\n    for d in range(m + n + 1):\\n        current = {}\\n        for k in range(-d, d + 1, 2):\\n            if k == -d or (k != d and frontier[k - 1] < frontier[k + 1]):\\n                x = frontier[k + 1]\\n            else:\\n                x = frontier[k - 1] + 1\\n            y = x - k\\n            while x < m and y < n and a[x] == b[y]:\\n                x += 1\\n                y += 1\\n            if x >= m and y >= n:\\n                return (m + n - d) // 2\\n            current[k] = x\\n        frontier = current\\n    return 0\\n\"\n    },\n    {\n      \"id\": \"descending_subsequence_enumeration\",\n      \"strategy\": \"Enumerate subsequences of the shorter prefix in descending length and test membership greedily.\",\n      \"mechanism\": \"Preserve designated-prefix behavior and empty/disjoint decisions from C1–C3; replace all bitmap, DP, and LIS actions with exhaustive index-combination enumeration. Greedy earliest-occurrence matching decides whether each candidate is a subsequence of the other prefix. The first feasible length is optimal. Worst-case work is exponential, but disjoint alphabets return before enumeration.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    from itertools import combinations\\n\\n    if m == 0 or n == 0:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if set(a).isdisjoint(b):\\n        return 0\\n    if len(a) > len(b):\\n        a, b = b, a\\n\\n    for length in range(len(a), 0, -1):\\n        for indices in combinations(range(len(a)), length):\\n            start = 0\\n            for index in indices:\\n                position = b.find(a[index], start)\\n                if position == -1:\\n                    break\\n                start = position + 1\\n            else:\\n                return length\\n    return 0\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Two additional distinct families are proposed: edit-distance frontiers and exhaustive subsequence enumeration. The supplied bitmap, rolling-DP, and sparse-LIS mechanisms already belong to the frozen initial set, so their reformulations are not included as discoveries.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2335,
+    "completion_tokens": 953,
+    "total_tokens": 3288,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2332,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 207,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

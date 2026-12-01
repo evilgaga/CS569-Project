@@ -1,0 +1,15 @@
+{
+  "task": "T2",
+  "trial": 4,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "A necklace bead sorter inspects exact labels against a separate tray.",
+  "relations_evidence": "Retains code-point-level case-sensitive matching without normalization, order and repeated allowed beads.",
+  "action_evidence": "aAéée with forbidden é gives aAe; decomposed e plus accent is not automatically equivalent to é.",
+  "raw_evidence_excerpt": "Imagine a bead sorter working along a necklace, with a separate tray of forbidden bead labels.\n\n**Objects and relations:** The necklace is an ordered sequence of beads. Each bead bears one exact Unicode code-point label. The tray contains labels that are forbidden; their order and how many times they appear do not matter.\n\n**Actions:** The sorter examines the necklace from left to right. If a bead’s exact label appears anywhere in the tray, the sorter leaves it out. Otherwise, the sorter places a matching bead onto a new necklace. The original necklace and tray remain untouched.\n\n**Source-to-target mapping:**\n- Original necklace → `string`\n- Forbidden-label tray → `second_string`\n- One bead → one Unicode code point\n- New necklace → returned string\n- Exact label comparison → case-sensitive membership, without Unicode normalization\n\nEvery permitted bead is copied, including repeated ones, so surviving characters retain both their order and multiplicity. An empty necklace produces an empty result; an empty tray permits every bead.\n\n**Checkable decision:** For `string` equal to `\"aAéée\"` and `second_string` equal to `\"é\"`, omit both `é` beads and retain the others, producing `\"aAe\"`. A decomposed `e` followed by a combining accent would instead be two separate beads, neither automatically equivalent to `é`.",
+  "caveats": "Physical narrative may largely restate the target operation; passing minimal criteria does not establish novel domain knowledge or performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

@@ -1,0 +1,27 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "00364690aea7e7a97f8354d3929b249fae4ef72caae19e4f14d3a4d23d1c9e0f",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": false,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "rolling_row_dp": "Spreadsheet cells and dependencies map actionably to prefix-pair DP entries and recurrence dependencies. Both versions specify shorter-prefix columns, zero initialization, recycled row storage, identical recurrence, early exits, and restrictions.",
+    "bit_parallel_frontier": "Both versions share masks, initialization, scan order, absent-mask handling, update formulas, and population-count output. However, the bitmap-engine framing merely redescribes the target's existing bit representation and frontier; it supplies no independently identifiable source mechanism.",
+    "sparse_match_lis": "Indexed-join keys and row identifiers map to characters and positions. Both versions specify descending matches, the reason for that ordering, identical bisect_left tails maintenance, early exits, and restrictions."
+  },
+  "issues": [
+    "Reject the set provisionally: bit_parallel_frontier uses a nominal bitmap-engine analogy that is effectively a renamed description of bit-parallel LCS, rather than a distinct source mechanism.",
+    "The identical shared-core formulas are shared algorithm information, not asymmetric leakage or hidden answer encoding.",
+    "This is provisional LLM review, not human approval; no target outputs or timing measurements were provided."
+  ],
+  "utc": "2026-11-27T20:58:45.659637+00:00"
+}

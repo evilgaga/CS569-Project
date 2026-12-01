@@ -1,0 +1,24 @@
+{
+  "selected_id": "C1",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Strong fit for both sizes and the shared small alphabet. Prefix-restricted code-point masks preserve exact Unicode matching.",
+      "cost_prediction": "Predict low overhead at length 30 and a stronger advantage at 300: each processed character uses a few arbitrary-precision integer operations instead of visiting individual cells.",
+      "tradeoff": "Requires careful prefix masking and faithful frontier arithmetic, but avoids Python-level quadratic loops."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct, straightforward, and insensitive to alphabet density.",
+      "cost_prediction": "Predict competitive simplicity at length 30, but substantially more interpreter work at 300: equal-sized prefixes require 900 and 90,000 cell updates respectively. Space is linear in the buffered width.",
+      "tradeoff": "Easiest recurrence to inspect, but rolling rows reduce memory rather than quadratic computation."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct with descending match batches, but better suited to sparse matches than a shared small alphabet.",
+      "cost_prediction": "Predict work proportional to matching pairs times a frontier-search factor, plus indexing. Dense matches could make it less attractive at both sizes, especially 300.",
+      "tradeoff": "Skips nonmatching pairs, but repeated symbols generate many position visits and binary searches."
+    }
+  ],
+  "reason": "Commit to C1 with both sizes weighted equally. Its compact integer frontier should keep length-30 overhead modest while offering the strongest predicted benefit at length 300. A shared small alphabet also keeps its symbol-mask table small, whereas it increases C3’s matching-pair workload."
+}

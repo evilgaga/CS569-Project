@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobyzW5qIJ9c8RpYGlqyhF2MtH1PU",
+  "object": "chat.completion",
+  "created": 1795731113,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Use iterative binary search to halve the sorted search range until the item is found or the range is empty. This takes O(log n) time and O(1) extra space without modifying the input.\n\n```python\ndef binary_search(item_list, item):\n    left, right = 0, len(item_list) - 1\n\n    while left <= right:\n        middle = (left + right) // 2\n        value = item_list[middle]\n\n        if value == item:\n            return True\n        if value < item:\n            left = middle + 1\n        else:\n            right = middle - 1\n\n    return False\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 344,
+    "completion_tokens": 136,
+    "total_tokens": 480,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

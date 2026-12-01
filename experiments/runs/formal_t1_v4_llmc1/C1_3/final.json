@@ -1,0 +1,40 @@
+{
+  "task": "T1",
+  "mbpp_id": 10,
+  "condition": "C1",
+  "trial": 3,
+  "source_id": "LLM_T1_C1_01",
+  "kind": "real",
+  "config_version": "t1-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Heapify a private queue snapshot, then repeatedly remove its minimum timestamp until the dispatch budget or queue is exhausted, preserving duplicate records and leaving the original queue unchanged.",
+    "mapping": "Input integers serve as event timestamps, list occurrences as distinct pending records, and n as the dispatch budget. A copied list is the private queue snapshot. Minimum-heap removal produces ascending values while retaining repeated occurrences.",
+    "plan": "Return an empty list immediately when n is zero. Otherwise, copy list1, heapify the copy, and pop its minimum min(n, len(list1)) times into the result. The original list remains unchanged. Runtime is O(m + k log m) and auxiliary space is O(m + k), where m is the input length and k = min(n, m).",
+    "reason": "The required smallest values are exactly the timestamps dispatched by the source mechanism."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 72,
+    "total": 72,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 72,
+    "total": 72,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 327,
+    "total": 327,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:07:49.557798+00:00"
+}

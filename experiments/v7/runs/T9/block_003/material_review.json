@@ -1,0 +1,27 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "17a28597815a6d7251c203578cc07b3ac4e18f2e27ee365e5917f28852a4532c",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": false,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "alphabet_gate_rolling_dp": "Both presentations convey the same alphabet-disjointness gate, rolling-DP recurrence, bounds, and restrictions. However, packet routing does not independently explain the diagonal/upper/left recurrence; routing tables merely rename LCS tables.",
+    "bit_parallel_frontier": "Both presentations specify identical position masks, initialization, update formulas, population count, and bit-width caveat. Hardware lanes and instruction labels relabel the target bitset computation rather than establish a distinct source mechanism.",
+    "sparse_matching_chains": "Both presentations specify descending matching positions, bisect_left chain maintenance, reuse prevention, and the same complexity. Database indexing and equality joins explain finding matches, but the chain-ending algorithm is imported directly from the target rather than derived from a distinct database mechanism."
+  },
+  "issues": [
+    "Reject provisionally: the three target algorithms are distinct from one another, but the purported source mechanisms are largely renamed target computations, not independently grounded computing mechanisms.",
+    "Shared-core formulas and algorithm instructions are symmetric and are not counted as extra information or answer encoding.",
+    "This is provisional LLM review, not human approval; no model outputs or measured timings were available."
+  ],
+  "utc": "2026-11-27T20:58:29.277243+00:00"
+}

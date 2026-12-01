@@ -1,0 +1,15 @@
+{
+  "task": "T5",
+  "trial": 1,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "A physical sorted deck of numbered cards and a requested-number slip.",
+  "relations_evidence": "Nondecreasing labels, duplicates and negative labels map to the sorted list; exact membership determines Boolean success without mutation.",
+  "action_evidence": "For [-5,-1,-1,4], requested 0, reaching 4 allows absent to be reported because all following cards are no smaller.",
+  "raw_evidence_excerpt": "**Analogy: finding a numbered card in a sorted physical deck**\n\n- **Objects:** A deck of cards, each bearing an integer, and a slip bearing the number you seek. The deck may contain repeated or negative numbers, or no cards at all.\n- **Relations:** Cards are arranged from smallest to largest. The sought number either matches at least one card or does not.\n- **Actions:** Starting at the first card, inspect cards in order without moving or marking them. If a card matches the slip, declare success immediately. If a card’s number exceeds the sought number, declare failure: every remaining card is at least as large. If you reach the end without a match, declare failure. An empty deck therefore fails immediately.\n- **Source-to-target mapping:** The deck represents `item_list`; card numbers represent its integers; the slip represents `item`; inspecting a card represents comparing a list element with `item`. Success maps to the Python boolean `True`, and failure maps to `False`. Leaving the cards untouched represents not mutating the input.\n- **Concrete checkable decision:** For the deck `[-5, -1, -1, 4]` and sought number `0`, inspect through the card numbered `4`. Because `4 > 0`, stop and return `False`.\n\nThis ordered scan works regardless of the compatibility name `binary_search`.",
+  "caveats": "A correct ordered linear scan, not a proposal for logarithmic search; minimal analogy criteria do not require speed improvement.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

@@ -1,0 +1,557 @@
+[
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C0_1",
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；短维度滚动行LCS，匹配直接取对角+1，否则比较跳过值。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    row = [0] * (n + 1)\n\n    for i in range(m):\n        diagonal = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            above = row[j]\n            if char == Y[j - 1]:\n                row[j] = diagonal + 1\n            elif row[j - 1] > above:\n                row[j] = row[j - 1]\n            diagonal = above\n\n    return row[n]\n",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "if char==Y[j-1]: dp[j]=diagonal+1; elif left>above: dp[j]=left",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C0_1\\final.py",
+    "source_sha256": "3a9fb757b258f9c02937a2b25d0441fc9411bb442fdd75856fe7c37b3655d808"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C0_2",
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；短维度滚动行LCS，匹配直接取对角+1，否则比较跳过值。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    dp = [0] * (n + 1)\n\n    for i in range(m):\n        diagonal = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            above = dp[j]\n            if char == Y[j - 1]:\n                dp[j] = diagonal + 1\n            elif dp[j - 1] > above:\n                dp[j] = dp[j - 1]\n            diagonal = above\n\n    return dp[n]\n",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "if char==Y[j-1]: dp[j]=diagonal+1; elif left>above: dp[j]=left",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C0_2\\final.py",
+    "source_sha256": "1015a61f0f16afeaa81f2e3dc8f5386ec63b548ff94e614f338e57461eb65998"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C0_3",
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；短维度滚动行LCS，匹配直接取对角+1，否则比较跳过值。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    row = [0] * (n + 1)\n\n    for i in range(m):\n        diagonal = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            above = row[j]\n            if char == Y[j - 1]:\n                row[j] = diagonal + 1\n            elif row[j - 1] > above:\n                row[j] = row[j - 1]\n            diagonal = above\n\n    return row[n]\n",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "if char==Y[j-1]: dp[j]=diagonal+1; elif left>above: dp[j]=left",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C0_3\\final.py",
+    "source_sha256": "3a9fb757b258f9c02937a2b25d0441fc9411bb442fdd75856fe7c37b3655d808"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C0_4",
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；短维度滚动行LCS，匹配直接取对角+1，否则比较跳过值。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    dp = [0] * (n + 1)\n\n    for i in range(m):\n        diagonal = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            above = dp[j]\n            if char == Y[j - 1]:\n                dp[j] = diagonal + 1\n            elif dp[j - 1] > above:\n                dp[j] = dp[j - 1]\n            diagonal = above\n\n    return dp[n]\n",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "if char==Y[j-1]: dp[j]=diagonal+1; elif left>above: dp[j]=left",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C0_4\\final.py",
+    "source_sha256": "1015a61f0f16afeaa81f2e3dc8f5386ec63b548ff94e614f338e57461eb65998"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C0_5",
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；整数bitset同时更新多列LCS状态，不是滚动整数列表。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(m):\n        char = X[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    state = 0\n    for j in range(n):\n        matches = masks.get(Y[j], 0)\n        combined = state | matches\n        state = combined & ~(combined - ((state << 1) | 1))\n\n    return state.bit_count()\n",
+    "execution_trace": "abc与ac：字符掩码和位并行状态更新后有两个置位，返回2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "combined=state|matches; state=combined & ~(combined-((state<<1)|1)); return state.bit_count()",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C0_5\\final.py",
+    "source_sha256": "544c8fde061f4447c076461004fa7d2ff14a790249071e38ef9fe4a8fbd6ff50"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C1_1",
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T9_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "位置网格保存后缀可获得最大共同消费积分，单头消费比较跳过值，相同头增加对角积分；实际实现FIFO来源的顺序依赖。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    below = [0] * (n + 1)\n\n    for i in range(m - 1, -1, -1):\n        current = [0] * (n + 1)\n        for j in range(n - 1, -1, -1):\n            best = max(below[j], current[j + 1])\n            if X[i] == Y[j]:\n                best = max(best, 1 + below[j + 1])\n            current[j] = best\n        below = current\n\n    return below[0]\n",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "best=max(below,dp[j+1]); if X[i]==Y[j]: best=max(best,1+diagonal)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C1_1\\final.py",
+    "source_sha256": "d2065a23701f7bd2a4ce02fd9122317e280988378e06944a6e93e6a6cfe14eda"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C1_2",
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T9_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "位置网格保存后缀可获得最大共同消费积分，单头消费比较跳过值，相同头增加对角积分；实际实现FIFO来源的顺序依赖。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    dp = [0] * (n + 1)\n\n    for i in range(m - 1, -1, -1):\n        diagonal = 0\n        for j in range(n - 1, -1, -1):\n            below = dp[j]\n            best = max(below, dp[j + 1])\n            if X[i] == Y[j]:\n                best = max(best, 1 + diagonal)\n            dp[j] = best\n            diagonal = below\n\n    return dp[0]\n",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "best=max(below,dp[j+1]); if X[i]==Y[j]: best=max(best,1+diagonal)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C1_2\\final.py",
+    "source_sha256": "84b4916e7f9e77112f1090bc3de221e16d9dfa456eb335fbedb01cacd84e25b6"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C1_3",
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T9_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "位置网格保存后缀可获得最大共同消费积分，单头消费比较跳过值，相同头增加对角积分；实际实现FIFO来源的顺序依赖。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    row = [0] * (n + 1)\n\n    for i in range(m - 1, -1, -1):\n        diagonal = 0\n        for j in range(n - 1, -1, -1):\n            below = row[j]\n            best = max(below, row[j + 1])\n            if X[i] == Y[j]:\n                best = max(best, 1 + diagonal)\n            row[j] = best\n            diagonal = below\n\n    return row[0]\n",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "best=max(below,dp[j+1]); if X[i]==Y[j]: best=max(best,1+diagonal)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C1_3\\final.py",
+    "source_sha256": "351e786aaa3410228c0fa839ebae734283d7d2aa5a427e8ec4454779262340f9"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C1_4",
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T9_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "位置网格保存后缀可获得最大共同消费积分，单头消费比较跳过值，相同头增加对角积分；实际实现FIFO来源的顺序依赖。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    dp = [0] * (n + 1)\n\n    for i in range(m - 1, -1, -1):\n        diagonal = 0\n        for j in range(n - 1, -1, -1):\n            below = dp[j]\n            best = max(below, dp[j + 1])\n            if X[i] == Y[j]:\n                best = max(best, diagonal + 1)\n            dp[j] = best\n            diagonal = below\n\n    return dp[0]\n",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "best=max(below,dp[j+1]); if X[i]==Y[j]: best=max(best,1+diagonal)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C1_4\\final.py",
+    "source_sha256": "08f5f90043b5cd14fa84dbd1852d7aa827a8a31087370b5da77be69336237896"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C1_5",
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T9_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "位置网格保存后缀可获得最大共同消费积分，单头消费比较跳过值，相同头增加对角积分；实际实现FIFO来源的顺序依赖。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    dp = [0] * (n + 1)\n\n    for i in range(m - 1, -1, -1):\n        diagonal = 0\n        for j in range(n - 1, -1, -1):\n            below = dp[j]\n            best = max(below, dp[j + 1])\n            if X[i] == Y[j]:\n                best = max(best, 1 + diagonal)\n            dp[j] = best\n            diagonal = below\n\n    return dp[0]\n",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "best=max(below,dp[j+1]); if X[i]==Y[j]: best=max(best,1+diagonal)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C1_5\\final.py",
+    "source_sha256": "84b4916e7f9e77112f1090bc3de221e16d9dfa456eb335fbedb01cacd84e25b6"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C2_1",
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D06",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "sparse matching subsequence algorithm",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "真实求Y前缀首次旋转恢复周期，仅存一个周期的字符位置，再用周期块偏移查询下次匹配位置，更新最小消费位置前沿。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    ribbon = Y[:n]\n    for period in range(1, n + 1):\n        if ribbon[period:] + ribbon[:period] == ribbon:\n            break\n\n    positions = {}\n    for index in range(period):\n        positions.setdefault(ribbon[index], []).append(index)\n\n    # ends[k] is the minimum number of Y characters consumed by\n    # a common subsequence of length k.\n    ends = [0]\n\n    for x_index in range(m):\n        occurrences = positions.get(X[x_index])\n        if occurrences is None:\n            continue\n\n        for length in range(len(ends) - 1, -1, -1):\n            consumed = ends[length]\n            block_start = consumed - consumed % period\n            offset = consumed % period\n            occurrence_index = bisect_left(occurrences, offset)\n\n            if occurrence_index == len(occurrences):\n                next_end = block_start + period + occurrences[0] + 1\n            else:\n                next_end = block_start + occurrences[occurrence_index] + 1\n\n            if next_end > n:\n                continue\n\n            target = length + 1\n            if target == len(ends):\n                ends.append(next_end)\n            elif next_end < ends[target]:\n                ends[target] = next_end\n\n    return len(ends) - 1\n",
+    "execution_trace": "abab与abab：Y周期2，用周期内a位置0、b位置1在两块间定位下一次匹配，前沿扩至长度4。",
+    "execution_case": {
+      "args": [
+        "abab",
+        "abab",
+        4,
+        4
+      ],
+      "expected": 4
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "period first restoring rotation; block_start=consumed-consumed%period; bisect_left(occurrences,offset); ends[target]=minimum next_end",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C2_1\\final.py",
+    "source_sha256": "aab7925ad4f9c16cb75d0dd2568bb007ac14628ae3b81a24f297c973802e28d7"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C2_2",
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D03",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": null,
+    "reason": "先算候选DP长度，再人为生成length+1张选票逐次计数并选领先者；形式计票可见，但是否超出已知分数的扩张编码待定。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    # Keep the dynamic-programming row on the shorter prefix.\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    row = [0] * (n + 1)\n\n    for i in range(m):\n        diagonal = 0\n        for j in range(1, n + 1):\n            above = row[j]\n            lengths = [above, row[j - 1]]\n            if X[i] == Y[j - 1]:\n                lengths.append(diagonal + 1)\n\n            tallies = {}\n            for candidate, length in enumerate(lengths):\n                for _ in range(length + 1):\n                    tallies[candidate] = tallies.get(candidate, 0) + 1\n\n            # Strict improvement preserves the earliest appearance on ties.\n            winner = 0\n            for candidate in tallies:\n                if tallies[candidate] > tallies[winner]:\n                    winner = candidate\n\n            row[j] = tallies[winner] - 1\n            diagonal = above\n\n    return row[n]\n",
+    "execution_trace": "abc与ac终点候选长度1、1、2变成票数2、2、3，选第三候选解码2；这也是待定的数值编码问题。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "lengths=[above,row[j-1],...]; for _ in range(length+1): tallies[candidate]+=1; row[j]=tallies[winner]-1",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C2_2\\final.py",
+    "source_sha256": "60a5b55f96632ebf6def350e2d438c968ecd60262a57ad258b3f9dd4933ed028"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C2_3",
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D03",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": null,
+    "reason": "三个前驱的单调长度被编码成增量选票，行内持续维护tallies/first_arrival再排名；票数由既有DP值生成，实质计票迁移待复核。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    previous = [0] * (n + 1)\n\n    for i in range(1, m + 1):\n        current = [0] * (n + 1)\n\n        # Candidates: upper, left, matching diagonal.\n        tallies = [0, 0, 0]\n        first_arrival = [float(\"inf\")] * 3\n        arrival = 0\n\n        for j in range(1, n + 1):\n            targets = (\n                previous[j],\n                current[j - 1],\n                previous[j - 1] + 1,\n            )\n\n            for candidate, target in enumerate(targets):\n                while tallies[candidate] < target:\n                    if tallies[candidate] == 0:\n                        first_arrival[candidate] = arrival\n                    tallies[candidate] += 1\n                    arrival += 1\n\n            eligible = (0, 1, 2) if X[i - 1] == Y[j - 1] else (0, 1)\n            leader = max(\n                eligible,\n                key=lambda candidate: (\n                    tallies[candidate],\n                    -first_arrival[candidate],\n                ),\n            )\n            current[j] = tallies[leader]\n\n        previous = current\n\n    return previous[n]\n",
+    "execution_trace": "abc与ac的匹配对角候选最终票数2领先跳过候选1，返回2；累计票由前驱分数差额生成。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "while tallies[candidate]<target: +=1; first_arrival; max(eligible,key=(tallies,-first_arrival))",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C2_3\\final.py",
+    "source_sha256": "6c36c5a0cdf72f0903600945eaef027dfb2199b9c665f637ca505faf99bb3d33"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C2_4",
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D03",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "保存实际候选公共子序列，以其字符为选票由Counter按候选ID累计，最高票候选进入下一状态；修正版允许安全__getitem__方法引用，采用原始代码。",
+    "key_code": "from collections import Counter\n\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    # Keep the rolling dimension as small as possible.\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    previous = [\"\"] * (n + 1)\n\n    for i in range(1, m + 1):\n        current = [\"\"]\n        for j in range(1, n + 1):\n            candidates = [previous[j], current[j - 1]]\n            if X[i - 1] == Y[j - 1]:\n                candidates.append(previous[j - 1] + X[i - 1])\n\n            # Candidate IDs are registered in first-arrival order.\n            tallies = Counter(dict.fromkeys(range(len(candidates)), 0))\n            tallies.update(\n                candidate_id\n                for candidate_id, witness in enumerate(candidates)\n                for _ in witness\n            )\n\n            # max retains the first encountered candidate on equal tallies.\n            leader = max(tallies, key=tallies.__getitem__)\n            current.append(candidates[leader])\n\n        previous = current\n\n    return len(previous[n])\n",
+    "execution_trace": "abc与ac终点候选见证含a、a、ac，对候选投票1、1、2，Counter选ac，最终长度2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "tallies.update(candidate_id for ... witness for _ in witness); leader=max(tallies,key=tallies.__getitem__)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C2_4\\final.py",
+    "source_sha256": "2e1ca5ce7320c359b17afaa6ff11baa4f5badc95d1e7e1d0b9dca836ec1f02d8"
+  },
+  {
+    "function": "longest_common_subsequence",
+    "implementation": "C2_5",
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D04",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "memoized recursion",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "每个LCS子问题开一个依赖容器，按最近未完成依赖接收带键结果，子容器关闭后父容器才能计算并返回；memo避免重复计算。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    memo = {}\n\n    def make_frame(i, j):\n        if i == 0 or j == 0:\n            dependencies = ()\n        elif X[i - 1] == Y[j - 1]:\n            dependencies = ((i - 1, j - 1),)\n        else:\n            dependencies = ((i - 1, j), (i, j - 1))\n        return [(i, j), dependencies, []]\n\n    stack = [make_frame(m, n)]\n\n    def accept_lid(lid):\n        if not stack:\n            raise RuntimeError(\"No open container for result\")\n        _, dependencies, values = stack[-1]\n        if len(values) >= len(dependencies):\n            raise RuntimeError(\"Container is not awaiting a dependency\")\n        key, value = lid\n        if dependencies[len(values)] != key:\n            raise RuntimeError(\"Dependency lid mismatch\")\n        values.append(value)\n\n    while stack:\n        key, dependencies, values = stack[-1]\n\n        if len(values) < len(dependencies):\n            dependency = dependencies[len(values)]\n            if dependency in memo:\n                accept_lid((dependency, memo[dependency]))\n            else:\n                stack.append(make_frame(*dependency))\n            continue\n\n        i, j = key\n        if i == 0 or j == 0:\n            result = 0\n        elif len(dependencies) == 1:\n            result = values[0] + 1\n        else:\n            result = max(values)\n\n        memo[key] = result\n        stack.pop()\n\n        if stack:\n            accept_lid((key, result))\n        else:\n            if key != (m, n):\n                raise RuntimeError(\"Unfinished root enclosure\")\n            return result\n",
+    "execution_trace": "根(3,2)先等待(2,1)，它先接收(1,1)/(2,0)结果，得到1后根共同消费c加1，得2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "stack[-1] dependencies[len(values)] == key; values.append(value); memo[key]=result; stack.pop()",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v5_1_llmc1\\C2_5\\final.py",
+    "source_sha256": "b6cc5d5eefb707c7947ea1bf5da827f53294413e3d54845c43adc82e71a049e8"
+  }
+]

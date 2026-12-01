@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correctly enforces input order and strict inequality through queries below each value’s rank.",
+      "cost_prediction": "O(n log n) time and O(n) space. Compression and Fenwick queries and updates are predicted to add overhead at both 100 and 3000 elements.",
+      "tradeoff": "General and efficient, but requires more machinery than terminal-value summaries for this length-only task."
+    },
+    {
+      "id": "C2",
+      "fit": "Correctly computes ending lengths by inspecting eligible earlier positions.",
+      "cost_prediction": "O(n²) time and O(n) space. Predicts 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000, including on strictly increasing inputs.",
+      "tradeoff": "Simple recurrence, but scanning every predecessor wastes work compared with binary-search summaries, especially at 3000."
+    },
+    {
+      "id": "C3",
+      "fit": "Directly returns the required length; first-not-smaller replacement prevents equal values from extending subsequences.",
+      "cost_prediction": "O(n log n) time and O(n) space on increasing inputs. Standard-library binary search is predicted to offer low overhead at both public sizes.",
+      "tradeoff": "Does not directly retain a subsequence, which the contract does not require. Avoids compression and indexed-tree maintenance."
+    }
+  ],
+  "reason": "Commit to C3, weighting lengths 100 and 3000 equally. It provides efficient scaling with a compact representation and standard-library binary search. It supports empty input and strict increases without mutating the input. Its predicted overhead is lower than C1’s, while avoiding C2’s quadratic predecessor scans."
+}

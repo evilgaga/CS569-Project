@@ -1,0 +1,26 @@
+{
+  "plans": [
+    {
+      "id": "tails_bisect",
+      "strategy": "Maintain minimum tails by subsequence length. Use standard-library bisect_left to replace the first tail greater than or equal to each value, appending if none exists. Return the frontier length.",
+      "fit": "Strong default for random integers with duplicates at both lengths 100 and 3000. Equality replaces rather than extends. Separate frontier storage preserves the input; empty input returns integer zero.",
+      "cost_prediction": "O(n log L) time and O(L) auxiliary space, where L is the LIS length. Standard-library binary search limits Python-level work; likely preferable to quadratic scanning, especially at 3000 elements.",
+      "mechanism_choice": "Use S_PATHS directly. Minimal tails preserve future extension opportunities; retain representatives for every achievable length, not a single candidate subsequence."
+    },
+    {
+      "id": "quadratic_dp",
+      "strategy": "Store the best increasing subsequence length ending at each position. Examine earlier positions with strictly smaller values, extend their best lengths, and return the maximum, defaulting to zero.",
+      "fit": "Simple alternative for length 100, including duplicates. Correct at length 3000 but less attractive because every earlier position is examined regardless of value.",
+      "cost_prediction": "O(n²) time and O(n) auxiliary space. About 4,950 index pairs at length 100 versus 4,498,500 at length 3000; Python-level comparisons and loops make the larger workload unfavorable.",
+      "mechanism_choice": "Use conventional positional dynamic programming rather than either supplied mechanism. Explicit strict comparisons enforce duplicate handling; keep all scores in separate storage."
+    },
+    {
+      "id": "fenwick_max",
+      "strategy": "Coordinate-compress distinct values. For each value in input order, query the maximum score below its rank, add one, and apply a maximum update at its rank. Track the overall maximum.",
+      "fit": "Correct for both sizes and duplicate-heavy inputs. Usually less compelling than tails for this length-only task because compression and Python-level tree operations add complexity.",
+      "cost_prediction": "O(n log n) preparation and O(n log m) processing, with O(m) auxiliary storage for m distinct values. Duplicates reduce tree size, but compression overhead remains relevant at length 100.",
+      "mechanism_choice": "Use S_FREQ without modification. Equal values share a rank; querying only smaller ranks prevents equal-value extension. Maximum-only updates preserve Fenwick block summaries."
+    }
+  ],
+  "selection_criteria": "Select tails_bisect for both equally weighted sizes: efficient asymptotics, compact storage, and standard-library search suit the length-only contract. Keep quadratic DP as a simplicity baseline and Fenwick maximum as a valid but unnecessarily elaborate alternative. No measurements assumed."
+}

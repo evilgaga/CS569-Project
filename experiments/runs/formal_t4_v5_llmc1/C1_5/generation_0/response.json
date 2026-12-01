@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EodQc3yQeNJtjJP6xF6ZuT6u6k7Uq",
+  "object": "chat.completion",
+  "created": 1795736670,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Entry pushes a frame recording its required return convention. A return may pop only the newest frame and faults if the stack is empty or the convention differs. Success requires an empty stack at completion.\",\n  \"mapping\": \"Opening brackets are procedure entries; each pushes a frame containing its required closing bracket. Closing brackets are return events tagged by bracket type. A closing bracket must match the newest frame's required return convention, preventing unmatched and crossing pairs.\",\n  \"plan\": \"Maintain a list of required closing brackets. Push the corresponding closer for each opener. For each closer, return False if the list is empty or its newest entry differs; otherwise pop that entry. Return whether the list is empty after processing the expression.\",\n  \"reason\": \"The call-stack return discipline directly enforces matching bracket types, proper nesting, and complete closure in O(n) time and O(n) worst-case space.\"\n}\n```\n\n```python\ndef check_expression(exp):\n    required_returns = []\n    conventions = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n\n    for bracket in exp:\n        if bracket in conventions:\n            required_returns.append(conventions[bracket])\n        else:\n            if not required_returns or required_returns[-1] != bracket:\n                return False\n            required_returns.pop()\n\n    return not required_returns\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 717,
+    "completion_tokens": 290,
+    "total_tokens": 1007,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

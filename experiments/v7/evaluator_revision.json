@@ -1,0 +1,8 @@
+{
+  "revision": "v7.0.1-ascii-json-stdin",
+  "scope": "new v7 child payload serialization only; no old evaluator/model data changed",
+  "finding": "UTF-8 unescaped JSON on Windows stdin was decoded with a different default codec; all three T9 handwritten references falsely failed 10/53 dev cases.",
+  "fix": "ASCII-escaped JSON payload, matching the validated v6 adapter; original Unicode code points and prefix lengths preserved",
+  "reassessment": "all six references and all offline checks rerun; no v7 real model outputs exist",
+  "prepaid_hardening": "v7.0.2: propagate initial/source failures without dropping blocks; reject B re-review after either condition; interleave contemporaneous handwritten references with generated candidate benchmarks. No candidate benchmark behavior in the already-completed preparation calibration changed."
+}

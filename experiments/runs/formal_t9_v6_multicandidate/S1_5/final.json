@@ -1,0 +1,55 @@
+{
+  "task": "T9",
+  "condition": "S1",
+  "trial": 5,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "T9_B5_A3",
+  "source_id": "T9_B5_A3",
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "T9_B5_A3",
+    "evaluations": [
+      {
+        "id": "T9_B5_A3",
+        "mechanism": "Index equal-symbol positions in one prefix. Scan the other prefix, processing each matching position batch in descending order. Maintain minimal endpoints of strictly increasing position chains using binary search.",
+        "fit_reason": "Increasing position chains correspond exactly to common subsequences. Descending batches prevent a single scanned character from contributing twice. Unicode character keys preserve exact case-sensitive code point equality; prefix bounds and empty inputs are directly supported.",
+        "time_complexity": "Let a=min(m,n), b=max(m,n), r be the number of equal-character position pairs, and L the LCS length. Expected O(a+b+r log(L+1)) time using dictionary indexing and binary searches.",
+        "space_complexity": "O(a+L), hence O(a), auxiliary space when indexing the shorter prefix and streaming matching positions rather than materializing events.",
+        "python_cost": "Dictionary lookups and list iteration handle event generation; standard-library bisect_left handles endpoint searches. Dense matches incur many Python-level event iterations, although searches run in library code. No timing claims are assumed.",
+        "applicable_regimes": "Works for lengths 30 and 300, unequal prefix lengths, and arbitrary Unicode. Disjoint alphabets generate no events and take expected linear time. Shared small alphabets increase event density, reaching quadratic event counts in the worst case.",
+        "rejection_or_advantage": "Exact structural fit and particularly economical for disjoint or sparse matches. Dense shared alphabets entail repeated endpoint updates and may cost more than quadratic dynamic programming, but remain bounded at the published sizes without an unrelated fallback."
+      }
+    ],
+    "ranking": [
+      "T9_B5_A3"
+    ],
+    "selection_reason": "The sole supplied candidate directly realizes LCS length through ordered matching-position chains. Its descending batches enforce distinct use of scanned characters, while strict endpoint ordering enforces distinct ordered positions in the indexed prefix. It avoids a full dynamic-programming grid and does almost no matching work on disjoint alphabets. Dense small-alphabet inputs produce more events, but the predicted cost is coherent for prefixes of length 30 or 300.",
+    "selected_core": "Commit to an inverted symbol-to-position index plus descending match-event batches and a minimal-endpoint table maintained with bisect_left. The table length is the longest strictly increasing matching-position chain, hence the LCS length. No alternative computational core or fallback is planned.",
+    "mapping": "Index positions of the shorter requested prefix using Unicode characters as dictionary keys. Scan only the requested prefix of the other string. For each character, traverse its indexed positions in reverse order. Replace the first endpoint greater than or equal to each position, or append when none exists. Return the endpoint count as an int; return zero immediately for an empty prefix.",
+    "plan": "Use the supplied bounds without scanning suffixes. Build ascending position lists, reverse-iterate each retrieved list without copying, and maintain endpoints using standard-library bisect_left. Keep all state local and leave strings untouched. Stream events rather than storing matching pairs. The implementation will retain this committed core across all workload families."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:40:41.251281+00:00"
+}

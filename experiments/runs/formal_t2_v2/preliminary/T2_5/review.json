@@ -1,0 +1,15 @@
+{
+  "task": "T2",
+  "trial": 5,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "A cord of physical beads and a forbidden bead-type tray.",
+  "relations_evidence": "Left-to-right copying preserves every allowed occurrence; duplicate forbidden types do not alter membership.",
+  "action_evidence": "aBaaé with forbidden Bé skips B and é and copies all three a beads, yielding aaa.",
+  "raw_evidence_excerpt": "Imagine a bead-sorting bench. A cord holds beads in a fixed order, and a separate tray contains forbidden bead types. Each type has an exact identifying mark; similar-looking marks remain distinct.\n\nThe sorter examines each bead on the cord from left to right. If its exact type appears anywhere in the forbidden tray, the sorter skips it. Otherwise, the sorter places a matching bead onto a new cord. Neither the original cord nor the tray is altered.\n\n**Source-to-target mapping**\n- Original cord → `string`.\n- Each bead → one Unicode code point.\n- Forbidden tray → `second_string`; duplicate bead types in the tray do not change the rule.\n- Exact mark comparison → case-sensitive code-point equality, without normalization.\n- New cord → the returned string.\n- Left-to-right copying → preservation of order and every surviving repeated occurrence.\n\n**Concrete check:** With original beads spelling `aBaaé` and forbidden beads spelling `Bé`, skip `B` and `é` and copy all three `a` beads, producing `aaa`.\n\nAn empty original cord produces an empty new cord. An empty forbidden tray means every original bead is copied.",
+  "caveats": "Physical narrative may largely restate the target operation; passing minimal criteria does not establish novel domain knowledge or performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

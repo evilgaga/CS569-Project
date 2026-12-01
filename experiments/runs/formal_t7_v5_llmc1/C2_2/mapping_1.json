@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Ordered common-subsequence alignment extends a shared sequence when current steps match and explores alternative alignments by advancing one recipe at a time.",
+  "mapping": "Both recipes contain input position identifiers in order. Matching identifiers selects the corresponding value. Advancing both recipes by two after a match excludes adjacent input positions. Independent one-recipe skips explore omitted elements and alternative alignments. Weighted matches are optional, preserving correctness for negative values.",
+  "plan": "Handle empty input first. If every value is nonpositive, return the largest value, enforcing a nonempty selection. Otherwise compute weighted suffix alignment scores using independent skip transitions and matching transitions that advance two positions. Keep three rows for O(n) auxiliary memory and O(n²) runtime. A positive input value guarantees that the optimal alignment is nonempty.",
+  "reason": "The explicit nonpositive case fixes empty-selection answers for all-negative inputs. The remaining computation retains ordered matching and independent recipe-skip transitions as its optimization mechanism."
+}

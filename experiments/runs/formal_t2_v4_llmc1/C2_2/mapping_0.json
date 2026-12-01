@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Rotate a circular arrangement by positive distances in increasing order; the first rotation that restores every mark determines its rotational period.",
+  "mapping": "For each distinct input character, form a circular binary ribbon: an initial zero followed by one mark per character of second_string, indicating equality. The initial zero ensures that this ribbon is constant exactly when the character is absent. A constant ribbon has first restoring distance one; any ribbon containing a matching mark has a larger first restoring distance. Thus the rotational period directly decides survival.",
+  "plan": "Construct each character's ribbon and test rotations in increasing order until the entire arrangement matches its original state. Keep the character exactly when the first restoring distance is one. Cache this decision for repeated characters and collect surviving occurrences in their original order.",
+  "reason": "The filtering decision depends directly on the first restoring rotation, while the zero anchor makes period one equivalent to absence from second_string."
+}

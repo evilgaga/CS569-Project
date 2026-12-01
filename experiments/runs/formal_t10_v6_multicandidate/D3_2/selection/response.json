@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofSJknCBojWT8kAolk9Wy4aYb3xI",
+  "object": "chat.completion",
+  "created": 1795744463,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"status\": \"SELECTED\",\n  \"selected_id\": \"P1\",\n  \"evaluations\": [\n    {\n      \"id\": \"P1\",\n      \"mechanism\": \"Maintain minimum possible ending values for subsequences of each length. Locate each value with bisect_left; replace that position or append.\",\n      \"fit_reason\": \"Processing left to right preserves order. Leftmost insertion prevents equal values from extending a subsequence. The number of tails is the strict LIS length; empty input yields zero. Only auxiliary storage changes.\",\n      \"time_complexity\": \"O(n log(L+1)), where L is the LIS length; O(n log n) worst case.\",\n      \"space_complexity\": \"O(L), at most O(n).\",\n      \"python_cost\": \"One Python traversal, standard-library bisect_left searches typically executed in C on CPython, and constant-time replacement or amortized append. No sorting, hashing, or coordinate compression.\",\n      \"applicable_regimes\": \"Suitable at lengths 100 and 10000. Random duplicates use lower-bound semantics. Decreasing inputs keep one tail and run in O(n); increasing inputs grow to n tails with O(n log n) search work.\",\n      \"rejection_or_advantage\": \"Selected: strongest general cost profile with little machinery. Increasing inputs incur avoidable searches compared with a specialized monotonic scan, but no workload-specific specialization is needed.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"mechanism\": \"Dynamic programming over positions: compute each position's best subsequence length by inspecting all earlier positions with smaller values.\",\n      \"fit_reason\": \"The recurrence directly enforces index order and strict inequality. Taking the maximum gives the required integer; handle empty input as zero. Read-only input access preserves the list.\",\n      \"time_complexity\": \"O(n²) for all nonempty workload families.\",\n      \"space_complexity\": \"O(n) for per-position lengths.\",\n      \"python_cost\": \"Nested Python loops perform n(n-1)/2 comparisons, plus indexing and conditional updates. Simple setup can be competitive for small lists, but interpreter overhead dominates predicted large-list costs.\",\n      \"applicable_regimes\": \"Practical for length 100 across random duplicates, decreasing, and increasing inputs. At length 10000 every family incurs roughly 50 million predecessor comparisons; decreasing order avoids updates but not comparisons.\",\n      \"rejection_or_advantage\": \"Rejected: transparent correctness and simple storage, but unnecessary pairwise work makes it a poor fit for the larger public workloads.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"mechanism\": \"Coordinate-compress distinct values, then use a Fenwick tree of prefix maxima. For each value, query strictly smaller ranks and update its rank with the resulting length.\",\n      \"fit_reason\": \"Left-to-right updates preserve order; querying only ranks below the current rank excludes equality. The maximum computed length is the answer. Compression and tree storage leave input untouched.\",\n      \"time_complexity\": \"O(n log(m+1) + m log m) expected with hash-based compression, where m is the number of distinct values.\",\n      \"space_complexity\": \"O(m) for compression and the Fenwick tree.\",\n      \"python_cost\": \"Set creation, sorting, rank dictionary construction, and dictionary lookups precede or accompany Python-level Fenwick traversal loops. These predict higher constants than standard-library bisection.\",\n      \"applicable_regimes\": \"Correct for both sizes and all three families. Heavy duplication reduces tree size; increasing and decreasing distinct inputs both require full compression and logarithmic tree operations.\",\n      \"rejection_or_advantage\": \"Rejected: useful for richer prefix-aggregate variants, but compression and tree machinery are unnecessary for length-only LIS. Particularly wasteful versus P1 on decreasing inputs.\"\n    }\n  ],\n  \"ranking\": [\"P1\", \"P3\", \"P2\"],\n  \"selection_reason\": \"Commit to P1 before implementation or tests. It directly matches the strict, order-preserving, length-only contract while avoiding quadratic comparisons and coordinate-compression machinery. Standard-library bisection predicts favorable CPython overhead, and decreasing inputs naturally reduce to linear time. These are structural cost predictions, not measured benchmarks.\",\n  \"selected_core\": \"Traverse arr once, maintaining minimum tails in increasing order. For each value, find the first tail greater than or equal to it using bisect_left. Replace that tail, or append if no such tail exists. Return the number of tails.\",\n  \"mapping\": \"P1 maps directly to longest_increasing_subsequence(arr): arr supplies read-only integer values; a fresh local tails list stores auxiliary state; bisect_left supplies strict-LIS placement; the tails length supplies the integer return value. No subsequence reconstruction, input mutation, I/O, or external state is required.\",\n  \"plan\": \"Implement the committed P1 core using only the standard-library bisect module and local storage. Begin with empty tails, apply lower-bound placement for every input value, and return its length. Empty input needs no special traversal behavior. Retain the same algorithm across all public workload families.\"\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 536,
+    "completion_tokens": 1066,
+    "total_tokens": 1602,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

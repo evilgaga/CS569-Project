@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobRbu7XrQ9jxLDGXYs2SBD8GWw9r",
+  "object": "chat.completion",
+  "created": 1795729043,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Mapping: Racers correspond to integer occurrences, finish times to their values, and qualifying places to the requested `n` items. Smaller values rank ahead. The code implements the source’s boundary decision: once the qualifying group is full, replace its largest value only when a smaller value arrives. Repeated values remain separate occurrences.\n\nPlan: Use the standard library’s `heapq.nsmallest`, which maintains a bounded qualifying heap when appropriate and returns results in ascending order. Handle zero explicitly. The input is never mutated.\n\n```python\nfrom heapq import nsmallest\n\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n    return nsmallest(n, list1)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 539,
+    "completion_tokens": 148,
+    "total_tokens": 687,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

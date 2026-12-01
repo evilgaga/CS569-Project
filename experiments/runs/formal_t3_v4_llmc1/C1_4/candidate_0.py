@@ -1,0 +1,17 @@
+from heapq import nsmallest
+
+
+def count_common(words):
+    accounting = {}
+    for index, word in enumerate(words):
+        if word in accounting:
+            accounting[word][0] += 1
+        else:
+            accounting[word] = [1, index]
+
+    ranked = nsmallest(
+        4,
+        accounting.items(),
+        key=lambda item: (-item[1][0], item[1][1]),
+    )
+    return [(word, record[0]) for word, record in ranked]

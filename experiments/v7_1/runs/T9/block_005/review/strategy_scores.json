@@ -1,0 +1,121 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B002",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Myers-style insertion/deletion edit-distance frontier",
+        "Furthest-reaching position per diagonal",
+        "Greedy extension along equal-character runs",
+        "Converts edit distance to LCS length",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"for distance in range(m + n + 1)\"; \"frontier[diagonal] = x\"; \"while x < m and y < n and (a[x] == b[y])\"; \"return (m + n - distance) // 2\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place DP row",
+        "Saved diagonal and above values",
+        "Uses shorter prefix for row width",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"row = [0] * (len(b) + 1)\"; \"above = row[j]\"; \"row[j] = diagonal + 1\"; \"row[j] = row[j - 1]\"; \"diagonal = above\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Exhaustive subsequence enumeration in descending length",
+        "Greedy subsequence membership scan",
+        "Enumerates the shorter prefix",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"for length in range(len(a), 0, -1)\"; \"combinations(range(len(a)), length)\"; \"while position < len(b) and b[position] != char\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B007",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Indexes matching positions in Y",
+        "Processes each character's matching positions in reverse",
+        "Binary-search tails updates",
+        "Empty-prefix early return"
+      ],
+      "evidence": "\"positions.setdefault(char, []).append(j)\"; \"for j in reversed(positions.get(X[i], ()))\"; \"k = bisect_left(tails, j)\"; \"tails[k] = j\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B008",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Character-to-position bit masks",
+        "Integer bitset frontier",
+        "Uses shorter prefix as bitset width",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"masks[char] = masks.get(char, 0) | 1 << j\"; \"state = combined & ~(combined - (state << 1 | 1))\"; \"return bin(state).count('1')\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "empty-prefix and disjoint-character early returns",
+        "shorter prefix used for candidate enumeration",
+        "enumerates index combinations in descending subsequence length",
+        "greedy subsequence membership checks using str.find"
+      ],
+      "evidence": "Enumerates candidate subsequences with combinations and returns the first length whose characters can be located in order in the other prefix; no recursive recurrence or DP state is maintained. Provisional pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "empty-prefix and disjoint-character early returns",
+        "edit-distance diagonal frontier",
+        "separate frontier dictionary for each distance",
+        "greedy extension along equal-character diagonals",
+        "converts insertion/deletion distance to LCS length"
+      ],
+      "evidence": "For each distance d, computes the furthest x on each diagonal from neighboring frontier entries, extends through equal characters, and returns (m+n-d)//2 when both endpoints are reached. Provisional pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "empty-prefix and disjoint-character early returns",
+        "edit-distance diagonal frontier",
+        "in-place frontier dictionary updates",
+        "greedy extension along equal-character diagonals",
+        "converts insertion/deletion distance to LCS length"
+      ],
+      "evidence": "Updates frontier[diagonal] with the furthest reachable x after choosing a neighboring diagonal and extending through equal characters; reaching both endpoints returns (m+n-distance)//2. Provisional pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

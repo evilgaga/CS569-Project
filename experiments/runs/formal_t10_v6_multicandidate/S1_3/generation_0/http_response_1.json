@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofTHEEWGnSQphfTn46fQiSgS1bOO",
+  "object": "chat.completion",
+  "created": 1795744523,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Maintain a frontier of minimum ending values for increasing subsequences of each length. For every input value, use `bisect_left` to replace the first frontier value greater than or equal to it, or append if none exists. This prevents duplicates from extending a subsequence and leaves the input unchanged. Return the frontier length. Time is O(n log(L + 1)) and auxiliary space is O(L), where L is the LIS length.\n\n```python\nfrom bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    frontier = []\n    for value in arr:\n        position = bisect_left(frontier, value)\n        if position == len(frontier):\n            frontier.append(value)\n        else:\n            frontier[position] = value\n    return len(frontier)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1425,
+    "completion_tokens": 161,
+    "total_tokens": 1586,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1422,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

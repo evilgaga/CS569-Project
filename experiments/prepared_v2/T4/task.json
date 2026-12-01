@@ -1,0 +1,23 @@
+{
+  "mbpp_id": 771,
+  "function": "check_expression",
+  "interface": "check_expression(exp)",
+  "title": "判断括号是否平衡",
+  "contract": "Implement check_expression(exp). exp is a string containing only the characters ()[]{}. Return a Python bool: True exactly when all opening brackets have matching closing brackets of the same type in properly nested order, with no unmatched brackets. Empty string is balanced. Adjacent balanced expressions are allowed. Do not accept crossing matches such as ([)]. Other character types are outside this experiment domain. Do not mutate inputs. Use only the Python standard library. No I/O, files, network, subprocesses, external state or reflection. Work for arbitrary valid inputs; choose any strategy.",
+  "clarification": "原题 expression 未说明普通字符如何处理。本次沿原始测试限定为 ()[]{}，空串为 True；不把该结论推广到含字母的表达式。",
+  "example": "check_expression('{()}[{}]') is True; check_expression('([)]') is False",
+  "c1": {
+    "id": "CS04",
+    "domain": "computing",
+    "provenance": "human-constructed",
+    "description": "Objects: function calls, call types, pending return records, and completion events. Relations: the most recently started unfinished call must complete before an enclosing call; each completion event must match its call type. Actions: save each new call record, compare each completion against the latest pending record, reject mismatches, and accept only when no unfinished calls remain."
+  },
+  "catalog": [
+    "list stack",
+    "deque stack",
+    "expected closing delimiter stack",
+    "repeated adjacent pair reduction",
+    "recursive descent"
+  ],
+  "probe": "def check_expression(exp):\n stack=[]\n pairs={')':'(',']':'[','}':'{'}\n for c in exp:\n  if c in '([{': stack.append(c)\n  elif not stack or stack.pop()!=pairs[c]: return False\n return not stack\n"
+}

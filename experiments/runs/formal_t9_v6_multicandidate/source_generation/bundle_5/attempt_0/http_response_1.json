@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofDI0MxZlZLXiABAKeLnK8Drd0TN",
+  "object": "chat.completion",
+  "created": 1795743532,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"candidates\": [\n    {\n      \"source_domain\": \"computing\",\n      \"title\": \"Rolling wavefront in a systolic processing array\",\n      \"description\": \"Objects: processing cells, two input streams, and rolling boundary buffers. Relations: each cell depends on its upper, left, and diagonal predecessors; stream symbols label its coordinates. Actions: sweep cells in dependency order, extend the diagonal score when symbols agree, otherwise retain the larger neighboring score, and recycle completed boundaries instead of storing the entire array.\",\n      \"core_mechanism\": \"A dependency-respecting wavefront evaluates a rectangular grid while retaining only the boundary needed by the next sweep. Each local computation combines three predecessor values and a symbol comparison.\",\n      \"mapping_rationale\": \"Coordinates represent prefix lengths. A matching pair extends the best score for both shorter prefixes; a mismatch permits skipping either final symbol. Rolling boundaries preserve the necessary dependencies with linear auxiliary storage. Choosing the shorter prefix as the boundary dimension reduces storage, and the zero boundary handles empty prefixes.\"\n    },\n    {\n      \"source_domain\": \"computing\",\n      \"title\": \"Packed Boolean frontier with arithmetic carry propagation\",\n      \"description\": \"Objects: symbol occurrence masks, a packed frontier register, and temporary arithmetic words. Relations: bit positions follow one stream's order, while frontier bits mark unit increases in cumulative scores. Actions: combine each incoming symbol's occurrence mask with the frontier, shift the previous frontier, propagate subtraction borrows, and retain bits identifying the updated increases; finally count the set bits.\",\n      \"core_mechanism\": \"Encode adjacent differences of a monotone score boundary as bits. Boolean operations and subtraction update many boundary positions simultaneously, using borrow propagation to resolve dependencies that scalar processing would visit individually.\",\n      \"mapping_rationale\": \"A longest-subsequence score boundary increases by at most one between adjacent positions, so its differences admit a bit representation. Character masks identify eligible matches. Processing the other prefix updates this representation, and its population count gives the final length. Python integers support arbitrary-width packed operations; masks must include only the specified prefix.\"\n    },\n    {\n      \"source_domain\": \"computing\",\n      \"title\": \"Inverted-index event stream with ordered tail tracking\",\n      \"description\": \"Objects: an inverted symbol index, descending position batches, and an ordered table of minimal chain endpoints. Relations: index entries connect equal symbols across streams; valid chains advance in both stream orders. Actions: emit indexed positions for each incoming symbol in descending order, use binary search to replace or extend endpoint entries, and report the table's final size.\",\n      \"core_mechanism\": \"Convert equality opportunities into indexed events, then maintain the smallest achievable terminal position for every chain length. Descending order within each batch prevents a chain from consuming multiple events belonging to the same incoming item.\",\n      \"mapping_rationale\": \"Increasing chains of matched positions correspond to common subsequences. Indexing one prefix avoids enumerating unequal pairs, while the endpoint table retains only dominance-relevant chains. Disjoint alphabets produce no matching events. Repeated symbols can produce many events, so this mechanism is not uniformly preferable for shared small alphabets.\"\n    }\n  ]\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 494,
+    "completion_tokens": 702,
+    "total_tokens": 1196,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 40,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

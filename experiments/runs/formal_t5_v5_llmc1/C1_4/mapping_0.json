@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Advance a cursor through ordered entries only while their keys are below the requested key. Equality succeeds; a larger key or exhaustion fails because subsequent keys cannot be smaller.",
+  "mapping": "The sorted input list serves as the ordered index, each integer is an entry key, and item is the requested key. A forward iterator serves as the cursor. The function reads entries without modifying them.",
+  "plan": "Traverse the list in order. Continue past values smaller than item. At the first value at least as large as item, return whether it equals item. Return False if traversal exhausts the list.",
+  "reason": "The ordered-cursor mechanism directly determines membership, handles duplicates and negative integers, and returns False for empty input. It uses O(n) worst-case time and O(1) auxiliary space."
+}

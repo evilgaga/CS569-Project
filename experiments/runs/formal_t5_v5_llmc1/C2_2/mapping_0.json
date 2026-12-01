@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Containers close in last-opened-first-closed order, and each closing lid must match its own container; mismatches or unfinished nesting are rejected.",
+  "mapping": "A search invocation is a container, and its uniquely identified return event is its lid. Searching a smaller interval opens a nested invocation. Its result must be finalized before the enclosing invocation can return. An explicit interpreter matches each return event against the latest open invocation and propagates the membership result through those matched closures.",
+  "plan": "Schedule entry and return events on a stack. Each entry records whether its midpoint matches and, if necessary, schedules a nested search of the only possible interval. Each return verifies its matching invocation, closes it, and computes its result using the completed child result. Return the root result only after all invocations have closed.",
+  "reason": "The matched LIFO closures implement actual nested search returns and result propagation, rather than unrelated validation. Inputs remain unchanged; runtime and auxiliary space are O(log(n + 1))."
+}

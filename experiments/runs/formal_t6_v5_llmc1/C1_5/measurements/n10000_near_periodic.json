@@ -1,0 +1,28 @@
+{
+  "task": "T6",
+  "condition": "C1",
+  "trial": 5,
+  "workload": {
+    "id": "n10000_near_periodic",
+    "size": 10000,
+    "distribution": "near_periodic",
+    "batch": 1
+  },
+  "timing": {
+    "status": "timeout",
+    "timeout_seconds": 15,
+    "memory_limit_mib": 1024
+  },
+  "memory": {
+    "status": "pass",
+    "peak_working_set_bytes": 21811200,
+    "peak_mib": 20.80078125,
+    "before_call_rss_bytes": 21811200,
+    "method": "Windows process peak working set including interpreter, input, expected and result",
+    "unit": "bytes"
+  },
+  "source_sha256": "411bdf371d7365caf271a7025f108269651a90a071126c4a249c1f15768dc269",
+  "evaluator_version": "original-T6",
+  "prompt_version": "v5-llmc1",
+  "utc": "2026-11-27T00:24:38.332285+00:00"
+}

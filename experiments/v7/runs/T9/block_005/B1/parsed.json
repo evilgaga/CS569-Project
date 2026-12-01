@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for Unicode prefixes and disjoint alphabets when masks respect prefix boundaries.",
+      "cost_prediction": "Predicted to require linear mask construction and one big-integer frontier update per processed symbol. With disjoint alphabets, every retrieved mask is zero.",
+      "tradeoff": "Avoids quadratic cell processing, but performs frontier arithmetic despite having no matches. Likely more overhead than C3’s empty posting-list lookups at both sizes."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct general-purpose recurrence, but poorly matched to disjoint alphabets.",
+      "cost_prediction": "Predicted to process 900 cells for lengths 30 and 90,000 cells for lengths 300, using linear row storage.",
+      "tradeoff": "Simple and predictable, but does not exploit absent matches. Its quadratic Python-level work is expected to exceed both alternatives, especially at size 300."
+    },
+    {
+      "id": "C3",
+      "fit": "Directly exploits the workload: disjoint alphabets produce no matching-position batches and an empty endpoint frontier.",
+      "cost_prediction": "Predicted linear indexing and lookup work at both sizes, with no binary searches or endpoint updates because the number of matches is zero.",
+      "tradeoff": "Requires dictionary and posting-list allocation. Dense matching inputs could be less favorable, but that does not undermine its fit for the supplied workload."
+    }
+  ],
+  "reason": "Commit to C3, weighting lengths 30 and 300 equally. It avoids C2’s quadratic scan and C1’s per-symbol frontier arithmetic. Its posting-list construction has overhead, but the absence of all match processing makes it the strongest predicted fit at both public sizes."
+}

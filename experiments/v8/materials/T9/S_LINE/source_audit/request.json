@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Independent source-only reviewer. No target task/code or results are supplied. Do not claim you browsed links; distinguish supplied provenance/evidence from externally verified facts. All judgments provisional."
+    },
+    {
+      "role": "user",
+      "content": "Assess whether this source describes a genuine independent computing problem and a coherent grounded mechanism, not a renamed unknown target. Return JSON {source_id,source_sufficiency:grounded|weak|invalid|uncertain,independent_goal:boolean,mechanism_coherent:boolean,evidence:string,limitations:string,human_reviewed:false}. Evidence <=45 words. Card: {\"id\": \"S_LINE\", \"provenance\": \"https://docs.amd.com/r/2024.2-English/Vitis-Tutorials-Vitis-Hardware-Acceleration/Window2D-Line-and-Window-Buffers\", \"document\": \"AMD Vitis Tutorials XD099, 2024.2, Window2D: Line and Window Buffers\", \"evidence_location\": \"Window2D section; FILTER_V_SIZE-1 line storage and FILTER_V_SIZE*FILTER_H_SIZE window\", \"independent_problem\": \"Process a streamed two-dimensional image with a local convolution filter without retaining the entire image.\", \"objects\": \"Rows arriving in order, a fixed-height filter neighborhood, retained line buffers and a small current window.\", \"relations\": \"Future filter outputs depend on only a bounded number of recent rows and nearby columns, not on arbitrarily old pixels.\", \"actions\": \"Retain the rows needed by future windows, advance the window as samples arrive, reuse storage after its last future consumer.\", \"invariant\": \"Every sample still needed by a future filter window remains available until its last use.\", \"boundary\": \"This source is local image filtering, not subsequence matching. It supplies state-lifetime reasoning, not the target recurrence, scalar arithmetic or a bit-parallel formula. Hardware bandwidth claims do not transfer to Python.\", \"evidence_kind\": \"researcher paraphrase of official documentation; not verbatim, not LLM invented\"}"
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

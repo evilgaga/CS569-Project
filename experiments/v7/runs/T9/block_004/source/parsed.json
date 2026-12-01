@@ -1,0 +1,145 @@
+{
+  "candidates": [
+    {
+      "id": "rolling_row_dp",
+      "shared_core": [
+        {
+          "id": "r1",
+          "kind": "relation",
+          "text": "Use the stated interface and constraints; operate only on the designated prefixes and return an integer length."
+        },
+        {
+          "id": "r2",
+          "kind": "decision",
+          "text": "Return zero if either prefix is empty or their code-point sets are disjoint."
+        },
+        {
+          "id": "r3",
+          "kind": "action",
+          "text": "Use rolling-row dynamic programming, placing the shorter prefix along the columns and initializing the boundary row and column to zero."
+        },
+        {
+          "id": "r4",
+          "kind": "relation",
+          "text": "A cell for equal code points is the previous diagonal plus one; otherwise it is the maximum of the upper and left cells."
+        },
+        {
+          "id": "r5",
+          "kind": "action",
+          "text": "Retain only the previous and current rows, then return the final cell."
+        }
+      ],
+      "analogy": "Model rolling-row dynamic programming as a spreadsheet engine. Objects are cells and two row buffers; map columns to the shorter prefix and rows to the other prefix. Under the stated interface and constraints, process only designated prefixes and return an integer length. Return zero for an empty prefix or disjoint code-point sets. Initialize boundary cells to zero. A matching-code-point cell takes its previous diagonal plus one; otherwise it takes the maximum of its upper and left neighbors. Like recycling spreadsheet storage after dependencies are consumed, retain only previous and current rows. Return the final cell.",
+      "direct": "Use rolling-row dynamic programming to compute prefix LCS lengths. Objects are table cells and two row buffers; columns represent the shorter prefix and rows represent the other prefix. Under the stated interface and constraints, process only designated prefixes and return an integer length. Return zero for an empty prefix or disjoint code-point sets. Initialize boundary cells to zero. A matching-code-point cell takes its previous diagonal plus one; otherwise it takes the maximum of its upper and left neighbors. Retain only previous and current rows because earlier rows are no longer dependencies. Return the final cell.",
+      "analogy_clause_ids": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "direct_clause_ids": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5"
+      ],
+      "information_alignment": "Spreadsheet cells map to LCS table cells, dependency references map to the recurrence, and recycled storage maps to rolling rows. Both presentations state identical initialization, rejection conditions, orientation, recurrence, retention, and output. Spreadsheet terminology provides a visualization rather than an additional algorithmic claim."
+    },
+    {
+      "id": "bit_parallel_frontier",
+      "shared_core": [
+        {
+          "id": "b1",
+          "kind": "relation",
+          "text": "Use the stated interface and constraints; operate only on designated prefixes and return an integer length."
+        },
+        {
+          "id": "b2",
+          "kind": "action",
+          "text": "Use bit-parallel LCS with the shorter prefix as bit positions; build a mask for every code point occurring there."
+        },
+        {
+          "id": "b3",
+          "kind": "decision",
+          "text": "Return zero for an empty prefix or disjoint code-point sets."
+        },
+        {
+          "id": "b4",
+          "kind": "action",
+          "text": "Start S at zero. For each code point c in the other prefix, in order, compute u = S | mask(c), v = (S << 1) | 1, and S = u & ~(u - v), with a missing mask equal to zero."
+        },
+        {
+          "id": "b5",
+          "kind": "relation",
+          "text": "S encodes positions where the current LCS row increases; return its population count."
+        }
+      ],
+      "analogy": "View bit-parallel LCS as a bitmap index: bit addresses map to shorter-prefix positions, and code-point posting bitmaps map to masks. Under the stated interface and constraints, process designated prefixes and return an integer length. Build masks for code points occurring there. Return zero for empty prefixes or disjoint code-point sets. Initialize S=0. Scan the other prefix in order; for each c compute u=S|mask(c), v=(S<<1)|1, then S=u&~(u-v). Missing masks are zero. The bitmap state maps to positions where the current LCS row increases, not matched characters themselves. Return its population count.",
+      "direct": "Use bit-parallel LCS with bit positions representing shorter-prefix positions and code-point masks identifying occurrences in that prefix. Under the stated interface and constraints, process designated prefixes and return an integer length. Build masks for code points occurring there. Return zero for empty prefixes or disjoint code-point sets. Initialize S=0. Scan the other prefix in order; for each c compute u=S|mask(c), v=(S<<1)|1, then S=u&~(u-v). Missing masks are zero. The state S represents positions where the current LCS row increases, not matched characters themselves. Return its population count.",
+      "analogy_clause_ids": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "direct_clause_ids": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "information_alignment": "Bitmap-index addresses correspond to prefix positions, posting bitmaps to code-point masks, and index state to row-increment bits. Both versions provide exactly the same formulas, missing-mask behavior, scan order, rejection conditions, and output interpretation. Neither presents the state bits as an actual subsequence."
+    },
+    {
+      "id": "sparse_matches_lis",
+      "shared_core": [
+        {
+          "id": "s1",
+          "kind": "relation",
+          "text": "Use the stated interface and constraints; operate only on designated prefixes and return an integer length."
+        },
+        {
+          "id": "s2",
+          "kind": "action",
+          "text": "Use sparse-match LCS via strictly increasing LIS. Index each code point's positions in the second prefix."
+        },
+        {
+          "id": "s3",
+          "kind": "decision",
+          "text": "Return zero for an empty prefix or disjoint code-point sets."
+        },
+        {
+          "id": "s4",
+          "kind": "action",
+          "text": "Scan the first prefix in order and feed each character's matching second-prefix positions in descending order into a smallest-tail list."
+        },
+        {
+          "id": "s5",
+          "kind": "action",
+          "text": "For each position, use bisect_left to replace the first tail at least that large, or append if none exists. Descending groups prevent reusing a first-prefix character; return the number of tails."
+        }
+      ],
+      "analogy": "Treat sparse-match LCS via strictly increasing LIS as an indexed database join. Records map to prefix positions; join keys map to code points. Under the stated interface and constraints, process designated prefixes and return an integer length. Index each code point's positions in the second prefix. Return zero for empty prefixes or disjoint code-point sets. Scan first-prefix records in order, feeding matching positions descending into a smallest-tail list. For each position, bisect_left finds the first tail at least that large: replace it, or append if absent. Descending groups prevent first-prefix-character reuse. Return the number of tails.",
+      "direct": "Compute sparse-match LCS via strictly increasing LIS over matching prefix positions. Positions identify character occurrences; equality uses code points. Under the stated interface and constraints, process designated prefixes and return an integer length. Index each code point's positions in the second prefix. Return zero for empty prefixes or disjoint code-point sets. Scan first-prefix characters in order, feeding matching positions descending into a smallest-tail list. For each position, bisect_left finds the first tail at least that large: replace it, or append if absent. Descending groups prevent first-prefix-character reuse. Return the number of tails.",
+      "analogy_clause_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "direct_clause_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "information_alignment": "Database records map to character occurrences, join keys to code points, and indexed join results to matching-position groups. Both versions specify the same index, scan ordering, descending groups, strictly increasing LIS, bisect_left update, rejection conditions, and returned count. The database analogy implies no external storage or database dependency."
+    }
+  ]
+}

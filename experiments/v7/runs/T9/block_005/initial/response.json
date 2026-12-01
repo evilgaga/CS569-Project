@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxPJYxkoZ5IBKXdsdl5U62nmA45F",
+  "object": "chat.completion",
+  "created": 1795813469,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Dynamic programming with one rolling row and a disjoint-alphabet shortcut.\",\n      \"mechanism\": \"Return zero immediately when prefix character sets are disjoint. Otherwise, place the shorter prefix along a single DP row. Update each cell using its previous-row value, its left neighbor, and the saved diagonal. Worst-case time is O(mn); auxiliary space is O(m+n), including prefix copies and sets.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if set(a).isdisjoint(b):\\n        return 0\\n    if len(a) < len(b):\\n        a, b = b, a\\n    row = [0] * (len(b) + 1)\\n    for ca in a:\\n        diagonal = 0\\n        for j, cb in enumerate(b, 1):\\n            above = row[j]\\n            if ca == cb:\\n                row[j] = diagonal + 1\\n            elif row[j - 1] > above:\\n                row[j] = row[j - 1]\\n            diagonal = above\\n    return row[-1]\\n\"\n    },\n    {\n      \"id\": \"bit_parallel\",\n      \"strategy\": \"Bit-parallel LCS using Python arbitrary-precision integers.\",\n      \"mechanism\": \"Encode positions in the shorter prefix as character-specific bit masks. Maintain a bit vector representing increments across an LCS DP row, updating it through integer shifts, subtraction, and Boolean operations. The final population count is the LCS length. An explicit disjoint-alphabet check avoids building masks when no matches exist.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if set(a).isdisjoint(b):\\n        return 0\\n    if len(a) < len(b):\\n        a, b = b, a\\n    masks = {}\\n    for j, char in enumerate(b):\\n        masks[char] = masks.get(char, 0) | (1 << j)\\n    state = 0\\n    for char in a:\\n        matches = masks.get(char, 0)\\n        combined = state | matches\\n        state = combined & ~(combined - ((state << 1) | 1))\\n    return bin(state).count('1')\\n\"\n    },\n    {\n      \"id\": \"sparse_matching\",\n      \"strategy\": \"Sparse matching with longest-increasing-subsequence tails.\",\n      \"mechanism\": \"Index each character's positions in the second prefix. Traverse the first prefix and process matching positions in descending order, updating increasing-subsequence tails by binary search. Descending order prevents reusing one first-prefix character. Disjoint alphabets generate no updates. With r matching position pairs, time is O(m+n+r log(min(m,n)+1)) and auxiliary space is O(n+min(m,n)).\",\n      \"code\": \"from bisect import bisect_left\\n\\n\\ndef longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    positions = {}\\n    for j in range(n):\\n        char = Y[j]\\n        positions.setdefault(char, []).append(j)\\n    tails = []\\n    for i in range(m):\\n        for j in reversed(positions.get(X[i], ())):\\n            k = bisect_left(tails, j)\\n            if k == len(tails):\\n                tails.append(j)\\n            else:\\n                tails[k] = j\\n    return len(tails)\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Three meaningfully different correct strategies are provided, reaching the requested maximum.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 399,
+    "completion_tokens": 883,
+    "total_tokens": 1282,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

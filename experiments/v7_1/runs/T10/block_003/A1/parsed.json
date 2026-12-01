@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "bit_parallel_lcs",
+      "strategy": "Compute the longest common subsequence between the input and its sorted distinct values using bit-parallel dynamic programming. Their LCS length equals the strictly increasing subsequence length because the second sequence is strictly increasing.",
+      "mechanism": "Replace C1's endpoint scores and predecessor scans with a packed LCS row. Preserve input-order processing, strictness, and nonmutation. Each bit represents an increment between adjacent LCS prefix lengths; integer subtraction updates the row in parallel. Sorted distinct reference values prevent equal inputs from extending the result. Return the row's population count.",
+      "code": "def longest_increasing_subsequence(arr):\n    ranks = {value: index for index, value in enumerate(sorted(set(arr)))}\n    row = 0\n    for value in arr:\n        matches = 1 << ranks[value]\n        combined = row | matches\n        shifted = (row << 1) | 1\n        row = combined & ~(combined - shifted)\n    return row.bit_count()\n"
+    }
+  ],
+  "exhaustion_reason": "Provided one additional algorithm family: bit-parallel LCS. The supplied endpoint-DP, tails-search, and Fenwick mechanisms already belong to the frozen set; relabelings or alternative presentations of those mechanisms are excluded."
+}

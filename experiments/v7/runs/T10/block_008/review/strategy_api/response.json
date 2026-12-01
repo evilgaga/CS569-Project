@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxryuIWl2FGQry0GxoIYF1Cw1u3X",
+  "object": "chat.completion",
+  "created": 1795815246,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"items\":[{\"id\":\"B001\",\"families\":[\"exhaustive subsequences\"],\"features\":[\"Explicit stack explores skip/take choices\",\"Strict comparison permits taking a value\",\"Upper-bound pruning\",\"Empty and nonincreasing input shortcuts\"],\"evidence\":\"\\\"stack.append((index + 1, last, length))\\\"; \\\"if last is None or value > last\\\"; \\\"stack.append((index + 1, value, length + 1))\\\"; \\\"if length + n - index <= best\\\"\"},{\"id\":\"B002\",\"families\":[\"quadratic endpoint dynamic programming\"],\"features\":[\"Stores best length ending at each index\",\"Strict predecessor comparison\",\"Empty and nonincreasing input shortcuts\"],\"evidence\":\"\\\"lengths = [1] * n\\\"; \\\"for j in range(i)\\\"; \\\"if arr[j] < arr[i]: lengths[i] = max(lengths[i], lengths[j] + 1)\\\"\"},{\"id\":\"B003\",\"families\":[\"other_pending\"],\"features\":[\"Bit-parallel LCS-style updates against sorted distinct values\",\"Assigns one bit per distinct value\",\"Returns population count of final bit state\",\"Empty and nonincreasing input shortcuts\"],\"evidence\":\"\\\"enumerate(sorted(set(arr)))\\\"; \\\"x = row | masks[value]\\\"; \\\"shifted = row << 1 | 1\\\"; \\\"row = x & ~(x - shifted)\\\"; \\\"return bin(row).count('1')\\\"\"},{\"id\":\"B004\",\"families\":[\"patience tails and binary search\"],\"features\":[\"Maintains minimum tails by subsequence length\",\"Leftmost insertion prevents equal values extending a subsequence\"],\"evidence\":\"\\\"index = bisect_left(tails, value)\\\"; \\\"tails.append(value)\\\"; \\\"tails[index] = value\\\"; \\\"return len(tails)\\\"\"},{\"id\":\"B005\",\"families\":[\"coordinate compressed tree\"],\"features\":[\"Sorted distinct coordinate ranks\",\"Fenwick tree maintains prefix maxima\",\"Queries ranks strictly below current value\",\"Propagates endpoint length through maximum updates\"],\"evidence\":\"\\\"ranks = {value: i + 1 for i, value in enumerate(values)}\\\"; \\\"index = rank - 1\\\"; \\\"index -= index & -index\\\"; \\\"tree[index] = max(tree[index], current)\\\"; \\\"index += index & -index\\\"\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1009,
+    "completion_tokens": 494,
+    "total_tokens": 1503,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

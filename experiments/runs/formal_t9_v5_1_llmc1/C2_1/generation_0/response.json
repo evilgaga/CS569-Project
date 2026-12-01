@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeHP4dIXBLhG89l2s7qi0Hxt1ifi",
+  "object": "chat.completion",
+  "created": 1795739943,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Try positive uniform rotations in increasing order and select the first that restores the entire circular arrangement.\",\n  \"mapping\": \"Treat Y[:n] as the marked circular ribbon. Its first restoring rotation gives its fundamental period. Represent matching positions using only that period: each occurrence repeats at offsets separated by the restoring distance. These periodic positions directly drive subsequence matching, including wraparound between period copies.\",\n  \"plan\": \"Find the first restoring rotation of Y[:n]. Index each character's positions within the fundamental period. Scan X[:m], maintaining the minimum consumed Y-prefix length for each attainable subsequence length. Use binary search and periodic offsets to find the next matching character, updating lengths in descending order. Return the largest attainable length.\",\n  \"reason\": \"The restoring rotation supplies the compressed occurrence representation used by every subsequence transition. Matching remains case-sensitive and respects both prefix boundaries.\"\n}\n```\n\n```python\nfrom bisect import bisect_left\n\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    ribbon = Y[:n]\n    for period in range(1, n + 1):\n        if ribbon[period:] + ribbon[:period] == ribbon:\n            break\n\n    positions = {}\n    for index in range(period):\n        positions.setdefault(ribbon[index], []).append(index)\n\n    # ends[k] is the minimum number of Y characters consumed by\n    # a common subsequence of length k.\n    ends = [0]\n\n    for x_index in range(m):\n        occurrences = positions.get(X[x_index])\n        if occurrences is None:\n            continue\n\n        for length in range(len(ends) - 1, -1, -1):\n            consumed = ends[length]\n            block_start = consumed - consumed % period\n            offset = consumed % period\n            occurrence_index = bisect_left(occurrences, offset)\n\n            if occurrence_index == len(occurrences):\n                next_end = block_start + period + occurrences[0] + 1\n            else:\n                next_end = block_start + occurrences[occurrence_index] + 1\n\n            if next_end > n:\n                continue\n\n            target = length + 1\n            if target == len(ends):\n                ends.append(next_end)\n            elif next_end < ends[target]:\n                ends[target] = next_end\n\n    return len(ends) - 1\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 764,
+    "completion_tokens": 920,
+    "total_tokens": 1684,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 391,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

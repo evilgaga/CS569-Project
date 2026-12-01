@@ -1,0 +1,40 @@
+{
+  "task": "T6",
+  "mbpp_id": 9,
+  "condition": "C1",
+  "trial": 2,
+  "source_id": "LLM_T6_C1_01",
+  "kind": "real",
+  "config_version": "t6-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Advance a probe head through successive positive circular displacements, returning the first whose complete-lap descriptor sequence equals the original head's sequence.",
+    "mapping": "Each Unicode code point is an immutable descriptor in a circular queue. Index zero is the original head; each candidate rotation is a probe head. Heads are equivalent exactly when their complete circular traversals match code point for code point.",
+    "plan": "Return zero for empty input. Try probe displacements from one through the string length in order. For each, compare every corresponding code point over a full lap, rejecting immediately on a mismatch. Return the first equivalent displacement. Full-length displacement guarantees termination. Worst-case runtime is O(n²), with O(1) auxiliary space.",
+    "reason": "The first equivalent probe head is exactly the smallest positive left rotation restoring the string."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:22:32.828439+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "candidates": [
+    {
+      "id": "tails_binary_search",
+      "strategy": "Maintain minimum possible subsequence tails using binary search. O(n log n) time and O(n) auxiliary space; suitable for both stated input sizes.",
+      "mechanism": "For each value, use bisect_left to locate the first tail greater than or equal to it. Replace that tail or append when no such tail exists. Equal values replace rather than extend, preserving strictness.",
+      "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n"
+    },
+    {
+      "id": "fenwick_prefix_max",
+      "strategy": "Use coordinate compression and a Fenwick tree of prefix maxima. O(n log n) time and O(n) auxiliary space, with explicit handling of duplicate values.",
+      "mechanism": "Assign sorted distinct values one-based ranks. Process elements in input order; query the maximum subsequence length among strictly smaller ranks, add one, and update the current rank. Excluding the current rank prevents equal values from extending a subsequence.",
+      "code": "def longest_increasing_subsequence(arr):\n    ranks = {value: index for index, value in enumerate(sorted(set(arr)), 1)}\n    size = len(ranks)\n    tree = [0] * (size + 1)\n    answer = 0\n    for value in arr:\n        rank = ranks[value]\n        index = rank - 1\n        best = 0\n        while index > 0:\n            if tree[index] > best:\n                best = tree[index]\n            index -= index & -index\n        length = best + 1\n        if length > answer:\n            answer = length\n        index = rank\n        while index <= size:\n            if length > tree[index]:\n                tree[index] = length\n            index += index & -index\n    return answer\n"
+    },
+    {
+      "id": "endpoint_dynamic_programming",
+      "strategy": "Compute the best increasing subsequence ending at each position. O(n²) time and O(n) auxiliary space; straightforward, but less scalable for length 3000 than the other candidates.",
+      "mechanism": "Initialize each endpoint length to one. For every earlier position with a strictly smaller value, consider extending its subsequence. Return the maximum endpoint length, or zero for empty input.",
+      "code": "def longest_increasing_subsequence(arr):\n    lengths = [1] * len(arr)\n    answer = 0\n    for i, value in enumerate(arr):\n        best = 1\n        for j in range(i):\n            if arr[j] < value:\n                candidate = lengths[j] + 1\n                if candidate > best:\n                    best = candidate\n        lengths[i] = best\n        if best > answer:\n            answer = best\n    return answer\n"
+    }
+  ],
+  "exhaustion_reason": "Provided the maximum of three meaningfully different strategies: minimum-tail search, ranked prefix aggregation, and pairwise endpoint dynamic programming."
+}

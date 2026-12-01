@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eof1kD3M8FrTTN8VcMEMC6k19BapD",
+  "object": "chat.completion",
+  "created": 1795742816,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"candidates\": [\n    {\n      \"source_domain\": \"computing\",\n      \"title\": \"Failure-link recovery in a streaming frame recognizer\",\n      \"description\": \"Objects: A network symbol stream, recognized prefixes, and fallback links between partial frame matches. Relations: Each fallback identifies the longest shorter prefix ending the material already recognized. Actions: Extend matching state as symbols arrive, follow fallback links after mismatches, and use the final overlap to propose a repeating frame width, accepting it only when it tiles the stream.\",\n      \"core_mechanism\": \"Maintain a prefix-length table using failure links. Its final entry identifies the longest proper prefix that is also a suffix. Subtract that overlap from the stream length to obtain a proposed period; require exact divisibility before accepting it, otherwise use the entire length. Handle an empty stream separately.\",\n      \"mapping_rationale\": \"Treat Unicode code points as protocol symbols. The overlap-derived period is a restoring rotation only if copies cover the entire string without a partial final block. This mechanism uses incremental matching state rather than trying every rotation.\"\n    },\n    {\n      \"source_domain\": \"computing\",\n      \"title\": \"Exact repeated-chunk validation over feasible chunk sizes\",\n      \"description\": \"Objects: An immutable storage extent, candidate chunk widths, and a reference chunk at the beginning. Relations: A uniform chunk layout must divide the extent exactly, and every chunk must equal its reference. Actions: Enumerate feasible widths in increasing order, reject each layout at its first unequal symbol, and retain the first verified layout as the smallest reusable unit.\",\n      \"core_mechanism\": \"Enumerate the positive divisors of the data length and test them in ascending order. For each width, verify that every symbol equals the symbol at its position modulo that width. Stop at the first successful width. Full length is always feasible for nonempty data; empty data receives a separate result.\",\n      \"mapping_rationale\": \"Any smallest restoring rotation partitions the string into identical blocks, so its width divides the length. Chunk verification compares actual code points and needs neither normalization nor probabilistic hashes. Candidate enumeration and early rejection provide decisions distinct from failure-link preprocessing.\"\n    },\n    {\n      \"source_domain\": \"computing\",\n      \"title\": \"Intersecting bitmap constraints over cyclic alignments\",\n      \"description\": \"Objects: A circular database row of symbols, an occurrence bitmap for each distinct symbol, and eligible alignment offsets. Relations: Each row position permits only offsets landing on an equal symbol. Actions: Translate its symbol's occurrence bitmap into offset coordinates, intersect that constraint with surviving offsets, and select the smallest positive surviving alignment, treating unchanged alignment as one full circuit.\",\n      \"core_mechanism\": \"Build exact occurrence bitmaps keyed by symbols. Start with all cyclic offsets eligible. At each position, circularly translate that symbol's occurrence bitmap into allowed-offset coordinates and intersect it with eligibility. The remaining offsets preserve every position. Select the least positive offset, or the full length if only zero remains.\",\n      \"mapping_rationale\": \"A rotation restores the string precisely when every position maps to an equal code point. Bitmap intersections express this universal condition while tracking many candidate distances simultaneously. Python integers can represent the bitmaps; Unicode symbols remain exact dictionary keys. Empty input requires separate handling.\"\n    }\n  ]\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1152,
+    "completion_tokens": 722,
+    "total_tokens": 1874,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1149,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 32,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

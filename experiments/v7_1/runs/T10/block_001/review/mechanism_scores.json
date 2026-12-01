@@ -1,0 +1,80 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "quadratic_dynamic_programming",
+        "compressed_fenwick_max",
+        "binary_search_tails"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "quadratic_dynamic_programming": {
+          "relations": "“row = 0” maintains a packed row rather than one longest-subsequence score per input position.",
+          "actions": "“row = matches & ~(matches - shifted)” replaces inspection of every earlier position and predecessor-score maximization.",
+          "decisions": "No earlier-position eligibility test using a strictly smaller input value is implemented."
+        },
+        "compressed_fenwick_max": {
+          "relations": "“masks = {value: 1 << index for index, value in enumerate(values)}” creates bit masks, not a zero-initialized Fenwick maximum tree.",
+          "actions": "“values = sorted(set(arr))” preserves distinct-value sorting, but the subsequent operations implement neither prefix-maximum queries nor maximum updates.",
+          "decisions": "There is no query through rank r−1 followed by a maximum update at rank r."
+        },
+        "binary_search_tails": {
+          "relations": "“row” is not a table of minimum attainable ending values indexed by subsequence length.",
+          "actions": "The loop uses shifts, subtraction, and masking rather than binary search and tails replacement or append.",
+          "decisions": "No first-entry-greater-than-or-equal boundary or replace-versus-append branch is implemented."
+        },
+        "shared_retained_operations": "“for value in arr” retains original-order traversal; “return row.bit_count()” returns an integer. The code does not write to arr."
+      },
+      "execution_example": "For [2, 2], the packed row becomes binary 1 after the first value and remains binary 1 after the second; the return expression counts that bit. This illustrates the replacement mechanism, not a measured correctness result.",
+      "ambiguity": "Provisional source-visible assessment. All three sources are included because this entry explicitly replaces endpoint, tails, and Fenwick mechanisms. Shared traversal and output properties do not realize their distinctive cores.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B002",
+      "source_ids": [
+        "quadratic_dynamic_programming"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "relations": "“row = 0” and the value-indexed “masks” replace the per-position endpoint-score relation in D1.",
+        "actions": "“for value in arr” preserves traversal order, but “row = matches & ~(matches - shifted)” replaces D3–D4's earlier-position scan and score-plus-one maximization.",
+        "decisions": "The code contains no eligibility decision comparing an earlier input value with the current value. Distinct-value masks are a different mechanism for handling equality.",
+        "retained_contract": "“return row.bit_count()” supplies an integer, including zero when the loop is skipped; no input mutation is visible."
+      },
+      "execution_example": "For [2, 1], the packed row changes from binary 10 to binary 01. It does not construct separate endpoint scores or inspect predecessor positions.",
+      "ambiguity": "Provisional source-visible assessment. C1 is interpreted using the supplied display order as quadratic_dynamic_programming. No execution or correctness testing is asserted.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "quadratic_dynamic_programming"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "relations": "“stack = [(0, None, 0)]” stores search states consisting of an index, last selected value, and selected length—not one optimal endpoint score per position.",
+        "actions": "“stack.append((index + 1, last, length))” and “stack.append((index + 1, value, length + 1))” explore exclusion and inclusion instead of scanning all earlier positions and maximizing their scores.",
+        "decisions": "“last is None or value > last” retains a strict-extension condition, but applies it to a selected search path rather than every earlier position. “length + n - index <= best” introduces a pruning decision absent from the source.",
+        "retained_contract": "“best = 0” and “return best” retain the empty-input return behavior; no input writes are visible."
+      },
+      "execution_example": "For [1, 2], the stack explores inclusion states (1, 1, 1) and then (2, 2, 2). Remaining alternatives can be discarded by the optimistic-length bound rather than evaluated through an endpoint-score recurrence.",
+      "ambiguity": "Provisional source-visible assessment. C1 is interpreted as quadratic_dynamic_programming. Strict comparison is partially retained, but the defining relation and actions are visibly replaced, so primary is false rather than unresolved.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

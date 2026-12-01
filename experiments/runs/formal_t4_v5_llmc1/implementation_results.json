@@ -1,0 +1,582 @@
+[
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:44:40.225026+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:44:44.120749+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:45:48.688682+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:43:39.344108+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:44:23.614069+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T4_C1_01",
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Entry pushes a frame recording its required return convention. A return can remove only the newest frame and faults if that frame is absent or its convention differs. Successful completion requires an empty stack.",
+      "mapping": "Opening brackets are procedure entries, and their matching closing brackets are required return conventions. Closing brackets are return events. The newest active opening must match each closing bracket, preserving both bracket type and nesting order.",
+      "plan": "Maintain a stack of expected closing brackets. Push the corresponding closing bracket for each opening. For each closing, return False if the stack is empty or its newest expectation differs; otherwise pop it. After processing the expression, return whether the stack is empty.",
+      "reason": "This directly implements the required call-stack transitions and rejects unmatched, mismatched, and crossing brackets while accepting empty and adjacent balanced expressions."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:44:30.345944+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T4_C1_01",
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Entry pushes a frame recording its required return convention. A return can pop only the newest frame and faults if the stack is empty or the convention differs. Successful completion requires an empty stack.",
+      "mapping": "Opening brackets are procedure entries, and closing brackets are returns. Each frame records the closing bracket required by its opening bracket. Enforcing returns against only the newest frame preserves proper nesting and rejects crossing matches.",
+      "plan": "Scan the string once. Push the expected closing bracket for each opening bracket. For each closing bracket, return False if no frame exists or the newest frame expects a different closing bracket; otherwise pop that frame. Return whether the stack is empty after the scan.",
+      "reason": "The call-stack mechanism directly implements matching bracket types, nested return order, unmatched-return rejection, and the requirement that all entries eventually return."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:44:50.194297+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T4_C1_01",
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Entry pushes a frame with a required return convention. A return can remove only the newest frame and faults if the stack is empty or its required convention differs. Successful completion requires an empty stack.",
+      "mapping": "Opening brackets are procedure entries, and closing brackets are return events. Each opening bracket pushes a frame recording its required closing bracket. A closing bracket must match the newest frame's required return convention; otherwise the expression is unbalanced. Remaining frames represent unmatched entries.",
+      "plan": "Maintain a list of required closing brackets. Push the corresponding closing bracket for each opener. For each closer, reject an empty stack or a mismatch with its top; otherwise pop the frame. Return whether the stack is empty after processing the expression.",
+      "reason": "The bracket nesting rules directly preserve the source's last-entered-first-returned invariant and convention-matching requirement."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:44:56.460590+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T4_C1_01",
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Entry pushes a frame recording its required return convention. A return can remove only the newest frame and faults if the stack is empty or its convention differs. Successful completion requires an empty stack.",
+      "mapping": "Opening brackets are procedure entries, and closing brackets are return events. Each opening bracket pushes its required closing bracket as the frame's return convention. A closing bracket must match the newest frame; matching an older frame is forbidden, which rejects crossing matches. Remaining frames represent unmatched openings.",
+      "plan": "Maintain a local list of required closing brackets. Push on each opening bracket. For each closing bracket, return False if the list is empty or its last element differs; otherwise pop. Return whether the list is empty after processing the expression.",
+      "reason": "The frame-entry and convention-checked last-in-first-out return transitions directly enforce bracket type matching and proper nesting, including empty and adjacent balanced expressions."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:44:05.248254+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T4_C1_01",
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Entry pushes a frame recording its required return convention. A return may pop only the newest frame and faults if the stack is empty or the convention differs. Success requires an empty stack at completion.",
+      "mapping": "Opening brackets are procedure entries; each pushes a frame containing its required closing bracket. Closing brackets are return events tagged by bracket type. A closing bracket must match the newest frame's required return convention, preventing unmatched and crossing pairs.",
+      "plan": "Maintain a list of required closing brackets. Push the corresponding closer for each opener. For each closer, return False if the list is empty or its newest entry differs; otherwise pop that entry. Return whether the list is empty after processing the expression.",
+      "reason": "The call-stack return discipline directly enforces matching bracket types, proper nesting, and complete closure in O(n) time and O(n) worst-case space."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:44:36.573437+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D09",
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Longest common subsequence: equal current steps extend the shared sequence; unequal steps compare skipping one step from either sequence, preserving relative order.",
+      "mapping": "For each consecutive run of closing brackets, the two recipes are the actual closing run and the closing brackets required by the corresponding top portion of the opening stack, in reverse stack order. Their longest common subsequence must span both entire sequences. This enforces exact type and nesting order; omitted steps cannot pass validation.",
+      "plan": "Store opening brackets on a stack. For each closing run, reject if there are too few openings. Construct its required closing sequence and compute its longest common subsequence with the actual run using rolling-row dynamic programming. Reject unless the subsequence covers the entire run; otherwise remove the matched openings. Finally require an empty stack.",
+      "reason": "The subsequence recurrence directly determines whether each closing run matches the pending openings in properly nested order. Runtime is O(n + sum of squared closing-run lengths), with O(n) auxiliary space."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:43:58.702719+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D10",
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Maintain the maximum-length selection of arriving values whose arrival order is preserved and whose values are strictly increasing; each value extends an earlier selection with a smaller final value.",
+      "mapping": "First construct the correctly typed expression implied by the input's opening brackets and untyped nesting structure. To compare that candidate with the input, arriving boxes are matching candidate positions, emitted for each input character in descending position order. A strictly increasing selection represents a common subsequence. Descending positions within each character's block prevent selecting that input character twice. The maximum selection has input length exactly when every character matches, so the source mechanism performs the bracket-type validation.",
+      "plan": "Use a stack to reject unmatched opening or closing brackets and construct the expected expression without comparing closing types. Index its character positions. Process input characters in order, feeding their matching positions in reverse order into a strict longest-increasing-subsequence computation using binary-search tails. Accept exactly when its maximum length equals the input length. Empty input is accepted. Worst-case time is O(n² log n), with O(n) auxiliary space.",
+      "reason": "The increasing-subsequence computation is essential to checking closing-bracket types; the preliminary stack checks only nesting shape and constructs the comparison candidate."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:46:20.361656+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D07",
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "For a row of weighted plots, compute the best total using the recurrence best[i] = max(best[i-1], value[i] + best[i-2]); selecting a plot excludes its neighbor.",
+      "mapping": "Each gap between consecutive characters is a plot. A plot is plantable when its two characters form (), [], or {}, and its harvest is one removable pair. Neighboring plots share a character and therefore cannot both be selected for deletion. The maximum-harvest nonneighboring selection determines each deletion batch. Repeating these batches recognizes exactly the bracket strings reducible to empty by deleting adjacent matching pairs.",
+      "plan": "For each remaining string, use the source recurrence to maximize the number of disjoint adjacent matching pairs. Reconstruct the selected plots and delete their character pairs simultaneously. Return False if a nonempty string has no removable pair; return True when the string becomes empty. Deleting adjacent matching pairs preserves balancedness in both directions. Worst-case runtime is quadratic and auxiliary space is linear.",
+      "reason": "The nonneighboring maximum-harvest recurrence directly determines which characters are removed, so it contributes to the balance decision rather than serving as unrelated preprocessing."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:45:20.693946+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D07",
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "For each plot, retain the better of skipping it or taking its harvest plus the best total through the plot two positions earlier. Neighboring plots cannot both be selected.",
+      "mapping": "Each gap between consecutive characters is a plot. Its harvest is one removable bracket pair when those characters form (), [], or {}; otherwise it cannot be planted. Neighboring gaps share a character, so they cannot both be harvested. The source recurrence chooses a maximum collection of nonoverlapping pair removals. Repeating these cancellations decides balance: cancellation preserves balance, and every nonempty balanced expression contains an adjacent matching pair.",
+      "plan": "Compute the maximum harvest over the current row of gaps using the skip-versus-take recurrence. Backtrack to identify the selected pairs and remove their characters simultaneously. Repeat until the expression is empty or no pair can be removed. Return True only for the empty result. Use O(n) auxiliary space and O(n²) worst-case time.",
+      "reason": "The nonadjacent-harvest dynamic program directly determines which characters are canceled in each round, and those cancellations determine the returned boolean."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:45:44.774548+00:00"
+  },
+  {
+    "task": "T4",
+    "mbpp_id": 771,
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D06",
+    "kind": "real",
+    "config_version": "t4-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Turn a circular sequence by positive distances in increasing order and select the first distance that restores the entire original arrangement.",
+      "mapping": "Bracket characters are the ribbon's colored marks. A turn is a cyclic string rotation. The first restoring distance identifies the shortest repeating block. This block determines the answer: a repetition is balanced exactly when its repeated block is balanced. Thus the restoring distance controls how much of the expression must undergo nesting validation.",
+      "plan": "Return True for an empty expression. Otherwise, try cyclic rotations at increasing positive distances until one equals the original expression. Validate only the prefix of that length using a bracket stack. Reject mismatched or unmatched closing brackets, and accept only if the stack finishes empty.",
+      "reason": "The first restoring rotation gives a period dividing the expression length. If the block is balanced, every repetition is balanced. Conversely, a balanced repetition forces its block to have zero net bracket depth, no negative prefix depth, and no type mismatch, so the block is balanced."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 85,
+      "total": 85,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 315,
+      "total": 315,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:44:19.917975+00:00"
+  }
+]

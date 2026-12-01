@@ -1,0 +1,6 @@
+{
+  "description_preserved_exactly": true,
+  "status": "provisional_pending_human",
+  "evidence": "双FIFO命令合并：只允许相同标签共同发射得1积分，否则单独消费无积分；以已消费位置网格最大化累计积分。FIFO顺序、标签精确相等、跳过与匹配动作对应前缀LCS。",
+  "caveats": "是LCS动态规划的近距离调度同构，描述明确位置网格，可能引导显式DP而非其他高效方法；未进行来源筛选。只有description传入代码模型，不把额外frontier优化元数据作为提示。"
+}

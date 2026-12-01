@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobscLW7Mog8u4g4eidxEd7Jvk3yh",
+  "object": "chat.completion",
+  "created": 1795730718,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Mapping: Tokens replace planting plots, and frequencies replace harvest values. The source’s concrete action of advancing through the row while retaining accumulated information becomes a single pass through the tokens, retaining each word’s count. Neighbor exclusion does not apply because every occurrence must contribute.\n\nPlan: Count tokens in insertion order, then select up to four entries with the highest frequencies. Use first-occurrence order to resolve ties. A bounded heap keeps selection overhead small without modifying the input.\n\n```python\nfrom heapq import nsmallest\n\n\ndef count_common(words):\n    counts = {}\n    for word in words:\n        counts[word] = counts.get(word, 0) + 1\n\n    ranked = nsmallest(\n        4,\n        enumerate(counts.items()),\n        key=lambda entry: (-entry[1][1], entry[0]),\n    )\n    return [item for _, item in ranked]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 594,
+    "completion_tokens": 183,
+    "total_tokens": 777,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

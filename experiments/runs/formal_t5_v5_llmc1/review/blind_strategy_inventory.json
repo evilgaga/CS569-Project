@@ -1,0 +1,92 @@
+[
+  {
+    "blind_id": "B001",
+    "strategy": "minimum-cost membership dynamic programming",
+    "code_evidence": "def binary_search(item_list, item):\n    unselected_cost = 0\n    selected_cost = None\n    for value in item_list:\n        inspection_cost = unselected_cost + abs(value - item)\n        if selected_cost is None:\n            selected_cost = inspection_cost\n        else:\n            selected_cost = min(selected_cost + 0, inspection_cost)\n        if selected_cost == 0:\n            return True\n    return False\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B002",
+    "strategy": "iterative binary search",
+    "code_evidence": "def binary_search(item_list, item):\n    left, right = (0, len(item_list) - 1)\n    while left <= right:\n        mid = (left + right) // 2\n        value = item_list[mid]\n        if value == item:\n            return True\n        if value < item:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return False\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B003",
+    "strategy": "rotation-restoration membership encoding",
+    "code_evidence": "def binary_search(item_list, item):\n    ribbon = [int(value == item) for value in item_list]\n    ribbon.append(0)\n    length = len(ribbon)\n    for shift in range(1, length + 1):\n        if all((ribbon[index] == ribbon[(index + shift) % length] for index in range(length))):\n            return shift > 1\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B004",
+    "strategy": "stable exclusion and count comparison",
+    "code_evidence": "def binary_search(item_list, item):\n    prohibited_badges = {item}\n    exit_line = (badge for badge in item_list if badge not in prohibited_badges)\n    admitted_count = sum((1 for _ in exit_line))\n    return admitted_count < len(item_list)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B005",
+    "strategy": "iterative binary search",
+    "code_evidence": "def binary_search(item_list, item):\n    left, right = (0, len(item_list) - 1)\n    while left <= right:\n        mid = (left + right) // 2\n        value = item_list[mid]\n        if value == item:\n            return True\n        if value < item:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return False\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B006",
+    "strategy": "linear explicit loop",
+    "code_evidence": "def binary_search(item_list, item):\n    for key in item_list:\n        if key < item:\n            continue\n        return key == item\n    return False\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B007",
+    "strategy": "linear explicit loop",
+    "code_evidence": "def binary_search(item_list, item):\n    for key in item_list:\n        if key < item:\n            continue\n        return key == item\n    return False\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B008",
+    "strategy": "iterative binary search",
+    "code_evidence": "def binary_search(item_list, item):\n    low, high = (0, len(item_list) - 1)\n    while low <= high:\n        mid = (low + high) // 2\n        value = item_list[mid]\n        if value == item:\n            return True\n        if value < item:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return False\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B009",
+    "strategy": "iterative binary search",
+    "code_evidence": "def binary_search(item_list, item):\n    left, right = (0, len(item_list) - 1)\n    while left <= right:\n        mid = (left + right) // 2\n        value = item_list[mid]\n        if value == item:\n            return True\n        if value < item:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return False\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B010",
+    "strategy": "iterative binary search",
+    "code_evidence": "def binary_search(item_list, item):\n    left, right = (0, len(item_list) - 1)\n    while left <= right:\n        mid = (left + right) // 2\n        value = item_list[mid]\n        if value == item:\n            return True\n        if value < item:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return False\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B011",
+    "strategy": "linear explicit loop",
+    "code_evidence": "def binary_search(item_list, item):\n    for key in item_list:\n        if key < item:\n            continue\n        return key == item\n    return False\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B012",
+    "strategy": "iterative binary search",
+    "code_evidence": "def binary_search(item_list, item):\n    events = [('enter', (0, len(item_list)))]\n    opened = []\n    result = False\n    while events:\n        action, payload = events.pop()\n        if action == 'enter':\n            low, high = payload\n            matched = False\n            child = None\n            if low < high:\n                middle = (low + high) // 2\n                value = item_list[middle]\n                if value == item:\n                    matched = True\n                elif item < value:\n                    child = (low, middle)\n                else:\n                    child = (middle + 1, high)\n            frame = (object(), matched, child is not None)\n            opened.append(frame)\n            events.append(('return', frame))\n            if child is not None:\n                events.append(('enter', child))\n        else:\n            if not opened or opened[-1] is not payload:\n                return False\n            frame = opened.pop()\n            _, matched, has_child = frame\n            result = matched or (has_child and result)\n    if opened:\n        return False\n    return result\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B013",
+    "strategy": "linear explicit loop",
+    "code_evidence": "def binary_search(item_list, item):\n    for key in item_list:\n        if key < item:\n            continue\n        return key == item\n    return False\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B014",
+    "strategy": "increasing-subsequence length difference membership",
+    "code_evidence": "def binary_search(item_list, item):\n    longest = 0\n    longest_without_item = 0\n    last = None\n    last_without_item = None\n    for value in item_list:\n        if last is None or value > last:\n            longest += 1\n            last = value\n        if value != item:\n            if last_without_item is None or value > last_without_item:\n                longest_without_item += 1\n                last_without_item = value\n    return longest > longest_without_item\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B015",
+    "strategy": "linear explicit loop",
+    "code_evidence": "def binary_search(item_list, item):\n    for key in item_list:\n        if key < item:\n            continue\n        return key == item\n    return False\n",
+    "status": "provisional_blind_static_pending_human"
+  }
+]

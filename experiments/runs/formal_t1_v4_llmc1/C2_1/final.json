@@ -1,0 +1,40 @@
+{
+  "task": "T1",
+  "mbpp_id": 10,
+  "condition": "C2",
+  "trial": 1,
+  "source_id": "D08",
+  "kind": "real",
+  "config_version": "t1-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "A square's retained route cost is the minimum over reachable predecessors of the predecessor's retained cost plus the entry toll. Predecessors must be resolved before their dependent square.",
+    "mapping": "Square (i, j) represents having examined i input occurrences and selected j. Its predecessors either skip occurrence i with toll zero or select it with toll list1[i-1]. Thus the cheapest route to (len(list1), k) selects k occurrences with minimum total value, which are precisely k smallest values, allowing interchangeable ties. Negative tolls are safe because the grid is acyclic.",
+    "plan": "Compute minimum route costs using a rolling array, updating selection counts downward so each transition uses the preceding layer. Record whether each square's cheapest route selected the current occurrence. Trace back from the destination to recover the selected occurrences, then sort them. Preserve the input. Time and traceback storage are O(len(list1) * k), where k = min(n, len(list1)).",
+    "reason": "The predecessor-cost-plus-toll recurrence directly determines which occurrences enter the result; it is not auxiliary preprocessing."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 72,
+    "total": 72,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 72,
+    "total": 72,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 327,
+    "total": 327,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:07:43.722637+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoxrqj63cN7UDLwMl5agXB7B6mWV9",
+  "object": "chat.completion",
+  "created": 1795815238,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"Bit-parallel LCS-style state against sorted distinct values\",\n        \"Integer bitmask encodes a dynamic-programming row\",\n        \"Returns the population count of the final row\"\n      ],\n      \"evidence\": \"“enumerate(sorted(set(arr)))”; “row = matches & ~(matches - shifted)”; “return bin(row).count('1')”\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"quadratic endpoint dynamic programming\"],\n      \"features\": [\n        \"Stores the best subsequence length ending at each index\",\n        \"Scans earlier indices with strictly smaller values\",\n        \"Tracks the maximum endpoint length\"\n      ],\n      \"evidence\": \"“for j in range(i)”; “if arr[j] < value”; “candidate = lengths[j] + 1”; “lengths[i] = current”\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"coordinate compressed tree\"],\n      \"features\": [\n        \"Compresses distinct values to one-based ranks\",\n        \"Fenwick tree stores prefix maxima\",\n        \"Queries ranks strictly below the current rank\",\n        \"Updates the current rank with the new subsequence length\"\n      ],\n      \"evidence\": \"“ranks = {value: i + 1 for i, value in enumerate(values)}”; “index = rank - 1”; “index -= index & -index”; “tree[index] = current”; “index += index & -index”\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\n        \"Maintains minimum tails by subsequence length\",\n        \"Leftmost insertion prevents equal values from extending a subsequence\",\n        \"Replaces a tail or appends a new longest tail\"\n      ],\n      \"evidence\": \"“position = bisect_left(tails, value)”; “tails.append(value)”; “tails[position] = value”; “return len(tails)”\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 759,
+    "completion_tokens": 457,
+    "total_tokens": 1216,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,65 @@
+{
+  "human_reviewed": false,
+  "status": "provisional",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "explicit-stack include/exclude search",
+        "remaining-length upper-bound pruning",
+        "strict-increase inclusion check"
+      ],
+      "evidence": "Branches with 'stack.append((index + 1, last, length))' and, when 'value > last', 'stack.append((index + 1, value, length + 1))'; prunes when 'length + n - index <= best'."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "lower-bound search prevents equal-value extension",
+        "minimum-tail replacement"
+      ],
+      "evidence": "'position = bisect_left(tails, value)' followed by 'tails.append(value)' or 'tails[position] = value'; returns 'len(tails)'."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "sorted unique coordinate compression",
+        "Fenwick prefix-maximum tree",
+        "queries strictly smaller ranks"
+      ],
+      "evidence": "'ranks = {value: i + 1 for i, value in enumerate(values)}'; queries from 'rank - 1' using 'index -= index & -index' and updates using 'index += index & -index'."
+    },
+    {
+      "id": "B004",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "bit-parallel LCS-style state against sorted unique values",
+        "integer bitmask updates",
+        "population-count result"
+      ],
+      "evidence": "'masks = {value: 1 << index for index, value in enumerate(values)}'; updates 'state = combined & ~(combined - shifted)' and returns 'state.bit_count()'."
+    },
+    {
+      "id": "B005",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "per-index longest-ending lengths",
+        "strict predecessor comparison",
+        "global maximum tracking"
+      ],
+      "evidence": "For each 'i', scans 'for j in range(i)' and, when 'arr[j] < arr[i]', considers 'lengths[j] + 1'; stores 'lengths[i] = best'."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Try positive uniform rotations in increasing order and select the first that restores the entire circular arrangement.",
+  "mapping": "Treat Y[:n] as the marked circular ribbon. Its first restoring rotation gives its fundamental period. Represent matching positions using only that period: each occurrence repeats at offsets separated by the restoring distance. These periodic positions directly drive subsequence matching, including wraparound between period copies.",
+  "plan": "Find the first restoring rotation of Y[:n]. Index each character's positions within the fundamental period. Scan X[:m], maintaining the minimum consumed Y-prefix length for each attainable subsequence length. Use binary search and periodic offsets to find the next matching character, updating lengths in descending order. Return the largest attainable length.",
+  "reason": "The restoring rotation supplies the compressed occurrence representation used by every subsequence transition. Matching remains case-sensitive and respects both prefix boundaries."
+}

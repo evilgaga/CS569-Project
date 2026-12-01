@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Typed enclosures are validated in last-opened, first-closed order: each offered lid must match the latest open container, and acceptance requires no unfinished containers.",
+  "mapping": "Each character undergoes a nested-enclosure membership trial. An outer boundary contains a character-typed inner container. The second string supplies available character lids. The inspector first offers the available lid for the character, then the boundary lid. A missing or mismatched lid rejects the trial, so the character survives. A fully closed trial proves the character occurs in the second string, so it is removed. Boundary and missing-lid sentinels cannot collide with Unicode characters.",
+  "plan": "Index the second string as character-to-lid entries. For each input character, create the two nested open containers and inspect their offered lids using a stack. Reject mismatches and unfinished enclosures. Append the character only when its enclosure trial is rejected, then join the survivors. Runtime is linear in the combined input lengths on average.",
+  "reason": "The stack's typed, innermost-first closure decision directly determines removal, while preserving Unicode code points, order, and surviving repetitions."
+}

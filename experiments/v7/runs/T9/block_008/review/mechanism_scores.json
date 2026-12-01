@@ -1,0 +1,50 @@
+{
+  "human_reviewed": false,
+  "status": "provisional",
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "prefix_grid",
+        "ordered_match_frontier",
+        "packed_difference_state"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": [
+        "Prefix boundaries and case-sensitive character matching appear in `while x < m and y < n and (X[x] == Y[y]):`.",
+        "The operative state is `frontier = {1: 0}`, updated through `for distance in range(m + n + 1)` and `for diagonal in range(-distance, distance + 1, 2)`.",
+        "Predecessor selection uses `frontier[diagonal - 1] < frontier[diagonal + 1]`, not the supplied grid recurrence, descending matching-position updates, or packed-state formulas.",
+        "The result is computed by `return (m + n - distance) // 2`, rather than a grid entry, tails count, or state popcount.",
+        "There is no input mutation or prohibited external operation in the supplied code."
+      ],
+      "execution_example": "For X='ab', Y='ac', m=2, n=2, the initial equal run consumes 'a'; distance 2 reaches the endpoint and returns (2+2-2)//2 = 1.",
+      "ambiguity": "Provisional AI review by static inspection, not measured execution. The common LCS semantic relation is preserved, but the supplied relations collectively are not: the full-grid and matching-pair time bounds are not retained. With m=1, X='a', and Y consisting of n copies of 'b', the distance/diagonal loops perform quadratic work rather than either source's linear bound for that case. All three sources are assessed here; listing them does not imply their distinctive mechanisms are used. The bit-parallel source's distinctive actions are also absent."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "prefix_grid",
+        "ordered_match_frontier",
+        "packed_difference_state"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": [
+        "Prefix equality is tested by `while x < m and x < n and (X[x] == Y[x]):` and subsequently by `while x < m and y < n and (X[x] == Y[y]):`.",
+        "The implementation initializes `frontier = {0: x}` and enumerates edit distances and diagonals.",
+        "Transitions use `previous_x = frontier.get(diagonal - 1)` and `previous_x = frontier.get(diagonal + 1)`, with boundary checks before selecting `best`.",
+        "Endpoint detection is `if x == m and y == n:`, followed by `return (m + n - distance) // 2`.",
+        "No full prefix grid, per-character descending position traversal with lower_bound, or character-mask state update is implemented."
+      ],
+      "execution_example": "For X='ab', Y='ac', m=2, n=2, the initial scan consumes 'a'; the frontier reaches (2,2) at distance 2 and returns 1.",
+      "ambiguity": "Provisional AI review by static inspection, not measured execution. Common LCS semantics and operational restrictions are preserved, but the specified complexity relations are not all preserved. Even with bounded transitions, m=1, X='a', and Y consisting of n copies of 'b' causes quadratic diagonal enumeration, contrary to the grid and matching-pair bounds for that case. All three sources are assessed, not credited as implemented. Because relations are not preserved collectively, primary is false rather than the null reserved for relation-preserving action replacements."
+    }
+  ]
+}

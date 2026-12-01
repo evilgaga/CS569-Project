@@ -1,0 +1,1081 @@
+{
+  "kind": "handwritten_calibration",
+  "environment": {
+    "utc": "2026-11-26T21:35:42.216967+00:00",
+    "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Python314\\python.exe",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 12,
+    "psutil": "7.2.2",
+    "cpu_frequency": {
+      "current": 2100.0,
+      "min": 0.0,
+      "max": 2100.0
+    }
+  },
+  "probes": {
+    "sort": {
+      "n1000_k10_wide_random": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 554400,
+              "batch": 10,
+              "per_call_ns": 55440.0
+            },
+            {
+              "elapsed_ns": 533600,
+              "batch": 10,
+              "per_call_ns": 53360.0
+            },
+            {
+              "elapsed_ns": 521500,
+              "batch": 10,
+              "per_call_ns": 52150.0
+            },
+            {
+              "elapsed_ns": 534600,
+              "batch": 10,
+              "per_call_ns": 53460.0
+            },
+            {
+              "elapsed_ns": 525700,
+              "batch": 10,
+              "per_call_ns": 52570.0
+            }
+          ],
+          "median_ns": 53360.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 21778432,
+          "peak_mib": 20.76953125,
+          "before_call_rss_bytes": 21766144,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 10
+        }
+      },
+      "n1000_k10_duplicates": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 571600,
+              "batch": 10,
+              "per_call_ns": 57160.0
+            },
+            {
+              "elapsed_ns": 520500,
+              "batch": 10,
+              "per_call_ns": 52050.0
+            },
+            {
+              "elapsed_ns": 539900,
+              "batch": 10,
+              "per_call_ns": 53990.0
+            },
+            {
+              "elapsed_ns": 555100,
+              "batch": 10,
+              "per_call_ns": 55510.0
+            },
+            {
+              "elapsed_ns": 531500,
+              "batch": 10,
+              "per_call_ns": 53150.0
+            }
+          ],
+          "median_ns": 53990.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 21807104,
+          "peak_mib": 20.796875,
+          "before_call_rss_bytes": 21803008,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 10
+        }
+      },
+      "n1000_k100_wide_random": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 556200,
+              "batch": 10,
+              "per_call_ns": 55620.0
+            },
+            {
+              "elapsed_ns": 529000,
+              "batch": 10,
+              "per_call_ns": 52900.0
+            },
+            {
+              "elapsed_ns": 549100,
+              "batch": 10,
+              "per_call_ns": 54910.0
+            },
+            {
+              "elapsed_ns": 650900,
+              "batch": 10,
+              "per_call_ns": 65090.0
+            },
+            {
+              "elapsed_ns": 533700,
+              "batch": 10,
+              "per_call_ns": 53370.0
+            }
+          ],
+          "median_ns": 54910.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 21946368,
+          "peak_mib": 20.9296875,
+          "before_call_rss_bytes": 21942272,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 100
+        }
+      },
+      "n1000_k100_duplicates": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 604900,
+              "batch": 10,
+              "per_call_ns": 60490.0
+            },
+            {
+              "elapsed_ns": 682300,
+              "batch": 10,
+              "per_call_ns": 68230.0
+            },
+            {
+              "elapsed_ns": 548700,
+              "batch": 10,
+              "per_call_ns": 54870.0
+            },
+            {
+              "elapsed_ns": 535700,
+              "batch": 10,
+              "per_call_ns": 53570.0
+            },
+            {
+              "elapsed_ns": 539900,
+              "batch": 10,
+              "per_call_ns": 53990.0
+            }
+          ],
+          "median_ns": 54870.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 21721088,
+          "peak_mib": 20.71484375,
+          "before_call_rss_bytes": 21712896,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 100
+        }
+      },
+      "n100000_k10_wide_random": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 18326800,
+              "batch": 1,
+              "per_call_ns": 18326800.0
+            },
+            {
+              "elapsed_ns": 13137100,
+              "batch": 1,
+              "per_call_ns": 13137100.0
+            },
+            {
+              "elapsed_ns": 13594300,
+              "batch": 1,
+              "per_call_ns": 13594300.0
+            },
+            {
+              "elapsed_ns": 13153600,
+              "batch": 1,
+              "per_call_ns": 13153600.0
+            },
+            {
+              "elapsed_ns": 12830300,
+              "batch": 1,
+              "per_call_ns": 12830300.0
+            }
+          ],
+          "median_ns": 13153600.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 28483584,
+          "peak_mib": 27.1640625,
+          "before_call_rss_bytes": 26484736,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 10
+        }
+      },
+      "n100000_k10_duplicates": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 7827600,
+              "batch": 1,
+              "per_call_ns": 7827600.0
+            },
+            {
+              "elapsed_ns": 8131500,
+              "batch": 1,
+              "per_call_ns": 8131500.0
+            },
+            {
+              "elapsed_ns": 8163000,
+              "batch": 1,
+              "per_call_ns": 8163000.0
+            },
+            {
+              "elapsed_ns": 8232700,
+              "batch": 1,
+              "per_call_ns": 8232700.0
+            },
+            {
+              "elapsed_ns": 8558700,
+              "batch": 1,
+              "per_call_ns": 8558700.0
+            }
+          ],
+          "median_ns": 8163000.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 26034176,
+          "peak_mib": 24.828125,
+          "before_call_rss_bytes": 23945216,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 10
+        }
+      },
+      "n100000_k100_wide_random": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 11404100,
+              "batch": 1,
+              "per_call_ns": 11404100.0
+            },
+            {
+              "elapsed_ns": 11535500,
+              "batch": 1,
+              "per_call_ns": 11535500.0
+            },
+            {
+              "elapsed_ns": 14645800,
+              "batch": 1,
+              "per_call_ns": 14645800.0
+            },
+            {
+              "elapsed_ns": 12100200,
+              "batch": 1,
+              "per_call_ns": 12100200.0
+            },
+            {
+              "elapsed_ns": 11712100,
+              "batch": 1,
+              "per_call_ns": 11712100.0
+            }
+          ],
+          "median_ns": 11712100.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 28938240,
+          "peak_mib": 27.59765625,
+          "before_call_rss_bytes": 26931200,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 100
+        }
+      },
+      "n100000_k100_duplicates": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 7726800,
+              "batch": 1,
+              "per_call_ns": 7726800.0
+            },
+            {
+              "elapsed_ns": 9048000,
+              "batch": 1,
+              "per_call_ns": 9048000.0
+            },
+            {
+              "elapsed_ns": 8808400,
+              "batch": 1,
+              "per_call_ns": 8808400.0
+            },
+            {
+              "elapsed_ns": 8460400,
+              "batch": 1,
+              "per_call_ns": 8460400.0
+            },
+            {
+              "elapsed_ns": 8539400,
+              "batch": 1,
+              "per_call_ns": 8539400.0
+            }
+          ],
+          "median_ns": 8539400.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 26791936,
+          "peak_mib": 25.55078125,
+          "before_call_rss_bytes": 23973888,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 100
+        }
+      }
+    },
+    "heap": {
+      "n1000_k10_wide_random": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 213000,
+              "batch": 10,
+              "per_call_ns": 21300.0
+            },
+            {
+              "elapsed_ns": 196600,
+              "batch": 10,
+              "per_call_ns": 19660.0
+            },
+            {
+              "elapsed_ns": 192300,
+              "batch": 10,
+              "per_call_ns": 19230.0
+            },
+            {
+              "elapsed_ns": 196300,
+              "batch": 10,
+              "per_call_ns": 19630.0
+            },
+            {
+              "elapsed_ns": 195600,
+              "batch": 10,
+              "per_call_ns": 19560.0
+            }
+          ],
+          "median_ns": 19630.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 21807104,
+          "peak_mib": 20.796875,
+          "before_call_rss_bytes": 21618688,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 10
+        }
+      },
+      "n1000_k10_duplicates": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 251800,
+              "batch": 10,
+              "per_call_ns": 25180.0
+            },
+            {
+              "elapsed_ns": 236600,
+              "batch": 10,
+              "per_call_ns": 23660.0
+            },
+            {
+              "elapsed_ns": 229000,
+              "batch": 10,
+              "per_call_ns": 22900.0
+            },
+            {
+              "elapsed_ns": 273900,
+              "batch": 10,
+              "per_call_ns": 27390.0
+            },
+            {
+              "elapsed_ns": 248200,
+              "batch": 10,
+              "per_call_ns": 24820.0
+            }
+          ],
+          "median_ns": 24820.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 21934080,
+          "peak_mib": 20.91796875,
+          "before_call_rss_bytes": 21929984,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 10
+        }
+      },
+      "n1000_k100_wide_random": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 1300100,
+              "batch": 10,
+              "per_call_ns": 130010.0
+            },
+            {
+              "elapsed_ns": 1133000,
+              "batch": 10,
+              "per_call_ns": 113300.0
+            },
+            {
+              "elapsed_ns": 1105100,
+              "batch": 10,
+              "per_call_ns": 110510.0
+            },
+            {
+              "elapsed_ns": 679700,
+              "batch": 10,
+              "per_call_ns": 67970.0
+            },
+            {
+              "elapsed_ns": 1369500,
+              "batch": 10,
+              "per_call_ns": 136950.0
+            }
+          ],
+          "median_ns": 113300.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 21798912,
+          "peak_mib": 20.7890625,
+          "before_call_rss_bytes": 21794816,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 100
+        }
+      },
+      "n1000_k100_duplicates": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 723200,
+              "batch": 10,
+              "per_call_ns": 72320.0
+            },
+            {
+              "elapsed_ns": 1116500,
+              "batch": 10,
+              "per_call_ns": 111650.0
+            },
+            {
+              "elapsed_ns": 722600,
+              "batch": 10,
+              "per_call_ns": 72260.0
+            },
+            {
+              "elapsed_ns": 726900,
+              "batch": 10,
+              "per_call_ns": 72690.0
+            },
+            {
+              "elapsed_ns": 716500,
+              "batch": 10,
+              "per_call_ns": 71650.0
+            }
+          ],
+          "median_ns": 72320.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 21889024,
+          "peak_mib": 20.875,
+          "before_call_rss_bytes": 21880832,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 100
+        }
+      },
+      "n100000_k10_wide_random": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 1250800,
+              "batch": 1,
+              "per_call_ns": 1250800.0
+            },
+            {
+              "elapsed_ns": 1746100,
+              "batch": 1,
+              "per_call_ns": 1746100.0
+            },
+            {
+              "elapsed_ns": 1459200,
+              "batch": 1,
+              "per_call_ns": 1459200.0
+            },
+            {
+              "elapsed_ns": 1326100,
+              "batch": 1,
+              "per_call_ns": 1326100.0
+            },
+            {
+              "elapsed_ns": 1401700,
+              "batch": 1,
+              "per_call_ns": 1401700.0
+            }
+          ],
+          "median_ns": 1401700.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 28176384,
+          "peak_mib": 26.87109375,
+          "before_call_rss_bytes": 27136000,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 10
+        }
+      },
+      "n100000_k10_duplicates": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 1707000,
+              "batch": 1,
+              "per_call_ns": 1707000.0
+            },
+            {
+              "elapsed_ns": 2274300,
+              "batch": 1,
+              "per_call_ns": 2274300.0
+            },
+            {
+              "elapsed_ns": 2125800,
+              "batch": 1,
+              "per_call_ns": 2125800.0
+            },
+            {
+              "elapsed_ns": 2179500,
+              "batch": 1,
+              "per_call_ns": 2179500.0
+            },
+            {
+              "elapsed_ns": 2212900,
+              "batch": 1,
+              "per_call_ns": 2212900.0
+            }
+          ],
+          "median_ns": 2179500.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 25817088,
+          "peak_mib": 24.62109375,
+          "before_call_rss_bytes": 25780224,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 10
+        }
+      },
+      "n100000_k100_wide_random": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 2327400,
+              "batch": 1,
+              "per_call_ns": 2327400.0
+            },
+            {
+              "elapsed_ns": 1611500,
+              "batch": 1,
+              "per_call_ns": 1611500.0
+            },
+            {
+              "elapsed_ns": 1448600,
+              "batch": 1,
+              "per_call_ns": 1448600.0
+            },
+            {
+              "elapsed_ns": 1513000,
+              "batch": 1,
+              "per_call_ns": 1513000.0
+            },
+            {
+              "elapsed_ns": 1659700,
+              "batch": 1,
+              "per_call_ns": 1659700.0
+            }
+          ],
+          "median_ns": 1611500.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 27222016,
+          "peak_mib": 25.9609375,
+          "before_call_rss_bytes": 26181632,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 100
+        }
+      },
+      "n100000_k100_duplicates": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 1918500,
+              "batch": 1,
+              "per_call_ns": 1918500.0
+            },
+            {
+              "elapsed_ns": 2192500,
+              "batch": 1,
+              "per_call_ns": 2192500.0
+            },
+            {
+              "elapsed_ns": 2243700,
+              "batch": 1,
+              "per_call_ns": 2243700.0
+            },
+            {
+              "elapsed_ns": 2862900,
+              "batch": 1,
+              "per_call_ns": 2862900.0
+            },
+            {
+              "elapsed_ns": 2568000,
+              "batch": 1,
+              "per_call_ns": 2568000.0
+            }
+          ],
+          "median_ns": 2243700.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 25919488,
+          "peak_mib": 24.71875,
+          "before_call_rss_bytes": 24084480,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 100
+        }
+      }
+    },
+    "repeated_min": {
+      "n1000_k10_wide_random": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 773800,
+              "batch": 10,
+              "per_call_ns": 77380.0
+            },
+            {
+              "elapsed_ns": 714800,
+              "batch": 10,
+              "per_call_ns": 71480.0
+            },
+            {
+              "elapsed_ns": 715800,
+              "batch": 10,
+              "per_call_ns": 71580.0
+            },
+            {
+              "elapsed_ns": 775000,
+              "batch": 10,
+              "per_call_ns": 77500.0
+            },
+            {
+              "elapsed_ns": 700400,
+              "batch": 10,
+              "per_call_ns": 70040.0
+            }
+          ],
+          "median_ns": 71580.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 21733376,
+          "peak_mib": 20.7265625,
+          "before_call_rss_bytes": 21729280,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 10
+        }
+      },
+      "n1000_k10_duplicates": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 1646200,
+              "batch": 10,
+              "per_call_ns": 164620.0
+            },
+            {
+              "elapsed_ns": 1101700,
+              "batch": 10,
+              "per_call_ns": 110170.0
+            },
+            {
+              "elapsed_ns": 1797800,
+              "batch": 10,
+              "per_call_ns": 179780.0
+            },
+            {
+              "elapsed_ns": 1324200,
+              "batch": 10,
+              "per_call_ns": 132420.0
+            },
+            {
+              "elapsed_ns": 1133700,
+              "batch": 10,
+              "per_call_ns": 113370.0
+            }
+          ],
+          "median_ns": 132420.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 21770240,
+          "peak_mib": 20.76171875,
+          "before_call_rss_bytes": 21766144,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 10
+        }
+      },
+      "n1000_k100_wide_random": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 16815900,
+              "batch": 10,
+              "per_call_ns": 1681590.0
+            },
+            {
+              "elapsed_ns": 14679200,
+              "batch": 10,
+              "per_call_ns": 1467920.0
+            },
+            {
+              "elapsed_ns": 9562800,
+              "batch": 10,
+              "per_call_ns": 956280.0
+            },
+            {
+              "elapsed_ns": 11997600,
+              "batch": 10,
+              "per_call_ns": 1199760.0
+            },
+            {
+              "elapsed_ns": 13149700,
+              "batch": 10,
+              "per_call_ns": 1314970.0
+            }
+          ],
+          "median_ns": 1314970.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 21614592,
+          "peak_mib": 20.61328125,
+          "before_call_rss_bytes": 21610496,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 100
+        }
+      },
+      "n1000_k100_duplicates": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 11108600,
+              "batch": 10,
+              "per_call_ns": 1110860.0
+            },
+            {
+              "elapsed_ns": 11190000,
+              "batch": 10,
+              "per_call_ns": 1119000.0
+            },
+            {
+              "elapsed_ns": 18939700,
+              "batch": 10,
+              "per_call_ns": 1893970.0
+            },
+            {
+              "elapsed_ns": 10898500,
+              "batch": 10,
+              "per_call_ns": 1089850.0
+            },
+            {
+              "elapsed_ns": 11429500,
+              "batch": 10,
+              "per_call_ns": 1142950.0
+            }
+          ],
+          "median_ns": 1119000.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 22011904,
+          "peak_mib": 20.9921875,
+          "before_call_rss_bytes": 22007808,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 100
+        }
+      },
+      "n100000_k10_wide_random": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 8889200,
+              "batch": 1,
+              "per_call_ns": 8889200.0
+            },
+            {
+              "elapsed_ns": 9861500,
+              "batch": 1,
+              "per_call_ns": 9861500.0
+            },
+            {
+              "elapsed_ns": 9756000,
+              "batch": 1,
+              "per_call_ns": 9756000.0
+            },
+            {
+              "elapsed_ns": 8933900,
+              "batch": 1,
+              "per_call_ns": 8933900.0
+            },
+            {
+              "elapsed_ns": 9456900,
+              "batch": 1,
+              "per_call_ns": 9456900.0
+            }
+          ],
+          "median_ns": 9456900.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 28864512,
+          "peak_mib": 27.52734375,
+          "before_call_rss_bytes": 27254784,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 10
+        }
+      },
+      "n100000_k10_duplicates": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 13123800,
+              "batch": 1,
+              "per_call_ns": 13123800.0
+            },
+            {
+              "elapsed_ns": 13288400,
+              "batch": 1,
+              "per_call_ns": 13288400.0
+            },
+            {
+              "elapsed_ns": 13436900,
+              "batch": 1,
+              "per_call_ns": 13436900.0
+            },
+            {
+              "elapsed_ns": 13148000,
+              "batch": 1,
+              "per_call_ns": 13148000.0
+            },
+            {
+              "elapsed_ns": 13673000,
+              "batch": 1,
+              "per_call_ns": 13673000.0
+            }
+          ],
+          "median_ns": 13288400.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 26910720,
+          "peak_mib": 25.6640625,
+          "before_call_rss_bytes": 26099712,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 10
+        }
+      },
+      "n100000_k100_wide_random": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 92519700,
+              "batch": 1,
+              "per_call_ns": 92519700.0
+            },
+            {
+              "elapsed_ns": 91018000,
+              "batch": 1,
+              "per_call_ns": 91018000.0
+            },
+            {
+              "elapsed_ns": 95195700,
+              "batch": 1,
+              "per_call_ns": 95195700.0
+            },
+            {
+              "elapsed_ns": 89868300,
+              "batch": 1,
+              "per_call_ns": 89868300.0
+            },
+            {
+              "elapsed_ns": 87115000,
+              "batch": 1,
+              "per_call_ns": 87115000.0
+            }
+          ],
+          "median_ns": 91018000.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 28704768,
+          "peak_mib": 27.375,
+          "before_call_rss_bytes": 27090944,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 100
+        }
+      },
+      "n100000_k100_duplicates": {
+        "timing": {
+          "status": "pass",
+          "samples": [
+            {
+              "elapsed_ns": 126730500,
+              "batch": 1,
+              "per_call_ns": 126730500.0
+            },
+            {
+              "elapsed_ns": 126187600,
+              "batch": 1,
+              "per_call_ns": 126187600.0
+            },
+            {
+              "elapsed_ns": 129571800,
+              "batch": 1,
+              "per_call_ns": 129571800.0
+            },
+            {
+              "elapsed_ns": 128023600,
+              "batch": 1,
+              "per_call_ns": 128023600.0
+            },
+            {
+              "elapsed_ns": 136077900,
+              "batch": 1,
+              "per_call_ns": 136077900.0
+            }
+          ],
+          "median_ns": 128023600.0,
+          "clock": "perf_counter_ns",
+          "warmups": 1
+        },
+        "memory": {
+          "status": "pass",
+          "peak_working_set_bytes": 26480640,
+          "peak_mib": 25.25390625,
+          "before_call_rss_bytes": 24059904,
+          "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+          "unit": "bytes",
+          "result_length": 100
+        }
+      }
+    }
+  }
+}

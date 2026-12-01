@@ -1,0 +1,24 @@
+{
+  "selected_id": "C2",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for strict LIS; cached depths preserve order and exclude equal predecessors.",
+      "cost_prediction": "O(n²) time and O(n) space. Predict modest cost at length 100 but substantially more work at 3000 than either alternative.",
+      "tradeoff": "Simple recurrence, but inspecting every earlier position scales poorly."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct for strict LIS: processing in order preserves subsequence order, and equal values replace rather than extend.",
+      "cost_prediction": "O(n log(L+1)) time and O(L) space, where L is the LIS length. Predicted best overall for equally weighted lengths 100 and 3000.",
+      "tradeoff": "Compact state and standard-library binary search avoid rank compression and tree-update overhead; does not reconstruct a subsequence, which is unnecessary."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct for strict LIS when prefix queries exclude the current rank and updates follow queries.",
+      "cost_prediction": "O(n log n) total time and O(u) space for u distinct values. Predicted higher overhead than C2 at both sizes from compression and Fenwick operations.",
+      "tradeoff": "Useful for richer prefix-score problems, but adds machinery without a benefit required by this interface."
+    }
+  ],
+  "reason": "Commit to C2 before timing or implementation inspection. It combines favorable scaling with low overhead for both equally weighted sizes. Local tail storage leaves the input unchanged, handles empty input naturally, and yields an integer length."
+}

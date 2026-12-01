@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EodzT9LmQKDkq4EokHn24oQTtx6eo",
+  "object": "chat.completion",
+  "created": 1795738831,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"source_domain\": \"computing\",\n  \"source_title\": \"Phase equivalence in a circular DMA descriptor queue\",\n  \"description\": \"Objects: A circular DMA queue contains immutable descriptors and a distinguished read head. Relations: Two head positions are observationally equivalent when traversing one complete lap produces exactly identical descriptor sequences, comparing every field. Actions: Advance a probe head one slot at a time, stopping at the first positive displacement equivalent to the original head; report zero for an empty queue.\",\n  \"core_mechanism\": \"A circular queue can have multiple observationally equivalent phases when its descriptor layout repeats. Probe successive positive head displacements and compare complete lap traces without changing the queue. The first equivalent phase gives the minimum recurrence distance. Returning to the original head after one full lap guarantees termination for every nonempty queue.\",\n  \"mapping_rationale\": \"Descriptor slots correspond to Unicode code points, and advancing the read head corresponds to a left rotation. Exact equality of complete traversal traces corresponds to exact, case-sensitive string equality without normalization. The earliest positive equivalent phase supplies the required minimum distance, while a full lap remains a valid fallback. An empty queue has no positive phase displacement and receives the designated zero result.\"\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 378,
+    "completion_tokens": 314,
+    "total_tokens": 692,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 53,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

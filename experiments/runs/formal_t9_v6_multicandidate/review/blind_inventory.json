@@ -1,0 +1,92 @@
+[
+  {
+    "blind_id": "B001",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    masks = {}\n    bit = 1\n    for i in range(m):\n        char = X[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n    state = 0\n    for j in range(n):\n        mask = masks.get(Y[j], 0)\n        if mask:\n            combined = state | mask\n            state = combined & ~(combined - (state << 1 | 1))\n    return state.bit_count()\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B002",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    masks = {}\n    bit = 1\n    for i in range(m):\n        char = X[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n    state = 0\n    for j in range(n):\n        mask = masks.get(Y[j], 0)\n        if mask:\n            combined = state | mask\n            shifted = state << 1 | 1\n            state = combined & ~(combined - shifted)\n    return state.bit_count()\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B003",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m <= n:\n        columns, width = (X, m)\n        rows, height = (Y, n)\n    else:\n        columns, width = (Y, n)\n        rows, height = (X, m)\n    masks = {}\n    bit = 1\n    for j in range(width):\n        char = columns[j]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n    frontier = 0\n    for i in range(height):\n        combined = frontier | masks.get(rows[i], 0)\n        requests = frontier << 1 | 1\n        frontier = combined & ~(combined - requests)\n    return frontier.bit_count()\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B004",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    previous = [0] * (n + 1)\n    current = [0] * (n + 1)\n    for i in range(m):\n        current[0] = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            if char == Y[j - 1]:\n                current[j] = previous[j - 1] + 1\n            else:\n                upper = previous[j]\n                left = current[j - 1]\n                current[j] = upper if upper >= left else left\n        previous, current = (current, previous)\n    return previous[n]\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B005",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m <= n:\n        shorter, shorter_length = (X, m)\n        longer, longer_length = (Y, n)\n    else:\n        shorter, shorter_length = (Y, n)\n        longer, longer_length = (X, m)\n    masks = {}\n    bit = 1\n    for i in range(shorter_length):\n        char = shorter[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n    state = 0\n    for i in range(longer_length):\n        mask = masks.get(longer[i], 0)\n        if mask:\n            union = state | mask\n            shifted = state << 1 | 1\n            state = union & ~(union - shifted)\n    return state.bit_count()\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B006",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m <= n:\n        indexed, indexed_length = (X, m)\n        streamed, streamed_length = (Y, n)\n    else:\n        indexed, indexed_length = (Y, n)\n        streamed, streamed_length = (X, m)\n    masks = {}\n    bit = 1\n    for i in range(indexed_length):\n        char = indexed[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n    frontier = 0\n    for i in range(streamed_length):\n        mask = masks.get(streamed[i], 0)\n        if mask:\n            candidates = frontier | mask\n            frontier = candidates & ~(candidates - (frontier << 1 | 1))\n    return frontier.bit_count()\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B007",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    shorter, longer = (X[:m], Y[:n])\n    if m > n:\n        shorter, longer = (longer, shorter)\n    masks = {}\n    for position, char in enumerate(shorter):\n        masks[char] = masks.get(char, 0) | 1 << position\n    frontier = 0\n    for char in longer:\n        mask = masks.get(char, 0)\n        if mask:\n            combined = frontier | mask\n            shifted = frontier << 1 | 1\n            frontier = combined & ~(combined - shifted)\n    return frontier.bit_count()\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B008",
+    "strategy": "sparse matching subsequence algorithm",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m <= n:\n        indexed, indexed_length = (X, m)\n        scanned, scanned_length = (Y, n)\n    else:\n        indexed, indexed_length = (Y, n)\n        scanned, scanned_length = (X, m)\n    positions = {}\n    for i in range(indexed_length):\n        char = indexed[i]\n        if char not in positions:\n            positions[char] = []\n        positions[char].append(i)\n    endpoints = []\n    for i in range(scanned_length):\n        matches = positions.get(scanned[i])\n        if matches is None:\n            continue\n        for position in reversed(matches):\n            slot = bisect_left(endpoints, position)\n            if slot == len(endpoints):\n                endpoints.append(position)\n            else:\n                endpoints[slot] = position\n    return len(endpoints)\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B009",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    masks = {}\n    bit = 1\n    for i in range(m):\n        char = X[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n    state = 0\n    for j in range(n):\n        mask = masks.get(Y[j], 0)\n        if mask:\n            combined = state | mask\n            shifted = state << 1 | 1\n            state = combined & ~(combined - shifted)\n    return state.bit_count()\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B010",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m <= n:\n        indexed, scanned = (X, Y)\n        width, scan_length = (m, n)\n    else:\n        indexed, scanned = (Y, X)\n        width, scan_length = (n, m)\n    masks = {}\n    bit = 1\n    for i in range(width):\n        char = indexed[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n    state = 0\n    for i in range(scan_length):\n        mask = masks.get(scanned[i], 0)\n        if mask:\n            combined = state | mask\n            shifted = state << 1 | 1\n            state = combined & ~(combined - shifted)\n    return state.bit_count()\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B011",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m <= n:\n        packed, packed_len = (X, m)\n        scanned, scanned_len = (Y, n)\n    else:\n        packed, packed_len = (Y, n)\n        scanned, scanned_len = (X, m)\n    masks = {}\n    bit = 1\n    for i in range(packed_len):\n        char = packed[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n    frontier = 0\n    for i in range(scanned_len):\n        mask = masks.get(scanned[i], 0)\n        if mask:\n            combined = frontier | mask\n            shifted = frontier << 1 | 1\n            frontier = combined & ~(combined - shifted)\n    return frontier.bit_count()\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B012",
+    "strategy": "sparse matching subsequence algorithm",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m <= n:\n        indexed, indexed_length = (X, m)\n        scanned, scanned_length = (Y, n)\n    else:\n        indexed, indexed_length = (Y, n)\n        scanned, scanned_length = (X, m)\n    postings = {}\n    for position in range(indexed_length):\n        character = indexed[position]\n        if character not in postings:\n            postings[character] = []\n        postings[character].append(position)\n    frontier = []\n    for i in range(scanned_length):\n        positions = postings.get(scanned[i])\n        if positions is None:\n            continue\n        for position in reversed(positions):\n            slot = bisect_left(frontier, position)\n            if slot == len(frontier):\n                frontier.append(position)\n            else:\n                frontier[slot] = position\n    return len(frontier)\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B013",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m <= n:\n        indexed, width = (X, m)\n        streamed, length = (Y, n)\n    else:\n        indexed, width = (Y, n)\n        streamed, length = (X, m)\n    masks = {}\n    bit = 1\n    for i in range(width):\n        char = indexed[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n    frontier = 0\n    for i in range(length):\n        matches = masks.get(streamed[i], 0)\n        if matches:\n            union = frontier | matches\n            shifted = frontier << 1 | 1\n            frontier = union & ~(union - shifted)\n    return frontier.bit_count()\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B014",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    masks = {}\n    bit = 1\n    for i in range(m):\n        char = X[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n    state = 0\n    for j in range(n):\n        mask = masks.get(Y[j], 0)\n        if mask:\n            union = state | mask\n            shifted = state << 1 | 1\n            state = union & ~(union - shifted)\n    return state.bit_count()\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B015",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m <= n:\n        shorter, longer = (X, Y)\n        short_len, long_len = (m, n)\n    else:\n        shorter, longer = (Y, X)\n        short_len, long_len = (n, m)\n    masks = {}\n    bit = 1\n    for i in range(short_len):\n        char = shorter[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n    frontier = 0\n    for i in range(long_len):\n        matches = masks.get(longer[i], 0)\n        if matches:\n            candidates = frontier | matches\n            boundaries = frontier << 1 | 1\n            frontier = candidates & ~(candidates - boundaries)\n    return frontier.bit_count()\n",
+    "status": "provisional_code_only_pending_human"
+  }
+]

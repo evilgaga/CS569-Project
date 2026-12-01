@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "bisect_left prevents equal values from extending tails",
+        "empty input returns 0",
+        "does not mutate input"
+      ],
+      "evidence": "Uses 'i = bisect_left(tails, x)', then 'tails.append(x)' or 'tails[i] = x'; returns 'len(tails)'."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "bisect_left prevents equal values from extending tails",
+        "empty input returns 0",
+        "does not mutate input"
+      ],
+      "evidence": "Uses 'index = bisect_left(tails, value)', then 'tails.append(value)' or 'tails[index] = value'; returns 'len(tails)'."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "bisect_left prevents equal values from extending tails",
+        "empty input returns 0",
+        "does not mutate input"
+      ],
+      "evidence": "Uses 'i = bisect_left(tails, x)', then 'tails.append(x)' or 'tails[i] = x'; returns 'len(tails)'."
+    }
+  ]
+}

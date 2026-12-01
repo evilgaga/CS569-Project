@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "myers_edit_frontier",
+      "strategy": "Find insertion/deletion edit distance using Myers diagonals, then convert it to LCS length.",
+      "mechanism": "Preserve the supplied Unicode, prefix, equality, and purity requirements. Replace masks, prefix-table recurrence, and matching-position tails with furthest-reaching edit-graph diagonals. Each edit layer extends equal-character runs greedily. If D insertions/deletions reach the endpoint, return (m+n-D)//2. Time is O((m+n)(D+1)); auxiliary space is O(D+1).",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    frontier = {1: 0}\n    for distance in range(m + n + 1):\n        for diagonal in range(-distance, distance + 1, 2):\n            if diagonal == -distance or (\n                diagonal != distance\n                and frontier[diagonal - 1] < frontier[diagonal + 1]\n            ):\n                x = frontier[diagonal + 1]\n            else:\n                x = frontier[diagonal - 1] + 1\n            y = x - diagonal\n\n            while x < m and y < n and X[x] == Y[y]:\n                x += 1\n                y += 1\n\n            frontier[diagonal] = x\n            if x >= m and y >= n:\n                return (m + n - distance) // 2\n\n    return 0"
+    }
+  ],
+  "exhaustion_reason": "One additional distinct family is proposed, not a claim of exhaustive discovery. The supplied mask, prefix-table, and matching-position mechanisms belong to the frozen families; changing their storage or traversal alone would not constitute another discovery. The edit-distance frontier offers a separate mechanism, although a shared small alphabet alone does not guarantee small edit distance."
+}

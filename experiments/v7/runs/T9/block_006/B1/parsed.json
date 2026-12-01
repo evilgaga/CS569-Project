@@ -1,0 +1,24 @@
+{
+  "selected_id": "C2",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for Unicode prefixes and empty inputs using exact code point comparisons.",
+      "cost_prediction": "Predict O(mn) time and O(min(m,n)) space when the shorter prefix defines row width. Python-level cell updates likely cost more than C2 at both public sizes.",
+      "tradeoff": "Straightforward recurrence and predictable storage, but does not exploit the small alphabet or integer-wide operations."
+    },
+    {
+      "id": "C2",
+      "fit": "Exact occurrence masks and ordered frontier updates satisfy the contract. A shared small alphabet favors compact mask dictionaries.",
+      "cost_prediction": "Predict the lowest cost across lengths 30 and 300: mask construction plus one big-integer update per processed character, with population count at completion.",
+      "tradeoff": "Requires careful prefix restriction and bit-frontier interpretation, but replaces Python-level cell iteration with standard integer operations."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct when matching positions are processed in descending order and endpoint replacement uses the first value not smaller than the position.",
+      "cost_prediction": "Predict O(m+n+r log(min(m,n))) time, where r counts matching pairs. A shared small alphabet makes r relatively large, likely disadvantaging it against C2 at both sizes.",
+      "tradeoff": "Attractive for sparse matches, but dense matching generates many posting-list visits and binary searches."
+    }
+  ],
+  "reason": "Commit to C2 before timings or implementations. Weighting lengths 30 and 300 equally, its small-alphabet masks and integer-wide frontier updates offer the strongest predicted fit. Setup overhead matters at 30, but remains modest; at 300, avoiding per-cell or per-match Python iteration should provide a clearer advantage."
+}

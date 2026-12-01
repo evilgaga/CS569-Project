@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoyo5nYOruJIVRQwrxRSIlVClzopS",
+  "object": "chat.completion",
+  "created": 1795818849,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"source_ids\": [\n        \"quadratic_dynamic_programming\",\n        \"compressed_fenwick_max\",\n        \"binary_search_tails\"\n      ],\n      \"relations_preserved\": false,\n      \"actions_preserved\": false,\n      \"decisions_preserved\": false,\n      \"committed_core_realized\": false,\n      \"primary\": false,\n      \"evidence\": {\n        \"quadratic_dynamic_programming\": {\n          \"relations\": \"“row = 0” maintains a packed row rather than one longest-subsequence score per input position.\",\n          \"actions\": \"“row = matches & ~(matches - shifted)” replaces inspection of every earlier position and predecessor-score maximization.\",\n          \"decisions\": \"No earlier-position eligibility test using a strictly smaller input value is implemented.\"\n        },\n        \"compressed_fenwick_max\": {\n          \"relations\": \"“masks = {value: 1 << index for index, value in enumerate(values)}” creates bit masks, not a zero-initialized Fenwick maximum tree.\",\n          \"actions\": \"“values = sorted(set(arr))” preserves distinct-value sorting, but the subsequent operations implement neither prefix-maximum queries nor maximum updates.\",\n          \"decisions\": \"There is no query through rank r−1 followed by a maximum update at rank r.\"\n        },\n        \"binary_search_tails\": {\n          \"relations\": \"“row” is not a table of minimum attainable ending values indexed by subsequence length.\",\n          \"actions\": \"The loop uses shifts, subtraction, and masking rather than binary search and tails replacement or append.\",\n          \"decisions\": \"No first-entry-greater-than-or-equal boundary or replace-versus-append branch is implemented.\"\n        },\n        \"shared_retained_operations\": \"“for value in arr” retains original-order traversal; “return row.bit_count()” returns an integer. The code does not write to arr.\"\n      },\n      \"execution_example\": \"For [2, 2], the packed row becomes binary 1 after the first value and remains binary 1 after the second; the return expression counts that bit. This illustrates the replacement mechanism, not a measured correctness result.\",\n      \"ambiguity\": \"Provisional source-visible assessment. All three sources are included because this entry explicitly replaces endpoint, tails, and Fenwick mechanisms. Shared traversal and output properties do not realize their distinctive cores.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"source_ids\": [\n        \"quadratic_dynamic_programming\"\n      ],\n      \"relations_preserved\": false,\n      \"actions_preserved\": false,\n      \"decisions_preserved\": false,\n      \"committed_core_realized\": false,\n      \"primary\": false,\n      \"evidence\": {\n        \"relations\": \"“row = 0” and the value-indexed “masks” replace the per-position endpoint-score relation in D1.\",\n        \"actions\": \"“for value in arr” preserves traversal order, but “row = matches & ~(matches - shifted)” replaces D3–D4's earlier-position scan and score-plus-one maximization.\",\n        \"decisions\": \"The code contains no eligibility decision comparing an earlier input value with the current value. Distinct-value masks are a different mechanism for handling equality.\",\n        \"retained_contract\": \"“return row.bit_count()” supplies an integer, including zero when the loop is skipped; no input mutation is visible.\"\n      },\n      \"execution_example\": \"For [2, 1], the packed row changes from binary 10 to binary 01. It does not construct separate endpoint scores or inspect predecessor positions.\",\n      \"ambiguity\": \"Provisional source-visible assessment. C1 is interpreted using the supplied display order as quadratic_dynamic_programming. No execution or correctness testing is asserted.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"source_ids\": [\n        \"quadratic_dynamic_programming\"\n      ],\n      \"relations_preserved\": false,\n      \"actions_preserved\": false,\n      \"decisions_preserved\": false,\n      \"committed_core_realized\": false,\n      \"primary\": false,\n      \"evidence\": {\n        \"relations\": \"“stack = [(0, None, 0)]” stores search states consisting of an index, last selected value, and selected length—not one optimal endpoint score per position.\",\n        \"actions\": \"“stack.append((index + 1, last, length))” and “stack.append((index + 1, value, length + 1))” explore exclusion and inclusion instead of scanning all earlier positions and maximizing their scores.\",\n        \"decisions\": \"“last is None or value > last” retains a strict-extension condition, but applies it to a selected search path rather than every earlier position. “length + n - index <= best” introduces a pruning decision absent from the source.\",\n        \"retained_contract\": \"“best = 0” and “return best” retain the empty-input return behavior; no input writes are visible.\"\n      },\n      \"execution_example\": \"For [1, 2], the stack explores inclusion states (1, 1, 1) and then (2, 2, 2). Remaining alternatives can be discarded by the optimistic-length bound rather than evaluated through an endpoint-score recurrence.\",\n      \"ambiguity\": \"Provisional source-visible assessment. C1 is interpreted as quadratic_dynamic_programming. Strict comparison is partially retained, but the defining relation and actions are visibly replaced, so primary is false rather than unresolved.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2528,
+    "completion_tokens": 1340,
+    "total_tokens": 3868,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2525,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 177,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

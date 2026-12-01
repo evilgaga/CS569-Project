@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Provisionally preserves exact character-to-position membership through bit masks and probes those masks for successive characters. Posting traversal and endpoint searches are replaced by integer operations.",
+      "execution_example": "For indexed prefix 'aba', the mask for 'a' contains positions zero and two; probing an absent character supplies zero.",
+      "ambiguity": "Bit masks substitute for positional lists. The supplied sources do not establish the bit-vector recurrence or its dependency interpretation."
+    },
+    {
+      "id": "B002",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes dependency-lifetime transfer: reads upper before overwriting, carries it as diagonal, retains current left, and allocates one row along the shorter prefix.",
+      "execution_example": "Each column saves row[j] as upper, writes value, then assigns diagonal = upper and left = value.",
+      "ambiguity": "S_POSTINGS traversal is not implemented. Source attribution concerns retained dependency lifetimes, not image arithmetic or hardware behavior."
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Despite rejecting posting traversal, code provisionally realizes indexed membership: character masks retain occurrence positions, and each scanned character retrieves only its corresponding mask.",
+      "execution_example": "Indexing 'aba' sets two bits for 'a'; masks.get for an absent character returns zero before the frontier update.",
+      "ambiguity": "The declaration understates retained membership indexing. Neither descending posting traversal nor saved-diagonal storage is visible; the replacement recurrence is independently supplied."
+    },
+    {
+      "id": "B006",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally preserves live predecessors using one mutable row, saved upper and diagonal values, and left-to-right updates. Swapping inputs selects the shorter retained dimension.",
+      "execution_example": "On mismatch, row[i] remains upper unless current left is strictly greater; saved upper becomes the next diagonal.",
+      "ambiguity": "Leaving an entry unchanged implements upper retention without explicit assignment. Image-specific operations and posting-list mechanisms are absent."
+    }
+  ]
+}

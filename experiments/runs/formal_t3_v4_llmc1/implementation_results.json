@@ -1,0 +1,581 @@
+[
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:17:05.148982+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:17:49.029093+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:18:38.360526+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:17:25.775167+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:18:47.798849+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T3_C1_01",
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each arrival increments its exact label's counter; the first-arrival ordinal is recorded only when that label is discovered and never changes. Reporting ranks by descending counter, then ascending first-arrival ordinal.",
+      "mapping": "The input list is the read-only packet trace, strings are opaque flow labels, and a dictionary stores each word's count and first occurrence index. Exact string equality preserves case and empty-token distinctions.",
+      "plan": "Scan words once, creating an accounting entry upon discovery and incrementing only the count on subsequent occurrences. Use heapq.nsmallest to select up to four entries by negative count and first occurrence index, then return their word/count pairs.",
+      "reason": "The accounting state and discovery-order invariant directly produce the required frequencies and tie ordering without mutating the input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:17:02.563716+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T3_C1_01",
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each exact label has a counter and an immutable first-arrival ordinal. Discovery initializes both; subsequent arrivals increment only the counter. Ranking uses descending count, then ascending first-arrival ordinal.",
+      "mapping": "The input list is the trace, and each string is an opaque flow label. A dictionary maps each distinct token to its count and first occurrence index. Exact string matching preserves case and empty tokens, while reading the list without modification preserves the trace.",
+      "plan": "Scan words once, recording the index only when a token is first discovered and incrementing its count thereafter. Use heapq.nsmallest to select up to four dictionary entries by negative count and first occurrence index. Return their word-count pairs.",
+      "reason": "The accounting state and ranking directly preserve the source mechanism and satisfy the full input/output contract."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:17:55.655453+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T3_C1_01",
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each exact label has a counter and an immutable first-arrival ordinal. Every arrival increments its counter; only discovery records an ordinal. Reporting ranks by descending count, then ascending discovery ordinal.",
+      "mapping": "The input list is the trace, strings are flow labels, and a dictionary is the accounting table. Exact string keys preserve case and empty tokens. Stored first-occurrence indices resolve frequency ties without modifying the input.",
+      "plan": "Scan once to record each token's count and first index. Use heapq.nsmallest to select at most four entries with ranking key (-count, first_index), then return their word-count pairs.",
+      "reason": "The accounting state and discovery-based tie ordering directly implement the source mechanism and satisfy the task contract."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:16:56.035881+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T3_C1_01",
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each exact label has a counter and an immutable first-arrival ordinal. Arrivals increment the counter, while only discovery records the ordinal. Reports rank by descending counter and then ascending discovery ordinal.",
+      "mapping": "The input list is the trace, each string is a flow label, and a local dictionary is the accounting table. Exact string keys preserve case and empty tokens. First-occurrence indices supply discovery ordinals without modifying the input.",
+      "plan": "Scan words once, storing each token's count and first index. Increment only the count on subsequent occurrences. Use heapq.nsmallest to select up to four entries by negative count and first index, then return their word-count pairs.",
+      "reason": "The accounting state transitions and discovery-based ranking directly implement the required frequency and tie-breaking rules."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:18:54.308793+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T3_C1_01",
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each exact label identifies one accounting entry. Every arrival increments its counter, while its first-arrival ordinal is recorded only on discovery and never changed. Reports rank entries by decreasing count, then increasing first-arrival ordinal.",
+      "mapping": "The input list is the read-only packet trace, each string is an opaque flow label, and a dictionary stores each word's count and first occurrence. Exact string equality preserves case and empty tokens.",
+      "plan": "Scan words once, creating accounting entries on first occurrence and incrementing existing counters thereafter. Use heapq.nsmallest to select at most four entries by negative count and first-occurrence ordinal, then return their word-count pairs.",
+      "reason": "The accounting state and discovery-order tie breaker directly implement the required frequency ranking without mutating the input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:18:44.795964+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D07",
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "The row recurrence compares skipping a plot with planting it plus the best solution ending before its neighbor: DP[i, j] = max(DP[i-1, j], value[i] + DP[i-2, j-1]).",
+      "mapping": "Each distinct word becomes a plot whose harvest is its frequency, with zero-harvest separator plots between words. Thus any subset of words can coexist while adjacent plots still cannot both be planted. A planting budget selects exactly min(4, distinct words) plots. Scores maximize total frequency, then minimize summed first-occurrence positions. Because word frequencies are positive, an optimum never needs a separator. Maximizing frequency selects the highest-frequency words; the secondary score resolves boundary ties by first occurrence.",
+      "plan": "Count tokens and record first-occurrence order without changing the input. Process the interleaved word and separator plots using two rolling dynamic-programming rows, indexed by planting count. Each state stores its score and selected word indices. Compare skipping against planting using the row two positions back, preserving the neighbor exclusion. Sort the selected words by decreasing frequency and first occurrence, then return their counts.",
+      "reason": "The neighbor-excluding planting recurrence directly computes the optimal subset used in the result. Separators make every word subset feasible without removing that recurrence."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:16:49.772589+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D06",
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Uniformly rotate a circular sequence by positive distances in increasing order, selecting the first distance that restores the entire original arrangement.",
+      "mapping": "Tokens are ribbon marks, and the input order is the visible arrangement. The smallest restoring rotation identifies a repeating block. Every token's total frequency equals its frequency within that block multiplied by the number of repetitions. First-occurrence positions also come from that block, preserving the required tie order.",
+      "plan": "Compute Z-match lengths on the doubled token sequence, allowing each circular rotation to be checked without repeatedly comparing overlapping regions. Examine positive rotation distances in increasing order and select the first whose match covers the original sequence. Count its repeating block, scale counts by the repetition factor, and select up to four entries by descending count and ascending first occurrence.",
+      "reason": "The first restoring rotation directly determines the block used to compute frequencies; it is not incidental preprocessing. Runtime is linear in input length, with linear auxiliary space."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:17:46.479073+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D04",
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Opened containers form a LIFO stack. A closing lid must match the exact latest-opened container; mismatched lids and unfinished containers are rejected.",
+      "mapping": "Each frequency-ranking subproblem is a container with its own identity-matched closing event. Its child subproblems must close before it can close. Closing a container combines its children's ranked candidates, so properly nested closure directly computes the final ranking rather than merely validating unrelated data.",
+      "plan": "Count exact tokens and record first-occurrence positions. Evaluate a balanced tree of ranking subproblems using explicit opening and closing events. Check each closing event against the latest open container. At closure, merge the children's best four candidates using frequency and first occurrence. Reject mismatched or unfinished enclosures and return the root's result.",
+      "reason": "Keeping four candidates per subtree is sufficient: any discarded candidate already has at least four globally better-ranked candidates in that subtree."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:17:23.101188+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D09",
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Longest common subsequence: matching current steps extend a shared ordered sequence; mismatching steps select the better result from skipping one step in either sequence.",
+      "mapping": "For each distinct word, treat the input as one recipe and a sequence containing that word repeated len(words) times as the other. Their longest common subsequence length is exactly the word's frequency: every occurrence can match, and no other token can match. Thus the source mechanism directly computes the counts used for ranking.",
+      "plan": "Record distinct words in first-occurrence order. Compute each frequency with rolling-row longest-common-subsequence dynamic programming against its repeated-word recipe. Sort by decreasing frequency using a stable sort, which preserves first-occurrence order for ties, and return the first four pairs. The input is never modified.",
+      "reason": "The ordered-subsequence recurrence computes the required frequencies directly, preserving both the source mechanism and the complete output contract."
+    },
+    "outcome": "code_incorrect",
+    "correct": false,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "timeout",
+      "timeout_seconds": 15,
+      "memory_limit_mib": 1024
+    },
+    "utc": "2026-11-26T23:18:29.139628+00:00"
+  },
+  {
+    "task": "T3",
+    "mbpp_id": 13,
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D03",
+    "kind": "real",
+    "config_version": "t3-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each arriving ballot increments exactly one candidate's tally. Candidates rank by descending tally, with first arrival breaking ties; only the four leaders are announced.",
+      "mapping": "Each string is a candidate name and each list occurrence is a ballot. A dictionary holds each token's tally and first occurrence position, preserving exact, case-sensitive identity, including empty strings.",
+      "plan": "Scan the input once, incrementing the appropriate tally and recording the index only on first occurrence. Use heapq.nsmallest to select up to four tokens by negative tally and first occurrence index, then return their tokens and counts.",
+      "reason": "The tally updates directly determine frequencies, and recorded arrival order directly resolves ties without modifying the input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 308,
+      "total": 308,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:18:35.533070+00:00"
+  }
+]

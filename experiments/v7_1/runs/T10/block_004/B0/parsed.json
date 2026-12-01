@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for strict LIS and leaves the input unchanged, but inspects all earlier positions even on strictly increasing inputs.",
+      "cost_prediction": "Predicts O(n²) time and O(n) space: 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000.",
+      "tradeoff": "Straightforward recurrence, but quadratic work makes it unattractive when both public sizes matter equally."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct with queries strictly below the current rank. Increasing inputs still require compression and Fenwick queries and updates.",
+      "cost_prediction": "Predicts O(n log n) time and O(n) space at both sizes, with sorting, rank mapping, and indexed traversal overhead.",
+      "tradeoff": "Scales well, but requires more machinery than C3 without a clear benefit for this workload."
+    },
+    {
+      "id": "C3",
+      "fit": "Correctly handles strictness through first-not-smaller searches. On increasing inputs, every value appends a new terminal representative.",
+      "cost_prediction": "Predicts O(n log n) time and O(n) space for increasing inputs. Standard-library bisect_left should offer low search overhead at both lengths.",
+      "tradeoff": "Stores length summaries rather than predecessor depths, which is sufficient because only the length is required."
+    }
+  ],
+  "reason": "Commit to C3. Giving lengths 100 and 3000 equal importance, it combines simple state and predicted low overhead with scalable search, avoiding C1’s quadratic inspections and C2’s compression and Fenwick machinery. It supports empty input, duplicates, and input preservation."
+}

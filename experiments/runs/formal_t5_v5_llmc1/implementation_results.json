@@ -1,0 +1,582 @@
+[
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:08:49.990215+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:07:40.242047+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:08:46.125846+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:07:54.912790+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:07:50.561096+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T5_C1_01",
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Advance a cursor past keys smaller than the requested key. Because entries are ordered, equality establishes success, while a larger key or exhaustion establishes failure.",
+      "mapping": "The input list provides the ordered index entries, item is the requested key, and a list iterator supplies the forward-only cursor. The function leaves entries unchanged. Nondecreasing order guarantees that after encountering a larger value, no later entry can match.",
+      "plan": "Traverse the list in order. Continue while the current value is smaller than item. At the first value at least as large as item, return whether it equals item. Return False if traversal is exhausted. This uses O(n) worst-case time and O(1) auxiliary space.",
+      "reason": "The ordered cursor traversal directly implements the required mechanism and handles empty lists, duplicates, and negative integers without mutation."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:07:36.512140+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T5_C1_01",
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Advance a cursor through ordered entries only while their keys are smaller than the requested key. Equality succeeds; a larger key or exhaustion fails, since subsequent keys cannot be smaller.",
+      "mapping": "The unchanged sorted list supplies the ordered index entries, each integer is its entry's key, item is the requested key, and a list iterator supplies the forward cursor. Nondecreasing order guarantees that encountering a value larger than item rules out all remaining entries.",
+      "plan": "Traverse the list from left to right. Continue past values smaller than item. At the first value at least as large as item, return whether it equals item. Return False if traversal exhausts the list. Use constant auxiliary space without mutating the input.",
+      "reason": "The forward cursor and ordered stopping rule directly implement the required mechanism while handling empty lists, duplicates, and negative integers."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:08:13.765992+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T5_C1_01",
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Advance an ordered cursor past keys smaller than the requested key; succeed on equality and fail at the first larger key or exhaustion. Sorted order guarantees that no later key can match after a larger key is encountered.",
+      "mapping": "The input list supplies ordered index entries, each integer is an entry key, item is the requested key, and list iteration supplies the cursor. The function reads entries without modifying them.",
+      "plan": "Iterate in order, continuing while the current value is smaller than item. At the first value at least as large as item, return whether it equals item. Return False on exhaustion. Runtime is O(n) worst case with O(1) auxiliary space.",
+      "reason": "The ordered cursor and early termination preserve the mandatory mechanism while handling empty lists, duplicates, and negative integers."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:07:46.308102+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T5_C1_01",
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Advance a cursor through ordered entries only while their keys are below the requested key. Equality succeeds; a larger key or exhaustion fails because subsequent keys cannot be smaller.",
+      "mapping": "The sorted input list serves as the ordered index, each integer is an entry key, and item is the requested key. A forward iterator serves as the cursor. The function reads entries without modifying them.",
+      "plan": "Traverse the list in order. Continue past values smaller than item. At the first value at least as large as item, return whether it equals item. Return False if traversal exhausts the list.",
+      "reason": "The ordered-cursor mechanism directly determines membership, handles duplicates and negative integers, and returns False for empty input. It uses O(n) worst-case time and O(1) auxiliary space."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:08:42.332452+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T5_C1_01",
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "A cursor advances past keys strictly smaller than the requested key. Sorted order guarantees that encountering a larger key rules out all remaining entries; equality succeeds, and exhaustion fails.",
+      "mapping": "The sorted input list supplies the ordered index entries, item is the requested key, and a list iterator acts as the cursor. Entries are read without mutation. Nondecreasing order preserves the invariant that every later value is at least the current value.",
+      "plan": "Traverse the list in order. Continue while the current value is smaller than item. At the first value at least as large as item, return whether it equals item. Return False if traversal ends. This uses O(n) worst-case time and O(1) auxiliary space.",
+      "reason": "The ordered cursor traversal directly implements the mandatory mechanism while supporting empty lists, duplicates, and negative integers."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:08:55.555949+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D06",
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Try positive circular shifts in increasing order and stop at the first shift that restores every mark to its original position's appearance.",
+      "mapping": "Represent each array element by a binary mark indicating equality to the target, and append a zero mark. This forms a circular ribbon. Its first restoring shift is one exactly when every mark is zero: invariance under a one-position shift forces all marks to equal the appended zero. Therefore, the target occurs exactly when the first restoring shift exceeds one.",
+      "plan": "Build the binary ribbon without modifying the input. Try shifts from one through the ribbon length, comparing every position with its circularly shifted counterpart. At the first complete match, return whether the shift exceeds one. A full-length shift always restores the ribbon, including for empty input.",
+      "reason": "The first restoring circular shift directly determines membership, preserving the source mechanism and the required Boolean result."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:08:36.948189+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D04",
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Containers close in last-opened-first-closed order, and each closing lid must match its own container; mismatches or unfinished nesting are rejected.",
+      "mapping": "A search invocation is a container, and its uniquely identified return event is its lid. Searching a smaller interval opens a nested invocation. Its result must be finalized before the enclosing invocation can return. An explicit interpreter matches each return event against the latest open invocation and propagates the membership result through those matched closures.",
+      "plan": "Schedule entry and return events on a stack. Each entry records whether its midpoint matches and, if necessary, schedules a nested search of the only possible interval. Each return verifies its matching invocation, closes it, and computes its result using the completed child result. Return the root result only after all invocations have closed.",
+      "reason": "The matched LIFO closures implement actual nested search returns and result propagation, rather than unrelated validation. Inputs remain unchanged; runtime and auxiliary space are O(log(n + 1))."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:09:13.552039+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D08",
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each reachable square retains the minimum predecessor route cost plus its entry toll. Predecessor costs must be available before extending routes to later squares.",
+      "mapping": "Represent each list position by an unselected lane and a selected lane. A traveler can bypass elements freely in either lane, but must cross through one inspection square to enter the selected lane. That square charges abs(value - item). Thus the cheapest completed route costs zero exactly when an element equals item. The selected-lane state retains the cheapest route among previously inspected elements.",
+      "plan": "Process positions in order. For each element, extend the unselected route through its inspection square by paying its absolute-difference toll. At the next selected-lane square, compare that route with the previous selected route extended at zero cost. Retain the cheaper total. Return True immediately for a zero-cost completed route; otherwise return False after all positions. Empty input has no completed route.",
+      "reason": "The minimum-cost predecessor recurrence directly determines membership, without mutating the input. The implementation uses constant auxiliary space."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:07:30.873091+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D02",
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each visitor is excluded exactly when their badge belongs to the prohibited register; all admitted visitors enter the exit line in arrival order.",
+      "mapping": "Array elements are visitors' badges, and the prohibited register contains the sought integer. A lazy exit line admits only elements absent from that register, preserving their original order. The target occurs exactly when fewer elements reach the exit line than arrived.",
+      "plan": "Create a singleton prohibited-badge set. Generate admitted elements in input order and count them. Return whether this count is smaller than the input length. This takes O(n) time and O(1) auxiliary space without modifying the input.",
+      "reason": "The stable admission filter directly determines the result: any rejected element proves that the sought integer occurs. Empty input admits zero of zero elements and returns False."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:07:12.210215+00:00"
+  },
+  {
+    "task": "T5",
+    "mbpp_id": 492,
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D10",
+    "kind": "real",
+    "config_version": "t5-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Retain a maximum-length subsequence that preserves arrival order and is strictly increasing: each new value can extend an earlier display only when it exceeds that display's last value.",
+      "mapping": "Array entries are arriving boxes. Compute the maximum display length both with all entries and with entries equal to item excluded. Because the array is sorted, a longest strictly increasing display contains exactly one representative of each distinct value. Excluding item reduces its maximum length exactly when item occurs, so the comparison directly determines membership.",
+      "plan": "Maintain the length and final value of a longest display for each of the two streams. Sorted order means a strictly larger arrival extends the longest display, while an equal arrival cannot improve it. Update the second stream only for values unequal to item. Return whether the unrestricted maximum exceeds the restricted maximum. This uses O(n) time and O(1) auxiliary space without modifying the input.",
+      "reason": "Both display-length computations preserve the source's order and strict-increase invariant, and their difference supplies the required Boolean result."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 79,
+      "total": 79,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 310,
+      "total": 310,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:08:08.313539+00:00"
+  }
+]

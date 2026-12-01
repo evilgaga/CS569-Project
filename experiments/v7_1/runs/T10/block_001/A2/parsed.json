@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "bit_parallel_lcs",
+      "strategy": "Compute the longest common subsequence of the input and its sorted distinct values using bit-parallel LCS. Their common subsequences are exactly the strictly increasing subsequences of the input. Python integers pack the LCS row differences into bits.",
+      "mechanism": "Replace the supplied endpoint, tails, and Fenwick relationships with an LCS relationship. Preserve original-order processing and input immutability. Build one bit per sorted distinct value; update the packed LCS row using integer bit operations. Distinct reference values prevent equal inputs from extending a subsequence. Return the packed row's population count.",
+      "code": "def longest_increasing_subsequence(arr):\n    values = sorted(set(arr))\n    masks = {value: 1 << index for index, value in enumerate(values)}\n    row = 0\n    for value in arr:\n        matches = row | masks[value]\n        shifted = (row << 1) | 1\n        row = matches & ~(matches - shifted)\n    return row.bit_count()\n"
+    }
+  ],
+  "exhaustion_reason": "One additional algorithm family is proposed. All three supplied mechanisms already occur in the frozen set; variations of their searches, storage, or presentation would not constitute additional discoveries. Scalar and bit-parallel LCS are not listed separately because they share the same underlying strategy."
+}

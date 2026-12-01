@@ -1,0 +1,40 @@
+{
+  "task": "T3",
+  "mbpp_id": 13,
+  "condition": "C1",
+  "trial": 2,
+  "source_id": "LLM_T3_C1_01",
+  "kind": "real",
+  "config_version": "t3-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Each exact label has a counter and an immutable first-arrival ordinal. Discovery initializes both; subsequent arrivals increment only the counter. Ranking uses descending count, then ascending first-arrival ordinal.",
+    "mapping": "The input list is the trace, and each string is an opaque flow label. A dictionary maps each distinct token to its count and first occurrence index. Exact string matching preserves case and empty tokens, while reading the list without modification preserves the trace.",
+    "plan": "Scan words once, recording the index only when a token is first discovered and incrementing its count thereafter. Use heapq.nsmallest to select up to four dictionary entries by negative count and first occurrence index. Return their word-count pairs.",
+    "reason": "The accounting state and ranking directly preserve the source mechanism and satisfy the full input/output contract."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:17:55.655453+00:00"
+}

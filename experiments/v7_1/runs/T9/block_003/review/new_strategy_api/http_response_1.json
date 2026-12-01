@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyYlQhR280qWMcVJi2OS6rT6Hk2f",
+  "object": "chat.completion",
+  "created": 1795817899,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B002\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"empty-prefix and disjoint-character early returns\",\n        \"shorter-prefix orientation\",\n        \"exhaustive index-combination enumeration in descending subsequence length\",\n        \"greedy subsequence verification using successive string finds\",\n        \"provisional pending human review\"\n      ],\n      \"evidence\": \"Enumerates combinations of indices in the shorter prefix and advances a position through the other prefix with find. Returns the first length whose selected characters all match in order.\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"empty-prefix and disjoint-character early returns\",\n        \"insertion/deletion edit-distance diagonal frontier\",\n        \"furthest-reaching coordinate updates\",\n        \"greedy equal-character diagonal extension with explicit lower bounds\",\n        \"LCS length derived from terminal edit distance\",\n        \"provisional pending human review\"\n      ],\n      \"evidence\": \"For each distance, builds next_frontier from neighboring diagonals, extends matching characters, and stores the furthest x coordinate per diagonal. On reaching both endpoints, returns (m + n - distance) // 2.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"empty-prefix and disjoint-character early returns\",\n        \"shorter-prefix orientation\",\n        \"exhaustive index-combination enumeration in descending subsequence length\",\n        \"greedy subsequence verification using successive string finds\",\n        \"provisional pending human review\"\n      ],\n      \"evidence\": \"Enumerates combinations of shorter-prefix indices, searches each selected character starting at position, and advances position to match + 1. Returns the first fully verified candidate length.\"\n    },\n    {\n      \"id\": \"B008\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"empty-prefix and disjoint-character early returns\",\n        \"insertion/deletion edit-distance diagonal frontier\",\n        \"furthest-reaching coordinate updates\",\n        \"greedy equal-character diagonal extension\",\n        \"LCS length derived from terminal edit distance\",\n        \"provisional pending human review\"\n      ],\n      \"evidence\": \"Builds a new frontier for each distance by selecting a neighboring diagonal's coordinate, then advances i and j through equal characters. Stores i per diagonal and returns (m + n - distance) // 2 when both endpoints are reached.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1200,
+    "completion_tokens": 530,
+    "total_tokens": 1730,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1197,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

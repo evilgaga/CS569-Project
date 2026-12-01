@@ -1,0 +1,40 @@
+{
+  "task": "T2",
+  "mbpp_id": 18,
+  "condition": "C1",
+  "trial": 5,
+  "source_id": "LLM_T2_C1_01",
+  "kind": "real",
+  "config_version": "t2-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Build an exact denylist membership index, then traverse the ordered trace, rejecting an item if and only if its identifier belongs to that index and retaining every other item unchanged.",
+    "mapping": "Each character in string is a packet whose identifier is its Unicode code point. Characters in second_string form the denylist. Exact, case-sensitive membership determines rejection; traversal order and all surviving repetitions are preserved.",
+    "plan": "Construct a set from second_string. Scan string in order and join precisely those characters absent from the set. Return string directly when either argument is empty.",
+    "reason": "The filtering decision directly implements denylist membership without normalization or input mutation."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:12:52.843059+00:00"
+}

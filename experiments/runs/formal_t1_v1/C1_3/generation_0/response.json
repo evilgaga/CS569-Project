@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobRSDnsDH8BAXZiMPvn6Tcqjsncp",
+  "object": "chat.completion",
+  "created": 1795729034,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**Source-to-target mapping:** Requests become input integers, costs become their values, and the fixed-capacity priority buffer retains up to `n` values. A max-heap exposes the largest retained value as the admission boundary. The concrete source action implemented is replacing that boundary only when a strictly smaller value arrives. Sorting the retained values releases them in ascending order, preserving duplicates.\n\n**Implementation plan:** Return immediately for zero or empty input. If `n` covers the input, return a sorted copy. Otherwise, maintain a size-`n` max-heap using negated integers, then sort its retained values. This uses O(n) auxiliary space and O(L log n) time for input length L when n ≥ 2.\n\n```python\nimport heapq\n\n\ndef small_nnum(list1, n):\n    if n == 0 or not list1:\n        return []\n    if n >= len(list1):\n        return sorted(list1)\n\n    values = iter(list1)\n    heap = [-next(values) for _ in range(n)]\n    heapq.heapify(heap)\n\n    for value in values:\n        if value < -heap[0]:\n            heapq.heapreplace(heap, -value)\n\n    return sorted(-value for value in heap)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 543,
+    "completion_tokens": 257,
+    "total_tokens": 800,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,67 @@
+{
+  "human_reviewed": false,
+  "status": "provisional",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "Explicit-stack include/exclude search",
+        "Prunes branches whose maximum possible length cannot improve best",
+        "Strict comparison for inclusion"
+      ],
+      "evidence": "\"stack.append((index + 1, last, length))\" skips; \"if last is None or value > last\" permits inclusion; \"length + n - index <= best\" prunes."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Maintains minimum tail values",
+        "Lower-bound search prevents equal values from extending the length"
+      ],
+      "evidence": "\"position = bisect_left(tails, value)\" followed by \"tails.append(value)\" or \"tails[position] = value\"; returns \"len(tails)\"."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Coordinate-compressed values",
+        "Bit-parallel frontier updated with shifts, subtraction, and masks",
+        "Returns frontier population count",
+        "No tree or binary search"
+      ],
+      "evidence": "\"matches = 1 << ranks[value]\"; \"frontier = combined & ~(combined - shifted)\"; \"return frontier.bit_count()\"."
+    },
+    {
+      "id": "B004",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "Sorted unique value ranks",
+        "Fenwick tree stores prefix maximum lengths",
+        "Queries ranks strictly below the current value",
+        "Monotone maximum updates"
+      ],
+      "evidence": "\"index = rank - 1\"; query uses \"index -= index & -index\"; update uses \"tree[index] = max(tree[index], current)\" and \"index += index & -index\"."
+    },
+    {
+      "id": "B005",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "Stores best subsequence length ending at each input position",
+        "Scans all earlier positions",
+        "Strict value comparison"
+      ],
+      "evidence": "\"for j in range(i)\"; \"if arr[j] < value\" then \"current = max(current, lengths[j] + 1)\"; \"lengths[i] = current\"."
+    }
+  ]
+}

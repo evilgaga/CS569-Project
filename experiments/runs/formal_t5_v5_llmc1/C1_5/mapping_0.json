@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "A cursor advances past keys strictly smaller than the requested key. Sorted order guarantees that encountering a larger key rules out all remaining entries; equality succeeds, and exhaustion fails.",
+  "mapping": "The sorted input list supplies the ordered index entries, item is the requested key, and a list iterator acts as the cursor. Entries are read without mutation. Nondecreasing order preserves the invariant that every later value is at least the current value.",
+  "plan": "Traverse the list in order. Continue while the current value is smaller than item. At the first value at least as large as item, return whether it equals item. Return False if traversal ends. This uses O(n) worst-case time and O(1) auxiliary space.",
+  "reason": "The ordered cursor traversal directly implements the mandatory mechanism while supporting empty lists, duplicates, and negative integers."
+}

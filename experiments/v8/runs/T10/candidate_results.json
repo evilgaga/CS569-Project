@@ -1,0 +1,1498 @@
+[
+  {
+    "task": "T10",
+    "block": 1,
+    "profile": "increasing",
+    "arm": "D",
+    "candidate": 2,
+    "blind_id": "B001",
+    "selected": false,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Append fast path for values exceeding the largest tail",
+      "Leftmost binary-search replacement prevents equal values from extending the subsequence",
+      "Uses a separate tails list without mutating input"
+    ],
+    "strategy_evidence": "`tails.append(value)` extends tails; `tails[bisect_left(tails, value)] = value` replaces a tail; `return len(tails)` returns the length.",
+    "mechanism": {
+      "id": "B001",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes per-length tail dominance through a separate frontier, strict append comparison, and bisect_left replacement. No coordinate compression or indexed maximum blocks implement S_FREQ.",
+      "execution_example": "For values 3, 1, 2, the frontier transitions through [3], [1], [1, 2]; equality takes the replacement branch.",
+      "ambiguity": "Minimum-tail meaning is implicit in the operations, not explicitly annotated. Assessment is source-visible only."
+    },
+    "reliability_correct_code": null,
+    "baseline_mechanism_overlap": true,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 6520.0,
+        "peak_mib": 20.72265625,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 3800.0,
+        "speedup_vs_D": 0.5828220858895705,
+        "reference_best_ns": 11420.0,
+        "ratio_to_reference_best": 0.5709281961471103
+      },
+      {
+        "size": 3000,
+        "time_ns": 132800.0,
+        "peak_mib": 21.02734375,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 101300.0,
+        "speedup_vs_D": 0.7628012048192772,
+        "reference_best_ns": 335500.0,
+        "ratio_to_reference_best": 0.39582712369597617
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_001\\D\\evaluation\\candidate_2\\source.py",
+    "solver_cost_usd": 0.01364,
+    "allocated_prep_usd": 0,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 1,
+    "profile": "increasing",
+    "arm": "D",
+    "candidate": 1,
+    "blind_id": "B002",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Early return for lists shorter than two elements",
+      "Early return after detecting an entirely strictly increasing input",
+      "Leftmost binary-search replacement prevents equal values from extending the subsequence",
+      "Uses a separate tails list without mutating input"
+    ],
+    "strategy_evidence": "`if n < 2: return n`; increasing-input scan returns `n`; otherwise `bisect_left(tails, value)` selects append or replacement; `return len(tails)`.",
+    "mechanism": {
+      "id": "B002",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes dominance pruning in its fallback: bisect_left selects a per-length representative for replacement or append. The preliminary adjacent-comparison scan is separate from either supplied source mechanism.",
+      "execution_example": "For values 2, 2, the preliminary scan breaks; fallback appends 2, then replaces the same frontier entry.",
+      "ambiguity": "Early-return paths bypass the frontier; the fallback nevertheless implements the distinctive mechanism. No S_FREQ block aggregation is visible."
+    },
+    "reliability_correct_code": null,
+    "baseline_mechanism_overlap": true,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 3920.0,
+        "peak_mib": 20.78125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 3800.0,
+        "speedup_vs_D": 0.9693877551020408,
+        "reference_best_ns": 11420.0,
+        "ratio_to_reference_best": 0.3432574430823117
+      },
+      {
+        "size": 3000,
+        "time_ns": 101500.0,
+        "peak_mib": 21.1015625,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 101300.0,
+        "speedup_vs_D": 0.9980295566502463,
+        "reference_best_ns": 335500.0,
+        "ratio_to_reference_best": 0.3025335320417288
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_001\\D\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.01364,
+    "allocated_prep_usd": 0,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 1,
+    "profile": "increasing",
+    "arm": "M",
+    "candidate": 1,
+    "blind_id": "B003",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Append fast path for values exceeding the largest tail",
+      "Leftmost binary-search replacement prevents equal values from extending the subsequence",
+      "Uses a separate tails list without mutating input"
+    ],
+    "strategy_evidence": "`tails.append(x)` extends tails; `tails[bisect_left(tails, x)] = x` replaces a tail; `return len(tails)` returns the length.",
+    "mechanism": {
+      "id": "B003",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally preserves equal-length dominance and separate length representatives using strict append and lower-bound replacement. The declared rejection of S_FREQ matches the absence of ranks and indexed maximum updates.",
+      "execution_example": "For values 4, 2, 2, 3, frontier states are [4], [2], [2], [2, 3].",
+      "ambiguity": "Append-first branching changes search placement, not the visible frontier update mechanism. Source transfer remains an interpretation of code structure."
+    },
+    "reliability_correct_code": true,
+    "baseline_mechanism_overlap": null,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 6500.0,
+        "peak_mib": 20.73828125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 3800.0,
+        "speedup_vs_D": 0.5846153846153846,
+        "reference_best_ns": 11420.0,
+        "ratio_to_reference_best": 0.5691768826619965
+      },
+      {
+        "size": 3000,
+        "time_ns": 135200.0,
+        "peak_mib": 21.1328125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 101300.0,
+        "speedup_vs_D": 0.7492603550295858,
+        "reference_best_ns": 335500.0,
+        "ratio_to_reference_best": 0.4029806259314456
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_001\\M\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.0196364,
+    "allocated_prep_usd": 0.0057924,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 1,
+    "profile": "increasing",
+    "arm": "A",
+    "candidate": 1,
+    "blind_id": "B004",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Append fast path for values exceeding the largest tail",
+      "Leftmost binary-search replacement prevents equal values from extending the subsequence",
+      "Uses a separate tails list without mutating input"
+    ],
+    "strategy_evidence": "`tails.append(x)` extends tails; `tails[bisect_left(tails, x)] = x` replaces a tail; `return len(tails)` returns the length.",
+    "mechanism": {
+      "id": "B004",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes the supplied dominance frontier: exact comparisons append a new length or replace the lower-bound entry, retaining representatives across lengths without database-specific tolerances.",
+      "execution_example": "For values 1, 4, 2, the frontier becomes [1], [1, 4], then [1, 2].",
+      "ambiguity": "The source supplies the pruning principle, not this algorithm. No Fenwick-style mechanism is visible; declared search savings are not measured here."
+    },
+    "reliability_correct_code": true,
+    "baseline_mechanism_overlap": null,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 7580.0,
+        "peak_mib": 20.76171875,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 3800.0,
+        "speedup_vs_D": 0.5013192612137203,
+        "reference_best_ns": 11420.0,
+        "ratio_to_reference_best": 0.6637478108581436
+      },
+      {
+        "size": 3000,
+        "time_ns": 134300.0,
+        "peak_mib": 21.203125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 101300.0,
+        "speedup_vs_D": 0.7542814594192108,
+        "reference_best_ns": 335500.0,
+        "ratio_to_reference_best": 0.40029806259314454
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_001\\A\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.0201544,
+    "allocated_prep_usd": 0.0057924,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 2,
+    "profile": "random",
+    "arm": "A",
+    "candidate": 1,
+    "blind_id": "B001",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "bisect_left prevents equal values extending the subsequence",
+      "auxiliary tails list",
+      "does not mutate input",
+      "empty input returns 0"
+    ],
+    "strategy_evidence": "`index = bisect_left(tails, value)` locates the replacement position; `tails.append(value)` or `tails[index] = value` updates tails; `return len(tails)` returns the length.",
+    "mechanism": {
+      "id": "B001",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Separate tails entries represent different lengths. bisect_left selects the first tail at least value; replacement retains the smaller equal-length representative, while append retains an additional length.",
+      "execution_example": "Illustrative trace: values 3, 1, 2 produce frontier states [3], [1], [1, 2]; another 2 replaces the same entry.",
+      "ambiguity": "Provisional source-transfer assessment: code realizes the mapped pruning mechanism, but source influence cannot be established from implementation alone."
+    },
+    "reliability_correct_code": true,
+    "baseline_mechanism_overlap": null,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 9280.0,
+        "peak_mib": 20.68359375,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 8520.0,
+        "speedup_vs_D": 0.9181034482758621,
+        "reference_best_ns": 8800.0,
+        "ratio_to_reference_best": 1.0545454545454545
+      },
+      {
+        "size": 3000,
+        "time_ns": 299800.0,
+        "peak_mib": 21.07421875,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 300600.0,
+        "speedup_vs_D": 1.0026684456304202,
+        "reference_best_ns": 299400.0,
+        "ratio_to_reference_best": 1.0013360053440215
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_002\\A\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.0210184,
+    "allocated_prep_usd": 0.0057924,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 2,
+    "profile": "random",
+    "arm": "D",
+    "candidate": 1,
+    "blind_id": "B002",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "bisect_left prevents equal values extending the subsequence",
+      "auxiliary tails list",
+      "does not mutate input",
+      "empty input returns 0"
+    ],
+    "strategy_evidence": "`position = bisect_left(tails, value)` locates the replacement position; `tails.append(value)` or `tails[position] = value` updates tails; `return len(tails)` returns the length.",
+    "mechanism": {
+      "id": "B002",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "The implementation retains a per-length tails frontier through bisect_left, replacement, and append. Equal values select replacement rather than append, visibly implementing the mapped exact-comparison pruning decision.",
+      "execution_example": "Illustrative trace: values 4, 2, 2 leave successive frontier states [4], [2], [2], using replacement for both later values.",
+      "ambiguity": "Provisional mapping to S_PATHS rests on the realized frontier mechanism, not the declaration; no Fenwick block mechanism appears."
+    },
+    "reliability_correct_code": null,
+    "baseline_mechanism_overlap": true,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 8660.0,
+        "peak_mib": 20.73828125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 8520.0,
+        "speedup_vs_D": 0.9838337182448037,
+        "reference_best_ns": 8800.0,
+        "ratio_to_reference_best": 0.9840909090909091
+      },
+      {
+        "size": 3000,
+        "time_ns": 300200.0,
+        "peak_mib": 21.08203125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 300600.0,
+        "speedup_vs_D": 1.0013324450366423,
+        "reference_best_ns": 299400.0,
+        "ratio_to_reference_best": 1.0026720106880427
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_002\\D\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.013138,
+    "allocated_prep_usd": 0,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 2,
+    "profile": "random",
+    "arm": "M",
+    "candidate": 1,
+    "blind_id": "B003",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "bisect_left prevents equal values extending the subsequence",
+      "auxiliary tails list",
+      "does not mutate input",
+      "empty input returns 0"
+    ],
+    "strategy_evidence": "`i = bisect_left(tails, x)` locates the replacement position; `tails.append(x)` or `tails[i] = x` updates tails; `return len(tails)` returns the length.",
+    "mechanism": {
+      "id": "B003",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Left-to-right traversal maintains separate tails storage. Lower-bound selection and replacement encode equal-length smaller-tail dominance; appending preserves a separate representative for an additional length.",
+      "execution_example": "Illustrative trace: values 2, 5, 3 produce [2], [2, 5], [2, 3], replacing only the second length's representative.",
+      "ambiguity": "Provisional labels concern the visible target mechanism; PostgreSQL-specific comparisons are absent, and historical derivation from that source remains unestablished."
+    },
+    "reliability_correct_code": true,
+    "baseline_mechanism_overlap": null,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 8320.0,
+        "peak_mib": 20.73046875,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 8520.0,
+        "speedup_vs_D": 1.0240384615384615,
+        "reference_best_ns": 8800.0,
+        "ratio_to_reference_best": 0.9454545454545454
+      },
+      {
+        "size": 3000,
+        "time_ns": 312200.0,
+        "peak_mib": 21.08984375,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 300600.0,
+        "speedup_vs_D": 0.9628443305573351,
+        "reference_best_ns": 299400.0,
+        "ratio_to_reference_best": 1.042752171008684
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_002\\M\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.0196484,
+    "allocated_prep_usd": 0.0057924,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 3,
+    "profile": "random",
+    "arm": "A",
+    "candidate": 1,
+    "blind_id": "B001",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "bisect_left prevents equal values from extending tails",
+      "empty input returns 0",
+      "does not mutate input"
+    ],
+    "strategy_evidence": "Uses 'i = bisect_left(tails, x)', then 'tails.append(x)' or 'tails[i] = x'; returns 'len(tails)'.",
+    "mechanism": {
+      "id": "B001",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, per-length tails and bisect_left replacement realize equal-length dominance pruning. Append preserves additional length representatives; exact comparisons replace database-specific comparison rules.",
+      "execution_example": "For [3, 1, 2], frontier updates are [3], [1], [1, 2], illustrating replacement followed by append.",
+      "ambiguity": "The database connection is conceptual; code realizes the supplied target mechanism, not PostgreSQL's richer alternative comparisons."
+    },
+    "reliability_correct_code": true,
+    "baseline_mechanism_overlap": null,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 8800.0,
+        "peak_mib": 20.828125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 8520.0,
+        "speedup_vs_D": 0.9681818181818181,
+        "reference_best_ns": 7920.0,
+        "ratio_to_reference_best": 1.1111111111111112
+      },
+      {
+        "size": 3000,
+        "time_ns": 298300.0,
+        "peak_mib": 21.0546875,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 300600.0,
+        "speedup_vs_D": 1.007710358699296,
+        "reference_best_ns": 304500.0,
+        "ratio_to_reference_best": 0.9796387520525451
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_003\\A\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.0196504,
+    "allocated_prep_usd": 0.0057924,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": false
+  },
+  {
+    "task": "T10",
+    "block": 3,
+    "profile": "random",
+    "arm": "D",
+    "candidate": 1,
+    "blind_id": "B002",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "bisect_left prevents equal values from extending tails",
+      "empty input returns 0",
+      "does not mutate input"
+    ],
+    "strategy_evidence": "Uses 'index = bisect_left(tails, value)', then 'tails.append(value)' or 'tails[index] = value'; returns 'len(tails)'.",
+    "mechanism": {
+      "id": "B002",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, separate tails entries encode length-specific representatives. bisect_left selects replacement or append, implementing the supplied dominance frontier despite no explicit source attribution in the declaration.",
+      "execution_example": "For [2, 2], both searches select index zero; the second value replaces the existing entry rather than appending.",
+      "ambiguity": "Source attribution is inferred from mechanism correspondence, not declared provenance. No Fenwick interval aggregation appears."
+    },
+    "reliability_correct_code": null,
+    "baseline_mechanism_overlap": true,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 8380.0,
+        "peak_mib": 20.70703125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 8520.0,
+        "speedup_vs_D": 1.0167064439140812,
+        "reference_best_ns": 7920.0,
+        "ratio_to_reference_best": 1.0580808080808082
+      },
+      {
+        "size": 3000,
+        "time_ns": 301000.0,
+        "peak_mib": 21.0234375,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 300600.0,
+        "speedup_vs_D": 0.998671096345515,
+        "reference_best_ns": 304500.0,
+        "ratio_to_reference_best": 0.9885057471264368
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_003\\D\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.011852,
+    "allocated_prep_usd": 0,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 3,
+    "profile": "random",
+    "arm": "M",
+    "candidate": 1,
+    "blind_id": "B003",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "bisect_left prevents equal values from extending tails",
+      "empty input returns 0",
+      "does not mutate input"
+    ],
+    "strategy_evidence": "Uses 'i = bisect_left(tails, x)', then 'tails.append(x)' or 'tails[i] = x'; returns 'len(tails)'.",
+    "mechanism": {
+      "id": "B003",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, left-to-right traversal, per-length tails, lower-bound replacement, and append realize the committed S_PATHS transfer. No coordinate ranks, block queries, or propagation implement S_FREQ.",
+      "execution_example": "For [1, 4, 2], frontier updates are [1], [1, 4], [1, 2], retaining the smaller ending at the same length.",
+      "ambiguity": "S_FREQ is explicitly rejected, not an unresolved substitution. S_PATHS correspondence remains limited to its transferred dominance-pruning principle."
+    },
+    "reliability_correct_code": true,
+    "baseline_mechanism_overlap": null,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 7900.0,
+        "peak_mib": 20.765625,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 8520.0,
+        "speedup_vs_D": 1.0784810126582278,
+        "reference_best_ns": 7920.0,
+        "ratio_to_reference_best": 0.9974747474747475
+      },
+      {
+        "size": 3000,
+        "time_ns": 294400.0,
+        "peak_mib": 21.02734375,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 300600.0,
+        "speedup_vs_D": 1.0210597826086956,
+        "reference_best_ns": 304500.0,
+        "ratio_to_reference_best": 0.9668308702791462
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_003\\M\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.0204024,
+    "allocated_prep_usd": 0.0057924,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 4,
+    "profile": "increasing",
+    "arm": "D",
+    "candidate": 1,
+    "blind_id": "B001",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Early return for strictly increasing input, including empty input",
+      "bisect_left prevents equal values from extending the subsequence",
+      "Separate tails list leaves input unchanged"
+    ],
+    "strategy_evidence": "Checks `arr[i - 1] >= arr[i]`; otherwise returns `n`. Uses `pos = bisect_left(tails, value)`, then `tails.append(value)` or `tails[pos] = value`; returns `len(tails)`.",
+    "mechanism": {
+      "id": "B001",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, the fallback realizes per-length tail representatives through bisect_left replacement or append. Separate frontier storage and equality replacement visibly implement the mapped dominance-pruning mechanism.",
+      "execution_example": "For [3, 1, 2], the preliminary scan breaks; fallback frontier states are [3], [1], then [1, 2].",
+      "ambiguity": "The preliminary scan bypasses frontier construction on some inputs. No Fenwick mechanism is visible; labels concern source transfer, not correctness."
+    },
+    "reliability_correct_code": null,
+    "baseline_mechanism_overlap": true,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 3680.0,
+        "peak_mib": 20.765625,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 3800.0,
+        "speedup_vs_D": 1.0326086956521738,
+        "reference_best_ns": 8680.0,
+        "ratio_to_reference_best": 0.423963133640553
+      },
+      {
+        "size": 3000,
+        "time_ns": 101100.0,
+        "peak_mib": 21.046875,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 101300.0,
+        "speedup_vs_D": 1.0019782393669634,
+        "reference_best_ns": 312900.0,
+        "ratio_to_reference_best": 0.3231064237775647
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_004\\D\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.01441,
+    "allocated_prep_usd": 0,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 4,
+    "profile": "increasing",
+    "arm": "M",
+    "candidate": 1,
+    "blind_id": "B002",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Direct append when value exceeds the final tail",
+      "bisect_left prevents equal values from extending the subsequence",
+      "Separate tails list leaves input unchanged",
+      "Empty input returns 0"
+    ],
+    "strategy_evidence": "Uses `if not tails or x > tails[-1]` to append; otherwise executes `tails[bisect_left(tails, x)] = x`. Returns `len(tails)`.",
+    "mechanism": {
+      "id": "B002",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, indexed tail representatives retain distinct lengths; bisect_left replaces nonextending values. The strict append condition and separate frontier visibly realize the mapped pruning actions and comparison decisions.",
+      "execution_example": "For [2, 2, 3], frontier states are [2], [2], then [2, 3]; equality enters the replacement branch.",
+      "ambiguity": "The append shortcut changes lookup sequencing, not the visible frontier mechanism. S_FREQ is explicitly rejected and absent from code."
+    },
+    "reliability_correct_code": true,
+    "baseline_mechanism_overlap": null,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 6240.0,
+        "peak_mib": 20.8203125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 3800.0,
+        "speedup_vs_D": 0.6089743589743589,
+        "reference_best_ns": 8680.0,
+        "ratio_to_reference_best": 0.7188940092165899
+      },
+      {
+        "size": 3000,
+        "time_ns": 110000.0,
+        "peak_mib": 21.1328125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 101300.0,
+        "speedup_vs_D": 0.9209090909090909,
+        "reference_best_ns": 312900.0,
+        "ratio_to_reference_best": 0.35155001597954616
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_004\\M\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.0187564,
+    "allocated_prep_usd": 0.0057924,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 4,
+    "profile": "increasing",
+    "arm": "A",
+    "candidate": 1,
+    "blind_id": "B003",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Direct append when value exceeds the final tail",
+      "bisect_left prevents equal values from extending the subsequence",
+      "Separate tails list leaves input unchanged",
+      "Empty input returns 0"
+    ],
+    "strategy_evidence": "Uses `if not tails or x > tails[-1]` to append; otherwise executes `tails[bisect_left(tails, x)] = x`. Returns `len(tails)`.",
+    "mechanism": {
+      "id": "B003",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, the code realizes equal-length tail replacement while preserving separate length slots. Strict append and lower-bound replacement embody the mapped exact-comparison decisions rather than database cost tolerances.",
+      "execution_example": "For [4, 1, 3, 2], frontier states are [4], [1], [1, 3], then [1, 2].",
+      "ambiguity": "Dominance is represented structurally, not by explicit subsequence objects. No database-specific comparisons or Fenwick blocks appear."
+    },
+    "reliability_correct_code": true,
+    "baseline_mechanism_overlap": null,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 5020.0,
+        "peak_mib": 20.7421875,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 3800.0,
+        "speedup_vs_D": 0.7569721115537849,
+        "reference_best_ns": 8680.0,
+        "ratio_to_reference_best": 0.5783410138248848
+      },
+      {
+        "size": 3000,
+        "time_ns": 117600.0,
+        "peak_mib": 21.20703125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 101300.0,
+        "speedup_vs_D": 0.8613945578231292,
+        "reference_best_ns": 312900.0,
+        "ratio_to_reference_best": 0.37583892617449666
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_004\\A\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.0201964,
+    "allocated_prep_usd": 0.0057924,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 4,
+    "profile": "increasing",
+    "arm": "D",
+    "candidate": 2,
+    "blind_id": "B004",
+    "selected": false,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Direct append when value exceeds the final tail",
+      "bisect_left prevents equal values from extending the subsequence",
+      "Separate tails list leaves input unchanged",
+      "Empty input returns 0"
+    ],
+    "strategy_evidence": "Uses `if not tails or value > tails[-1]` to append; otherwise executes `tails[bisect_left(tails, value)] = value`. Returns `len(tails)`.",
+    "mechanism": {
+      "id": "B004",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, separate tail slots, strict append, and bisect_left replacement realize the supplied frontier mechanism. Equality selects replacement, and smaller endings replace representatives without discarding other length slots.",
+      "execution_example": "For [1, 3, 3, 2], frontier states are [1], [1, 3], [1, 3], then [1, 2].",
+      "ambiguity": "The declaration emphasizes strictness, but code also visibly implements per-length dominance pruning. No Fenwick transfer is visible."
+    },
+    "reliability_correct_code": null,
+    "baseline_mechanism_overlap": true,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 4940.0,
+        "peak_mib": 20.7109375,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 3800.0,
+        "speedup_vs_D": 0.7692307692307693,
+        "reference_best_ns": 8680.0,
+        "ratio_to_reference_best": 0.5691244239631337
+      },
+      {
+        "size": 3000,
+        "time_ns": 136200.0,
+        "peak_mib": 21.08984375,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 101300.0,
+        "speedup_vs_D": 0.7437591776798825,
+        "reference_best_ns": 312900.0,
+        "ratio_to_reference_best": 0.43528283796740175
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_004\\D\\evaluation\\candidate_2\\source.py",
+    "solver_cost_usd": 0.01441,
+    "allocated_prep_usd": 0,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 5,
+    "profile": "descending",
+    "arm": "D",
+    "candidate": 2,
+    "blind_id": "B001",
+    "selected": false,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Empty tails initialization",
+      "Minimum-tail replacement fast path",
+      "Left-biased binary search prevents equal values extending length",
+      "Does not mutate input"
+    ],
+    "strategy_evidence": "`tails.append(value)` initializes; `value <= tails[0]` replaces the minimum; `bisect_left(tails, value)` locates subsequent append or replacement positions; `return len(tails)`.",
+    "mechanism": {
+      "id": "B001",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, the separate tails frontier realizes equal-length dominance through first-tail replacement and lower-bound replacement elsewhere; append retains a representative for a newly attained length.",
+      "execution_example": "For [3, 1, 2], frontier states are [3], [1], [1, 2]; the first-tail branch replaces before later extension.",
+      "ambiguity": "Minimum-tail meaning is inferred from the visible operations; no execution or external plan A/B context is supplied."
+    },
+    "reliability_correct_code": null,
+    "baseline_mechanism_overlap": true,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 4860.0,
+        "peak_mib": 20.78125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 6500.0,
+        "speedup_vs_D": 1.337448559670782,
+        "reference_best_ns": 5520.0,
+        "ratio_to_reference_best": 0.8804347826086957
+      },
+      {
+        "size": 3000,
+        "time_ns": 93200.0,
+        "peak_mib": 21.16015625,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 145800.0,
+        "speedup_vs_D": 1.5643776824034334,
+        "reference_best_ns": 146600.0,
+        "ratio_to_reference_best": 0.635743519781719
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_005\\D\\evaluation\\candidate_2\\source.py",
+    "solver_cost_usd": 0.013101999999999999,
+    "allocated_prep_usd": 0,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 5,
+    "profile": "descending",
+    "arm": "A",
+    "candidate": 1,
+    "blind_id": "B002",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Empty tails initialization",
+      "Minimum-tail replacement fast path",
+      "Maximum-tail extension fast path",
+      "Left-biased binary search for remaining values",
+      "Does not mutate input"
+    ],
+    "strategy_evidence": "`value` is not used: `tails.append(x)` initializes; `x <= tails[0]` replaces; `x > tails[-1]` extends; otherwise `tails[bisect_left(tails, x)] = x`.",
+    "mechanism": {
+      "id": "B002",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, endpoint comparisons specialize lower-bound handling, while interior bisect_left replacement realizes per-length dominance pruning. Separate frontier entries retain different lengths, and equality takes replacement branches.",
+      "execution_example": "For [2, 5, 3, 3], frontiers are [2], [2, 5], [2, 3], [2, 3].",
+      "ambiguity": "The dominance interpretation is target-derived rather than PostgreSQL behavior; no database comparison properties are implemented."
+    },
+    "reliability_correct_code": true,
+    "baseline_mechanism_overlap": null,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 3640.0,
+        "peak_mib": 20.75390625,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 6500.0,
+        "speedup_vs_D": 1.7857142857142858,
+        "reference_best_ns": 5520.0,
+        "ratio_to_reference_best": 0.6594202898550725
+      },
+      {
+        "size": 3000,
+        "time_ns": 92900.0,
+        "peak_mib": 21.13671875,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 145800.0,
+        "speedup_vs_D": 1.5694294940796556,
+        "reference_best_ns": 146600.0,
+        "ratio_to_reference_best": 0.6336971350613916
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_005\\A\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.022706399999999998,
+    "allocated_prep_usd": 0.0057924,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 5,
+    "profile": "descending",
+    "arm": "M",
+    "candidate": 2,
+    "blind_id": "B003",
+    "selected": false,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Binary search for every value",
+      "Append or replace a tail",
+      "Equal values cannot extend length",
+      "Does not mutate input"
+    ],
+    "strategy_evidence": "`position = bisect_left(tails, x)`; `position == len(tails)` selects `tails.append(x)`; otherwise `tails[position] = x`; `return len(tails)`.",
+    "mechanism": {
+      "id": "B003",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, bisect_left locates the replacement slot, append handles its absence, and the separate frontier retains per-length representatives. No rank compression or Fenwick block mechanism appears.",
+      "execution_example": "For [4, 2, 2, 3], frontiers are [4], [2], [2], [2, 3].",
+      "ambiguity": "S_FREQ is explicitly rejected and absent from code; that rejection does not negate the visible S_PATHS transfer."
+    },
+    "reliability_correct_code": true,
+    "baseline_mechanism_overlap": null,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 5720.0,
+        "peak_mib": 20.7265625,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 6500.0,
+        "speedup_vs_D": 1.1363636363636365,
+        "reference_best_ns": 5520.0,
+        "ratio_to_reference_best": 1.036231884057971
+      },
+      {
+        "size": 3000,
+        "time_ns": 146700.0,
+        "peak_mib": 21.1875,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 145800.0,
+        "speedup_vs_D": 0.9938650306748467,
+        "reference_best_ns": 146600.0,
+        "ratio_to_reference_best": 1.000682128240109
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_005\\M\\evaluation\\candidate_2\\source.py",
+    "solver_cost_usd": 0.0215464,
+    "allocated_prep_usd": 0.0057924,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 5,
+    "profile": "descending",
+    "arm": "A",
+    "candidate": 2,
+    "blind_id": "B004",
+    "selected": false,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Binary search for every value",
+      "Append or replace a tail",
+      "Equal values cannot extend length",
+      "Does not mutate input"
+    ],
+    "strategy_evidence": "`i = bisect_left(tails, x)`; `i == len(tails)` selects `tails.append(x)`; otherwise `tails[i] = x`; `return len(tails)`.",
+    "mechanism": {
+      "id": "B004",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, the code realizes the committed dominance frontier: process values in order, replace the first tail at least as large, otherwise append, and retain separate entries by length.",
+      "execution_example": "For [2, 4, 1], frontiers are [2], [2, 4], [1, 4], illustrating that the frontier need not be a witness.",
+      "ambiguity": "Source-specific planner properties are intentionally excluded; only the target-derived dominance mechanism is visibly transferred."
+    },
+    "reliability_correct_code": true,
+    "baseline_mechanism_overlap": null,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 6060.0,
+        "peak_mib": 20.7578125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 6500.0,
+        "speedup_vs_D": 1.0726072607260726,
+        "reference_best_ns": 5520.0,
+        "ratio_to_reference_best": 1.0978260869565217
+      },
+      {
+        "size": 3000,
+        "time_ns": 150700.0,
+        "peak_mib": 21.140625,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 145800.0,
+        "speedup_vs_D": 0.9674850696748507,
+        "reference_best_ns": 146600.0,
+        "ratio_to_reference_best": 1.0279672578444747
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_005\\A\\evaluation\\candidate_2\\source.py",
+    "solver_cost_usd": 0.022706399999999998,
+    "allocated_prep_usd": 0.0057924,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 5,
+    "profile": "descending",
+    "arm": "M",
+    "candidate": 1,
+    "blind_id": "B005",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Explicit empty-input return",
+      "Tails seeded from first input element",
+      "Minimum-tail replacement fast path",
+      "Maximum-tail extension fast path",
+      "Left-biased binary search for remaining values",
+      "Does not mutate input"
+    ],
+    "strategy_evidence": "`if not arr: return 0`; `tails = [arr[0]]`; `x <= tails[0]` replaces; `x > tails[-1]` extends; otherwise `tails[bisect_left(tails, x)] = x`.",
+    "mechanism": {
+      "id": "B005",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, first-element initialization and endpoint branches retain the per-length frontier mechanism; interior lower-bound replacement preserves the committed pruning action. Fenwick ranks and block updates are absent.",
+      "execution_example": "For [3, 5, 4, 1], frontiers are [3], [3, 5], [3, 4], [1, 4].",
+      "ambiguity": "S_FREQ is rejected, not implemented. Workload-overhead claims are not assessed; labels concern visible mechanism only."
+    },
+    "reliability_correct_code": true,
+    "baseline_mechanism_overlap": null,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 4860.0,
+        "peak_mib": 20.69140625,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 6500.0,
+        "speedup_vs_D": 1.337448559670782,
+        "reference_best_ns": 5520.0,
+        "ratio_to_reference_best": 0.8804347826086957
+      },
+      {
+        "size": 3000,
+        "time_ns": 104500.0,
+        "peak_mib": 20.8984375,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 145800.0,
+        "speedup_vs_D": 1.3952153110047847,
+        "reference_best_ns": 146600.0,
+        "ratio_to_reference_best": 0.7128240109140518
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_005\\M\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.0215464,
+    "allocated_prep_usd": 0.0057924,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": true
+  },
+  {
+    "task": "T10",
+    "block": 5,
+    "profile": "descending",
+    "arm": "D",
+    "candidate": 1,
+    "blind_id": "B006",
+    "selected": true,
+    "correct": true,
+    "dev_status": "pass",
+    "heldout_status": "pass",
+    "families": [
+      "patience tails and binary search"
+    ],
+    "features": [
+      "Binary search for every value",
+      "Append or replace a tail",
+      "Equal values cannot extend length",
+      "Does not mutate input"
+    ],
+    "strategy_evidence": "`index = bisect_left(tails, value)`; `index == len(tails)` selects `tails.append(value)`; otherwise `tails[index] = value`; `return len(tails)`.",
+    "mechanism": {
+      "id": "B006",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, the separate tails list, bisect_left lookup, replacement, and append directly realize the supplied per-length dominance frontier, including replacement rather than extension for equal values.",
+      "execution_example": "For [5, 3, 3, 4], frontiers are [5], [3], [3], [3, 4].",
+      "ambiguity": "The plan A reference is unresolved, but the visible implementation independently supports the supplied S_PATHS mapping."
+    },
+    "reliability_correct_code": null,
+    "baseline_mechanism_overlap": true,
+    "performance": [
+      {
+        "size": 100,
+        "time_ns": 6500.0,
+        "peak_mib": 20.7578125,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 6500.0,
+        "speedup_vs_D": 1.0,
+        "reference_best_ns": 5520.0,
+        "ratio_to_reference_best": 1.1775362318840579
+      },
+      {
+        "size": 3000,
+        "time_ns": 145800.0,
+        "peak_mib": 20.90234375,
+        "timed_inputs": 5,
+        "memory_inputs": 5,
+        "D_selected_profile_baseline_ns": 145800.0,
+        "speedup_vs_D": 1.0,
+        "reference_best_ns": 146600.0,
+        "ratio_to_reference_best": 0.9945429740791268
+      }
+    ],
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v8\\runs\\T10\\block_005\\D\\evaluation\\candidate_1\\source.py",
+    "solver_cost_usd": 0.013101999999999999,
+    "allocated_prep_usd": 0,
+    "human_reviewed": false,
+    "verified_dev_case": {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    "mechanism_example_status": "LLM illustrative example not separately executed; verified_dev_case comes from actual passing isolated dev tests",
+    "mechanism_all_dimensions": true,
+    "novelty": 1,
+    "near_reference": false
+  }
+]

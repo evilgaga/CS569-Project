@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eof6kXNc2ov1n2o4uqS8i9oetpcBK",
+  "object": "chat.completion",
+  "created": 1795743126,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Build a prefix-function array using failure links to reuse partial matches. The final overlap determines a candidate period; return it if it divides the string length, otherwise return the full length. Handle empty input separately. This uses O(n) time and O(n) auxiliary space with exact Unicode comparisons.\n\n```python\ndef find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n\n    prefix = [0] * n\n    matched = 0\n\n    for i in range(1, n):\n        while matched > 0 and str[i] != str[matched]:\n            matched = prefix[matched - 1]\n        if str[i] == str[matched]:\n            matched += 1\n        prefix[i] = matched\n\n    period = n - prefix[-1]\n    return period if n % period == 0 else n\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1991,
+    "completion_tokens": 185,
+    "total_tokens": 2176,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1988,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

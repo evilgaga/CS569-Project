@@ -1,0 +1,77 @@
+{
+  "task": "T10",
+  "condition": "D3",
+  "trial": 2,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "P1",
+  "source_id": null,
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "P1",
+    "evaluations": [
+      {
+        "id": "P1",
+        "mechanism": "Maintain minimum possible ending values for subsequences of each length. Locate each value with bisect_left; replace that position or append.",
+        "fit_reason": "Processing left to right preserves order. Leftmost insertion prevents equal values from extending a subsequence. The number of tails is the strict LIS length; empty input yields zero. Only auxiliary storage changes.",
+        "time_complexity": "O(n log(L+1)), where L is the LIS length; O(n log n) worst case.",
+        "space_complexity": "O(L), at most O(n).",
+        "python_cost": "One Python traversal, standard-library bisect_left searches typically executed in C on CPython, and constant-time replacement or amortized append. No sorting, hashing, or coordinate compression.",
+        "applicable_regimes": "Suitable at lengths 100 and 10000. Random duplicates use lower-bound semantics. Decreasing inputs keep one tail and run in O(n); increasing inputs grow to n tails with O(n log n) search work.",
+        "rejection_or_advantage": "Selected: strongest general cost profile with little machinery. Increasing inputs incur avoidable searches compared with a specialized monotonic scan, but no workload-specific specialization is needed."
+      },
+      {
+        "id": "P2",
+        "mechanism": "Dynamic programming over positions: compute each position's best subsequence length by inspecting all earlier positions with smaller values.",
+        "fit_reason": "The recurrence directly enforces index order and strict inequality. Taking the maximum gives the required integer; handle empty input as zero. Read-only input access preserves the list.",
+        "time_complexity": "O(n²) for all nonempty workload families.",
+        "space_complexity": "O(n) for per-position lengths.",
+        "python_cost": "Nested Python loops perform n(n-1)/2 comparisons, plus indexing and conditional updates. Simple setup can be competitive for small lists, but interpreter overhead dominates predicted large-list costs.",
+        "applicable_regimes": "Practical for length 100 across random duplicates, decreasing, and increasing inputs. At length 10000 every family incurs roughly 50 million predecessor comparisons; decreasing order avoids updates but not comparisons.",
+        "rejection_or_advantage": "Rejected: transparent correctness and simple storage, but unnecessary pairwise work makes it a poor fit for the larger public workloads."
+      },
+      {
+        "id": "P3",
+        "mechanism": "Coordinate-compress distinct values, then use a Fenwick tree of prefix maxima. For each value, query strictly smaller ranks and update its rank with the resulting length.",
+        "fit_reason": "Left-to-right updates preserve order; querying only ranks below the current rank excludes equality. The maximum computed length is the answer. Compression and tree storage leave input untouched.",
+        "time_complexity": "O(n log(m+1) + m log m) expected with hash-based compression, where m is the number of distinct values.",
+        "space_complexity": "O(m) for compression and the Fenwick tree.",
+        "python_cost": "Set creation, sorting, rank dictionary construction, and dictionary lookups precede or accompany Python-level Fenwick traversal loops. These predict higher constants than standard-library bisection.",
+        "applicable_regimes": "Correct for both sizes and all three families. Heavy duplication reduces tree size; increasing and decreasing distinct inputs both require full compression and logarithmic tree operations.",
+        "rejection_or_advantage": "Rejected: useful for richer prefix-aggregate variants, but compression and tree machinery are unnecessary for length-only LIS. Particularly wasteful versus P1 on decreasing inputs."
+      }
+    ],
+    "ranking": [
+      "P1",
+      "P3",
+      "P2"
+    ],
+    "selection_reason": "Commit to P1 before implementation or tests. It directly matches the strict, order-preserving, length-only contract while avoiding quadratic comparisons and coordinate-compression machinery. Standard-library bisection predicts favorable CPython overhead, and decreasing inputs naturally reduce to linear time. These are structural cost predictions, not measured benchmarks.",
+    "selected_core": "Traverse arr once, maintaining minimum tails in increasing order. For each value, find the first tail greater than or equal to it using bisect_left. Replace that tail, or append if no such tail exists. Return the number of tails.",
+    "mapping": "P1 maps directly to longest_increasing_subsequence(arr): arr supplies read-only integer values; a fresh local tails list stores auxiliary state; bisect_left supplies strict-LIS placement; the tails length supplies the integer return value. No subsequence reconstruction, input mutation, I/O, or external state is required.",
+    "plan": "Implement the committed P1 core using only the standard-library bisect module and local storage. Begin with empty tails, apply lower-bound placement for every input value, and return its length. Empty input needs no special traversal behavior. Retain the same algorithm across all public workload families."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:54:47.495876+00:00"
+}

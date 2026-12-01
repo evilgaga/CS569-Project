@@ -1,0 +1,40 @@
+{
+  "task": "T5",
+  "mbpp_id": 492,
+  "condition": "C2",
+  "trial": 4,
+  "source_id": "D02",
+  "kind": "real",
+  "config_version": "t5-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Each visitor is excluded exactly when their badge belongs to the prohibited register; all admitted visitors enter the exit line in arrival order.",
+    "mapping": "Array elements are visitors' badges, and the prohibited register contains the sought integer. A lazy exit line admits only elements absent from that register, preserving their original order. The target occurs exactly when fewer elements reach the exit line than arrived.",
+    "plan": "Create a singleton prohibited-badge set. Generate admitted elements in input order and count them. Return whether this count is smaller than the input length. This takes O(n) time and O(1) auxiliary space without modifying the input.",
+    "reason": "The stable admission filter directly determines the result: any rejected element proves that the sought integer occurs. Empty input admits zero of zero elements and returns False."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 310,
+    "total": 310,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:07:12.210215+00:00"
+}

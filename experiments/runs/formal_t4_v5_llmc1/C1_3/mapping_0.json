@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Entry pushes a frame with a required return convention. A return can remove only the newest frame and faults if the stack is empty or its required convention differs. Successful completion requires an empty stack.",
+  "mapping": "Opening brackets are procedure entries, and closing brackets are return events. Each opening bracket pushes a frame recording its required closing bracket. A closing bracket must match the newest frame's required return convention; otherwise the expression is unbalanced. Remaining frames represent unmatched entries.",
+  "plan": "Maintain a list of required closing brackets. Push the corresponding closing bracket for each opener. For each closer, reject an empty stack or a mismatch with its top; otherwise pop the frame. Return whether the stack is empty after processing the expression.",
+  "reason": "The bracket nesting rules directly preserve the source's last-entered-first-returned invariant and convention-matching requirement."
+}

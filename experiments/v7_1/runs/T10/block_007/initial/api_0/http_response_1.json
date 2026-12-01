@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxiEhfZsv7KepqeCHwGXvsoI7A3T",
+  "object": "chat.completion",
+  "created": 1795814642,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"tails_binary_search\",\n      \"strategy\": \"Maintain minimal possible tail values for increasing subsequences of each length. O(n log n) time and O(n) space; suitable for both listed input sizes.\",\n      \"mechanism\": \"For each value, use bisect_left to find its first eligible tail position, then replace that tail or append. Equal values replace rather than extend, enforcing strict increase. The input remains unchanged.\",\n      \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for value in arr:\\n        position = bisect_left(tails, value)\\n        if position == len(tails):\\n            tails.append(value)\\n        else:\\n            tails[position] = value\\n    return len(tails)\\n\"\n    },\n    {\n      \"id\": \"endpoint_dynamic_programming\",\n      \"strategy\": \"Compute the longest increasing subsequence ending at each index. This direct recurrence uses O(n²) time and O(n) space, favoring simplicity over scalability.\",\n      \"mechanism\": \"Initialize each endpoint length to one. For each index, inspect earlier indices with strictly smaller values and take their best length plus one. Return the maximum endpoint length, or zero for empty input.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    n = len(arr)\\n    if n == 0:\\n        return 0\\n    lengths = [1] * n\\n    answer = 1\\n    for i in range(n):\\n        best = 1\\n        for j in range(i):\\n            if arr[j] < arr[i]:\\n                candidate = lengths[j] + 1\\n                if candidate > best:\\n                    best = candidate\\n        lengths[i] = best\\n        if best > answer:\\n            answer = best\\n    return answer\\n\"\n    },\n    {\n      \"id\": \"compressed_fenwick_maximum\",\n      \"strategy\": \"Use coordinate compression and a Fenwick tree of prefix maximum lengths. O(n log n) time and O(n) space, organizing dynamic programming by value rather than by endpoint comparisons.\",\n      \"mechanism\": \"Assign sorted distinct values ascending ranks. Process the original order, querying ranks strictly below the current rank, then update that rank with the resulting length. Excluding the current rank prevents duplicates from extending subsequences.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    ranks = {value: i + 1 for i, value in enumerate(values)}\\n    size = len(values)\\n    tree = [0] * (size + 1)\\n    answer = 0\\n    for value in arr:\\n        rank = ranks[value]\\n        index = rank - 1\\n        best = 0\\n        while index > 0:\\n            if tree[index] > best:\\n                best = tree[index]\\n            index -= index & -index\\n        length = best + 1\\n        index = rank\\n        while index <= size:\\n            if length > tree[index]:\\n                tree[index] = length\\n            index += index & -index\\n        if length > answer:\\n            answer = length\\n    return answer\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Three meaningfully different correct strategies are provided, reaching the requested limit.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 374,
+    "completion_tokens": 736,
+    "total_tokens": 1110,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

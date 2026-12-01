@@ -1,0 +1,17 @@
+{
+  "candidates": [
+    {
+      "id": "myers_edit_frontier",
+      "strategy": "Find the shortest insertion/deletion edit path using Myers diagonal frontiers.",
+      "mechanism": "Preserve prefix boundaries, exact equality, input immutability, and C2's empty/disjoint gate. Replace all supplied recurrence and match-index actions with furthest-reaching edit diagonals and greedy equal-character runs. If D insertions/deletions suffice, return (m+n-D)//2: every matched character avoids two edits. No substitution edges are permitted.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if set(a).isdisjoint(b):\n        return 0\n    frontier = {1: 0}\n    for distance in range(m + n + 1):\n        next_frontier = {}\n        for diagonal in range(-distance, distance + 1, 2):\n            if diagonal == -distance:\n                x = frontier[diagonal + 1]\n            elif diagonal == distance:\n                x = frontier[diagonal - 1] + 1\n            elif frontier[diagonal - 1] < frontier[diagonal + 1]:\n                x = frontier[diagonal + 1]\n            else:\n                x = frontier[diagonal - 1] + 1\n            y = x - diagonal\n            while x < m and y < n and a[x] == b[y]:\n                x += 1\n                y += 1\n            if x >= m and y >= n:\n                return (m + n - distance) // 2\n            next_frontier[diagonal] = x\n        frontier = next_frontier\n"
+    },
+    {
+      "id": "exhaustive_subsequence_search",
+      "strategy": "Enumerate candidate subsequences by decreasing length and verify each greedily.",
+      "mechanism": "Preserve prefix boundaries, exact equality, input immutability, and C2's empty/disjoint gate. Replace supplied DP, bit masks, and indexed-match actions with exhaustive combinations of shorter-prefix positions. Greedily embed each candidate into the other prefix. The first success has maximum length. This distinct search strategy has exponential worst-case cost; the disjoint gate avoids enumeration for the stated workload.",
+      "code": "from itertools import combinations\n\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if set(a).isdisjoint(b):\n        return 0\n    if len(a) > len(b):\n        a, b = b, a\n    for length in range(len(a), 0, -1):\n        for indices in combinations(range(len(a)), length):\n            position = 0\n            for index in indices:\n                position = b.find(a[index], position)\n                if position == -1:\n                    break\n                position += 1\n            else:\n                return length\n    return 0\n"
+    }
+  ],
+  "exhaustion_reason": "Two additional families supplied: edit-distance diagonal frontiers and exhaustive subsequence enumeration. Neither reuses the frozen rolling-row, bit-parallel, or sparse-match tails mechanism. No third distinct family is proposed."
+}

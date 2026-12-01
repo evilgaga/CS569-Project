@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofExnuAL0jzM06boGICIM1DpM5yZ",
+  "object": "chat.completion",
+  "created": 1795743635,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Index character positions in the shorter prefix. Scan the other prefix, processing matching positions in descending order so each scanned character contributes at most once. Use binary search to maintain minimal endpoints of increasing position chains; the number of endpoints is the LCS length.\n\n```python\nfrom bisect import bisect_left\n\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        indexed, indexed_length = X, m\n        scanned, scanned_length = Y, n\n    else:\n        indexed, indexed_length = Y, n\n        scanned, scanned_length = X, m\n\n    positions = {}\n    for i in range(indexed_length):\n        char = indexed[i]\n        if char not in positions:\n            positions[char] = []\n        positions[char].append(i)\n\n    endpoints = []\n    for i in range(scanned_length):\n        matches = positions.get(scanned[i])\n        if matches is None:\n            continue\n        for position in reversed(matches):\n            slot = bisect_left(endpoints, position)\n            if slot == len(endpoints):\n                endpoints.append(position)\n            else:\n                endpoints[slot] = position\n\n    return len(endpoints)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1495,
+    "completion_tokens": 264,
+    "total_tokens": 1759,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1492,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Each exact label has a counter and an immutable first-arrival ordinal. Arrivals increment the counter, while only discovery records the ordinal. Reports rank by descending counter and then ascending discovery ordinal.",
+  "mapping": "The input list is the trace, each string is a flow label, and a local dictionary is the accounting table. Exact string keys preserve case and empty tokens. First-occurrence indices supply discovery ordinals without modifying the input.",
+  "plan": "Scan words once, storing each token's count and first index. Increment only the count on subsequent occurrences. Use heapq.nsmallest to select up to four entries by negative count and first index, then return their word-count pairs.",
+  "reason": "The accounting state transitions and discovery-based ranking directly implement the required frequency and tie-breaking rules."
+}

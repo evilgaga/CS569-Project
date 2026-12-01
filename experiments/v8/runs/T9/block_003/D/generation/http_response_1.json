@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozLlSEC8BQ1M342zWi3ybj9gkgJs",
+  "object": "chat.completion",
+  "created": 1795820937,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Build position masks for the shorter prefix, then scan the longer prefix with the standard bit-parallel LCS recurrence.\",\n      \"mechanism\": \"Retain Unicode-keyed position masks and the supplied bit-parallel recurrence. Retain shorter-prefix bit width and immediate empty-prefix handling. Reject quadratic cell updates because integer operations process many positions together.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m > n:\\n        X, Y, m, n = Y, X, n, m\\n    masks = {}\\n    bit = 1\\n    for ch in X[:m]:\\n        masks[ch] = masks.get(ch, 0) | bit\\n        bit <<= 1\\n    state = 0\\n    for ch in Y[:n]:\\n        matches = masks.get(ch, 0)\\n        union = state | matches\\n        shifted = (state << 1) | 1\\n        state = union & ~(union - shifted)\\n    return state.bit_count()\\n\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Compute the standard LCS dynamic program using one row indexed by the shorter prefix.\",\n      \"mechanism\": \"Retain exact character equality, the previous-diagonal dependency, and maximum-of-neighbors mismatch updates. Retain one-row storage rather than a full table. Reject reconstruction because only the length is required.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m > n:\\n        X, Y, m, n = Y, X, n, m\\n    shorter = X[:m]\\n    row = [0] * (m + 1)\\n    for ch in Y[:n]:\\n        diagonal = 0\\n        for j, other in enumerate(shorter, 1):\\n            above = row[j]\\n            if ch == other:\\n                row[j] = diagonal + 1\\n            elif row[j - 1] > above:\\n                row[j] = row[j - 1]\\n            diagonal = above\\n    return row[m]\\n\"\n    }\n  ],\n  \"selected_id\": \"bitset\",\n  \"comparisons\": [\n    {\n      \"id\": \"bitset\",\n      \"reason\": \"At length 30, masks are narrow and each scanned character requires only a few integer operations. At length 300, multiword integer operations still avoid the roughly 90,000 Python-level DP updates. Small alphabets also limit dictionary entries. These are predicted costs, not measured results.\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"reason\": \"Correct and storage-efficient, but equal-length inputs require approximately 900 cell updates at size 30 and 90,000 at size 300. This is a useful baseline, not the preferred deployment for either stated size.\"\n    }\n  ],\n  \"selection_reason\": \"Commit to bitset before tests or timing. Retain the supplied bit-parallel strategy for both equally weighted sizes: narrow masks favor size 30, while avoiding quadratic Python loops is especially attractive at size 300. Reject Hunt–Szymanski for this profile because small alphabets can produce dense matching pairs.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 929,
+    "completion_tokens": 743,
+    "total_tokens": 1672,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

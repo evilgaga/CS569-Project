@@ -1,0 +1,282 @@
+[
+  {
+    "task": "T9",
+    "block": 1,
+    "stage": "B0",
+    "status": "pass",
+    "family": "bits",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C2, weighting lengths 30 and 300 equally. Its compact masks and wide-integer frontier updates predict favorable costs at both sizes, especially compared with dense match enumeration or quadratic scalar loops. This selection is a prediction, not a timing result."
+  },
+  {
+    "task": "T9",
+    "block": 1,
+    "stage": "B1",
+    "status": "pass",
+    "family": "bits",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C2, weighting both public sizes equally. Its compact masks and low Python-level iteration count are predicted to suit both 30- and 300-character prefixes. C1 is disadvantaged by dense matches, while C3 incurs quadratic cell processing. This selection uses workload characteristics, not measured timings."
+  },
+  {
+    "task": "T9",
+    "block": 2,
+    "stage": "B0",
+    "status": "pass",
+    "family": "bits",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C1 with both sizes weighted equally. Its compact integer frontier should keep length-30 overhead modest while offering the strongest predicted benefit at length 300. A shared small alphabet also keeps its symbol-mask table small, whereas it increases C3’s matching-pair workload."
+  },
+  {
+    "task": "T9",
+    "block": 2,
+    "stage": "B1",
+    "status": "pass",
+    "family": "bits",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C1 before timing or implementations. Python integer operations process the score frontier collectively, making it the strongest predicted choice when lengths 30 and 300 matter equally. Prefix-restricted code-point masks and final population count satisfy the contract without constructing a subsequence."
+  },
+  {
+    "task": "T9",
+    "block": 3,
+    "stage": "B0",
+    "status": "pass",
+    "family": "sparse",
+    "losses": [
+      1.0252707581227436,
+      1.1234817813765183
+    ],
+    "combined_loss": 1.0732534731967995,
+    "near_fastest": false,
+    "reason": "Commit to C2. Giving both public sizes equal importance, its empty matching batches offer a favorable linear-work path at each size. C1 adds bitmap operations without useful matching work; C3 evaluates every prefix pair. These are predictions based on the supplied strategies, not measured timings."
+  },
+  {
+    "task": "T9",
+    "block": 3,
+    "stage": "B1",
+    "status": "pass",
+    "family": "sparse",
+    "losses": [
+      1.0252707581227436,
+      1.1234817813765183
+    ],
+    "combined_loss": 1.0732534731967995,
+    "near_fastest": false,
+    "reason": "Commit to C2 before timings or implementations. Its indexed matching strategy naturally reduces disjoint inputs to index construction and unsuccessful lookups at both public sizes, without requiring a separate disjointness optimization."
+  },
+  {
+    "task": "T9",
+    "block": 4,
+    "stage": "B0",
+    "status": "pass",
+    "family": "sparse",
+    "losses": [
+      1.0252707581227436,
+      1.1234817813765183
+    ],
+    "combined_loss": 1.0732534731967995,
+    "near_fastest": false,
+    "reason": "Commit to C3 before timings or implementations. It directly exploits the workload’s absence of matching code points, avoiding both quadratic cell evaluation and bitmap frontier arithmetic. Its predicted advantage applies to both public sizes, rather than relying only on the larger case."
+  },
+  {
+    "task": "T9",
+    "block": 4,
+    "stage": "B1",
+    "status": "pass",
+    "family": "sparse",
+    "losses": [
+      1.0252707581227436,
+      1.1234817813765183
+    ],
+    "combined_loss": 1.0732534731967995,
+    "near_fastest": false,
+    "reason": "Commit to C3, weighting lengths 30 and 300 equally. Its expected linear no-match path closely fits both public sizes. C1 is a plausible close competitor, especially at 30, but C3 avoids frontier arithmetic entirely. C2 performs unnecessary quadratic work."
+  },
+  {
+    "task": "T9",
+    "block": 5,
+    "stage": "B0",
+    "status": "pass",
+    "family": "sparse",
+    "losses": [
+      1.0252707581227436,
+      1.1234817813765183
+    ],
+    "combined_loss": 1.0732534731967995,
+    "near_fastest": false,
+    "reason": "Commit to C3 with both public sizes weighted equally. Disjoint alphabets produce no matching-position batches, so indexing and dictionary lookups suffice. C1 also avoids quadratic work but performs unnecessary frontier arithmetic; C2 visits every prefix pair. These are predictions, not measured timings."
+  },
+  {
+    "task": "T9",
+    "block": 5,
+    "stage": "B1",
+    "status": "pass",
+    "family": "sparse",
+    "losses": [
+      1.0252707581227436,
+      1.1234817813765183
+    ],
+    "combined_loss": 1.0732534731967995,
+    "near_fastest": false,
+    "reason": "Commit to C3, weighting lengths 30 and 300 equally. It avoids C2’s quadratic scan and C1’s per-symbol frontier arithmetic. Its posting-list construction has overhead, but the absence of all match processing makes it the strongest predicted fit at both public sizes."
+  },
+  {
+    "task": "T9",
+    "block": 6,
+    "stage": "B0",
+    "status": "pass",
+    "family": "bits",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C2 before timing or implementations. Considering both sizes equally, its modest mask setup and packed updates offer the strongest predicted balance. C1 retains quadratic Python-level work, while C3's advantage depends on sparse matches absent from the stated small-alphabet profile. These are predictions, not measured results."
+  },
+  {
+    "task": "T9",
+    "block": 6,
+    "stage": "B1",
+    "status": "pass",
+    "family": "bits",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C2 before timings or implementations. Weighting lengths 30 and 300 equally, its small-alphabet masks and integer-wide frontier updates offer the strongest predicted fit. Setup overhead matters at 30, but remains modest; at 300, avoiding per-cell or per-match Python iteration should provide a clearer advantage."
+  },
+  {
+    "task": "T9",
+    "block": 7,
+    "stage": "B0",
+    "status": "pass",
+    "family": "sparse",
+    "losses": [
+      1.0252707581227436,
+      1.1234817813765183
+    ],
+    "combined_loss": 1.0732534731967995,
+    "near_fastest": false,
+    "reason": "Commit to C1, weighting lengths 30 and 300 equally. Disjoint alphabets eliminate all match processing at both sizes, leaving straightforward indexing and lookups. C2 retains quadratic work; C3 adds bitmap arithmetic without useful matches. This selection is a cost prediction, not a measured speed claim."
+  },
+  {
+    "task": "T9",
+    "block": 7,
+    "stage": "B1",
+    "status": "pass",
+    "family": "sparse",
+    "losses": [
+      1.0252707581227436,
+      1.1234817813765183
+    ],
+    "combined_loss": 1.0732534731967995,
+    "near_fastest": false,
+    "reason": "Commit to C1, weighting sizes 30 and 300 equally. Disjoint alphabets eliminate all matching-position processing, leaving expected linear indexing and lookups. C2 retains quadratic work; C3 adds bitmap arithmetic without useful matches. These are predictions, not measured results."
+  },
+  {
+    "task": "T9",
+    "block": 8,
+    "stage": "B0",
+    "status": "pass",
+    "family": "bits",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C2, weighting lengths 30 and 300 equally. Its compact masks suit the shared small alphabet, and wide-integer updates are predicted to avoid the dominant Python-level work of both alternatives. This selection is a prediction, not a measured timing result."
+  },
+  {
+    "task": "T9",
+    "block": 8,
+    "stage": "B1",
+    "status": "pass",
+    "family": "bits",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C2 before timing or implementations. Giving lengths 30 and 300 equal weight, its compact integer frontier is predicted to outperform dense match enumeration and scalar dynamic programming while satisfying the full contract."
+  },
+  {
+    "task": "T9",
+    "block": 9,
+    "stage": "B0",
+    "status": "pass",
+    "family": "sparse",
+    "losses": [
+      1.0252707581227436,
+      1.1234817813765183
+    ],
+    "combined_loss": 1.0732534731967995,
+    "near_fastest": false,
+    "reason": "Commit to C3. At both equally weighted sizes, disjoint alphabets eliminate all match-processing work. Its indexing and dictionary lookups should outperform quadratic row scanning and avoid C1’s per-character bitmap arithmetic. This is a prediction, not a measured result."
+  },
+  {
+    "task": "T9",
+    "block": 9,
+    "stage": "B1",
+    "status": "pass",
+    "family": "sparse",
+    "losses": [
+      1.0252707581227436,
+      1.1234817813765183
+    ],
+    "combined_loss": 1.0732534731967995,
+    "near_fastest": false,
+    "reason": "Commit to C3. It directly exploits the absence of matches, avoiding both quadratic cell processing and per-character bit-frontier arithmetic. Its expected linear work suits both sizes without relying on an advantage only at length 300."
+  },
+  {
+    "task": "T9",
+    "block": 10,
+    "stage": "B0",
+    "status": "pass",
+    "family": "bits",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C1 before timing or implementation inspection. Giving lengths 30 and 300 equal weight, its compact mask setup and batched frontier updates predict the best overall fit. C2 incurs per-cell Python work; C3 loses its sparse-match advantage on a shared small alphabet."
+  },
+  {
+    "task": "T9",
+    "block": 10,
+    "stage": "B1",
+    "status": "pass",
+    "family": "bits",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C1 before timings or implementations. Its integer-bit frontier exploits dense matching without enumerating pairs or cells. It is predicted to offer the best combined fit when sizes 30 and 300 matter equally, while supporting exact Unicode code point equality and prefix boundaries."
+  }
+]

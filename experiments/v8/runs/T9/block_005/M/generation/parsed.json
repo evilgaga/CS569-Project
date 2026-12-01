@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    {
+      "id": "postings",
+      "strategy": "Index the shorter prefix by character. Scan the other prefix and update minimal increasing-chain endpoints only at matching positions. Disjoint alphabets require no endpoint updates.",
+      "mechanism": "Retains S_POSTINGS character-position lists, backward position visits, and bisect_left endpoint replacement or append. Backward visits prevent reuse of a scanned occurrence; lower bounds enforce strict position growth. Changes only orientation to index the shorter prefix, reducing storage.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n\n    positions = {}\n    for j in range(n):\n        positions.setdefault(Y[j], []).append(j)\n\n    endpoints = []\n    for i in range(m):\n        matches = positions.get(X[i])\n        if matches is None:\n            continue\n        for p in reversed(matches):\n            k = bisect_left(endpoints, p)\n            if k == len(endpoints):\n                endpoints.append(p)\n            else:\n                endpoints[k] = p\n    return len(endpoints)"
+    },
+    {
+      "id": "disjoint_guard_dp",
+      "strategy": "Check whether the specified prefixes share any character. Return zero immediately if not; otherwise compute LCS using one rolling row along the shorter prefix.",
+      "mechanism": "Retains S_LINE equality-to-diagonal-plus-one, mismatch maximum, saved upper-to-diagonal transfer, and strict left-over-upper selection. Adds an exact disjointness guard and orients the shorter prefix along the row. The guard skips the recurrence only when every possible character match is absent.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n\n    alphabet = {Y[j] for j in range(n)}\n    for i in range(m):\n        if X[i] in alphabet:\n            break\n    else:\n        return 0\n\n    row = [0] * (n + 1)\n    for i in range(m):\n        diagonal = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            upper = row[j]\n            if char == Y[j - 1]:\n                row[j] = diagonal + 1\n            elif row[j - 1] > upper:\n                row[j] = row[j - 1]\n            diagonal = upper\n    return row[n]"
+    }
+  ],
+  "selected_id": "disjoint_guard_dp",
+  "comparisons": [
+    {
+      "id": "postings",
+      "reason": "Linear traversal for disjoint prefixes at both 30 and 300, but allocates position lists unused on that workload. Sparse overlap remains efficient; dense matches can require O(mn log(min(m,n)+1)) work."
+    },
+    {
+      "id": "disjoint_guard_dp",
+      "reason": "For disjoint 30/30 and 300/300 prefixes, builds one character set and performs at most 30 or 300 membership checks respectively, avoiding all DP cells. Uses O(min(m,n)) storage and retains O(mn) time for overlapping inputs."
+    }
+  ],
+  "selection_reason": "Commit guarded DP before testing or timing. Both public sizes favor linear disjointness detection over quadratic recurrence work. Compared with postings, the guard avoids per-position list storage that disjoint inputs never use, while providing a predictable quadratic fallback for arbitrary overlap. This is a cost prediction, not a measured advantage."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "LLM_T8_C1_01",
+  "domain": "computing",
+  "provenance": "llm-generated-independent-context",
+  "description": "Objects: An acyclic weighted automaton contains states, directed transitions, an initial state, and an accepting state; each state carries a signed charge. Relations: A run follows transitions and accumulates charges for every entered state, including initialization. Actions: Trim states irrelevant to acceptance, process remaining states topologically, and retain each state's cheapest incoming accumulated charge plus its own charge.",
+  "title": "Minimum-weight acceptance in an acyclic weighted automaton",
+  "core_mechanism": "Initialize the initial state's accumulated charge to its own charge. In topological order, compute each other reachable state's value from the minimum value among its predecessors, then add its state charge. Missing predecessors contribute no candidate. Report the accepting state's value. Signed charges are safe because acyclicity prevents repeated-state cycles and guarantees all predecessor values are finalized before use.",
+  "mapping_rationale": "Represent each permitted matrix cell as an automaton state carrying that cell's cost. Legal right, down, and diagonal moves become transitions. The origin is initial and the destination accepting. Increasing row-plus-column provides a topological order. Trimming excludes cells outside the destination rectangle. State charges count both endpoints, while minimum-weight acceptance produces the requested integer without retaining a path or modifying the matrix.",
+  "provider": "OpenAI",
+  "model": "gpt-6.1-sol",
+  "response_id": "chatcmpl-Eoe9Yncrd9mhhEedoRs5STG0qHqxc",
+  "request_path": "runs\\formal_t8_v5_llmc1\\source_generation\\attempt_0\\request.json",
+  "response_path": "runs\\formal_t8_v5_llmc1\\source_generation\\attempt_0\\response.json",
+  "source_response_sha256": "2ebed4ebcd638a4fae2fefd1d7070448f001e28c9df6ac37ee2e1368a98d33da",
+  "generation_attempt": 0,
+  "word_count": 58,
+  "utc": "2026-11-27T00:31:12.795834+00:00"
+}

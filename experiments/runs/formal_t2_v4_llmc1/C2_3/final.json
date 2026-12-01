@@ -1,0 +1,40 @@
+{
+  "task": "T2",
+  "mbpp_id": 18,
+  "condition": "C2",
+  "trial": 3,
+  "source_id": "D04",
+  "kind": "real",
+  "config_version": "t2-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Containers close strictly in last-opened-first-closed order, and each offered lid must match the latest open container's type. A mismatch or unfinished enclosure is rejected.",
+    "mapping": "Represent each Unicode code point as three byte-typed nested containers. Each forbidden character supplies a corresponding sequence of three lids, indexed in a trie. For each input character, open its three containers and follow matching trie lids, closing only the latest container. A complete closure means the character occurs in second_string and is removed. A missing matching lid leaves an unfinished enclosure, so the character survives.",
+    "plan": "Build a three-level trie of forbidden code points, with lid sequences ordered from the highest byte to the lowest. For each input character, stack its bytes in the opposite order. Repeatedly look up the latest open container's matching lid and pop only when found. Discard the character only if the stack becomes empty; otherwise append it. Join surviving characters in their original order.",
+    "reason": "Fixed-width three-byte encodings uniquely represent every Python Unicode code point. Therefore complete, properly matched LIFO closure occurs exactly for forbidden characters. Runtime is linear in the total input lengths, with constant-depth stack storage."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:13:32.223429+00:00"
+}

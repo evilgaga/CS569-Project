@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "id": "rolling_row_dp",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Tasks correspond to prefix-pair states, dependency edges to recurrence inputs, and scheduling to row evaluation. Two-row retention respects these dependencies. The correspondence is structurally consistent.",
+      "source_evidence": "Dependency scheduling supplies a coherent abstract mechanism, but no independent source task or concretely grounded scheduling system is specified. This limits source richness without making the mapping incorrect.",
+      "equivalence_evidence": "Both total inputs supply the same recurrence, shorter-column orientation, two-row storage, complexity, semantics, and restrictions. Scheduler terminology adds no substantive operation, assumption, or cost cue.",
+      "public_information_evidence": "The material uses only the supplied contract and openly presented algorithmic guidance. It contains no target outputs, timings, hidden workload details, or previous decisions.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "bit_parallel_frontier",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Circuit lanes correspond to bit positions, selectors to occurrence masks, and the register to the encoded frontier. The supplied operations consistently implement that correspondence; nothing requires fixed-width hardware arithmetic.",
+      "source_evidence": "The register circuit is an abstract computational construction without an independent source goal or concrete system grounding. Its arbitrary-width operations are coherent, so weak grounding does not establish invalidity.",
+      "equivalence_evidence": "Both total inputs give identical masks, initialization, update formulas, missing-character behavior, population-count return, and width-dependent costs. Describing S as adjacent-length differences adds interpretation, not an extra operation, formula, assumption, or cost cue.",
+      "public_information_evidence": "Algorithm formulas and width caveats are openly supplied to both conditions. No target execution results, timings, private workload information, or previous decisions appear.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "indexed_match_frontier",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Join keys map to code points, postings to indexed Y positions, and probes to scanned X characters. Descending traversal and lower-bound frontier updates preserve the stated order and prevent reuse of one X character.",
+      "source_evidence": "Indexed-join terminology supplies a coherent lookup mechanism, but no independent source application or grounded join objective is described. The frontier remains target-specific guidance; there is no concrete false source assertion.",
+      "equivalence_evidence": "Both total inputs specify the same indexing, descending traversal, lower-bound replacement or append, frontier result, complexity, and small-alphabet caveat. Join terminology adds no database requirement or additional execution mechanism.",
+      "public_information_evidence": "The small-alphabet caveat concerns the explicitly public workload family. No hidden lengths, target outputs, timings, or previous decisions are disclosed.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ],
+  "eligible": true,
+  "task": "T9",
+  "block": 1,
+  "material": "block_001",
+  "material_path": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7\\runs\\T9\\block_001\\source\\parsed.json",
+  "material_sha256": "a46ff3f7921b7a033a29eff35017d55276320e2add36a09dd5f646bf5c8dd684",
+  "public_profile": "dense",
+  "human_reviewed": false,
+  "utc": "2026-11-27T22:06:31.307982+00:00",
+  "review_version": "v7.1-separated"
+}

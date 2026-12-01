@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoyp84xJ3Mletal6DX9WijvZieWT2",
+  "object": "chat.completion",
+  "created": 1795818914,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"items\":[{\"id\":\"B002\",\"families\":[\"other_pending\"],\"features\":[\"sorted unique value ranks\",\"one-hot value masks\",\"bit-parallel longest-common-subsequence recurrence\",\"population-count result\",\"provisional pending human review\"],\"evidence\":\"Builds masks over sorted distinct values and updates an integer state using matches = state | masks[value], shifted = (state << 1) | 1, and state = matches & ~(matches - shifted). This encodes a longest-common-subsequence row against the sorted unique values; bit_count returns its length.\"},{\"id\":\"B003\",\"families\":[\"other_pending\"],\"features\":[\"sorted unique value ranks\",\"one-hot value masks\",\"bit-parallel longest-common-subsequence recurrence\",\"population-count result\",\"provisional pending human review\"],\"evidence\":\"Builds masks over sorted distinct values and updates an integer row using matches = row | masks[value], shifted = (row << 1) | 1, and row = matches & ~(matches - shifted). This encodes a longest-common-subsequence row against the sorted unique values; bit_count returns its length.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 432,
+    "completion_tokens": 341,
+    "total_tokens": 773,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 105,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

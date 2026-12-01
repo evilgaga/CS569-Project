@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    {
+      "id": "adaptive_tails",
+      "strategy": "Maintain minimum ending values by subsequence length. Append immediately when a value exceeds the largest tail; otherwise replace the first tail greater than or equal to it using bisect_left. Return the frontier length without modifying arr.",
+      "mechanism": "Retain S_PATHS dominance: smaller endings dominate larger endings of equal length, while different lengths remain separate. Retain lower-bound replacement so equality cannot extend. Change the update by adding an append fast path. Reject database cost tolerances because they do not establish subsequence dominance.",
+      "code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        if not tails or x > tails[-1]:\n            tails.append(x)\n        else:\n            tails[bisect_left(tails, x)] = x\n    return len(tails)\n"
+    }
+  ],
+  "selected_id": "adaptive_tails",
+  "comparisons": [
+    {
+      "id": "adaptive_tails",
+      "reason": "For strictly increasing inputs at both n=100 and n=3000, each element takes the append path, giving O(n) time and O(n) auxiliary space. General inputs require O(n log n) worst-case time. These are predicted comparison-model costs, not measured timings."
+    },
+    {
+      "id": "standard_tails",
+      "reason": "Correct, but unconditional binary searches add unnecessary work on both supplied increasing workloads. The selected append fast path retains the same minimum-tail invariant and worst-case bounds."
+    },
+    {
+      "id": "fenwick_max",
+      "reason": "Reject S_FREQ here: coordinate compression and prefix-maximum tree operations add machinery without a stated workload advantage. Its strict-rank query correctly excludes equal values, but the tails frontier already solves the task directly."
+    }
+  ],
+  "selection_reason": "Commit adaptive_tails before testing or timing. Both equally weighted public sizes follow its linear append path, while lower-bound replacement preserves correctness for arbitrary inputs and duplicates. Empty input returns zero, and arr is never modified. Comparison costs may increase for large integers."
+}

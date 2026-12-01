@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "id": "alphabet_gate_rolling_dp",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Streams, labels, the gate, and rolling tables correspond consistently to prefixes, code points, disjointness testing, and DP rows. Empty/disjoint handling and the recurrence preserve the stated LCS behavior.",
+      "source_evidence": "Routing terminology frames a coherent constructed process, but supplies no independent routing objective or grounded system explaining why routing computes subsequence length. This is weak grounding, not a specific false assertion.",
+      "equivalence_evidence": "Both total inputs supply the same prefix assumptions, gate, rolling recurrence, output, complexity bounds, and restrictions. Routing language adds no substantive operation, assumption, or cost cue.",
+      "public_information_evidence": "The disjoint-alphabet optimization concerns the explicitly public workload family. No hidden outputs, timings, prior decisions, or unpublished workload details appear.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "bit_parallel_frontier",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Lanes correspond to Y positions, labels to code points, and lane masks to position masks. Initialization, default masks, frontier formulas, and population-count output correspond exactly to the shared bit-parallel mechanism.",
+      "source_evidence": "Hardware vocabulary provides an abstract lane process but no independently specified hardware task or grounded system. It does not assert fixed-width arithmetic or actual hardware access, so no concrete contradiction warrants invalidity.",
+      "equivalence_evidence": "Both total inputs contain identical mask construction, update formulas, initialization, default behavior, output semantics, and bit-width cost caveat. Hardware storytelling adds no operational information.",
+      "public_information_evidence": "The material supplies an algorithm rather than hidden evaluation evidence. It contains no target outputs, measurements, previous decisions, or nonpublic workload assumptions.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "sparse_matching_chains",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Records map to characters and equality joins to matching position pairs. Descending visits, minimum-ending updates with bisect_left, and ending-count output consistently implement the shared order-preserving chain mechanism.",
+      "source_evidence": "Database indexing and joins offer recognizable terminology, but no independent database objective or concrete source system grounds the chain computation. The constructed process is coherent; insufficient grounding does not make it invalid.",
+      "equivalence_evidence": "Both total inputs specify the same index, descending traversal, chain updates, reuse prevention, output, complexity, and restrictions. Database framing introduces neither persistence nor additional query operations.",
+      "public_information_evidence": "The r=0 observation follows from the openly supplied disjoint-alphabet family. No hidden tests, outputs, timing results, or earlier judgments are disclosed.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ],
+  "eligible": true,
+  "task": "T9",
+  "block": 3,
+  "material": "block_003",
+  "material_path": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7\\runs\\T9\\block_003\\source\\parsed.json",
+  "material_sha256": "25e18855945038d5c18e599caead4cbb82ba8598edac529431cb600611024410",
+  "public_profile": "disjoint",
+  "human_reviewed": false,
+  "utc": "2026-11-27T22:06:41.803870+00:00",
+  "review_version": "v7.1-separated"
+}

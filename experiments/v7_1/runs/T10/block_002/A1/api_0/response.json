@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoyb3VGU211dxgPfZ0xPDzn3m5jnt",
+  "object": "chat.completion",
+  "created": 1795818041,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"lcs_distinct_sorted_values\",\n      \"strategy\": \"Reduce LIS to longest common subsequence against the sorted distinct input values. Use rolling-row LCS dynamic programming: O(nm) time and O(m) auxiliary space, where m is the number of distinct values.\",\n      \"mechanism\": \"Preserve C1's strictness, order, output, and nonmutation requirements, but replace predecessor-endpoint updates with LCS prefix updates against sorted unique values. Uniqueness prevents equal values from extending a match sequence. Add an explicit nonincreasing-input shortcut, giving O(n) time on the stated decreasing workload.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    n = len(arr)\\n    if n == 0:\\n        return 0\\n    if all(arr[i] <= arr[i - 1] for i in range(1, n)):\\n        return 1\\n\\n    ordered = sorted(set(arr))\\n    previous = [0] * (len(ordered) + 1)\\n    for value in arr:\\n        current = [0] * (len(ordered) + 1)\\n        for j, target in enumerate(ordered, 1):\\n            if value == target:\\n                current[j] = previous[j - 1] + 1\\n            else:\\n                current[j] = max(previous[j], current[j - 1])\\n        previous = current\\n    return previous[-1]\\n\"\n    },\n    {\n      \"id\": \"branch_and_bound_subsequence_search\",\n      \"strategy\": \"Search the include-or-skip decision tree for subsequences, pruning branches whose maximum possible length cannot improve the incumbent. Worst-case O(2^n) time and O(n) auxiliary space; an explicit shortcut handles nonincreasing inputs in O(n).\",\n      \"mechanism\": \"Preserve C1's increasing-chain relationship and interface decisions, but replace endpoint dynamic programming with explicit depth-first enumeration. Include a value only when strictly greater than the last chosen value. Prune using chosen length plus remaining positions. Add a nonincreasing-input shortcut and use a stack rather than recursion.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    n = len(arr)\\n    if n == 0:\\n        return 0\\n    if all(arr[i] <= arr[i - 1] for i in range(1, n)):\\n        return 1\\n\\n    best = 0\\n    stack = [(0, None, 0)]\\n    while stack:\\n        index, last, length = stack.pop()\\n        if length > best:\\n            best = length\\n        if length + n - index <= best:\\n            continue\\n\\n        value = arr[index]\\n        stack.append((index + 1, last, length))\\n        if last is None or value > last:\\n            stack.append((index + 1, value, length + 1))\\n\\n    return best\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Two additional, meaningfully different families are provided. The supplied C1–C3 mechanisms already match the frozen families and are not counted again. No third distinct family is proposed; this is not a claim that all possible strategies are exhausted.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2337,
+    "completion_tokens": 847,
+    "total_tokens": 3184,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2334,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 128,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

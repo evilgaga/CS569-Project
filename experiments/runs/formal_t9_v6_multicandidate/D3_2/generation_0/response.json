@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofGXD1eNcWHicQhkOITfsiDZI1RJ",
+  "object": "chat.completion",
+  "created": 1795743733,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Use the shorter prefix as the bit axis and build character-position masks without slicing. Scan the other prefix, skipping characters absent from the masks, and update the bit-parallel LCS state. Return its population count. All state is local, and neither input is modified.\n\n```python\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(m):\n        char = X[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    state = 0\n    for j in range(n):\n        mask = masks.get(Y[j], 0)\n        if mask:\n            union = state | mask\n            shifted = (state << 1) | 1\n            state = union & ~(union - shifted)\n\n    return state.bit_count()\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1716,
+    "completion_tokens": 224,
+    "total_tokens": 1940,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1713,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

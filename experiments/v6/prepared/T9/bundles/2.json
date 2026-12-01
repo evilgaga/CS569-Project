@@ -1,0 +1,40 @@
+{
+  "task": "T9",
+  "bundle": 2,
+  "candidates": [
+    {
+      "source_domain": "computing",
+      "title": "Rolling Boundary State in a Dependency Grid",
+      "description": "Objects: A rectangular grid contains local scores, and two buffers retain neighboring boundary values. Relations: Each cell depends on its upper, left, and diagonal predecessors; matching labels permit a diagonal reward. Actions: Sweep rows in dependency order, choose the best permitted predecessor at each cell, and recycle completed boundaries instead of retaining the entire grid.",
+      "core_mechanism": "A local dynamic program propagates optimal scores through a dependency grid. Only the previous row and the partially constructed current row remain live. A diagonal transition can add a reward, while horizontal and vertical transitions preserve the best score.",
+      "mapping_rationale": "Use prefix lengths as grid coordinates. Equal code points permit a diagonal increment; otherwise, retain the larger neighboring score. The terminal cell gives the common subsequence length. Rolling rows avoid storing the full grid, and the shorter prefix can determine buffer width.",
+      "id": "T9_B2_A1",
+      "word_count": 55,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Packed Frontier Updates Through Borrow Propagation",
+      "description": "Objects: Machine words encode binary frontier differences, while symbol masks identify matching positions. Relations: Ordered bit positions represent successive columns, and subtraction propagates borrows across runs of positions. Actions: Combine the current frontier with a symbol mask, shift the frontier to form boundary requests, and use subtraction plus Boolean filtering to obtain the next packed frontier.",
+      "core_mechanism": "Represent a monotone score row by bits marking its unit increases. For each incoming symbol, combine its position mask with the frontier. A shifted frontier with an initial boundary bit supplies subtraction requests; borrow propagation locates new increases, and Boolean filtering retains them. Population count recovers the score.",
+      "mapping_rationale": "Assign bit positions to one input prefix and build masks by exact code point equality. Process the other prefix sequentially using Python integer arithmetic and Boolean operations. The packed frontier represents subsequence-length changes across columns, rather than individual table entries. An empty frontier naturally represents score zero.",
+      "id": "T9_B2_A2",
+      "word_count": 56,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Posting Lists Feeding an Ordered Chain Frontier",
+      "description": "Objects: An inverted index stores sorted occurrence positions for each key, and a compact frontier records minimal endpoints for chain lengths. Relations: Equal keys generate candidate joins, while valid chains require increasing positions in both streams. Actions: Scan one stream, retrieve matching postings in reverse order, and update frontier endpoints with binary search without materializing every join.",
+      "core_mechanism": "Index positions by symbol, then process matching positions as an ordered-chain problem. Maintain the smallest possible terminal position for each chain length. Consume each retrieved posting list in descending order so multiple matches from one scanned item cannot extend one another.",
+      "mapping_rationale": "Treat equal code points as join keys and positions as order constraints. An increasing chain of matched positions corresponds to a common subsequence. Binary-search frontier updates recover its maximum length. Disjoint alphabets produce no matches; repeated symbols can produce many postings, so sparsity determines whether this representation is attractive.",
+      "id": "T9_B2_A3",
+      "word_count": 57,
+      "provenance": "independent_LLM_generated_candidate"
+    }
+  ],
+  "request_path": "runs\\formal_t9_v6_multicandidate\\source_generation\\bundle_2\\attempt_1\\request.json",
+  "response_path": "runs\\formal_t9_v6_multicandidate\\source_generation\\bundle_2\\attempt_1\\response.json",
+  "response_sha256": "be2169a8e31275d3ee88f29be5894fd28675ea45e099970d0b831119bb4f383e",
+  "format_repair": 1
+}

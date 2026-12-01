@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "T9_B1_A2",
+  "evaluations": [
+    {
+      "id": "T9_B1_A3",
+      "mechanism": "Index positions by character; process matching positions in descending order for each character of the other prefix, updating minimal subsequence endpoints by binary search.",
+      "fit_reason": "Matching position pairs form order-preserving chains. Descending processing prevents a character occurrence from being reused. The frontier length is exactly the LCS length, including unequal and empty prefixes.",
+      "time_complexity": "O(m+n+r log(min(m,n)+1)), where r is the number of matching position pairs.",
+      "space_complexity": "O(min(m,n)) auxiliary storage when indexing the shorter prefix.",
+      "python_cost": "Dictionary lookups and standard-library bisect are inexpensive, but each matching pair requires Python-level iteration and a frontier update.",
+      "applicable_regimes": "Excellent for disjoint alphabets and sparse matches at lengths 30 and 300. Shared small alphabets can generate quadratically many matching pairs.",
+      "rejection_or_advantage": "Avoids processing incompatible pairs, but repeated symbols create unnecessary match-event work relative to packed frontier updates."
+    },
+    {
+      "id": "T9_B1_A2",
+      "mechanism": "Encode frontier increments and character occurrence masks as Python integers; update the frontier using union, shifted-boundary subtraction, and exclusion, then count set bits.",
+      "fit_reason": "The packed recurrence represents adjacent LCS score differences exactly. Character masks use case-sensitive Unicode equality, and the final population count returns the required integer length.",
+      "time_complexity": "With a=min(m,n), b=max(m,n), and W bits per integer limb: O((a+b)ceil(a/W)) conservative bound including mask construction and updates.",
+      "space_complexity": "O(d ceil(a/W)) integer limbs for masks plus frontier temporaries, where d is the shorter prefix's distinct-character count; prefix materialization can add O(m+n) references.",
+      "python_cost": "A few Python integer operations per scanned character move limb loops into native code. Mask construction and dictionary access add setup overhead, especially at length 30.",
+      "applicable_regimes": "Efficient for shared small alphabets at both lengths, especially 300. Disjoint alphabets permit skipping all frontier updates after mask misses. Unequal lengths benefit from packing the shorter prefix.",
+      "rejection_or_advantage": "Avoids both per-cell Python work and explicit enumeration of matching pairs. Predicted strongest overall across the supplied workload families."
+    },
+    {
+      "id": "T9_B1_A1",
+      "mechanism": "Sweep the LCS dependency grid using previous and current score rows, extending diagonal matches and otherwise taking the larger neighboring score.",
+      "fit_reason": "Directly implements the standard prefix LCS recurrence, with exact Unicode comparisons, zero boundary scores, and an integer result.",
+      "time_complexity": "O(mn) time.",
+      "space_complexity": "O(min(m,n)) auxiliary row storage.",
+      "python_cost": "Simple list operations, comparisons, and assignments, but every grid cell requires Python-level processing.",
+      "applicable_regimes": "Correct and predictable for both lengths and all alphabet families. Empty prefixes terminate immediately; disjoint alphabets otherwise still incur the full grid sweep.",
+      "rejection_or_advantage": "Reliable baseline, but performs unnecessary cell work for disjoint inputs and loses packed native-operation advantages on dense matches."
+    }
+  ],
+  "ranking": [
+    "T9_B1_A2",
+    "T9_B1_A3",
+    "T9_B1_A1"
+  ],
+  "selection_reason": "Select the packed frontier core. Its exact LCS representation fits the contract without enumerating subsequences or matching pairs. At the supplied lengths, Python integers require few limbs, so native bitwise arithmetic should reduce interpreter overhead substantially compared with grid processing or dense posting-list joins. Dictionary misses allow disjoint alphabets to avoid arithmetic updates. These are cost predictions, not measured benchmarks.",
+  "selected_core": "Maintain an integer S whose set bits encode increases between neighboring LCS prefix scores. For each scanned character, combine S with its occurrence mask into U, form V by shifting S left and injecting a low boundary bit, and replace S with U intersected with the complement of U minus V. Return the number of set bits.",
+  "mapping": "Pack positions of the shorter requested prefix into integer bit positions. Map each Unicode character to the integer mask of its occurrences. Scan only the requested prefix of the other string. Start with a zero frontier; a missing character mask leaves it unchanged. The final frontier population count equals the LCS length. Python's signed complement is safe because intersection with U confines retained bits.",
+  "plan": "Handle an empty requested prefix immediately. Choose the shorter prefix as the packed dimension without mutating inputs. Build character masks over exactly its requested positions. Iterate exactly the other requested prefix, skipping absent characters and otherwise applying the committed packed subtraction recurrence. Count frontier set bits and return an int. Use only local state and standard Python integer and dictionary operations."
+}

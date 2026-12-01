@@ -1,0 +1,18 @@
+{
+  "id": "LLM_T10_C1_01",
+  "domain": "computing",
+  "provenance": "llm-generated-independent-context",
+  "description": "Objects: A sorting engine consumes a stream of numeric keys and maintains piles represented by their top keys. Relations: Pile tops remain ordered from smallest to largest; each pile is nonincreasing from bottom to top. Actions: For each arriving key, binary-search the leftmost top greater than or equal to it and replace that top, or append a new pile if none qualifies.",
+  "title": "Patience-sorting pile construction",
+  "core_mechanism": "The pile-building phase of patience sorting compresses its state to ordered pile tops. Replacing a top with a smaller key preserves the pile count while making that position easier for future keys to surpass. Equality reuses an existing pile rather than creating another. The number of piles is the length of a longest strictly increasing subsequence; retaining pile contents is unnecessary when only that length is needed.",
+  "mapping_rationale": "Input integers correspond to arriving sorting keys, and stream consumption preserves input order. Each pile position represents an attainable subsequence length, while its top records the smallest available ending value for that length. A new pile certifies one additional attainable length. Replacing an existing top preserves the attainable length while improving its future extension opportunities. The greater-than-or-equal placement rule prevents equal values from extending a strictly increasing subsequence. No keys produce no piles, so the empty case yields zero. Separate pile-top storage leaves the input unchanged.",
+  "provider": "OpenAI",
+  "model": "gpt-6.1-sol",
+  "response_id": "chatcmpl-EoeOlcFjEyDLX5kEM5nTnncVRaMal",
+  "request_path": "runs\\formal_t10_v5_llmc1\\source_generation\\attempt_0\\request.json",
+  "response_path": "runs\\formal_t10_v5_llmc1\\source_generation\\attempt_0\\response.json",
+  "source_response_sha256": "5e61614d5286d12dfb1fb61000fb02863a0301cf6d0e63920d3a7e50f05db9c6",
+  "generation_attempt": 0,
+  "word_count": 62,
+  "utc": "2026-11-27T00:46:53.332697+00:00"
+}

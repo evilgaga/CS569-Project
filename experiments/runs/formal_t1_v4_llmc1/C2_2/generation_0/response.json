@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EocrH6VwKrSrlX8ZAHPJI7jdWkabG",
+  "object": "chat.completion",
+  "created": 1795734479,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Each reachable state retains the least route cost obtained by extending a reachable predecessor and paying the next entry toll. Predecessor states must be computed before their dependent states.\",\n  \"mapping\": \"A route processes input occurrences in order, either bypassing an occurrence with zero toll or entering its selection square and paying its integer value. State (i, j) represents processing i occurrences and selecting j. The cheapest route to (len(list1), k) selects a minimum-sum k-element subset, which necessarily contains the k smallest values, including repeated occurrences. Negative tolls are safe because the route graph is acyclic.\",\n  \"plan\": \"Maintain minimum route costs and linked selection histories for each selection count. Process counts downward for each occurrence so transitions use only predecessors from the previous input prefix. Extend a predecessor by adding the current value, retaining the cheaper route. Reconstruct the final selection and sort it. Time is O(len(list1) * k + k log k); live history storage is O(k²), where k = min(n, len(list1)).\",\n  \"reason\": \"The minimum-cost predecessor transition directly determines which occurrences are returned, preserving the mandatory mechanism without modifying the input.\"\n}\n```\n\n```python\ndef small_nnum(list1, n):\n    k = min(n, len(list1))\n    if k == 0:\n        return []\n\n    costs = [None] * (k + 1)\n    histories = [None] * (k + 1)\n    costs[0] = 0\n\n    for processed, value in enumerate(list1, 1):\n        for count in range(min(processed, k), 0, -1):\n            predecessor_cost = costs[count - 1]\n            if predecessor_cost is None:\n                continue\n\n            candidate_cost = predecessor_cost + value\n            if costs[count] is None or candidate_cost < costs[count]:\n                costs[count] = candidate_cost\n                histories[count] = (value, histories[count - 1])\n\n    result = []\n    history = histories[k]\n    while history is not None:\n        value, history = history\n        result.append(value)\n\n    result.sort()\n    return result\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 827,
+    "completion_tokens": 706,
+    "total_tokens": 1533,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 231,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

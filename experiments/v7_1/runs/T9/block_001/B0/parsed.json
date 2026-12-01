@@ -1,0 +1,24 @@
+{
+  "selected_id": "C2",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for Unicode prefixes, but a shared small alphabet produces many matching-position pairs.",
+      "cost_prediction": "Expected O(m+n+r log(min(m,n))) time, where r counts matching pairs, and O(m+n) space. Dense matches predict substantial Python-level work at length 300.",
+      "tradeoff": "Attractive for sparse matches; less suited to this dense-match workload. Setup and binary-search overhead may also matter at length 30."
+    },
+    {
+      "id": "C2",
+      "fit": "Strong fit at both sizes: small alphabets keep mask tables compact, and integer operations process multiple score positions together.",
+      "cost_prediction": "Predict the lowest overall cost: mask construction plus one wide-integer update per processed character. At length 30 setup matters; at length 300 avoiding quadratic Python loops should be especially beneficial.",
+      "tradeoff": "Less transparent than scalar dynamic programming. Requires exact prefix masking and the specified arithmetic update; Python integers support the needed operations."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct, straightforward, and insensitive to alphabet density.",
+      "cost_prediction": "O(mn) time and O(min(m,n)) auxiliary space when oriented appropriately. Predict manageable work at length 30 but substantially more Python-level operations at length 300 than C2.",
+      "tradeoff": "Simplest recurrence to audit and predictable memory use, but it evaluates every prefix pair even when bit-parallel processing can consolidate that work."
+    }
+  ],
+  "reason": "Commit to C2, weighting lengths 30 and 300 equally. Its compact masks and wide-integer frontier updates predict favorable costs at both sizes, especially compared with dense match enumeration or quadratic scalar loops. This selection is a prediction, not a timing result."
+}

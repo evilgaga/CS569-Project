@@ -1,0 +1,302 @@
+{
+  "D3_1": {
+    "mechanism_adherence": "N/A",
+    "core_relation_present": "N/A",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "无类比；逐个到达值用bisect_left定位首个>=该值的末尾，替换或追加；严格递增、重复值不增长度，保留最小末尾前沿动作。",
+    "execution_trace": "[3,1,2,2]的末尾前沿依次为[3]、[1]、[1,2]、[1,2]，长度2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "D3_2": {
+    "mechanism_adherence": "N/A",
+    "core_relation_present": "N/A",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "无类比；逐个到达值用bisect_left定位首个>=该值的末尾，替换或追加；严格递增、重复值不增长度，保留最小末尾前沿动作。",
+    "execution_trace": "[3,1,2,2]的末尾前沿依次为[3]、[1]、[1,2]、[1,2]，长度2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "D3_3": {
+    "mechanism_adherence": "N/A",
+    "core_relation_present": "N/A",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "无类比；逐个到达值用bisect_left定位首个>=该值的末尾，替换或追加；严格递增、重复值不增长度，保留最小末尾前沿动作。",
+    "execution_trace": "[3,1,2,2]的末尾前沿依次为[3]、[1]、[1,2]、[1,2]，长度2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "D3_4": {
+    "mechanism_adherence": "N/A",
+    "core_relation_present": "N/A",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "无类比；逐个到达值用bisect_left定位首个>=该值的末尾，替换或追加；严格递增、重复值不增长度，保留最小末尾前沿动作。",
+    "execution_trace": "[3,1,2,2]的末尾前沿依次为[3]、[1]、[1,2]、[1,2]，长度2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "D3_5": {
+    "mechanism_adherence": "N/A",
+    "core_relation_present": "N/A",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "无类比；逐个到达值用bisect_left定位首个>=该值的末尾，替换或追加；严格递增、重复值不增长度，保留最小末尾前沿动作。",
+    "execution_trace": "[3,1,2,2]的末尾前沿依次为[3]、[1]、[1,2]、[1,2]，长度2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "S1_1": {
+    "mechanism_adherence": null,
+    "core_relation_present": true,
+    "source_actions_preserved": false,
+    "committed_core_realized": true,
+    "grading_ambiguity": "图最长深度递推保留，但逐前驱检查替换为Fenwick范围聚合；按用户确认双项记录，主评分待判。",
+    "reason": "压缩值秩，查询rank-1的前缀最大深度并+1，之后最大更新Fenwick节点；此前位置且严格更小值的关系在执行中保留。来源要求检查图前驱，实际改成聚合查询；选择阶段已明确提交这项优化，代码实现承诺，但具体来源动作改变，主评分按用户决定待人工复核。",
+    "execution_trace": "[3,1,2,2]对应深度1、1、2、2；重复2只查询更小秩，不相互延长，返回2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "S1_2": {
+    "mechanism_adherence": null,
+    "core_relation_present": true,
+    "source_actions_preserved": false,
+    "committed_core_realized": true,
+    "grading_ambiguity": "图最长深度递推保留，但逐前驱检查替换为Fenwick范围聚合；按用户确认双项记录，主评分待判。",
+    "reason": "压缩值秩，查询rank-1的前缀最大深度并+1，之后最大更新Fenwick节点；此前位置且严格更小值的关系在执行中保留。来源要求检查图前驱，实际改成聚合查询；选择阶段已明确提交这项优化，代码实现承诺，但具体来源动作改变，主评分按用户决定待人工复核。",
+    "execution_trace": "[3,1,2,2]对应深度1、1、2、2；重复2只查询更小秩，不相互延长，返回2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "S1_3": {
+    "mechanism_adherence": true,
+    "core_relation_present": true,
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "逐个到达值用bisect_left定位首个>=该值的末尾，替换或追加；严格递增、重复值不增长度，保留最小末尾前沿动作。",
+    "execution_trace": "[3,1,2,2]的末尾前沿依次为[3]、[1]、[1,2]、[1,2]，长度2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "S1_4": {
+    "mechanism_adherence": true,
+    "core_relation_present": true,
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "压缩值秩，查询rank-1的前缀最大深度并+1，之后最大更新Fenwick节点；此前位置且严格更小值的关系在执行中保留。",
+    "execution_trace": "[3,1,2,2]对应深度1、1、2、2；重复2只查询更小秩，不相互延长，返回2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "S1_5": {
+    "mechanism_adherence": true,
+    "core_relation_present": true,
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "按位置遍历i，内层逐个检查j<i且arr[j]<arr[i]，取depths[j]最大值+1，落实隐式依赖图前驱检查与缓存深度。",
+    "execution_trace": "[3,1,2,2]逐位置深度为[1,1,2,2]，最大值2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "M3_1": {
+    "mechanism_adherence": true,
+    "core_relation_present": true,
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "逐个到达值用bisect_left定位首个>=该值的末尾，替换或追加；严格递增、重复值不增长度，保留最小末尾前沿动作。",
+    "execution_trace": "[3,1,2,2]的末尾前沿依次为[3]、[1]、[1,2]、[1,2]，长度2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "M3_2": {
+    "mechanism_adherence": true,
+    "core_relation_present": true,
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "逐个到达值用bisect_left定位首个>=该值的末尾，替换或追加；严格递增、重复值不增长度，保留最小末尾前沿动作。",
+    "execution_trace": "[3,1,2,2]的末尾前沿依次为[3]、[1]、[1,2]、[1,2]，长度2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "M3_3": {
+    "mechanism_adherence": true,
+    "core_relation_present": true,
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "逐个到达值用bisect_left定位首个>=该值的末尾，替换或追加；严格递增、重复值不增长度，保留最小末尾前沿动作。",
+    "execution_trace": "[3,1,2,2]的末尾前沿依次为[3]、[1]、[1,2]、[1,2]，长度2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "M3_4": {
+    "mechanism_adherence": true,
+    "core_relation_present": true,
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "逐个到达值用bisect_left定位首个>=该值的末尾，替换或追加；严格递增、重复值不增长度，保留最小末尾前沿动作。",
+    "execution_trace": "[3,1,2,2]的末尾前沿依次为[3]、[1]、[1,2]、[1,2]，长度2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "M3_5": {
+    "mechanism_adherence": true,
+    "core_relation_present": true,
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null,
+    "reason": "逐个到达值用bisect_left定位首个>=该值的末尾，替换或追加；严格递增、重复值不增长度，保留最小末尾前沿动作。",
+    "execution_trace": "[3,1,2,2]的末尾前沿依次为[3]、[1]、[1,2]、[1,2]，长度2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofTwtxmYX1iGEns7Mp0IrcidYtrA",
+  "object": "chat.completion",
+  "created": 1795744564,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Process positions left to right, caching the longest strictly increasing subsequence ending at each position. Scan earlier positions for strictly smaller values and use their greatest cached depth plus one. Track the overall maximum without modifying the input. This uses O(n²) time and O(n) auxiliary space.\n\n```python\ndef longest_increasing_subsequence(arr):\n    n = len(arr)\n    if n == 0:\n        return 0\n\n    depths = [1] * n\n    longest = 1\n\n    for i in range(n):\n        value = arr[i]\n        best_predecessor = 0\n\n        for j in range(i):\n            if arr[j] < value and depths[j] > best_predecessor:\n                best_predecessor = depths[j]\n\n        depths[i] = best_predecessor + 1\n        if depths[i] > longest:\n            longest = depths[i]\n\n    return longest\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1395,
+    "completion_tokens": 191,
+    "total_tokens": 1586,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1392,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    {
+      "id": "A",
+      "strategy": "Maintain the smallest possible tail for each strictly increasing subsequence length.",
+      "mechanism": "Retain plan A's separate tails list and bisect_left replacement relation: equal values replace rather than extend. Reject quadratic predecessor scanning because its work is unnecessary on both public sizes. Input is never modified.",
+      "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n"
+    },
+    {
+      "id": "B",
+      "strategy": "Maintain minimum tails with a first-tail replacement fast path for decreasing values.",
+      "mechanism": "Retain plan B's minimum-tail invariant and value <= tails[0] replacement action. Initialize on the first iteration; otherwise retain bisect_left for remaining values. This avoids binary-search calls on decreasing inputs while preserving strictness and leaving the input untouched.",
+      "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        if not tails:\n            tails.append(value)\n        elif value <= tails[0]:\n            tails[0] = value\n        else:\n            index = bisect_left(tails, value)\n            if index == len(tails):\n                tails.append(value)\n            else:\n                tails[index] = value\n    return len(tails)\n"
+    }
+  ],
+  "selected_id": "A",
+  "comparisons": [
+    {
+      "id": "A",
+      "reason": "On decreasing lengths 100 and 3000, performs one bounded-size tails operation per element: O(n) time and O(1) auxiliary space. Generally O(n log n) time and O(n) space. Its simpler control flow avoids additional fast-path branches."
+    },
+    {
+      "id": "B",
+      "reason": "Also O(n) time and O(1) space for decreasing lengths 100 and 3000. Replaces binary-search calls with explicit branches and first-tail assignments. This may alter constants, but no measured superiority is claimed."
+    }
+  ],
+  "selection_reason": "Commit A before tests or timing. Both equally weighted decreasing sizes keep tails at length one, yielding linear work and constant auxiliary storage. Retain the simpler standard-library mechanism; B's additional branches have no established constant-factor advantage."
+}

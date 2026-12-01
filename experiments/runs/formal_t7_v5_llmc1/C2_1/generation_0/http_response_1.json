@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoe72QjelSG8XzltQi3pxXObwcMMO",
+  "object": "chat.completion",
+  "created": 1795739300,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Binary search maintains two bounds in an ordered domain, inspects a midpoint, and discards the half that cannot contain the sought boundary.\",\n  \"mapping\": \"Directory entries become integer candidate sums. The sought boundary is the largest achievable sum. Feasibility is monotone: if a nonadjacent subsequence reaches a threshold, it reaches every smaller threshold. A midpoint feasibility decision therefore determines which half of the candidate interval can be discarded.\",\n  \"plan\": \"Handle empty and all-nonpositive inputs directly. Otherwise, bound the answer between the largest element and the sum of positive elements. Binary-search this interval using a dynamic-programming threshold oracle with constant auxiliary space. Positive thresholds ensure that any successful selection is nonempty. Runtime is O(n log(R + 1)), where R is the initial interval width; auxiliary space is O(1).\",\n  \"reason\": \"The ordered midpoint inspection and half-interval elimination directly determine the returned optimum while preserving nonadjacency and nonempty-selection requirements.\"\n}\n```\n\n```python\ndef max_sum_subseq(A):\n    if not A:\n        return 0\n\n    largest = max(A)\n    if largest <= 0:\n        return largest\n\n    low = largest\n    high = sum(value for value in A if value > 0)\n\n    def feasible(target):\n        # Best sums for prefixes ending two and one positions earlier.\n        two_back = 0\n        one_back = 0\n        for value in A:\n            current = max(one_back, two_back + value)\n            if current >= target:\n                return True\n            two_back, one_back = one_back, current\n        return False\n\n    while low < high:\n        middle = (low + high + 1) // 2\n        if feasible(middle):\n            low = middle\n        else:\n            high = middle - 1\n\n    return low\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 775,
+    "completion_tokens": 751,
+    "total_tokens": 1526,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 334,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

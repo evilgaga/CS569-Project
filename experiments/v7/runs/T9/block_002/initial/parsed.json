@@ -1,0 +1,23 @@
+{
+  "candidates": [
+    {
+      "id": "rolling_dp",
+      "strategy": "Compute the standard LCS dynamic program using one row.",
+      "mechanism": "Keep the shorter prefix along the row. Each update combines the previous diagonal, previous row, and current row values. This straightforward baseline uses O(m*n) time and O(min(m,n)) auxiliary space.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n    row = [0] * (n + 1)\n    for i in range(m):\n        diagonal = 0\n        x = X[i]\n        for j in range(1, n + 1):\n            above = row[j]\n            if x == Y[j - 1]:\n                row[j] = diagonal + 1\n            elif row[j - 1] > above:\n                row[j] = row[j - 1]\n            diagonal = above\n    return row[n]\n"
+    },
+    {
+      "id": "bit_parallel",
+      "strategy": "Represent LCS row differences as bits in Python integers.",
+      "mechanism": "Build character-position masks for the shorter prefix. Update the bitset of row increments using union, shift, subtraction, and masking. Its population count is the LCS length. Arbitrary-precision integer operations process multiple positions together, making this a coherent choice for the shared-small-alphabet workload without claiming measured speed.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n    masks = {}\n    for j in range(n):\n        c = Y[j]\n        masks[c] = masks.get(c, 0) | (1 << j)\n    state = 0\n    for i in range(m):\n        matches = masks.get(X[i], 0)\n        combined = state | matches\n        shifted = (state << 1) | 1\n        state = combined & ~(combined - shifted)\n    return state.bit_count()\n"
+    },
+    {
+      "id": "matching_positions",
+      "strategy": "Reduce LCS to increasing subsequences of matching character positions.",
+      "mechanism": "Index positions in the shorter prefix by character. For each character in the other prefix, process its matching positions in descending order and maintain minimal increasing-subsequence tails with binary search. Descending order prevents reusing one character. Time is O(m+n+r*log(min(m,n)+1)), where r is the number of matching pairs; small alphabets can make r large.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n    positions = {}\n    for j in range(n):\n        positions.setdefault(Y[j], []).append(j)\n    tails = []\n    for i in range(m):\n        for j in reversed(positions.get(X[i], ())):\n            k = bisect_left(tails, j)\n            if k == len(tails):\n                tails.append(j)\n            else:\n                tails[k] = j\n    return len(tails)\n"
+    }
+  ],
+  "exhaustion_reason": "Reached the three-candidate limit with distinct mechanisms: scalar dynamic programming, bit-parallel row updates, and matching-position increasing subsequences."
+}

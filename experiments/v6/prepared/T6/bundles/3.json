@@ -1,0 +1,40 @@
+{
+  "task": "T6",
+  "bundle": 3,
+  "candidates": [
+    {
+      "source_domain": "computing",
+      "title": "Failure Links for Reusable Frame Prefixes",
+      "description": "Objects: a received symbol sequence, prefix lengths, and a failure link table. Relations: each table entry identifies the longest proper prefix also ending at that position. Actions: scan symbols, extend matching prefixes, and follow failure links after mismatches. At completion, subtract the final border length from the sequence length; accept that span only when it divides the length.",
+      "core_mechanism": "Build prefix-border information incrementally, reusing previously established borders instead of restarting comparisons. The final longest border yields a candidate repetition span. A divisibility check distinguishes complete repetition from an incomplete repeated suffix.",
+      "mapping_rationale": "Treat Unicode code points as protocol symbols. For nonempty input, the accepted repetition span is the smallest restoring rotation; if divisibility fails, use the full length. Empty input requires a separate zero result. Equality remains exact and case-sensitive.",
+      "id": "T6_B3_A1",
+      "word_count": 58,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Locate the Next Identical Window in a Circular Address Space",
+      "description": "Objects: an immutable buffer, its length, and a virtual view containing two consecutive copies. Relations: every full-length window beginning before the original endpoint represents one circular displacement. Actions: search the doubled view for the original buffer, beginning strictly after position zero. Report the earliest matching start, allowing the original length as the guaranteed terminal match.",
+      "core_mechanism": "Transform cyclic alignment into ordinary substring location in a doubled representation. Exclude the trivial occurrence at zero and locate the first later occurrence. Standard-library exact substring search can supply the search mechanism without explicitly constructing every rotated string.",
+      "mapping_rationale": "A window starting at offset k in two concatenated copies equals the left rotation by k. Its earliest positive exact occurrence therefore gives the required distance. The occurrence at the full length guarantees success for nonempty input. Handle empty input before searching.",
+      "id": "T6_B3_A2",
+      "word_count": 55,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Validate Divisor-Sized Hyperperiod Tiles",
+      "description": "Objects: a finite cyclic execution trace, candidate tile widths, and slot labels. Relations: a repeating tile must divide the trace length, and slots sharing a residue must carry identical labels. Actions: enumerate length divisors in increasing order, test each trace position against its corresponding tile position, and stop at the first fully consistent width. Treat an empty trace separately.",
+      "core_mechanism": "Use cycle-length divisibility to restrict possible fundamental periods. Validate each candidate by comparing every position with the representative at its index modulo the candidate width. Reject immediately on disagreement, and accept the first valid divisor.",
+      "mapping_rationale": "A restoring rotation induces a repeating pattern whose minimal width divides the string length. Unicode code points act as exact slot labels. Ascending divisor validation returns the minimum positive width, while the full length is always valid. Empty input maps to zero.",
+      "id": "T6_B3_A3",
+      "word_count": 59,
+      "provenance": "independent_LLM_generated_candidate"
+    }
+  ],
+  "request_path": "runs\\formal_t6_v6_multicandidate\\source_generation\\bundle_3\\attempt_1\\request.json",
+  "response_path": "runs\\formal_t6_v6_multicandidate\\source_generation\\bundle_3\\attempt_1\\response.json",
+  "response_sha256": "406c1d5c04df1109fbf63485ad5c0935272718c6ea2e17eb928c5f4c5dd387ad",
+  "format_repair": 1
+}

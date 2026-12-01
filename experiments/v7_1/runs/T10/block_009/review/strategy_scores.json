@@ -1,0 +1,114 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "Explicit-stack include/exclude search",
+        "Prunes branches whose maximum possible length cannot improve best",
+        "Strict comparison for inclusion"
+      ],
+      "evidence": "\"stack.append((index + 1, last, length))\" skips; \"if last is None or value > last\" permits inclusion; \"length + n - index <= best\" prunes.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B002",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "Stores best subsequence length ending at each input position",
+        "Scans all earlier positions",
+        "Strict value comparison"
+      ],
+      "evidence": "\"for j in range(i)\"; \"if arr[j] < value\" then \"current = max(current, lengths[j] + 1)\"; \"lengths[i] = current\".",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Coordinate-compressed values",
+        "Bit-parallel frontier updated with shifts, subtraction, and masks",
+        "Returns frontier population count",
+        "No tree or binary search"
+      ],
+      "evidence": "\"matches = 1 << ranks[value]\"; \"frontier = combined & ~(combined - shifted)\"; \"return frontier.bit_count()\".",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Maintains minimum tail values",
+        "Lower-bound search prevents equal values from extending the length"
+      ],
+      "evidence": "\"position = bisect_left(tails, value)\" followed by \"tails.append(value)\" or \"tails[position] = value\"; returns \"len(tails)\".",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B008",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "Sorted unique value ranks",
+        "Fenwick tree stores prefix maximum lengths",
+        "Queries ranks strictly below the current value",
+        "Monotone maximum updates"
+      ],
+      "evidence": "\"index = rank - 1\"; query uses \"index -= index & -index\"; update uses \"tree[index] = max(tree[index], current)\" and \"index += index & -index\".",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "sorted distinct values mapped to bit positions",
+        "bit-parallel subsequence state",
+        "shift, subtraction, and masking updates",
+        "population count returns length"
+      ],
+      "evidence": "Each input value updates a single integer frontier using merged & ~(merged - shifted); the result is the number of set bits. This is a bit-parallel LCS-style mechanism rather than an explicit tails array or tree. Classification is provisional pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "sorted distinct values mapped to bit positions",
+        "bit-parallel subsequence state",
+        "shift, subtraction, and masking updates",
+        "integer bit_count returns length"
+      ],
+      "evidence": "Each input value updates row using matches & ~(matches - shifted), with one bit assigned to each distinct value. The final row.bit_count() supplies the length. This bit-parallel LCS-style mechanism is provisionally classified pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B007",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "candidate lengths searched in descending order",
+        "order-preserving combinations",
+        "strict adjacent comparisons",
+        "early return on first valid candidate"
+      ],
+      "evidence": "Enumerates combinations(arr, length) for decreasing lengths and returns the first length whose candidate satisfies every adjacent strict-increase comparison. Classification is provisional pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

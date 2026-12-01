@@ -1,0 +1,40 @@
+{
+  "task": "T9",
+  "mbpp_id": 187,
+  "condition": "C1",
+  "trial": 1,
+  "source_id": "LLM_T9_C1_01",
+  "kind": "real",
+  "config_version": "t9-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "At each pair of FIFO positions, consume either head alone for zero credit, or consume identical heads together for one credit. A position-grid optimization maximizes credits while preserving order; exhausted traces yield zero additional credits.",
+    "mapping": "The bounded traces are X[:m] and Y[:n], and their command tags are Unicode code points. A shared issue slot corresponds to a matched subsequence character. Advancing one position skips a character, while advancing both matching positions earns one unit of subsequence length. Thus maximum coalescing credits equal the LCS length.",
+    "plan": "Compute the suffix-position grid backward with rolling rows. Each cell takes the maximum of skipping either head and, when the heads match, consuming both for one credit plus the diagonal suffix value. Zero boundary values represent exhausted traces. Use the shorter prefix as the column dimension for O(min(m,n)) memory and O(m*n) time.",
+    "reason": "The FIFO scheduling transitions directly implement ordered subsequence matching without changing either input."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:40:22.115244+00:00"
+}

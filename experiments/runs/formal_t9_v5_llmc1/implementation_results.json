@@ -1,0 +1,581 @@
+[
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:38:22.235133+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:40:14.337233+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:40:08.230181+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:37:45.805576+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:39:25.113627+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T9_C1_01",
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "At each pair of FIFO positions, consume either head alone for zero credit, or consume identical heads together for one credit. A position-grid optimization maximizes credits while preserving order; exhausted traces yield zero additional credits.",
+      "mapping": "The bounded traces are X[:m] and Y[:n], and their command tags are Unicode code points. A shared issue slot corresponds to a matched subsequence character. Advancing one position skips a character, while advancing both matching positions earns one unit of subsequence length. Thus maximum coalescing credits equal the LCS length.",
+      "plan": "Compute the suffix-position grid backward with rolling rows. Each cell takes the maximum of skipping either head and, when the heads match, consuming both for one credit plus the diagonal suffix value. Zero boundary values represent exhausted traces. Use the shorter prefix as the column dimension for O(min(m,n)) memory and O(m*n) time.",
+      "reason": "The FIFO scheduling transitions directly implement ordered subsequence matching without changing either input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:40:22.115244+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T9_C1_01",
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "A position-grid scheduler consumes either FIFO head alone for zero credit or identical heads together for one credit, preserving trace order and maximizing accumulated credits. Exhausted traces yield zero additional credit.",
+      "mapping": "The bounded traces are X[:m] and Y[:n], and command tags are Unicode code points. Consumed positions identify suffixes still available. Jointly consuming equal heads selects one common-subsequence character; consuming either head alone skips it. Thus maximum coalescing credits equal the LCS length.",
+      "plan": "Evaluate the suffix-position grid backwards using one rolling row. At each cell, maximize skipping either head and, when heads match, jointly consuming them for one plus the diagonal value. Initialize exhausted-trace boundaries to zero. Place the shorter prefix along the row for O(min(m,n)) auxiliary space and O(m*n) time.",
+      "reason": "The scheduler transitions directly compute the required order-preserving, case-sensitive common-subsequence length without mutating either input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:37:53.554637+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T9_C1_01",
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "A position-grid scheduler preserves FIFO order by consuming either head alone for zero credit, or identical heads together for one credit, maximizing accumulated credits; exhausted traces yield zero further credits.",
+      "mapping": "The two string prefixes are bounded command traces, and Unicode code points are exact command tags. Consumed positions identify grid states. Issuing equal heads together selects one common subsequence character; consuming a head alone skips it. FIFO consumption preserves subsequence order, so maximum coalescing credits equal the LCS length.",
+      "plan": "Compute suffix-grid values backward with one rolling row. Each cell maximizes skipping either head and, only when the heads match, consuming both for one credit plus the diagonal value. Empty suffixes have value zero. Use the shorter prefix as the row width for O(min(m,n)) memory and O(m*n) time.",
+      "reason": "The credit-maximizing FIFO transitions directly compute the required case-sensitive longest common subsequence length."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:40:29.931830+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T9_C1_01",
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "A position-grid scheduler consumes either FIFO head alone for zero credit, or identical heads together for one credit, maximizing credits while preserving both traces' order.",
+      "mapping": "The bounded command traces are X[:m] and Y[:n], with Unicode code points as exact tags. Consumed positions identify a grid state. Joint consumption of equal characters adds one subsequence element; single consumption skips a character. Maximum coalescing credits therefore equal the longest common subsequence length.",
+      "plan": "Compute suffix-grid values backward using one rolling row, placing the shorter prefix on the column axis. At each state, maximize the two single-head transitions and, when heads match, the joint-head transition plus one. Initialize exhausted-trace boundaries to zero. Return the initial state's credit total in O(m*n) time and O(min(m,n)) auxiliary space.",
+      "reason": "The required subsequence ordering and exact equality are precisely the scheduler's FIFO and identical-tag constraints."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:39:02.808436+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T9_C1_01",
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "A position-grid scheduler consumes either FIFO head alone for no credit, or identical heads together for one credit, preserving order and maximizing accumulated credits. Exhausted traces yield zero further credits.",
+      "mapping": "The string prefixes are the two bounded command traces, and Unicode characters are exact command tags. Joint consumption corresponds to selecting one common subsequence character. Consuming a head alone skips that character. Maximum coalescing credits therefore equal the longest common subsequence length.",
+      "plan": "Compute suffix-grid values backward using one rolling row over the shorter prefix. Each state maximizes skipping either head and, when the heads are equal, consuming both for one credit. Preserve the previous diagonal value before overwriting each cell. Empty suffixes have value zero. Time is O(m*n), and auxiliary space is O(min(m,n)).",
+      "reason": "The scheduler's order-preserving, equal-tag joint-consumption transitions directly compute the required subsequence length."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:37:40.732904+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D06",
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Try positive uniform rotations in increasing order and select the first that restores the entire circular arrangement.",
+      "mapping": "Treat Y[:n] as the marked circular ribbon. Its first restoring rotation gives its fundamental period. Represent matching positions using only that period: each occurrence repeats at offsets separated by the restoring distance. These periodic positions directly drive subsequence matching, including wraparound between period copies.",
+      "plan": "Find the first restoring rotation of Y[:n]. Index each character's positions within the fundamental period. Scan X[:m], maintaining the minimum consumed Y-prefix length for each attainable subsequence length. Use binary search and periodic offsets to find the next matching character, updating lengths in descending order. Return the largest attainable length.",
+      "reason": "The restoring rotation supplies the compressed occurrence representation used by every subsequence transition. Matching remains case-sensitive and respects both prefix boundaries."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:39:20.237815+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D03",
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each arriving ballot adds one mark to its named candidate. Candidates rank by descending tally, with first appearance breaking ties; a fixed number of leaders is announced.",
+      "mapping": "At each LCS dynamic-programming cell, candidates are the valid recurrence alternatives: skip either character, or extend a diagonal subsequence when characters match. An alternative of length k receives k+1 consecutive unit ballots. The extra ballot ensures even zero-length alternatives have a first appearance. Electing one leader selects the largest recurrence value; insertion order resolves equal tallies. Subtracting the common extra mark recovers the LCS length.",
+      "plan": "Maintain one DP row over the shorter prefix. For each cell, generate the recurrence alternatives in a fixed order, process their unit ballots into candidate tally sheets, and elect the first candidate with the greatest tally. Store its tally minus one. Return the final cell. Space is O(min(m,n)); explicit ballot processing takes O(m*n*(min(m,n)+1)) time.",
+      "reason": "The tally election directly computes every DP recurrence maximum, so the source mechanism contributes to the required result rather than serving as unrelated preprocessing."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:39:45.351815+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D03",
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Ballots arrive sequentially, each adding one mark to its named candidate. Candidates rank by descending tally, with earlier first ballot appearances breaking ties; a fixed number of leaders is selected.",
+      "mapping": "For each dynamic-programming row, three candidates represent the upper, left, and matching-diagonal LCS alternatives. Their scores are nondecreasing as columns advance, so every score increase becomes a unit ballot for that candidate. Tally sheets therefore equal the alternatives' actual LCS scores. Selecting the single leading eligible candidate produces each DP cell. First ballot arrival breaks equal-score ties without changing the required LCS length. The diagonal candidate is eligible only when the current characters match.",
+      "plan": "Keep the previous DP row and construct the current row. Start fresh tally sheets for each row. At every column, issue enough unit ballots to bring each candidate's tally to its corresponding alternative score. Rank eligible candidates by tally and then first ballot arrival, selecting one leader. Return the final cell. Use the shorter prefix as the column dimension for O(min(m,n)) space and O(mn) time.",
+      "reason": "The tallying and leader selection directly compute the LCS recurrence rather than serving as unrelated preprocessing."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:38:15.033204+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D03",
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each arriving ballot adds one mark to its named candidate. Candidates rank by descending tally, with earlier first appearances breaking ties; a fixed number of leaders is selected.",
+      "mapping": "Each prefix-pair election has candidates representing subsequences inherited by skipping either final character and, when the characters match, a subsequence extended by that character. Every character in a candidate witness supplies one ballot naming that candidate. Tallies measure subsequence lengths. Candidates are registered in arrival order, and the single leading candidate becomes the retained witness. Equal tallies retain the earlier candidate.",
+      "plan": "Maintain rolling dynamic-programming rows of subsequence witnesses. At each cell, construct valid candidates, register their tally sheets in arrival order, and add one mark per witness character. Scan the sheets in registration order, replacing the leader only for a strictly larger tally. Return the final witness length. Runtime is O(m*n*(L+1)) and auxiliary space is O((min(m,n)+1)*(L+1)), where L is the LCS length.",
+      "reason": "All candidates are valid common subsequences, and prefix decomposition includes an optimal candidate. Ballot accumulation and stable leader selection directly determine the witness retained at every cell. No private attribute access is used."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 1,
+    "initial_dev": {
+      "status": "evaluator_policy_rejection",
+      "error_type": "PolicyError",
+      "error": "private attribute access"
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:38:55.244516+00:00"
+  },
+  {
+    "task": "T9",
+    "mbpp_id": 187,
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D04",
+    "kind": "real",
+    "config_version": "t9-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Nested containers close in last-opened-first-closed order, and a closing lid must match the particular container awaiting it.",
+      "mapping": "Each unresolved LCS subproblem is a container. Its recursive dependencies open nested containers. A completed dependency returns a lid tagged with its prefix-length pair and result. Only the latest open frame can receive that lid, and its tag must match the dependency that frame is awaiting. A frame cannot close until all its dependencies have closed.",
+      "plan": "Evaluate the memoized LCS recurrence using explicit stack frames rather than Python recursion. Each frame stores its dependency keys and their completed values. Open unresolved dependencies, deliver cached or newly completed results as tagged lids, and reject mismatched delivery or premature closure. Return the completed root value.",
+      "reason": "The nested closure discipline directly controls dependency evaluation and result delivery, while memoization avoids repeated subproblems."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 53,
+      "total": 53,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:40:03.330011+00:00"
+  }
+]

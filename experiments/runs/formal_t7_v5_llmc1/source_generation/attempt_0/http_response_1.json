@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoe4cCLarQHddUYtz8Q9BxhrABn6U",
+  "object": "chat.completion",
+  "created": 1795739150,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"source_domain\": \"computing\",\n  \"source_title\": \"Viterbi decoding of a pulse-constrained frame\",\n  \"description\": \"Objects: A decoder processes a frame of clocked symbols with signed pulse evidence and zero silence evidence. Relations: The protocol forbids consecutive pulses and requires a pulse in every nonempty frame. Actions: Advance a trellis tracking previous output and whether any pulse occurred, retaining maximum accumulated evidence per state. Accept only pulse-bearing paths; score an empty frame as zero.\",\n  \"core_mechanism\": \"Initialize the trellis with an unstarted, silent path of score zero. At each clock, silence preserves evidence, while emitting a pulse adds that clock's signed evidence and is permitted only after silence. Track pulse occurrence separately so a never-started path cannot become an accepted nonempty frame. Merge paths reaching identical states by keeping their greatest score: their possible future extensions are identical. The final answer is the best accepting path score.\",\n  \"mapping_rationale\": \"Input positions correspond to clock slots, and selecting an element corresponds to emitting a pulse with that element's signed evidence. The protocol's pulse-spacing constraint enforces nonadjacent selections. The pulse-occurrence flag enforces a nonempty selection even when every contribution is negative, while the explicit empty-frame rule handles an empty input. Trellis merging supplies a compact optimization process without enumerating every valid selection.\"\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 458,
+    "completion_tokens": 567,
+    "total_tokens": 1025,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 267,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

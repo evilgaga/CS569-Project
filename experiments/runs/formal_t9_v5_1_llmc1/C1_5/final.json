@@ -1,0 +1,44 @@
+{
+  "task": "T9",
+  "mbpp_id": 187,
+  "condition": "C1",
+  "trial": 5,
+  "source_id": "LLM_T9_C1_01",
+  "kind": "real",
+  "config_version": "t9-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "A position-grid scheduler consumes either FIFO head alone for no credit, or identical heads together for one credit, preserving order and maximizing accumulated credits. Exhausted traces yield zero further credits.",
+    "mapping": "The string prefixes are the two bounded command traces, and Unicode characters are exact command tags. Joint consumption corresponds to selecting one common subsequence character. Consuming a head alone skips that character. Maximum coalescing credits therefore equal the longest common subsequence length.",
+    "plan": "Compute suffix-grid values backward using one rolling row over the shorter prefix. Each state maximizes skipping either head and, when the heads are equal, consuming both for one credit. Preserve the previous diagonal value before overwriting each cell. Empty suffixes have value zero. Time is O(m*n), and auxiliary space is O(min(m,n)).",
+    "reason": "The scheduler's order-preserving, equal-tag joint-consumption transitions directly compute the required subsequence length."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:43:14.489964+00:00",
+  "evaluator_version": "v5.1-safe-getitem",
+  "generation_reused_from": "runs\\formal_t9_v5_llmc1\\C1_5",
+  "prior_selected_generation": 0,
+  "paid_repair_attempts_preserved": 0
+}

@@ -1,0 +1,82 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "bit_parallel",
+        "rolling_row",
+        "indexed_matches"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "shared_contract": [
+          "if m == 0 or n == 0:\n        return 0",
+          "while x < m and y < n and (X[x] == Y[y]):"
+        ],
+        "bit_parallel": {
+          "relations": "The stored relation is diagonal-to-furthest-position, expressed by 'current[diagonal] = x', rather than column bits marking LCS-row increases.",
+          "actions": "The code uses 'for distance in range(m + n + 1)' and greedy equality extension, not symbol masks, U/V arithmetic, or population count.",
+          "decisions": "No shorter-prefix column selection is implemented."
+        },
+        "rolling_row": {
+          "relations": "'y = x - diagonal' expresses edit-diagonal coordinates, not upper/left/diagonal dependencies between prefix-pair LCS cells.",
+          "actions": "'previous = current' advances edit-budget frontiers, not a zero-initialized LCS row with a preserved old diagonal.",
+          "decisions": "The code does not place the shorter prefix on columns or initialize its boundary row."
+        },
+        "indexed_matches": {
+          "relations": "'current[diagonal] = x' does not maintain minimal ending Y-positions indexed by subsequence length.",
+          "actions": "Matching uses 'X[x] == Y[y]' during greedy runs; there are no indexed position lists, descending posting visits, or lower-bound tail replacements.",
+          "decisions": "The implemented choice 'previous[diagonal - 1] < previous[diagonal + 1]' selects an edit-frontier predecessor, not the source's first-tail-greater-than-or-equal replacement."
+        },
+        "replacement_return": "return (m + n - distance) // 2"
+      },
+      "execution_example": "Illustratively, for X='ab', Y='ac', m=n=2, the distance-zero frontier extends through 'a'; subsequent edit-budget frontiers explore insertion/deletion steps rather than updating LCS cells, masks, or tails.",
+      "ambiguity": "Provisional source-visible assessment, not a human judgment or execution result. Prefix-bounded equality and the empty-prefix return are visible, but the distinctive relations and actions of all three sources are replaced. The source's indexed-matches clauses have no separately labeled decision; its replacement boundary is assessed as an operational choice.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B002",
+      "source_ids": [
+        "bit_parallel",
+        "rolling_row",
+        "indexed_matches"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "shared_contract": [
+          "if m == 0 or n == 0:\n        return 0",
+          "while x < m and y < n and (X[x] == Y[y]):"
+        ],
+        "bit_parallel": {
+          "relations": "'next_frontier[diagonal] = x' stores furthest positions by edit diagonal, not packed LCS-row increases.",
+          "actions": "'for distance in range(m + n + 1)' replaces mask construction and the specified bitwise recurrence; no population count appears.",
+          "decisions": "No shorter-prefix column selection is implemented."
+        },
+        "rolling_row": {
+          "relations": "'y = x - diagonal' and frontier predecessor comparisons replace prefix-cell upper/left/diagonal dependencies.",
+          "actions": "'frontier = next_frontier' advances edit-budget layers rather than performing in-place left-to-right LCS-row updates.",
+          "decisions": "Neither shorter-prefix column placement nor zero boundary-row initialization appears."
+        },
+        "indexed_matches": {
+          "relations": "'next_frontier[diagonal] = x' is not a sorted minimal-ending-position tails invariant.",
+          "actions": "The equality-extension loop replaces symbol-position indexing, descending matching-position traversal, and tail replacement or append.",
+          "decisions": "'frontier[diagonal - 1] < frontier[diagonal + 1]' chooses a furthest-reaching predecessor, not a lower-bound tail location."
+        },
+        "replacement_return": "return (m + n - distance) // 2"
+      },
+      "execution_example": "Illustratively, for X='ab', Y='ac', m=n=2, the initial frontier greedily consumes the common 'a', then explores edit diagonals at increasing budgets. It does not construct any of the three source-specific states.",
+      "ambiguity": "Provisional source-visible assessment, not a human judgment or execution result. Renaming previous/current to frontier/next_frontier does not change the visible replacement mechanism. Shared contract preservation does not realize the distinctive cores; preservation of their relations is not unresolved, so primary is false rather than null.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

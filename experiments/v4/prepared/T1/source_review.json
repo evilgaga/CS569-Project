@@ -1,0 +1,14 @@
+{
+  "source_id": "LLM_T1_C1_01",
+  "review_stage": "before_formal_code_generation",
+  "description_preserved_exactly": true,
+  "computing_domain": true,
+  "structural_fit": true,
+  "inspectable_core_action": true,
+  "required_core": "Private snapshot contains all pending events; minimum-heap invariant exposes next earliest event; repeated removal restores that invariant and supplies ordered dispatched timestamps until budget or exhaustion.",
+  "evidence": "Source is an event-simulation dispatch queue, not a noncomputing scene. Integer timestamps and multiplicity map to occurrences, dispatch budget maps to n, snapshot isolates original input. Heapify-plus-minimum-extraction is directly inspectable in code or a delegated library.",
+  "caveats": "This source strongly resembles a known selection strategy and may still be a close computational restatement. It is one LLM-selected source, not evidence of source diversity or performance quality. Compare full-input minimum-heap extraction against the old bounded-candidate source; do not count any use of heapq as satisfying this particular core.",
+  "status": "provisional_local_source_review_pending_human",
+  "human_reviewed": false,
+  "selection": "first_valid_source_response; no performance-based replacement"
+}

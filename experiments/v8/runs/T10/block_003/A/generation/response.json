@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoza0RMYNO78Ar6lUMq6JObWjth4l",
+  "object": "chat.completion",
+  "created": 1795821820,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"tails\",\n      \"strategy\": \"Maintain the smallest ending value for every achievable subsequence length. Replace the first ending at least as large as each input value, or append if none exists. Return the number of endings without modifying the input.\",\n      \"mechanism\": \"S_PATHS retained: smaller endings dominate larger endings at equal lengths; different lengths retain separate representatives. Lower-bound replacement handles equality without extension. Changed: planning alternatives become integer endings. Rejected: database cost tolerances and richer comparison rules, which do not establish subsequence extendability.\",\n      \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for x in arr:\\n        i = bisect_left(tails, x)\\n        if i == len(tails):\\n            tails.append(x)\\n        else:\\n            tails[i] = x\\n    return len(tails)\\n\"\n    }\n  ],\n  \"selected_id\": \"tails\",\n  \"comparisons\": [\n    {\n      \"id\": \"tails\",\n      \"reason\": \"Predicted O(n log(L + 1)) time and O(L) auxiliary space for LIS length L. Suitable at both 100 and 3000 elements, with standard-library binary search and no coordinate preparation.\"\n    },\n    {\n      \"id\": \"fenwick_not_emitted\",\n      \"reason\": \"Valid, but coordinate compression and Python-level prefix-query/update loops add machinery at both public sizes. Its O(n log n) total time and O(m) storage offer no compelling advantage for the supplied workload.\"\n    },\n    {\n      \"id\": \"quadratic_dp_not_emitted\",\n      \"reason\": \"A correct baseline at length 100, but O(n²) predecessor comparisons scale poorly to length 3000 compared with the tails frontier.\"\n    }\n  ],\n  \"selection_reason\": \"Commit tails before testing or timing. Predicted costs favor its compact frontier and binary search for both equally weighted sizes, particularly 3000. Lower-bound replacement enforces strict increase with duplicates; empty input naturally returns zero. No empirical performance claim is needed.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1365,
+    "completion_tokens": 459,
+    "total_tokens": 1824,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1362,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correctly enforces strict increase by querying ranks below the current value.",
+      "cost_prediction": "Expected O(n log n) time and O(n) space at both sizes, including compression and Fenwick operations.",
+      "tradeoff": "More preprocessing and bookkeeping than C3; decreasing inputs do not eliminate its rank-index maintenance."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct, but inspects every earlier position even when decreasing values make all predecessors ineligible.",
+      "cost_prediction": "Predicts 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000, with O(n) space.",
+      "tradeoff": "Simple recurrence, but quadratic scanning is poorly matched to this workload, especially at 3000."
+    },
+    {
+      "id": "C3",
+      "fit": "Decreasing inputs keep exactly one representative; each subsequent value replaces it. Equal values cannot extend the result.",
+      "cost_prediction": "Predicts O(n) time and O(1) auxiliary space for this decreasing workload at both sizes.",
+      "tradeoff": "Requires the minimum-tail invariant, but avoids both pairwise scanning and rank compression; general inputs retain O(n log n) worst-case time."
+    }
+  ],
+  "reason": "Commit to C3. Giving lengths 100 and 3000 equal importance, its single-slot behavior predicts low overhead and linear work at each size. It also satisfies the full contract without mutating inputs."
+}

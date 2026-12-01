@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Provisionally, character-keyed masks realize positional membership indexing and per-character probes. Bitwise updates substitute for descending posting visits and endpoint searches; the supplied rolling-row mechanism is absent.",
+      "execution_example": "For indexed prefix 'aba', masks associate 'a' with bits 0 and 2; a scanned 'a' retrieves that mask.",
+      "ambiguity": "Input roles are exchanged. Membership transfer is visible; correspondence between bitwise ordering and the supplied positional-chain decisions remains unresolved."
+    },
+    {
+      "id": "B002",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Provisionally, masks retain exact character-to-position membership, and get probes retrieve indexed matches. Scalar dependency preservation and backward-list endpoint updates are not implemented.",
+      "execution_example": "With indexed prefix 'aba', scanning 'b' retrieves a mask containing only position 1 before the bitwise state update.",
+      "ambiguity": "Rejecting posting-list traversal does not remove the visible membership-index transfer. The replacement ordering mechanism is outside the supplied derivation."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Provisionally, integer masks implement the supplied key-to-position membership relation and indexed probing actions. Frontier subtraction replaces, rather than implements, descending visits and minimal-endpoint searches.",
+      "execution_example": "Building masks for 'aba' records both 'a' positions together; a later 'a' probe retrieves those positions in one integer.",
+      "ambiguity": "The declared membership transfer is source-visible. Equivalence of frontier operations to the supplied ordering decisions is not established by this audit."
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, one mutable row retains upper entries while left and diagonal scalars preserve live dependencies. Upper is saved before overwrite, traversal is left-to-right, and replacement uses strict left-greater comparison.",
+      "execution_example": "At each column, upper receives row[j] before replacement; diagonal then receives that saved upper for the next column.",
+      "ambiguity": "Labels concern the visible storage-lifetime transfer, not correctness outcomes. Image arithmetic and hardware behavior are not imported."
+    },
+    {
+      "id": "B005",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, the code realizes one-row dependency retention: above is saved, row[j-1] supplies current left, and diagonal carries the displaced predecessor. Swapping inputs selects the shorter row width.",
+      "execution_example": "Before row[j] changes, above captures its old value; after the update, diagonal becomes above for the next iteration.",
+      "ambiguity": "Reversed input orientation preserves the mapped storage roles. These labels describe implementation structure only."
+    },
+    {
+      "id": "B006",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, upper, left, and diagonal explicitly represent the mapped dependency window. Each old entry is read before overwrite; diagonal and left advance afterward. Input swapping reduces retained row width.",
+      "execution_example": "Each iteration reads upper, assigns row[j], then advances diagonal to upper and left to the assigned value.",
+      "ambiguity": "The postings mechanism is explicitly rejected and absent. Positive labels apply only to the visible rolling-row storage-lifetime mechanism."
+    }
+  ]
+}

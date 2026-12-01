@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyNvlXOENLdNgXF51r3hGM4U2BNY",
+  "object": "chat.completion",
+  "created": 1795817227,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"candidates\":[{\"id\":\"rolling_rows_with_disjoint_guard\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Inputs correspond to prefixes, checkpoint buffers to DP rows, and stations to cell updates. Buffer rotation preserves the previous/current-row mechanism; guards, recurrence, and output correspond.\",\"source_evidence\":\"The streaming processor is a coherent constructed process, but its only specified objective is computing the target LCS. No independent source-system goal or concrete processor behavior grounds the framing.\",\"equivalence_evidence\":\"Both total inputs specify the same prefix restrictions, disjoint-set guard, shorter column dimension, recurrence, row advancement, output, and constraints. Processor terminology adds no substantive operation or cost claim.\",\"public_information_evidence\":\"The disjoint-set guard uses the explicitly public workload family. No hidden cases, timings, target outputs, or previous decisions are supplied.\"},{\"id\":\"bit_parallel_frontier\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Bitmap keys correspond to characters and posting bits to Y positions. Register initialization, absent-key handling, update formulas, and population-count output match the direct row-increment mechanism.\",\"source_evidence\":\"Bitmap indexing provides recognizable keys-and-postings structure, but no independent indexing or retrieval objective is specified. The register evolution is explained solely through target LCS semantics, leaving source sufficiency weak rather than invalid.\",\"equivalence_evidence\":\"Both total inputs contain identical masks, initialization, traversal order, arithmetic formulas, state interpretation, output, and restrictions. Bitmap terminology adds neither fixed-width assumptions nor extra computational guidance.\",\"public_information_evidence\":\"The material uses the public contract and explicit algorithmic instructions. It introduces no hidden workload information, measured performance, target outputs, or previous decisions.\"},{\"id\":\"sparse_matches_increasing_frontier\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Join keys map to characters, postings to matching Y positions, and the ordered frontier to tails. Descending visits and bisect_left updates preserve the stated reuse prevention and increasing-position mechanism.\",\"source_evidence\":\"Indexed joins provide recognizable keys and postings, but the source has no independently specified join objective. Its ordered frontier is constructed around the target tails procedure; this is undergrounded, not contradictory.\",\"equivalence_evidence\":\"Both total inputs specify identical indexing, descending visits, missing-key behavior, tails initialization, binary-search updates, output, and constraints. Database framing adds no database dependency, extra operation, or cost cue.\",\"public_information_evidence\":\"Only public task information and explicit algorithmic guidance appear. No hidden tests, timings, target outputs, external database access, or previous decisions are introduced.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2548,
+    "completion_tokens": 721,
+    "total_tokens": 3269,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2545,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 128,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

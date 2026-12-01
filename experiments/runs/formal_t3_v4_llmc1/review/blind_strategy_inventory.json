@@ -1,0 +1,136 @@
+{
+  "labels_hidden": true,
+  "reference_strategies": [
+    "counting and bounded top-four selection"
+  ],
+  "catalog": [
+    "Counter most_common",
+    "counting and bounded top-four selection",
+    "dictionary count and bounded heap selection",
+    "dictionary count and full sorting",
+    "incremental ordered ranking",
+    "repeated count and sorting"
+  ],
+  "records": [
+    {
+      "blind_id": "B001",
+      "strategy": "period discovery and scaled frequency counting",
+      "novelty": 3,
+      "code_evidence": "from heapq import nsmallest\n\ndef count_common(words):\n    n = len(words)\n    if n == 0:\n        return []\n    doubled = words + words\n    size = len(doubled)\n    z = [0] * size\n    left = right = 0\n    for i in range(1, size):\n        if i <= right:\n            z[i] = min(right - i + 1, z[i - left])\n        while i + z[i] < size and doubled[z[i]] == doubled[i + z[i]]:\n            z[i] += 1\n        if i + z[i] - 1 > right:\n            left = i\n            right = i + z[i] - 1\n    for distance in range(1, n + 1):\n        if z[distance] >= n:\n            period = distance\n            break\n    repetitions = n // period\n    counts = {}\n    for index in range(period):\n        word = words[index]\n        if word in counts:\n            counts[word][0] += repetitions\n        else:\n            counts[word] = [repetitions, index]\n    selected = nsmallest(4, counts, key=lambda word: (-counts[word][0], counts[word][1]))\n    return [(word, counts[word][0]) for word in selected]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B002",
+      "strategy": "counting and bounded top-four selection",
+      "novelty": 1,
+      "code_evidence": "from collections import Counter\n\ndef count_common(words):\n    return Counter(words).most_common(4)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B003",
+      "strategy": "counting and bounded top-four selection",
+      "novelty": 1,
+      "code_evidence": "from heapq import nsmallest\n\ndef count_common(words):\n    accounting = {}\n    for ordinal, word in enumerate(words):\n        if word in accounting:\n            accounting[word][0] += 1\n        else:\n            accounting[word] = [1, ordinal]\n    ranked = nsmallest(4, accounting.items(), key=lambda item: (-item[1][0], item[1][1]))\n    return [(word, data[0]) for word, data in ranked]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B004",
+      "strategy": "counting and bounded top-four selection",
+      "novelty": 1,
+      "code_evidence": "from collections import Counter\n\ndef count_common(words):\n    return Counter(words).most_common(4)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B005",
+      "strategy": "counting and divide-and-conquer top-four merge",
+      "novelty": 3,
+      "code_evidence": "def count_common(words):\n    counts = {}\n    first = {}\n    for position, word in enumerate(words):\n        if word not in counts:\n            counts[word] = 0\n            first[word] = position\n        counts[word] += 1\n    if not counts:\n        return []\n    entries = [(word, count, first[word]) for word, count in counts.items()]\n\n    def merge_best(left, right):\n        result = []\n        i = j = 0\n        while len(result) < 4 and (i < len(left) or j < len(right)):\n            if j == len(right):\n                take_left = True\n            elif i == len(left):\n                take_left = False\n            else:\n                a, b = (left[i], right[j])\n                take_left = (-a[1], a[2]) < (-b[1], b[2])\n            if take_left:\n                result.append(left[i])\n                i += 1\n            else:\n                result.append(right[j])\n                j += 1\n        return result\n    events = [('open', (0, len(entries)))]\n    containers = []\n    results = []\n    while events:\n        action, container = events.pop()\n        lo, hi = container\n        if action == 'open':\n            containers.append(container)\n            events.append(('close', container))\n            if hi - lo > 1:\n                middle = (lo + hi) // 2\n                events.append(('open', (middle, hi)))\n                events.append(('open', (lo, middle)))\n        else:\n            if not containers or containers[-1] is not container:\n                raise RuntimeError('Mismatched container closure')\n            containers.pop()\n            if hi - lo == 1:\n                results.append([entries[lo]])\n            else:\n                right = results.pop()\n                left = results.pop()\n                results.append(merge_best(left, right))\n    if containers or len(results) != 1:\n        raise RuntimeError('Unfinished enclosure')\n    return [(word, count) for word, count, _ in results[0]]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B006",
+      "strategy": "counting and bounded top-four selection",
+      "novelty": 1,
+      "code_evidence": "from heapq import nsmallest\n\ndef count_common(words):\n    accounting = {}\n    for ordinal, word in enumerate(words):\n        if word in accounting:\n            accounting[word][0] += 1\n        else:\n            accounting[word] = [1, ordinal]\n    ranked = nsmallest(4, accounting.items(), key=lambda item: (-item[1][0], item[1][1]))\n    return [(word, record[0]) for word, record in ranked]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B007",
+      "strategy": "counting and bounded top-four selection",
+      "novelty": 1,
+      "code_evidence": "from heapq import nsmallest\n\ndef count_common(words):\n    accounting = {}\n    for index, word in enumerate(words):\n        if word in accounting:\n            accounting[word][0] += 1\n        else:\n            accounting[word] = [1, index]\n    ranked = nsmallest(4, accounting.items(), key=lambda item: (-item[1][0], item[1][1]))\n    return [(word, record[0]) for word, record in ranked]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B008",
+      "strategy": "LCS-derived frequency counting",
+      "novelty": 3,
+      "code_evidence": "def count_common(words):\n    n = len(words)\n    if n == 0:\n        return []\n    distinct = dict.fromkeys(words)\n    frequencies = []\n    for target in distinct:\n        previous = [0] * (n + 1)\n        for token in words:\n            current = [0] * (n + 1)\n            for j in range(1, n + 1):\n                if token == target:\n                    current[j] = previous[j - 1] + 1\n                else:\n                    current[j] = max(previous[j], current[j - 1])\n            previous = current\n        frequencies.append((target, previous[n]))\n    frequencies.sort(key=lambda pair: -pair[1])\n    return frequencies[:4]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B009",
+      "strategy": "counting and bounded top-four selection",
+      "novelty": 1,
+      "code_evidence": "from collections import Counter\n\ndef count_common(words):\n    return Counter(words).most_common(4)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B010",
+      "strategy": "counting and bounded top-four selection",
+      "novelty": 1,
+      "code_evidence": "from heapq import nsmallest\n\ndef count_common(words):\n    accounting = {}\n    for ordinal, word in enumerate(words):\n        if word in accounting:\n            accounting[word][0] += 1\n        else:\n            accounting[word] = [1, ordinal]\n    selected = nsmallest(4, accounting.items(), key=lambda item: (-item[1][0], item[1][1]))\n    return [(word, stats[0]) for word, stats in selected]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B011",
+      "strategy": "counting and bounded top-four selection",
+      "novelty": 1,
+      "code_evidence": "from collections import Counter\n\ndef count_common(words):\n    return Counter(words).most_common(4)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B012",
+      "strategy": "counting and bounded top-four selection",
+      "novelty": 1,
+      "code_evidence": "from heapq import nsmallest\n\ndef count_common(words):\n    tallies = {}\n    for index, word in enumerate(words):\n        if word in tallies:\n            tallies[word][0] += 1\n        else:\n            tallies[word] = [1, index]\n    leaders = nsmallest(4, tallies, key=lambda word: (-tallies[word][0], tallies[word][1]))\n    return [(word, tallies[word][0]) for word in leaders]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B013",
+      "strategy": "counting and bounded top-four selection",
+      "novelty": 1,
+      "code_evidence": "from collections import Counter\n\ndef count_common(words):\n    return Counter(words).most_common(4)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B014",
+      "strategy": "nonadjacent-plot dynamic programming ranking",
+      "novelty": 3,
+      "code_evidence": "def count_common(words):\n    counts = {}\n    first = {}\n    for position, word in enumerate(words):\n        if word not in counts:\n            counts[word] = 0\n            first[word] = position\n        counts[word] += 1\n    tokens = list(counts)\n    n = len(tokens)\n    if not n:\n        return []\n    limit = min(4, n)\n    base = [(0, 0, ())] + [None] * limit\n    two_back = base\n    one_back = base\n    for plot in range(2 * n - 1):\n        is_word = plot % 2 == 0\n        index = plot // 2\n        if is_word:\n            word = tokens[index]\n            value = counts[word]\n            position_score = -first[word]\n        else:\n            value = 0\n            position_score = 0\n        current = one_back.copy()\n        for planted in range(1, limit + 1):\n            previous = two_back[planted - 1]\n            if previous is None:\n                continue\n            selected = previous[2]\n            if is_word:\n                selected = selected + (index,)\n            candidate = (previous[0] + value, previous[1] + position_score, selected)\n            incumbent = current[planted]\n            if incumbent is None or candidate[:2] > incumbent[:2]:\n                current[planted] = candidate\n        two_back, one_back = (one_back, current)\n    selected = one_back[limit][2]\n    selected = sorted(selected, key=lambda i: (-counts[tokens[i]], first[tokens[i]]))\n    return [(tokens[i], counts[tokens[i]]) for i in selected]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B015",
+      "strategy": "counting and bounded top-four selection",
+      "novelty": 1,
+      "code_evidence": "from heapq import nsmallest\n\ndef count_common(words):\n    accounting = {}\n    for index, word in enumerate(words):\n        if word in accounting:\n            accounting[word][0] += 1\n        else:\n            accounting[word] = [1, index]\n    top = nsmallest(4, accounting.items(), key=lambda item: (-item[1][0], item[1][1]))\n    return [(word, record[0]) for word, record in top]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    }
+  ]
+}

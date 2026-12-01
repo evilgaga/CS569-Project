@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "P3",
+  "evaluations": [
+    {
+      "id": "P1",
+      "mechanism": "Rolling-row dynamic programming over prefix pairs, retaining one row indexed by the shorter prefix.",
+      "fit_reason": "Directly computes LCS length with exact Unicode character equality. Handles unequal lengths and empty prefixes without mutation.",
+      "time_complexity": "O(mn) time.",
+      "space_complexity": "O(min(m,n)) auxiliary space.",
+      "python_cost": "Simple lists, but each grid cell requires interpreted indexing, comparisons, and updates. Predicted overhead grows substantially from lengths 30 to 300.",
+      "applicable_regimes": "Correct for both shared-small-alphabet and disjoint-alphabet workloads at both stated sizes.",
+      "rejection_or_advantage": "Predictable and simple, but computes every grid cell even when no characters match."
+    },
+    {
+      "id": "P2",
+      "mechanism": "Hunt–Szymanski: index character positions in the shorter prefix, process matching positions in descending order, and maintain increasing-subsequence tails using binary search.",
+      "fit_reason": "Descending position processing prevents reusing one character. Position ordering encodes subsequence order and exact Unicode equality.",
+      "time_complexity": "O(m+n+r log(s+1)), where s=min(m,n) and r is the number of matching position pairs.",
+      "space_complexity": "O(s) auxiliary space when matching positions are processed without materializing all pairs.",
+      "python_cost": "Dictionary and position-list setup; standard-library bisect reduces search overhead, but every matching pair still needs processing.",
+      "applicable_regimes": "Excellent predicted behavior for disjoint alphabets at lengths 30 and 300. Shared small alphabets can produce quadratically many matching pairs.",
+      "rejection_or_advantage": "Avoids nonmatching pairs, but dense matches make it less attractive than packed bit operations."
+    },
+    {
+      "id": "P3",
+      "mechanism": "Bit-parallel LCS: encode positions of each character in the shorter prefix as integer masks, then update a packed DP-difference row for each character of the other prefix.",
+      "fit_reason": "Character-keyed masks preserve exact Unicode equality. Packed row differences encode LCS lengths; their final population count gives an integer result.",
+      "time_complexity": "Let s=min(m,n), t=max(m,n), and B=ceil(s/w) machine digits. Conservative bound O((s+t)B), including mask construction.",
+      "space_complexity": "O((d+1)B) machine digits plus O(d) dictionary entries, where d is the shorter prefix's distinct-character count.",
+      "python_cost": "Dictionary lookups and a few arbitrary-precision integer operations per processed character. CPython performs packed arithmetic internally; absent-character updates can be skipped.",
+      "applicable_regimes": "Predicted strong fit for shared small alphabets at both lengths 30 and 300. Disjoint alphabets require mask setup and lookups but no DP updates.",
+      "rejection_or_advantage": "Selected: replaces interpreted cell or matching-pair loops with compact integer operations. Mask storage can exceed rolling-row storage for large distinct alphabets."
+    }
+  ],
+  "ranking": [
+    "P3",
+    "P2",
+    "P1"
+  ],
+  "selection_reason": "P3 offers the best predicted balance across both public workload families. Small shared alphabets keep mask storage compact while packed arithmetic avoids quadratic Python loops. Disjoint alphabets permit skipping every state update after preprocessing. At lengths 30 and 300, integers remain modest in size. These are structural cost predictions, not benchmark results. P2 particularly favors sparse matches but risks dense matching-pair work; P1 always performs the full grid computation.",
+  "selected_core": "Commit to bit-parallel LCS using the shorter prefix as bit positions. Maintain a nonnegative integer D encoding adjacent DP-length differences. For a matching-character mask M, set U to D OR M, then replace D by U AND the complement of (U minus ((D shifted left once) OR 1)). Return D's population count.",
+  "mapping": "Use only indices below m and n. Return zero immediately when either prefix is empty. Orient the shorter prefix as the mask source, relying on LCS symmetry. Dictionary keys are individual Unicode characters; bit positions represent their ordered locations. Initialize D to zero, scan the other prefix in order, and skip characters absent from the mask dictionary. Inputs remain unchanged.",
+  "plan": "Implement the committed mask construction and packed-state recurrence using built-in integers and a local dictionary. Avoid prefix copies and any matching-pair expansion. Obtain the final integer length with population count. No implementation or tests are included at this selection stage."
+}

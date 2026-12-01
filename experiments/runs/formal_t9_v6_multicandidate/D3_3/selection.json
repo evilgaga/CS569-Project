@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "P3",
+  "evaluations": [
+    {
+      "id": "P1",
+      "mechanism": "Rolling-row dynamic programming: update LCS lengths for every pair of prefix positions, retaining one row and the previous diagonal.",
+      "fit_reason": "Directly implements the prefix LCS recurrence using exact Unicode character equality. Handles unequal lengths and empty prefixes, returns an integer, and never mutates inputs.",
+      "time_complexity": "O(m*n).",
+      "space_complexity": "O(min(m,n)) auxiliary storage.",
+      "python_cost": "Nested Python loops perform comparisons, indexing, and integer updates for every cell. Storage is small, but interpreter overhead grows with the full grid.",
+      "applicable_regimes": "Correct for lengths 30 and 300, shared small alphabets, disjoint alphabets, and unequal prefix lengths.",
+      "rejection_or_advantage": "Simple and predictable baseline, but scans every cell even when alphabets are disjoint. Expected to lose to packed integer operations for these workloads."
+    },
+    {
+      "id": "P2",
+      "mechanism": "Hunt–Szymanski reduction: index positions of each character in one prefix, visit matching positions in descending order for each character of the other prefix, and maintain increasing-subsequence tails with bisect.",
+      "fit_reason": "Ordered matching-position chains correspond exactly to common subsequences. Descending positions prevent reusing one source character. Unicode dictionary keys preserve case-sensitive code point matching.",
+      "time_complexity": "O(m+n+r*log(min(m,n)+1)), where r is the number of matching position pairs.",
+      "space_complexity": "O(min(m,n)) auxiliary storage when indexing the shorter prefix and streaming matches.",
+      "python_cost": "Dictionary construction and lookups plus Python iteration over matches; standard-library bisect performs searches efficiently, but each match still requires dispatch and tail maintenance.",
+      "applicable_regimes": "Excellent for disjoint alphabets at either length and useful for sparse matches. Shared small alphabets can produce many matching pairs, particularly at length 300.",
+      "rejection_or_advantage": "Avoids nonmatching pairs, but dense small-alphabet inputs create unnecessary per-match processing. Less balanced across the stated families than P3."
+    },
+    {
+      "id": "P3",
+      "mechanism": "Bit-parallel LCS: encode each character's positions in the shorter prefix as an integer mask, then update an integer encoding the DP row's increments for each character in the other prefix.",
+      "fit_reason": "The packed recurrence computes the same LCS row differences as ordinary DP. Unicode characters are dictionary keys; only the requested prefixes participate. The final population count is an integer LCS length.",
+      "time_complexity": "With b=min(m,n), a=max(m,n), and w bits per integer limb: O((m+n)*ceil(b/w)) worst-case limb work, including mask construction.",
+      "space_complexity": "O(d*ceil(b/w)) integer limbs plus O(d) dictionary entries, where d is the number of distinct characters in the indexed prefix.",
+      "python_cost": "A few arbitrary-precision integer operations per scanned character execute in CPython's native implementation. Mask creation and dictionary access add overhead; widths of 30 or 300 bits remain compact.",
+      "applicable_regimes": "Suitable for both lengths and unequal prefixes. Shared small alphabets yield few masks. Disjoint alphabets yield lookup misses that can skip updates, avoiding pairwise work.",
+      "rejection_or_advantage": "Selected for compact native integer processing across both workload families. More specialized than DP, but avoids both grid-cell iteration and dense-match enumeration."
+    }
+  ],
+  "ranking": [
+    "P3",
+    "P2",
+    "P1"
+  ],
+  "selection_reason": "Select P3 based on predicted costs, not measurements. At the stated widths, integer masks are compact, and native integer operations replace Python-level processing of DP cells or matching pairs. Shared small alphabets favor its small mask dictionary; disjoint alphabets allow missing-character updates to be skipped. P2 is attractive for sparse matches but less robust for dense matches. P1 provides straightforward correctness but performs unnecessary grid work.",
+  "selected_core": "Index the shorter requested prefix into character-position masks. Initialize row-difference state S to zero. For each character of the other prefix with mask M, form U = S OR M and V = (S shifted left once) OR 1, then replace S with U AND NOT(U minus V). Skip absent masks. Return the population count of S.",
+  "mapping": "P1 maps to rolling-row LCS dynamic programming. P2 maps to Hunt–Szymanski with descending position lists and bisect-maintained tails. P3 maps to arbitrary-precision integer bit-parallel LCS. The committed implementation uses P3 only, with argument roles swapped locally when needed to index the shorter prefix. No external facilities, reflection, input mutation, or sequence reconstruction are required.",
+  "plan": "Return zero immediately for an empty requested prefix. Choose the shorter prefix as the bit-position axis without copying either prefix. Build masks using bounded index iteration. Scan exactly the other requested prefix and apply the committed packed recurrence, skipping characters absent from the mask dictionary. Count set bits in the final nonnegative state and return that integer. Keep all data local."
+}

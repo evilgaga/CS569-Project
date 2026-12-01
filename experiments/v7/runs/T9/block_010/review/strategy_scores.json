@@ -1,0 +1,84 @@
+{
+  "human_reviewed": false,
+  "status": "provisional",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Myers-style insertion/deletion edit-distance frontier",
+        "Stores furthest reachable x coordinate per diagonal",
+        "Extends matching runs and converts edit distance to LCS length",
+        "Explicit empty-prefix check and fallback return"
+      ],
+      "evidence": "\"frontier[diagonal] = x\"; \"while x < m and y < n and (X[x] == Y[y])\"; \"return (m + n - distance) // 2\""
+    },
+    {
+      "id": "B002",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place DP row",
+        "Saves previous diagonal value in a scalar",
+        "Orients shorter prefix as row width",
+        "Explicit empty-prefix check"
+      ],
+      "evidence": "\"row = [0] * (n + 1)\"; \"above = row[j]\"; \"row[j] = diagonal + 1\"; \"diagonal = above\""
+    },
+    {
+      "id": "B003",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Indexes matching positions by character",
+        "Processes each character's matching positions in descending order",
+        "Maintains increasing-subsequence tails with binary search",
+        "Orients shorter prefix as indexed sequence"
+      ],
+      "evidence": "\"positions.setdefault(Y[j], []).append(j)\"; \"for j in reversed(positions.get(X[i], ()))\"; \"k = bisect_left(tails, j)\"; \"tails[k] = j\""
+    },
+    {
+      "id": "B004",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Character-position masks stored as Python integers",
+        "Bit-parallel LCS state updates using shifts and subtraction",
+        "Returns population count of final state",
+        "Orients shorter prefix as bitset width"
+      ],
+      "evidence": "\"masks[ch] = masks.get(ch, 0) | 1 << j\"; \"state = merged & ~(merged - (state << 1 | 1))\"; \"return bin(state).count('1')\""
+    },
+    {
+      "id": "B005",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Myers-style insertion/deletion edit-distance frontier",
+        "Stores furthest reachable x coordinate per diagonal",
+        "Extends matching runs and converts edit distance to LCS length",
+        "Explicit empty-prefix check"
+      ],
+      "evidence": "\"frontier = {1: 0}\"; \"frontier[diagonal] = x\"; \"while x < m and y < n and (X[x] == Y[y])\"; \"return (m + n - distance) // 2\""
+    },
+    {
+      "id": "B006",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Myers-style insertion/deletion edit-distance frontier",
+        "Stores furthest reachable x coordinate per diagonal",
+        "Extends matching runs and converts edit distance to LCS length",
+        "Explicit empty-prefix check and fallback return"
+      ],
+      "evidence": "\"frontier[diagonal] = x\"; \"while x < m and y < n and (X[x] == Y[y])\"; \"return (m + n - distance) // 2\""
+    }
+  ]
+}

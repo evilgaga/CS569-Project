@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You generate analogy-source candidates for an experiment in a fresh context. You never write target code or receive generated code, hidden tests, measured performance, or previous source examples."
+    },
+    {
+      "role": "user",
+      "content": "Task: Write a function to find the longest common subsequence for the given two sequences.\nInterface: longest_common_subsequence(X, Y, m, n)\nContract: Implement longest_common_subsequence(X,Y,m,n). X,Y are Python Unicode strings. m,n are integers with 0<=m<=len(X), 0<=n<=len(Y). Return the length of a longest common subsequence of X[:m] and Y[:n]. A subsequence preserves order but need not be contiguous. Exact case-sensitive code point equality; return an int, not a sequence. Empty prefix gives 0. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nPublic examples:\nassert longest_common_subsequence(\"AGGTAB\" , \"GXTXAYB\", 6, 7) == 4\nassert longest_common_subsequence(\"ABCDGH\" , \"AEDFHR\", 6, 6) == 3\nassert longest_common_subsequence(\"AXYT\" , \"AYZX\", 4, 4) == 2\nPublic workload profile (no actual inputs or timing): Two prefixes each of lengths 30 or 300. Both shared small alphabets and disjoint alphabets matter. Prefix lengths may differ on correctness tests.\nGenerate exactly THREE distinct computing-domain source mechanisms from different computing subsystems/processes. They must offer meaningfully different computational decisions or state representations, not three names for one algorithm. Each must plausibly map to this task. Do not hide already-solved target output in an artificial encoding. Provide no target code. Return exactly one fenced JSON object with candidates: a list of exactly 3 objects. Each object has string fields source_domain (computing), title, description, core_mechanism, mapping_rationale. Each description must be 45–65 whitespace-delimited words with Objects: ... Relations: ... Actions: ... . Only description/title/ID reach the code model. core_mechanism <=70 words; mapping_rationale <=80 words. Be candid about mechanisms; no claims of measured advantage. The first valid set will be used without outcome-based resampling."
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

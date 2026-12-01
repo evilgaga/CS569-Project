@@ -1,0 +1,54 @@
+[
+  {
+    "id": "n30_small_alphabet",
+    "size": 30,
+    "distribution": "small_alphabet",
+    "args": [
+      "bdcaddabbbcdddcccbadbcbadabcba",
+      "adbdcccbcdccbdcbbdcbacabccadad",
+      30,
+      30
+    ],
+    "expected": 18,
+    "batch": 5
+  },
+  {
+    "id": "n30_disjoint",
+    "size": 30,
+    "distribution": "disjoint",
+    "args": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      30,
+      30
+    ],
+    "expected": 0,
+    "batch": 5
+  },
+  {
+    "id": "n300_small_alphabet",
+    "size": 300,
+    "distribution": "small_alphabet",
+    "args": [
+      "cacdccddddcadccdcbbcdbbacbcdcdadbcabccaacdaccbdccddbacacaabdcabacacbbdcdcdbbaaddcaaacdbcbccbdbaccaacbacadcbddabddddcabcbbdcaaaccbaddbbcdadcaabdbdabacdadcbadccdadbbaccacadbacaabbccccaaabcddbdbdadaabcbadbbabccbddbddbddaccadcbbdbbdbabbbaacbbdbcabbaabbdbdccbadabacdcadccccdbdacadbbddacbbdddcbbbcbdddcccca",
+      "baaadbbddbcbdabdddbbddbcdbaddadbaabaaccababbcbaaddddcabdbacaaccdccacbcaaddcddddcaacbadddaaabdbcbbbdadbccbcbdcadddadcdbbbcabacdbaacccdcddccdbaddccdddccbaaaccccdcdccaadbbdadacddbcbcbdabbaccdbbbbdbadcbbabcdbadadbbbddcccaaabbbccdacabcdadabcaacaabdcdadbddbcbbddbadbadbaccdbddacbbbadddcacdcacdabaadcdbbcdcb",
+      300,
+      300
+    ],
+    "expected": 188,
+    "batch": 1
+  },
+  {
+    "id": "n300_disjoint",
+    "size": 300,
+    "distribution": "disjoint",
+    "args": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      300,
+      300
+    ],
+    "expected": 0,
+    "batch": 1
+  }
+]

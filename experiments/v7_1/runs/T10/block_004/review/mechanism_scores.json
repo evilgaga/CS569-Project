@@ -1,0 +1,77 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B002",
+      "source_ids": [
+        "quadratic_endpoint_dp"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": true,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "relations": "D1's per-position ending lengths are replaced by the bit-encoded LCS row: \"row = 0\" and \"row = matches & ~(matches - shifted)\". The code does not mutate arr, but does not realize D4's specified quadratic endpoint-DP method.",
+        "actions": "Instead of D2's initialization to 1 and scan over every earlier position, the code constructs \"values = sorted(set(arr))\" and performs one bitset recurrence per input value.",
+        "decisions": "\"sorted(set(arr))\" supplies a distinct ascending LCS target, excluding repeated values from extending the represented increasing subsequence. \"return row.bit_count()\" returns an integer and returns 0 when the input is empty."
+      },
+      "execution_example": "Illustratively, for [2, 1, 2], row evolves from 0 to binary 10, then 01, then 11; the returned population count is 2. This traces the replacement recurrence, not an executed test.",
+      "ambiguity": "Provisional source-visible judgment. Shared strictness and output behavior do not preserve the source's endpoint-state relation or earlier-position recurrence. No timings or correctness outcomes were measured.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "binary_search_tails",
+        "quadratic_endpoint_dp",
+        "compressed_prefix_max"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "binary_search_tails": {
+          "relations": "\"state = 0\" represents a bit-encoded LCS row, not T1's ordered list of minimum final values by subsequence length.",
+          "actions": "\"state = matches & ~(matches - shifted)\" replaces T2's binary search and replace-or-append operations.",
+          "decisions": "\"enumerate(sorted(set(arr)))\" and \"return state.bit_count()\" preserve strictness and integer/empty-result behavior, but do not implement T3's greater-than-or-equal replacement."
+        },
+        "quadratic_endpoint_dp": {
+          "relations": "There is no D1 array of lengths ending at input positions; \"state\" encodes LCS-row increments instead.",
+          "actions": "\"for value in arr\" performs bit operations rather than D2's scan of every earlier position and endpoint maximization.",
+          "decisions": "D3's strictness, integer result, and empty-result behavior are retained through the distinct sorted target and \"return state.bit_count()\"."
+        },
+        "compressed_prefix_max": {
+          "relations": "\"masks = {value: 1 << i for i, value in enumerate(sorted(set(arr)))}\" stores matching-position bits, not F2's Fenwick prefix maxima.",
+          "actions": "Sorting distinct values partially matches F1, but indices start at 0 and no F3 prefix query or maximum update occurs. The replacement is \"state = matches & ~(matches - shifted)\".",
+          "decisions": "Strictness and integer/empty-result behavior remain, but F4's query through r-1 is absent, and the stated O(n log n) total-time mechanism is not preserved by arbitrary-width integer row updates."
+        }
+      },
+      "execution_example": "Illustratively, [2, 1, 2] produces states binary 10, 01, and 11, followed by population count 2. No tails list, endpoint-length array, or Fenwick tree is constructed.",
+      "ambiguity": "Provisional source-visible judgment. The aggregate decisions field is false because the source-specific decision mechanisms are not all preserved; D3's behavioral decisions are preserved. Input nonmutation is shared across all three sources, but does not establish their distinctive relations or actions. No timings or correctness outcomes were measured.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B006",
+      "source_ids": [
+        "quadratic_endpoint_dp"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": true,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "relations": "\"stack = [(0, None, 0)]\" stores enumeration states consisting of an input index, previous selected value, and selected length—not D1's longest length ending at each position. Input nonmutation remains, but D4's quadratic-time method is not realized.",
+        "actions": "\"stack.append((index + 1, previous, length))\" and \"stack.append((index + 1, value, length + 1))\" branch over exclusion and inclusion. They replace D2's earlier-position recurrence. \"if length + n - index <= best\" adds branch pruning.",
+        "decisions": "\"previous is None or previous < value\" excludes equal selected values. \"return best\" returns an integer; empty input takes the vacuously true \"all(...)\" shortcut and returns n, which is 0."
+      },
+      "execution_example": "Illustratively, [2, 1, 2] bypasses the increasing-input shortcut and branches over selections; the branch selecting 1 then 2 reaches length 2. This is an enumeration trace, not an executed test.",
+      "ambiguity": "Provisional source-visible judgment. The increasing-input shortcut does not establish the source's general quadratic complexity or endpoint-DP realization. No timings or correctness outcomes were measured.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

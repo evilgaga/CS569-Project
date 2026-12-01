@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeRWewGcYKu3NJMDpmD1y75d84YR",
+  "object": "chat.completion",
+  "created": 1795740570,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Each arriving box extends the longest earlier display whose final box is strictly smaller. Retaining the best display lengths preserves arrival order and strict growth.\",\n  \"mapping\": \"Array elements represent arriving boxes. A display is an increasing subsequence. Processing elements left to right enforces arrival order; querying only smaller values enforces strict increase. A Fenwick tree stores the maximum achievable display length by final-value rank.\",\n  \"plan\": \"Coordinate-compress the values. For each element, query the Fenwick prefix ending just below its rank, add one, and update its rank with that length. Track the maximum length. Empty input returns zero. Runtime is O(n log n), with O(n) auxiliary space and no input mutation.\",\n  \"reason\": \"The prefix maximum selects the best eligible earlier display, and the update records the display formed by appending the current element.\"\n}\n```\n\n```python\ndef longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n\n    values = sorted(set(arr))\n    ranks = {value: i + 1 for i, value in enumerate(values)}\n    size = len(values)\n    tree = [0] * (size + 1)\n    answer = 0\n\n    for value in arr:\n        rank = ranks[value]\n\n        best = 0\n        index = rank - 1\n        while index > 0:\n            best = max(best, tree[index])\n            index -= index & -index\n\n        length = best + 1\n        answer = max(answer, length)\n\n        index = rank\n        while index <= size:\n            tree[index] = max(tree[index], length)\n            index += index & -index\n\n    return answer\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 742,
+    "completion_tokens": 416,
+    "total_tokens": 1158,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 35,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

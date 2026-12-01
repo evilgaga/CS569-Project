@@ -1,0 +1,47 @@
+{
+  "status": "provisional_accepted",
+  "human_reviewed": false,
+  "review_version": "v7.1-separated",
+  "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7_1\\reviews\\T10\\block_010\\review.json",
+  "dimensions": [
+    {
+      "id": "binary_search_tails",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Slots correspond to tails entries, thresholds to minimum endpoints, and jobs to ordered elements. First-greater-or-equal replacement and append behavior preserve the stated strict-subsequence mechanism.",
+      "source_evidence": "The scheduler framing supplies no independently specified scheduling goal or grounded scheduling system. It is a coherent abstract threshold process, not a contradictory one.",
+      "equivalence_evidence": "Shared core and both presentations provide identical search boundaries, updates, output, complexity, and restrictions. Future-job language explains minimum-endpoint usefulness without adding substantive operations or assumptions.",
+      "public_information_evidence": "Only the supplied task contract and explicit algorithmic material are used. No hidden tests, target outputs, timings, or previous decisions appear.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "quadratic_dynamic_programming",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Positions map to nodes, earlier-smaller transitions to directed edges, and increasing subsequences to paths. Initialization at one and the predecessor recurrence correctly count path vertices and endpoint subsequence lengths.",
+      "source_evidence": "The dependency graph is a coherent abstract mechanism, but no independent real-system dependencies or source objective are grounded. This warrants weak sufficiency, not invalidity.",
+      "equivalence_evidence": "Both total inputs specify identical initialization, predecessor eligibility, recurrence, traversal, return behavior, costs, and restrictions. Graph language adds no required edge construction or other substantive operation.",
+      "public_information_evidence": "The framing uses only supplied subsequence requirements and explicit dynamic-programming details. It discloses no hidden workload, target outputs, timing results, or prior decisions.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "fenwick_prefix_maximum",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Keys correspond to compressed ranks, records to ordered elements, and indexed maxima to endpoint lengths. Querying r-1 and updating r correctly preserve strictness and prefix processing.",
+      "source_evidence": "Database terminology names an indexing setting without establishing an independent database task or grounded system behavior. The local indexed-aggregate process is coherent and contains no specific false assertion.",
+      "equivalence_evidence": "Both total inputs give identical compression, empty-query value, prefix boundary, maximum update, traversal, output, costs, and restrictions. Database wording adds neither persistence nor external-state requirements.",
+      "public_information_evidence": "All algorithmic details are explicitly supplied material consistent with the public task. No hidden data, target outputs, timings, or previous decisions are introduced.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ]
+}

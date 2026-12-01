@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxJCqfOg3SDHcvQeRPsNONmng2fa",
+  "object": "chat.completion",
+  "created": 1795813090,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"checks\": {\n    \"same_canonical_information\": true,\n    \"equivalent_mapping_information\": true,\n    \"no_extra_algorithm_or_formula\": true,\n    \"same_names_assumptions_exceptions\": true,\n    \"distinct_mechanisms\": false,\n    \"source_is_computing\": true,\n    \"no_hidden_input_or_timing\": true,\n    \"no_code_or_answer_encoding\": true\n  },\n  \"evidence\": {\n    \"rolling_row\": \"Both versions convey identical rolling-row dependencies, initialization, updates, boundaries, and complexity. However, 'streaming processor' merely relabels the target DP cells and traversal; no independent source mechanism is developed.\",\n    \"bit_parallel\": \"Both versions preserve masks, bit orientation, the exact shared recurrence, population count, and bit-width caveat. 'Packed hardware lanes' largely renames the algorithm's packed bits rather than providing a distinct source mechanism.\",\n    \"indexed_matches\": \"Both versions preserve position indexing, descending visits, minimal-ending-position invariants, non-strict replacement, and matching-pair complexity. Database postings and checkpoints relabel position lists and tails without establishing a separate database mechanism.\"\n  },\n  \"issues\": [\n    \"Reject the set: the proposed analogies are predominantly computing-domain renamings of the target algorithms, not independently specified source mechanisms mapped onto them.\",\n    \"The three candidates do describe distinct LCS strategies, but that does not resolve the lack of distinct source mechanisms within their analogy/direct pairs.\",\n    \"Shared-core formulas and algorithm details are available equally to both conditions and are not asymmetric additions or hidden answer encodings.\",\n    \"This is provisional LLM review, not human approval; no model outputs or measured times were used.\"\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2247,
+    "completion_tokens": 445,
+    "total_tokens": 2692,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2244,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 79,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

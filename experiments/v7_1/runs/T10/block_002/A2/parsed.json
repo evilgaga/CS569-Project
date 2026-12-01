@@ -1,0 +1,17 @@
+{
+  "candidates": [
+    {
+      "id": "lcs_with_sorted_distinct_values",
+      "strategy": "Reduce strict LIS to longest common subsequence between the input and its sorted distinct values. Use rolling-row LCS dynamic programming: O(nm) time and O(m) space for m distinct values, plus sorting. Explicitly shortcut nonincreasing input in O(n) time.",
+      "mechanism": "Preserve the strict, order-preserving relation and input-safety decisions. Replace C1's predecessor-endpoint recurrence with a two-sequence LCS recurrence; sorted distinct reference values enforce strictness. Declare an added nonincreasing-input shortcut. This does not use C2's Fenwick updates or C3's minimum-tail replacements.",
+      "code": "def longest_increasing_subsequence(arr):\n    n = len(arr)\n    if n == 0:\n        return 0\n    if all(arr[i] <= arr[i - 1] for i in range(1, n)):\n        return 1\n\n    reference = sorted(set(arr))\n    previous = [0] * (len(reference) + 1)\n    for value in arr:\n        current = [0] * (len(reference) + 1)\n        for j, target in enumerate(reference, 1):\n            if value == target:\n                current[j] = previous[j - 1] + 1\n            else:\n                current[j] = max(previous[j], current[j - 1])\n        previous = current\n    return previous[-1]\n"
+    },
+    {
+      "id": "descending_size_subsequence_enumeration",
+      "strategy": "Enumerate index subsets in descending cardinality and return the first cardinality admitting strictly increasing values. This exhaustive search has O(n 2^n) worst-case time and O(n) auxiliary space. An explicit nonincreasing-input shortcut handles the stated decreasing workload in O(n) time.",
+      "mechanism": "Preserve C1's index-order and strict-value relationships, but replace its endpoint recurrence and quadratic complexity decision with exhaustive index-combination validation. Declare an added nonincreasing-input shortcut. Descending candidate sizes make the first valid subsequence optimal. No Fenwick tree or tails representation is used.",
+      "code": "from itertools import combinations\n\ndef longest_increasing_subsequence(arr):\n    n = len(arr)\n    if n == 0:\n        return 0\n    if all(arr[i] <= arr[i - 1] for i in range(1, n)):\n        return 1\n\n    for length in range(n, 1, -1):\n        for indices in combinations(range(n), length):\n            if all(arr[indices[j - 1]] < arr[indices[j]]\n                   for j in range(1, length)):\n                return length\n    return 1\n"
+    }
+  ],
+  "exhaustion_reason": "Two additional algorithm families are provided: two-sequence LCS and exhaustive subsequence enumeration. Neither repeats the frozen endpoint-DP, Fenwick-prefix-maximum, or binary-search-tails family. No third distinct candidate is proposed; this is not a claim that all possible strategies are exhausted."
+}

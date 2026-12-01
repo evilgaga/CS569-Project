@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoe5s7B7zMPxsUPIdx0tREbVQSFo7",
+  "object": "chat.completion",
+  "created": 1795739228,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Binary search maintains two markers around an ordered section, inspects its midpoint, and discards the half that cannot contain the sought boundary.\",\n  \"mapping\": \"The ordered directory consists of candidate sum thresholds. A threshold is feasible when some nonadjacent subsequence reaches it. Feasibility is monotone: every threshold below a feasible threshold is also feasible. The sought boundary is the largest feasible threshold, which equals the required maximum sum. Midpoint feasibility determines which half of the marked interval remains.\",\n  \"plan\": \"Return 0 for empty input and the largest element when all elements are nonpositive. Otherwise, binary-search between the largest element and the sum of positive elements. Evaluate each midpoint using rolling nonadjacent-subsequence dynamic programming, stopping as soon as that threshold is reached. Positive thresholds ensure that any successful selection is nonempty. Use constant auxiliary space without modifying the input.\",\n  \"reason\": \"The midpoint decisions and ordered interval elimination directly determine the returned optimum while preserving the nonempty-selection contract.\"\n}\n```\n\n```python\ndef max_sum_subseq(A):\n    if not A:\n        return 0\n\n    low = max(A)\n    if low <= 0:\n        return low\n\n    high = sum(value for value in A if value > 0)\n\n    def feasible(target):\n        two_back = 0\n        one_back = 0\n        for value in A:\n            current = max(one_back, two_back + value)\n            if current >= target:\n                return True\n            two_back, one_back = one_back, current\n        return False\n\n    while low < high:\n        middle = (low + high + 1) // 2\n        if feasible(middle):\n            low = middle\n        else:\n            high = middle - 1\n\n    return low\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 775,
+    "completion_tokens": 647,
+    "total_tokens": 1422,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 246,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

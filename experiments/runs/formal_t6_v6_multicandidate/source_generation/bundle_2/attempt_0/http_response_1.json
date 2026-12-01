@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eof0NZkANY0R8WPQ1krya6XuD8LEj",
+  "object": "chat.completion",
+  "created": 1795742731,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"candidates\": [\n    {\n      \"source_domain\": \"computing: compiler lexical analysis\",\n      \"title\": \"Failure Links for Reusing Partial Matches\",\n      \"description\": \"Objects: A token stream, prefix states, and failure links represent a scanner's accumulated matching history. Relations: Each state links to the longest shorter prefix that also ends the consumed stream. Actions: Extend a matching prefix when possible, follow failure links on disagreement, and use the final overlap to propose a repeat width, accepting it only when it tiles the stream.\",\n      \"core_mechanism\": \"Build a prefix-overlap table using failure-link fallback. The longest proper prefix that is also a suffix suggests a block width equal to the total length minus that overlap. Check divisibility before treating that width as a complete repetition; otherwise use the full length. Handle an empty sequence separately.\",\n      \"mapping_rationale\": \"A restoring rotation corresponds to a repeating block that tiles the string. Prefix-overlap state supplies a candidate period without independently testing every shift. Comparisons must operate on exact Unicode code points, not normalized text or encoded bytes.\"\n    },\n    {\n      \"source_domain\": \"computing: storage deduplication\",\n      \"title\": \"Exact Verification of Repeated Storage Extents\",\n      \"description\": \"Objects: A logical volume contains fixed width extents and a directory of admissible extent widths. Relations: A volume can consist entirely of copies of its first extent only when that width divides its total size. Actions: Enumerate admissible widths in ascending order, compare later positions with their corresponding first extent positions, reject on disagreement, and retain the first verified layout.\",\n      \"core_mechanism\": \"Enumerate divisors of the sequence length and examine them in increasing order. For each divisor, verify that every position equals the position with the same offset in the first block. Stop at the first exact tiling. Full length is always admissible for nonempty input; empty input needs its own result.\",\n      \"mapping_rationale\": \"The minimum restoring rotation must divide the string length because repeated rotations partition positions into cycles. Exact block verification therefore permits restricting the search to divisor widths. This mechanism uses explicit candidate testing rather than a prefix-state recurrence.\"\n    },\n    {\n      \"source_domain\": \"computing: digital logic simulation\",\n      \"title\": \"Bit-Parallel Elimination of Circular Alignments\",\n      \"description\": \"Objects: Symbol occurrence masks describe positions on a circular register, while a candidate mask describes surviving alignments. Relations: Each observed symbol permits only alignments placing an identical symbol beneath its position. Actions: Rotate the appropriate occurrence mask, intersect it with surviving candidates, and repeat until all constraints are applied; select the smallest positive surviving alignment, treating zero as a full revolution.\",\n      \"core_mechanism\": \"Represent each distinct symbol's positions as an integer bitset. Maintain a bitset of possible circular shifts. Each source position imposes an equality constraint, implemented by a width-limited circular rotation of its symbol's occurrence mask and intersection with the candidates. Extract the smallest positive surviving shift, with identity represented by full length.\",\n      \"mapping_rationale\": \"Every restoring rotation must satisfy all positionwise equality constraints. Bitsets encode many candidate shifts simultaneously, while symbol-specific masks preserve exact Unicode equality. This is constraint elimination over alignments, not prefix matching or divisor-by-divisor block verification. Empty input is handled separately; performance depends on mask sizes and alphabet diversity.\"\n    }\n  ]\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 416,
+    "completion_tokens": 852,
+    "total_tokens": 1268,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 126,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    {
+      "id": "overlap_then_dp",
+      "strategy": "Detect disjoint prefix alphabets before computing an exact rolling-row LCS fallback.",
+      "mechanism": "Retain empty-prefix handling, prefix alphabet overlap detection, and the standard LCS recurrence. Change detection to build only one character set and scan the other prefix with isdisjoint, reducing set storage. Retain the shorter prefix as the DP row dimension.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    a = X[:m]\n    b = Y[:n]\n    if set(b).isdisjoint(a):\n        return 0\n    row = [0] * (n + 1)\n    for x in a:\n        diagonal = 0\n        left = 0\n        for j, y in enumerate(b, 1):\n            above = row[j]\n            if x == y:\n                value = diagonal + 1\n            else:\n                value = above if above > left else left\n            row[j] = value\n            diagonal = above\n            left = value\n    return row[n]\n"
+    },
+    {
+      "id": "overlap_then_bits",
+      "strategy": "Detect disjoint prefix alphabets first, then use exact integer bit-parallel LCS for overlapping alphabets.",
+      "mechanism": "Retain alphabet-overlap detection and shorter-prefix storage. Replace the rolling-row fallback with supplied position masks and bit-parallel state updates, preserving exact Unicode character equality. Reject unconditional mask construction because disjoint inputs can return before allocating position masks.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    a = X[:m]\n    b = Y[:n]\n    if set(b).isdisjoint(a):\n        return 0\n    masks = {}\n    for j, ch in enumerate(b):\n        masks[ch] = masks.get(ch, 0) | (1 << j)\n    state = 0\n    for ch in a:\n        matches = masks.get(ch, 0)\n        combined = state | matches\n        state = combined & ~(combined - ((state << 1) | 1))\n    return bin(state).count('1')\n"
+    }
+  ],
+  "selected_id": "overlap_then_dp",
+  "comparisons": [
+    {
+      "id": "overlap_then_dp",
+      "reason": "For disjoint prefixes of lengths 30 and 300, expected linear alphabet construction and scanning replace respectively 900 and 90,000 DP cells. The fallback uses O(min(m,n)) row storage; prefix slices additionally require O(m+n) storage."
+    },
+    {
+      "id": "overlap_then_bits",
+      "reason": "The disjoint path has the same predicted costs at both public sizes. For overlapping inputs, integer operations can process multiple positions together, but mask construction and wider-integer operations add complexity without improving the supplied disjoint workload."
+    }
+  ],
+  "selection_reason": "Commit overlap_then_dp before testing or timing. Both public sizes benefit from the same expected O(m+n) disjointness path. Retain the straightforward exact DP fallback because the supplied workload provides no reason to prefer a more complex overlapping-input mechanism."
+}

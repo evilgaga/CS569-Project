@@ -1,0 +1,23 @@
+{
+  "candidates": [
+    {
+      "id": "tails_binary_search",
+      "strategy": "Maintain minimal ending values for increasing subsequences of each length. O(n log n) time and O(n) space; a strong general choice for both workload sizes.",
+      "mechanism": "For each value, use bisect_left to locate the first tail greater than or equal to it. Replace that tail or append when no such tail exists. Using the leftmost position prevents duplicates from extending a subsequence.",
+      "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        position = bisect_left(tails, value)\n        if position == len(tails):\n            tails.append(value)\n        else:\n            tails[position] = value\n    return len(tails)\n"
+    },
+    {
+      "id": "ending_position_dp",
+      "strategy": "Compute the longest increasing subsequence ending at every position. O(n²) time and O(n) space; simple, but its quadratic work is less attractive for length 3000.",
+      "mechanism": "Initialize each position with length one. Examine all earlier positions and extend only those whose values are strictly smaller. Track the largest computed length, returning zero for empty input.",
+      "code": "def longest_increasing_subsequence(arr):\n    n = len(arr)\n    lengths = [1] * n\n    answer = 0\n    for i in range(n):\n        best = 1\n        for j in range(i):\n            if arr[j] < arr[i]:\n                candidate = lengths[j] + 1\n                if candidate > best:\n                    best = candidate\n        lengths[i] = best\n        if best > answer:\n            answer = best\n    return answer\n"
+    },
+    {
+      "id": "compressed_fenwick_max",
+      "strategy": "Use coordinate compression and a Fenwick tree storing prefix maximum subsequence lengths. O(n log n) time and O(n) space, with duplicate values sharing a rank.",
+      "mechanism": "Sort distinct values to assign ranks. Process input in order, querying the maximum length over strictly smaller ranks, then update the current rank with that length plus one. Excluding the current rank from queries enforces strict increase.",
+      "code": "def longest_increasing_subsequence(arr):\n    values = sorted(set(arr))\n    ranks = {value: index + 1 for index, value in enumerate(values)}\n    size = len(values)\n    tree = [0] * (size + 1)\n    answer = 0\n    for value in arr:\n        rank = ranks[value]\n        index = rank - 1\n        best = 0\n        while index > 0:\n            if tree[index] > best:\n                best = tree[index]\n            index -= index & -index\n        current = best + 1\n        index = rank\n        while index <= size:\n            if current > tree[index]:\n                tree[index] = current\n            index += index & -index\n        if current > answer:\n            answer = current\n    return answer\n"
+    }
+  ],
+  "exhaustion_reason": "Reached the three-candidate limit with distinct mechanisms: minimal tails, position-based dynamic programming, and value-ranked prefix maxima. All preserve the input."
+}

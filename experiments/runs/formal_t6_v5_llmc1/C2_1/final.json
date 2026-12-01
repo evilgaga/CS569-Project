@@ -1,0 +1,40 @@
+{
+  "task": "T6",
+  "mbpp_id": 9,
+  "condition": "C2",
+  "trial": 1,
+  "source_id": "D04",
+  "kind": "real",
+  "config_version": "t6-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Typed containers close in last-opened-first-closed order. Each offered lid must match the latest open container; mismatches and unfinished enclosures are rejected.",
+    "mapping": "Each original code point represents a container type, opened in string order. A candidate rotation supplies typed lids in reverse rotated order. A stack enforces innermost-first closure, rejecting any nonmatching code point. Complete closure proves that the rotation equals the original string.",
+    "plan": "Return zero for empty input. Enumerate divisors of the length in ascending order, since the smallest restoring rotation must divide the length. For each candidate, push the original code points onto a stack, then compare and pop against the reversed candidate rotation. Return the first candidate that closes every container without mismatch.",
+    "reason": "The stack's typed LIFO closure directly determines whether each candidate rotation restores the string, preserving exact Unicode code-point matching."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:21:15.605455+00:00"
+}

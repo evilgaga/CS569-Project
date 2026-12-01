@@ -1,0 +1,47 @@
+{
+  "status": "provisional_accepted",
+  "human_reviewed": false,
+  "review_version": "v7.1-separated",
+  "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7_1\\reviews\\T9\\block_007\\review.json",
+  "dimensions": [
+    {
+      "id": "alphabet_gate_rolling_dp",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Firewall rejection corresponds to the empty/disjoint-prefix gate; grid processing corresponds to the stated LCS recurrence. The imagery introduces no conflicting filtering behavior.",
+      "source_evidence": "Firewall and grid processor are labels rather than a developed source system with an independent goal and grounded operating constraints. This is weak framing, not a false assertion.",
+      "equivalence_evidence": "Shared core and both presentations supply identical prefix scope, equality, gate, recurrence, axis choice, output, costs, and execution restrictions. The analogy adds no substantive operation or assumption.",
+      "public_information_evidence": "The gate exploits the explicitly public disjoint-alphabet workload. No hidden cases, target outputs, timings, or previous decisions are supplied.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "packed_bit_frontier",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Register lanes correspond to shorter-prefix positions, selectors to character masks, and packed updates to frontier transitions. Nothing requires fixed-width arithmetic contrary to the explicit arbitrary-precision specification.",
+      "source_evidence": "Packed registers provide recognizable imagery, but no independent hardware task or grounded source-system behavior is developed. The presentation primarily restates the target mechanism in register terminology.",
+      "equivalence_evidence": "Both sides receive the same masks, initialization, exact update formulas, missing-mask default, population-count output, and width-sensitive cost caveat. Register storytelling adds no hardware requirement or extra computational information.",
+      "public_information_evidence": "The disjoint-alphabet observation uses the public workload family and the supplied update rule. No private performance measurements, outputs, or evaluation decisions appear.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "sparse_match_chains",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Batches map to X positions, timestamps to matching Y positions, and increasing schedules to ordered match chains. Descending within-batch processing correctly prevents using one X position multiple times.",
+      "source_evidence": "The scheduler is a coherent constructed mechanism, but its independent scheduling objective and real-system constraints are unspecified. That limits grounding without creating a contradiction.",
+      "equivalence_evidence": "Both presentations and the shared core specify identical indexing, scan order, descending matches, lower-bound tails updates, output, complexity, and local execution. Scheduling terminology adds no deadlines, priorities, or additional optimization objective.",
+      "public_information_evidence": "Matching-pair complexity and the empty/disjoint outcome are disclosed candidate mechanisms consistent with public task information. No hidden workload details, measured timings, target outputs, or prior judgments are included.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ]
+}

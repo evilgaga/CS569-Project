@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally preserves dependency lifetimes: upper is read before overwrite, diagonal carries that old value forward, and left comes from the updated row. Input swapping selects the shorter retained dimension.",
+      "execution_example": "Within each column iteration, upper receives row[j]; after the conditional update, diagonal receives upper for the next column.",
+      "ambiguity": "The alphabet guard does not implement positional postings. Image arithmetic and hardware behavior are outside this transfer."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes exact character-to-position membership through postings and probes. Reversed traversal and bisect_left explicitly add the mapping's ordering mechanism; input swapping changes which prefix is indexed.",
+      "execution_example": "For an indexed character with positions [0, 2], its probe visits 2 then 0, applying bisect_left replacement or append.",
+      "ambiguity": "No density-based algorithm selection is implemented; positional ordering is a separately supplied target derivation, not a database-source mechanism."
+    },
+    {
+      "id": "B005",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally implements one-row dependency retention, saved upper-to-diagonal transfer, and left-to-right overwrite scheduling. The shorter prefix determines row width; the alphabet guard is separate from retained-state management.",
+      "execution_example": "Each row starts with diagonal zero; each column saves upper before any replacement and then assigns that saved value to diagonal.",
+      "ambiguity": "The declaration attributes recurrence arithmetic to S_LINE; the supplied mapping instead identifies that arithmetic as an independent target derivation."
+    },
+    {
+      "id": "B006",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally implements character-position lists, missing-key skipping, reverse match visits, and lower-bound endpoint updates. These distinguish source membership retrieval from the separately supplied ordered-chain machinery.",
+      "execution_example": "An absent character makes positions.get return None and skips endpoint processing; a present character triggers reverse traversal of its position list.",
+      "ambiguity": "No selectivity threshold or dense-match fallback appears. Database persistence and execution mechanisms are not represented."
+    }
+  ]
+}

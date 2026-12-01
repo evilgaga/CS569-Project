@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EocoZmLx9Hxu6U3M1aSRUSpyCDqH7",
+  "object": "chat.completion",
+  "created": 1795734311,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"source_domain\": \"computing\",\n  \"source_title\": \"Budgeted Dispatch from a Simulation Event Queue\",\n  \"description\": \"Objects: A discrete event simulator has pending event records, integer timestamps, a dispatch budget, and a private queue snapshot. Relations: A minimum heap orders the snapshot by timestamp while retaining separate records with equal timestamps. Actions: Heapify the snapshot, repeatedly remove its earliest event until the budget or queue is exhausted, and record dispatched timestamps without modifying the original queue.\",\n  \"core_mechanism\": \"A minimum heap exposes the earliest pending timestamp at its root. Removing that event restores the heap invariant before the next dispatch. Each removal therefore yields a timestamp no smaller than the preceding one. Separate records preserve timestamp multiplicity. A zero dispatch budget performs no removals, and queue exhaustion safely terminates an oversized budget. Operating on a snapshot isolates the original queue from changes.\",\n  \"mapping_rationale\": \"Pending event records correspond to individual input occurrences, timestamps to integer values, and the dispatch budget to n. Heap extraction corresponds to selecting the next smallest occurrence. The recorded timestamps form the ascending result, including duplicates. Queue exhaustion limits the result to the available occurrences, while the private snapshot preserves the input.\"\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 512,
+    "completion_tokens": 348,
+    "total_tokens": 860,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 83,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

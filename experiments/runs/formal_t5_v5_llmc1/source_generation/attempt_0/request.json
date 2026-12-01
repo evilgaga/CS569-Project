@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the analogy-source generator in an experiment. Generate one computing-domain source mechanism for a separate code-writing model. You do not write target code. You will not receive generated implementations, evaluation feedback or performance results."
+    },
+    {
+      "role": "user",
+      "content": "Target task: Write a function to determine whether an element occurs in a sorted array.\nInterface: binary_search(item_list, item)\nContract: Implement binary_search(item_list, item). item_list is a Python list of integers sorted in nondecreasing order; duplicates and negative values are allowed. item is an integer. Return the Python bool True if item occurs in item_list, otherwise False. Empty input returns False. The original function name is retained for compatibility only: you may choose ANY search strategy; binary search is NOT required. Do not mutate inputs. Use only the Python standard library. No I/O, files, network, subprocesses, external state or reflection. Work for arbitrary valid inputs; choose any strategy.\nPublic examples:\nassert binary_search([1,2,3,5,8], 6) == False\nassert binary_search([7, 8, 9, 10, 13], 10) == True\nassert binary_search([11, 13, 14, 19, 22, 36], 23) == False\nPropose ONE source mechanism from a computing subsystem or computational process with structurally corresponding objects, relations and actions. It should be a source description rather than target Python pseudocode or a mere renamed restatement. Do not give multiple candidates or Python code. Return exactly one fenced JSON object with string fields source_domain (must be computing), source_title, description, core_mechanism, mapping_rationale. description must be 45–65 whitespace-delimited words total and use the format Objects: ... Relations: ... Actions: ... . It must be self-contained: this exact description alone will be passed to the code model. core_mechanism may use at most 100 words and mapping_rationale at most 120. No examples of previous sources are supplied; select one source without access to target implementations or benchmarks."
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

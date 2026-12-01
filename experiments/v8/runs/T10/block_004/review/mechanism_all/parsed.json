@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, the fallback realizes per-length tail representatives through bisect_left replacement or append. Separate frontier storage and equality replacement visibly implement the mapped dominance-pruning mechanism.",
+      "execution_example": "For [3, 1, 2], the preliminary scan breaks; fallback frontier states are [3], [1], then [1, 2].",
+      "ambiguity": "The preliminary scan bypasses frontier construction on some inputs. No Fenwick mechanism is visible; labels concern source transfer, not correctness."
+    },
+    {
+      "id": "B002",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, indexed tail representatives retain distinct lengths; bisect_left replaces nonextending values. The strict append condition and separate frontier visibly realize the mapped pruning actions and comparison decisions.",
+      "execution_example": "For [2, 2, 3], frontier states are [2], [2], then [2, 3]; equality enters the replacement branch.",
+      "ambiguity": "The append shortcut changes lookup sequencing, not the visible frontier mechanism. S_FREQ is explicitly rejected and absent from code."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, the code realizes equal-length tail replacement while preserving separate length slots. Strict append and lower-bound replacement embody the mapped exact-comparison decisions rather than database cost tolerances.",
+      "execution_example": "For [4, 1, 3, 2], frontier states are [4], [1], [1, 3], then [1, 2].",
+      "ambiguity": "Dominance is represented structurally, not by explicit subsequence objects. No database-specific comparisons or Fenwick blocks appear."
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, separate tail slots, strict append, and bisect_left replacement realize the supplied frontier mechanism. Equality selects replacement, and smaller endings replace representatives without discarding other length slots.",
+      "execution_example": "For [1, 3, 3, 2], frontier states are [1], [1, 3], [1, 3], then [1, 2].",
+      "ambiguity": "The declaration emphasizes strictness, but code also visibly implements per-length dominance pruning. No Fenwick transfer is visible."
+    }
+  ]
+}

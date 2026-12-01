@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "id": "binary_search_tails",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Slots correspond to subsequence lengths and costs to minimum ending values. Search boundary, replacement, append behavior, equality exclusion, and returned count preserve the tails mechanism.",
+      "source_evidence": "Compiler terminology supplies no independent compiler goal or grounded compiler process. The described frontier is a coherent abstract construction, not a contradictory claim.",
+      "equivalence_evidence": "Both total inputs supply the same invariant, traversal, binary search, updates, output contract, and complexity. Compiler framing adds no substantive operations, assumptions, or cost cues.",
+      "public_information_evidence": "The material uses the supplied task contract and general algorithmic information. It introduces no hidden workload details, target outputs, timings, or previous decisions.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "quadratic_dynamic_programming",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Tasks map to positions, eligible dependencies to earlier strictly smaller values, and scores to longest subsequences ending there. Initialization and predecessor-score maximization preserve the recurrence.",
+      "source_evidence": "The build-system framing specifies a coherent abstract dependency process but no independent build objective or grounded reason for value-based dependencies and chain-length scores. This is weak grounding, not a false assertion.",
+      "equivalence_evidence": "Both total inputs specify identical initialization, traversal, predecessor eligibility, maximization, return behavior, and complexity. Task and dependency terminology adds no graph-construction requirement or other substantive information.",
+      "public_information_evidence": "All task-specific facts are supplied publicly. The quadratic complexity is general strategy information, not a timing observation or hidden-workload disclosure.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "compressed_fenwick_max",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Records correspond to input occurrences, keys to compressed ranks, and indexed maxima to subsequence scores. Querying through r−1 and maximum-updating r preserve strict-increase semantics and original-order processing.",
+      "source_evidence": "Database indexing provides a label for the constructed rank-and-score mechanism, without an independent database objective or grounded application. The specified in-memory process is coherent and asserts no necessary persistence or external operations.",
+      "equivalence_evidence": "Both total inputs provide the same compression, zero initialization, Fenwick operations, strict query boundary, updates, output contract, and complexity. Database terminology supplies no additional implementation requirements.",
+      "public_information_evidence": "The material contains only the public contract and general algorithmic guidance. It exposes no hidden cases, target outputs, timings, or prior decisions.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ],
+  "eligible": true,
+  "task": "T10",
+  "block": 1,
+  "material": "block_001",
+  "material_path": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7\\runs\\T10\\block_001\\source\\parsed.json",
+  "material_sha256": "e6cdbe74141b52e8d5315d09be5bb44dfc65be10eb0c904f6e114355cf8b2223",
+  "public_profile": "increasing",
+  "human_reviewed": false,
+  "utc": "2026-11-27T22:07:44.316108+00:00",
+  "review_version": "v7.1-separated"
+}

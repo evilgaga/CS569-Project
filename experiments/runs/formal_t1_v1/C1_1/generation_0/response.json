@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobRIWX6hBNWU2maVvILn1moHuFEx",
+  "object": "chat.completion",
+  "created": 1795729024,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**Source-to-target mapping:** Requests map to list occurrences, costs to integer values, and buffer capacity to `n`. Lower values have higher priority. A max-heap retains the smallest values seen; its largest value is the admission boundary. The concrete source action implemented is replacing that boundary only when a strictly smaller value arrives. Equal occurrences remain eligible independently.\n\n**Implementation plan:** Return immediately for zero capacity. If `n` covers the input, return a sorted copy. Otherwise, use a min-heap of negated values to represent the bounded max-heap, then sort the retained values. This leaves the input unchanged and uses O(n) auxiliary space for the bounded heap.\n\n```python\nimport heapq\n\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n    if n >= len(list1):\n        return sorted(list1)\n\n    heap = [-list1[i] for i in range(n)]\n    heapq.heapify(heap)\n\n    for i in range(n, len(list1)):\n        value = list1[i]\n        if value < -heap[0]:\n            heapq.heapreplace(heap, -value)\n\n    return sorted(-value for value in heap)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 543,
+    "completion_tokens": 248,
+    "total_tokens": 791,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

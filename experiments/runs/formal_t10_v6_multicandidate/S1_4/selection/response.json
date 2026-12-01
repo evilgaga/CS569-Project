@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofU1HR0TNA21LgMLAjoChOpz1N8W",
+  "object": "chat.completion",
+  "created": 1795744569,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"status\": \"SELECTED\",\n  \"selected_id\": \"T10_B4_A2\",\n  \"evaluations\": [\n    {\n      \"id\": \"T10_B4_A2\",\n      \"mechanism\": \"Coordinate-compress integer values, then maintain prefix maximum subsequence lengths in a Fenwick tree. Process values in input order, querying ranks strictly below the current rank before publishing its new score.\",\n      \"fit_reason\": \"Earlier processing enforces input order; querying only smaller ranks enforces strict increase. Maximum aggregation preserves the best eligible predecessor. Duplicate values cannot extend one another. Empty input returns zero, and local compression and tree storage leave the input unchanged.\",\n      \"time_complexity\": \"O(n log n) overall, including compression sorting and Fenwick operations; with m distinct values, tree processing is O(n log(m+1)).\",\n      \"space_complexity\": \"O(m) auxiliary space for distinct sorted values, rank lookup, and the Fenwick tree, where m is the number of distinct values.\",\n      \"python_cost\": \"Predicted costs include sorting distinct integers, allocating a rank dictionary and tree, and Python-level bitwise traversal loops per element. Standard-library sorting is efficient, but setup and loop overhead may be noticeable at length 100. No measurements are claimed.\",\n      \"applicable_regimes\": \"Applicable at lengths 100 and 10000. Random duplicates reduce the rank domain. Decreasing inputs produce length one; increasing inputs accumulate growing lengths. All families retain the same worst-case bound.\",\n      \"rejection_or_advantage\": \"Selected as the sole supplied candidate with an exact contract mapping and efficient asymptotics. Compression and tree traversals are unnecessary work for recognizable monotone inputs, but no alternative core or special-case fallback is required.\"\n    }\n  ],\n  \"ranking\": [\n    \"T10_B4_A2\"\n  ],\n  \"selection_reason\": \"The supplied candidate directly expresses the LIS recurrence through maximum aggregation over earlier, strictly smaller values. Coordinate compression and a prefix-maximum Fenwick tree implement that recurrence efficiently for every public workload family without mutation or external state. Predicted Python overhead is higher than a simpler specialized method might incur, particularly for short or monotone inputs, but the selected core remains coherent and O(n log n).\",\n  \"selected_core\": \"Rank-indexed prefix maximum aggregation using coordinate compression and a maximum Fenwick tree. Each element receives one plus the greatest published score at a strictly lower rank, then publishes that score at its own rank.\",\n  \"mapping\": \"Records are array elements visited left to right. Numeric keys are their integer values. Sorted unique values define one-based ranks. The prefix query ends at rank minus one, excluding equal values. A maximum update records the best length ending at the current value. The greatest generated score is the returned integer.\",\n  \"plan\": \"Return zero for empty input. Build sorted unique values and a value-to-rank dictionary without modifying arr. Allocate a zero-initialized Fenwick tree. For each input value, query the maximum over lower ranks, add one, update its rank using maximum propagation, and maintain the global best. Return that best. Use only local state and standard Python facilities.\"\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 663,
+    "completion_tokens": 664,
+    "total_tokens": 1327,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

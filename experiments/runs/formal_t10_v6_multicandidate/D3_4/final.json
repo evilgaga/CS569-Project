@@ -1,0 +1,77 @@
+{
+  "task": "T10",
+  "condition": "D3",
+  "trial": 4,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "P1",
+  "source_id": null,
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "P1",
+    "evaluations": [
+      {
+        "id": "P1",
+        "mechanism": "Maintain minimum possible ending values for increasing subsequences of each length. Use bisect_left to replace the first ending value greater than or equal to each input value, or append when none exists.",
+        "fit_reason": "Processing in input order preserves subsequence order. Lower-bound replacement prevents equal values extending a subsequence. The number of maintained endings is the strict LIS length; empty input naturally returns zero. Input remains unchanged.",
+        "time_complexity": "O(n log(L + 1)), where L is the LIS length; O(n log n) worst case.",
+        "space_complexity": "O(L) auxiliary space.",
+        "python_cost": "One standard-library bisect_left call and one list replacement or append per element. CPython's accelerated bisect implementation avoids a Python-level binary-search loop. No sorting, coordinate compression, or per-element auxiliary objects are required.",
+        "applicable_regimes": "Suitable at lengths 100 and 10000. Random duplicates use a compact endings list; decreasing input maintains one entry and takes linear time; increasing input grows to n entries and takes O(n log n).",
+        "rejection_or_advantage": "Selected: directly matches the required length-only result, with strong worst-case scaling and little Python-level work. Does not reconstruct an unrequested subsequence."
+      },
+      {
+        "id": "P2",
+        "mechanism": "Dynamic programming by ending position: for each index, scan earlier indices with smaller values and compute one plus their maximum subsequence length.",
+        "fit_reason": "Earlier indices enforce order and strict comparison excludes equal values. Returning the largest position result gives the requested length; handle empty input separately. Store results independently without mutating input.",
+        "time_complexity": "O(n²) time for all workload families with the straightforward complete predecessor scan.",
+        "space_complexity": "O(n) auxiliary space.",
+        "python_cost": "Simple lists and integer comparisons, but nested Python loops perform n(n−1)/2 predecessor comparisons. At n=10000 that is 49,995,000 comparisons before conditional updates; this is an operation count, not a timing measurement.",
+        "applicable_regimes": "Reasonable for length 100 across random duplicates, decreasing, and increasing inputs. At length 10000, all three families retain quadratic scanning, even when few predecessors qualify.",
+        "rejection_or_advantage": "Rejected: excellent simplicity, but repeatedly examines predecessors when only the final length is needed. Decreasing inputs still incur the full scan."
+      },
+      {
+        "id": "P3",
+        "mechanism": "Coordinate-compress distinct values, then maintain maximum subsequence lengths in a Fenwick tree. Query ranks strictly below each value and update its rank with one plus that maximum.",
+        "fit_reason": "Sequential processing preserves input order. Querying only lower ranks enforces strict increase despite duplicates. The maximum recorded length is the answer; empty input gives zero. Compression and tree storage leave input unchanged.",
+        "time_complexity": "O(n + u log u + n log(u + 1)) time, where u is the number of distinct values; O(n log n) worst case.",
+        "space_complexity": "O(u) auxiliary space for distinct values, rank mapping, and tree.",
+        "python_cost": "Requires set construction, sorting, a rank dictionary, and Python-level Fenwick query/update loops with indexing and bit operations. Predicted overhead exceeds accelerated bisect for this length-only contract.",
+        "applicable_regimes": "Correct at both sizes for random duplicates and both monotone families. Heavy duplication reduces tree size. Increasing and decreasing inputs have u=n, so both retain logarithmic tree operations plus compression.",
+        "rejection_or_advantage": "Rejected: useful for richer value-indexed dynamic programming, but compression and tree machinery are unnecessary here. Especially wasteful versus P1 on decreasing inputs."
+      }
+    ],
+    "ranking": [
+      "P1",
+      "P3",
+      "P2"
+    ],
+    "selection_reason": "Commit to P1 before implementation or tests. Its minimum-ending invariant exactly supports strict, order-preserving, length-only LIS. It combines O(n log n) worst-case time with O(L) storage and accelerated standard-library searching. P2 has avoidable quadratic Python-level work at length 10000. P3 scales well but adds compression and Python tree traversal without providing a required capability. These cost assessments are predictions, not benchmarks.",
+    "selected_core": "Process arr left to right with an initially empty endings list. For each value, find its lower-bound position using bisect_left. Append if the position equals the list length; otherwise replace that entry. Return the endings-list length. This lower-bound rule is fixed and ensures duplicate values cannot extend a subsequence.",
+    "mapping": "P1 maps directly to longest_increasing_subsequence(arr), using only a local list and the standard-library bisect_left function. The returned list length is an int, including zero for empty input. Reading arr without sorting or modifying it satisfies nonmutation. No I/O, external state, reflection, or subsequence reconstruction is needed.",
+    "plan": "Implement the committed P1 lower-bound endings algorithm with the exact requested function name and single arr parameter. Keep all working state local, return only the length, and document the strictness invariant and complexity. Do not add predecessor tracking, coordinate compression, quadratic fallback, or workload-specific strategy switching."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:52:04.890232+00:00"
+}

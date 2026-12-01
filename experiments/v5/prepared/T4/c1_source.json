@@ -1,0 +1,18 @@
+{
+  "id": "LLM_T4_C1_01",
+  "domain": "computing",
+  "provenance": "llm-generated-independent-context",
+  "description": "Objects: A virtual machine has an initially empty call stack, procedure entry events, and return events tagged by calling convention. Relations: Each active frame records its required return convention; only the newest frame can return. Actions: Entry pushes a frame. Return faults if no frame exists or its convention differs; otherwise it pops that frame. Execution completes successfully only with no active frames.",
+  "title": "Typed virtual-machine call and return validation",
+  "core_mechanism": "The machine processes its event stream in order, preserving unresolved calls as activation records. A return must discharge the most recent unresolved call and satisfy that frame's convention. Any violation permanently rejects the execution. After all events, remaining frames indicate unfinished calls. An empty stream succeeds, and completed calls may be followed by independent calls.",
+  "mapping_rationale": "Opening brackets correspond to procedure entries, closing brackets to returns, and bracket types to calling conventions. The activation stack preserves nesting order while retaining the type each eventual return must satisfy. A return without a frame corresponds to an unmatched closing bracket; incompatible conventions correspond to a type mismatch. Remaining frames represent unmatched openings. Last-in-first-out returns exclude crossing matches, while an empty final stack permits both empty input and adjacent completed expressions.",
+  "provider": "OpenAI",
+  "model": "gpt-6.1-sol",
+  "response_id": "chatcmpl-EodP6q9VDiTfYQvGWthSVAYICHARM",
+  "request_path": "runs\\formal_t4_v5_llmc1\\source_generation\\attempt_0\\request.json",
+  "response_path": "runs\\formal_t4_v5_llmc1\\source_generation\\attempt_0\\response.json",
+  "source_response_sha256": "895500de9d26f289a569fb6091c4252c368875fcfd20c0b38c3a4e77b770b5b1",
+  "generation_attempt": 0,
+  "word_count": 63,
+  "utc": "2026-11-26T23:43:08.116883+00:00"
+}

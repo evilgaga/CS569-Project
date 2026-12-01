@@ -1,0 +1,161 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\title{Analogy-Guided Planning for LLM-Generated Software Components: An Exploratory Study}
+\author{\IEEEauthorblockN{Changqing Li}\IEEEauthorblockA{Computer Science, Oregon State University}}
+\maketitle
+\begin{abstract}
+We investigate whether analogy-guided planning improves the performance of correct LLM-generated code, and whether supplied mechanisms appear in its implementation. An initial exploration covers ten MBPP tasks with five trials per condition: direct generation, computing-domain analogy, and a randomly sampled distant concept. A designated historical snapshot contains 150 scheduled trials, of which 145 pass correctness evaluation. We then conduct a focused pilot on longest common subsequence and longest increasing subsequence. This pilot uses documented independent sources, explicit structural mappings, and an equivalent-mechanism control; it permits retaining and optimizing existing strategies and commits a final implementation before evaluation. All 30 selected implementations and all 50 candidates pass. However, analogy-to-direct paired geometric speedups are 0.919 and 0.953. Code inspection shows that direct planning already identifies efficient strategies, while differences frequently arise from fast paths and implementation constants. Mechanisms also occur without analogy input. These results do not establish a general analogy benefit or its absence; they demonstrate the importance of baseline strength, mechanism-specific controls, and separating code correspondence from causal attribution.
+\end{abstract}
+\begin{IEEEkeywords}
+large language models, code generation, analogy, planning, software performance
+\end{IEEEkeywords}
+
+\section{Introduction}
+Correct implementations of the same interface can have substantially different costs. An LLM can sort an entire collection, maintain a bounded candidate set, or exploit a workload-specific shortcut. An analogy might guide these planning decisions by connecting a source mechanism to a target component. However, an appealing explanation need not change the executed strategy, and a faithfully implemented mechanism need not be efficient for the target workload.
+
+This course project examines two questions. \textbf{RQ1:} Does analogy-guided planning improve the runtime of correct generated code relative to direct generation or planning? \textbf{RQ2:} Does a supplied source mechanism appear in correct code? A focused extension asks whether any benefit exceeds equivalent target-side mechanism guidance. We distinguish these questions because a mechanism can appear in unassisted code, and additional algorithmic guidance can help independently of its analogy framing.
+
+The study is exploratory. We preserve successive protocols rather than presenting their outcomes as one preregistered experiment. Our contributions are an executable correctness-first workflow, a ten-task exploratory record, a controlled two-task follow-up, and a code-based account of the observed non-uniform results. The project does not require a positive performance result to answer these questions usefully.
+
+\section{Design and Experimental Evolution}
+\subsection{Initial Ten-Task Exploration}
+We use tasks from the official MBPP release~\cite{mbpp}. Table~\ref{tab:historical} gives the selected identifiers. Original tests are retained and augmented with boundary cases, randomized cases, and independent oracles. Contracts fix ambiguous semantics rather than treating reference implementations as the sole authority. For sorted search, we remove the requirement to use binary search while retaining sorted inputs and output semantics. For the non-adjacent-sum task, a nonempty list must contribute at least one item; the empty list returns zero.
+
+The historical conditions are \textbf{C0}, direct generation; \textbf{C1}, a computing-domain analogy generated in an independent context and frozen per task; and \textbf{C2}, a non-computing source sampled from a fixed bank with recorded randomness. Five fresh code contexts are scheduled per condition per task. Development feedback permits at most one repair; held-out cases are not disclosed to the generator. The later historical prompts emphasize realizing the supplied mechanism and record unmappable cases.
+
+We designate v4 for T1--T3, v5 for T4--T8 and T10, and the corrected v5.1 evaluation for T9. This avoids selecting a favorable run version for each metric. The designated snapshot has 150 scheduled trials; not every trial necessarily produces a usable implementation. Historical versions differ in prompt and evaluator details, so aggregated pass counts are descriptive, not a pooled treatment-effect estimate. Earlier runs remain available.
+
+\begin{table}[t]
+\caption{Designated historical snapshot: passing trials out of five. C1 and C2 are historical conditions, not the final pilot's A and M.}
+\label{tab:historical}\centering\scriptsize
+\begin{tabular}{llrrrr}\hline
+Task & Operation & MBPP & C0 & C1 & C2\\\hline
+T1 & Smallest $k$ values & 10 & 5 & 5 & 4\\
+T2 & Remove blocked characters & 18 & 5 & 5 & 5\\
+T3 & Four most frequent words & 13 & 5 & 5 & 4\\
+T4 & Balanced brackets & 771 & 5 & 5 & 5\\
+T5 & Sorted search & 492 & 5 & 5 & 5\\
+T6 & Shortest repeating period & 9 & 5 & 5 & 4\\
+T7 & Non-adjacent maximum sum & 895 & 5 & 5 & 5\\
+T8 & Minimum-cost grid path & 1 & 5 & 5 & 5\\
+T9 & Common subsequence length & 187 & 5 & 5 & 5\\
+T10 & Increasing subsequence length & 548 & 5 & 5 & 3\\\hline
+Total & 50 scheduled per condition & & 50 & 50 & 45\\\hline
+\end{tabular}
+\end{table}
+
+\subsection{Why We Revised the Design}
+The initial and intermediate pilots exposed three problems. First, requiring a different strategy can induce a slower alternative even when the initial method is suitable. Second, source terminology can merely rename a target algorithm: a ``compiler frontier'' without an independent compiler objective is structurally coherent but weakly grounded. Third, an audit initially conflated source richness with mapping validity and information equivalence, and omitted some public workload information.
+
+We separated source sufficiency, mapping correctness, information equivalence, and public-information safety. A weak but coherent source is not automatically an incorrect mapping. The intermediate v7/v7.1 records document this correction and missing-branch supplements. Their outputs are preserved but not pooled with the final pilot. We subsequently prepared documented independent sources and permitted retaining efficient strategies. These changes improve interpretability; they do not isolate source quality as the cause of any difference between study versions.
+
+\subsection{Final Grounded-Source Pilot}
+The final pilot, v8, focuses on T9 and T10. \textbf{T9} returns the LCS length of Unicode string prefixes $X[:m]$ and $Y[:n]$, with exact case-sensitive equality and zero for an empty prefix. \textbf{T10} returns the length of a strictly increasing subsequence, preserving original order; equal values cannot extend it, and empty input returns zero. Both return integers and must not mutate inputs.
+
+We compare \textbf{D}: direct multi-strategy planning; \textbf{A}: documented sources with explicit structural mappings; and \textbf{M}: equivalent target-side mechanism descriptions without the source narrative. All receive the same task contract, public examples, workload family, and input sizes. Every solver first plans and then generates up to three implementations. The generation response commits one final candidate and explains its selection before any testing or timing. Existing strategies, constant-factor improvements, and rejection of unsuitable hints are allowed. Fewer than three candidates are legal. There is no code repair or test feedback in v8.
+
+Each task has five paired blocks, with a fresh context for every condition. T9 has three dense small-alphabet and two disjoint-alphabet blocks, at prefix lengths 30 and 300. T10 has two random-with-duplicates, two increasing, and one decreasing block, at lengths 100 and 3000. Condition order is shuffled using seed 182026. A block's conditions use identical evaluation inputs. These frequencies define the pilot mixture, not a claim about application prevalence.
+
+All calls use OpenAI model ID \texttt{gpt-6.1-sol}, temperature 1, low reasoning effort, and at most 4096 completion tokens. We record returned model identifiers, timestamps, requests, responses, and usage. This permits artifact replay, not guaranteed deterministic regeneration from a floating model ID.
+
+\subsection{Independent Sources and Review}
+A research assistant curated four source cards from primary or official material, recording the original objective, objects, relations, actions, invariant, and transfer boundary. This is not an implemented autonomous extraction system, and does not demonstrate autonomous LLM source discovery. Source review, target mapping, and paired-material review use separate LLM contexts. All source and code labels remain provisional pending human review.
+
+For T9, image-stream line buffering~\cite{linebuffer} supplies state-lifetime and storage-reuse reasoning, while GIN posting lists~\cite{gin} supply keyed occurrence lookup. Image filtering does not supply the LCS recurrence, and membership indexing does not supply subsequence ordering; the mapping explicitly derives these target-specific parts. For T10, query-plan dominance pruning~\cite{paths} maps to retaining smaller tails at equal subsequence length. Fenwick's arithmetic-coding frequency tables~\cite{fenwick} supply prefix block decomposition; replacing sum with monotone maximum requires a separate argument and does not support subtraction or arbitrary decreases.
+
+All four effective source cards pass provisional grounded/correct/equivalent/safe review. The first T10 pair was rejected because the direct side contained extra cost and output information. Before any T10 target call, we preserved the rejected version, aligned the wording once, and obtained a fresh review under unchanged criteria. Both preparation rounds count toward cost. Reviewers receive curated evidence rather than independently browsing it; source cards also contain transfer cautions, so source review is not completely blind to target-related terminology.
+
+\subsection{Budget Control}
+Each condition has the same \$0.12 API allowance per block. A and M include amortized source preparation and review costs, split across their ten task-level solver runs; D has no source cost. Actual use differs and is reported rather than described as exactly equal expenditure. Human curation and browsing time are not monetized. Evaluation-grading calls are research costs, separate from solver cost but included in the original cumulative \$10 project cap. This pilot therefore compares equal allowances, not rigorously matched actual spending or token counts.
+
+\section{Correctness, Measurement, and Scoring}
+Generated code runs in separate processes using the established v5.1 evaluator, with 15-second timeouts and a 1024 MiB memory limit. Original MBPP, development, and held-out tests are retained; only correctness-passing candidates enter performance summaries. We record errors, timeouts, generation failures, and missing values without substituting zero runtimes. Every candidate is evaluated, but the primary endpoint uses the model's precommitted choice rather than an external oracle selecting the fastest candidate afterward.
+
+The final pilot uses the same Windows 11 host, Python 3.14.0, and Intel Family 6 Model 186 processor with 12 logical CPUs. Each profile and size has five fixed inputs. Each input receives one warm-up and five timed repeats; input construction, correctness checks, and validation are outside timing. We take the median repeat time, followed by the median across the five inputs. Candidate and handwritten-reference measurements are shuffled within blocks. Peak memory is measured separately as Windows process peak working set, including the interpreter, inputs, expected outputs, and results; it is not pure auxiliary space.
+
+For a task-level paired comparison, both input sizes receive equal weight. With measured selected times $T_{b,s}^{D}$ and $T_{b,s}^{A}$, we report
+\[
+S_{A/D}=\exp\left(\frac{1}{B}\sum_b\frac{1}{2}\sum_s
+\log\frac{T_{b,s}^{D}}{T_{b,s}^{A}}\right).
+\]
+Values above one favor A. Per-profile figures keep absolute times separate. Comparisons include only complete correct pairs, and missing pairs would be reported. All final-pilot comparisons have five valid pairs. Bootstrap intervals and exact paired sign-flip tests are exploratory; six comparisons across the two tasks receive Holm correction. A timing repeat or an additional candidate is not an independent solver run.
+
+Strategy grading hides conditions and sources and removes comments and docstrings from review code. Source-visible grading separately records relations, actions, and decisions, with code evidence and uncertainty. A provisional primary mechanism label can identify a transferred component without claiming that every mapped target action is retained. Directory-outside strategies remain pending rather than automatically being called inventions. Human-editable review tables are retained.
+
+\section{Results}
+\subsection{Historical Exploration}
+In the designated ten-task snapshot, C0 and C1 each pass 50/50 scheduled trials and C2 passes 45/50 (Table~\ref{tab:historical}). A trial that does not pass is not necessarily an incorrect returned value: timeout and unmappable outcomes are also recorded. Runtime benefits vary by task and input regime; the artifacts contain both slowdowns and local improvements. For example, historical T8 C1 group-median speedups range from approximately 1.11 to 1.20 on the measured square-grid configurations, while T9 C1 is approximately 0.697--0.718. These are configuration ranges, not confidence intervals, and should not be averaged across tasks.
+
+The historical T9 evaluator initially rejected a safe operation. Its corrected evaluation reuses the original generation outputs and reassesses all three conditions; obsolete outcomes and unnecessary repairs remain available. This illustrates why evaluator versions must be distinguished from generator changes. We do not interpret historical prompt revisions, repairs, source changes, and final-pilot changes as a single causal ablation.
+
+\subsection{Final-Pilot Correctness and Cost}
+All 30 final selections pass: five per condition for each of two tasks. All 50 generated candidates also pass, with no final-pilot code failure, timeout, or parse failure. Table~\ref{tab:final} separates solver runs from candidate counts. Strong sources do not create correctness headroom here because D already reaches 5/5 on both tasks.
+
+\begin{table}[t]
+\caption{Final pilot. Costs are usage-based estimates for five solver runs, including amortized preparation where applicable. They are not provider bills.}
+\label{tab:final}\centering\small
+\begin{tabular}{llrrr}\hline
+Task & Group & Selected pass & Candidate pass & API cost\\\hline
+T9 & D & 5/5 & 10/10 & \$0.0776\\
+ & A & 5/5 & 10/10 & \$0.1177\\
+ & M & 5/5 & 10/10 & \$0.1154\\
+T10 & D & 5/5 & 8/8 & \$0.0661\\
+ & A & 5/5 & 6/6 & \$0.1037\\
+ & M & 5/5 & 6/6 & \$0.1000\\\hline
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{figures/paired_effects.pdf}
+\caption{Final selected-code comparisons. Points are paired geometric speedups; error bars are percentile bootstrap intervals from five paired solver runs. The dashed line indicates equal runtime. These small-sample exploratory intervals are not confirmation of a treatment effect. T9 A/M has uncorrected exact $p=0.0625$ and Holm-adjusted $p=0.375$; the other corrected comparisons have $p=1$.}
+\label{fig:effects}
+\end{figure*}
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{figures/selected_runtime.pdf}
+\caption{Selected-code runtimes at the larger size for each task, split by workload. Each dot is a solver's selected implementation, with medians shown as short lines; repeated timings are not plotted as independent runs. T9 uses three dense and two disjoint blocks; T10 uses two random, two increasing, and one decreasing block. Axes are logarithmic. Smaller-size results and raw memory measurements remain in the task reports.}
+\label{fig:runtime}
+\end{figure*}
+
+\subsection{Runtime and Implementation Analysis}
+For T9, A/D, M/D, and A/M geometric speedups are 0.919, 0.794, and 1.157. For T10 they are 0.953, 0.932, and 1.022 (Fig.~\ref{fig:effects}). Neither task shows an overall analogy advantage over D. A is faster than M in the T9 sample, but five pairs and multiple comparisons do not establish a stable framing benefit.
+
+\textbf{T9: shared strategies, different constants.} All groups select bit-parallel LCS in the dense regime. At length 300, selected-time medians D/A/M are 0.1003/0.0935/0.0996 ms. The line-buffer source justifies storage reuse and the posting-list source justifies keyed lookup, but neither adds a faster dense-regime method that D misses. The analogy group's own selection explanation rejects quadratic Python-level DP updates in favor of bit packing.
+
+All groups select alphabet exclusion with a DP fallback for the disjoint regime. At length 300, D/A/M medians are 0.00890/0.01110/0.01675 ms. In one paired example, D uses \texttt{set(b).isdisjoint(a)}, A uses the same operation with additional bookkeeping, and M performs a Python membership loop. C-level set operations versus Python iteration plausibly explain some differences. This is a code-based interpretation, not a completed single-operation performance ablation.
+
+\textbf{T10: known tails, workload-specific fast paths.} All final choices belong to the known minimum-tails family. On increasing inputs, D first checks adjacent values and returns $n$ without allocating tails. A/M directly append values that exceed the largest tail, avoiding binary search while retaining a frontier. At length 3000, median times are 0.10130/0.12595/0.12260 ms. All fast paths are linear, but their work differs.
+
+On decreasing inputs, D calls \texttt{bisect\_left} for each value, while A/M directly replace the first tail when the value is no larger. With only one retained tail, the shortcut avoids a call rather than changing asymptotic complexity. Times are 0.14580/0.09290/0.10450 ms. This local gain occurs in one block and also appears with direct mechanism guidance; it is not an analogy-specific strategy discovery. Peak selected working sets are approximately 20.7--21.2 MiB and include substantial interpreter/input overhead, so small differences cannot establish equal auxiliary-space usage.
+
+\subsection{Mechanism Correspondence Is Not Attribution}
+A/M selected code receives provisional source-component labels of true in all five runs of both tasks. We added a diagnostic review of D after observing strategy overlap, before unified source-visible grading; D's analogy reliability remains N/A. The same source mechanisms are also recognized in all five D selections. Thus, high correspondence does not demonstrate that an analogy caused the mechanism.
+
+For T9, relations/actions/decisions jointly remain pending in all five selections per group: bit masks preserve keyed positional membership but replace the supplied posting traversal and endpoint-search actions. For T10, the three dimensions are provisionally retained in every group, consistent with all groups already knowing tails. All these labels await human verification. Ordinary task constraints or a comment mentioning an analogy are insufficient evidence.
+
+\section{Discussion and Limitations}
+\textbf{Answer to RQ1.} We observe no stable final-pilot speedup over direct multi-strategy planning. This does not prove that analogy never helps. Direct generation already knows efficient methods on these familiar tasks, and public increasing/decreasing/disjoint regimes expose straightforward shortcuts. Larger inputs alone would not necessarily create a missing-strategy problem.
+
+\textbf{Answer to RQ2.} Source-related components appear in correct code under provisional review, but also appear without source input. Correspondence, complete action retention, and causal use are distinct claims. A grounded source improves the interpretability of the intervention without guaranteeing useful new target information.
+
+\textbf{Validity limits.} The experiment uses one model, one host, ten selected historical tasks, and two focused tasks. Each final condition has only five runs, and every task reuses the same two source cards; five code contexts are not five independent source samples. Material and code reviewers use the same model family, human review is incomplete, and public benchmark familiarity or training exposure is possible but not demonstrated. Source review uses curated evidence and is not fully target-blind. Source curation time is omitted from API costs. Equal spending allowances do not imply equal actual computation or expenditure. Intermediate pilots are adaptive, and protocols differ across versions; their effects cannot be pooled as a confirmatory estimate. Very short kernels are sensitive to constants and measurement noise even with consistent batching and medians.
+
+\textbf{Feasible follow-up.} A local code ablation could isolate set operations and monotonic fast paths without more model calls. A future strategy-selection study should first establish genuine reference-strategy tradeoffs on independent calibration inputs, then freeze candidates, workloads, materials, and trial counts. Comparisons with identical candidate implementations would separate selection from code-writing variation. We do not add such experiments to this submission or extend trials in response to a borderline result. Existing negative and ceiling results remain part of the record.
+
+\section{Reproducibility and Conclusion}
+The artifact preserves raw requests/responses, source versions, generation and selection commits, correctness outcomes, per-input timing samples, peak memory, editable human-review tables, and report-generation scripts. The v8 audit records 800 measurement inputs and 4000 successful timing samples, including fixed references. A full cached rerun verifies 1415 immutable request/response/code/test/measurement/review files plus the budget ledger, without regeneration or retiming. Hash checks preserve 7497 prior-version files. The known cumulative API-cost estimate is \$5.79, or \$5.88 including unsettled reservations, within the original \$10 cap; these are not bills.
+
+This project provides an evaluated workflow and a defensible non-positive result: grounded structural analogies did not reliably outperform direct planning on the tested tasks. The most useful finding is methodological. A fair analogy study must test whether the source provides relevant information beyond the model's existing knowledge, use an equivalent-mechanism control, and separate observed code correspondence from an analogy-induced performance improvement.
+
+\section*{Assistance and Artifact Note}
+OpenAI Codex assisted with implementation, experiment orchestration, source inspection, analysis, figures, and writing. Mechanism/novelty labels are AI-assisted provisional judgments, not completed human review. The earlier SCAR/extraction diagram is conceptual, not an implemented extraction component. The artifact's submission guide lists exact local paths and replay commands; no API credential is included in this report.
+
+\begin{thebibliography}{5}
+\bibitem{mbpp} Google Research, ``Mostly Basic Python Problems (MBPP),'' official dataset repository. \url{https://github.com/google-research/google-research/tree/master/mbpp}.
+\bibitem{linebuffer} AMD, ``Window2D: Line and Window Buffers,'' Vitis Tutorials: Hardware Acceleration, XD099, version 2024.2. \url{https://docs.amd.com/r/2024.2-English/Vitis-Tutorials-Vitis-Hardware-Acceleration/Window2D-Line-and-Window-Buffers}.
+\bibitem{gin} PostgreSQL Global Development Group, ``GIN Indexes,'' PostgreSQL 18 Documentation. \url{https://www.postgresql.org/docs/18/gin.html}.
+\bibitem{paths} PostgreSQL Global Development Group, ``pathnode.c: add\_path,'' official source documentation, accessed Nov. 27, 2026. \url{https://doxygen.postgresql.org/pathnode_8c_source.html}.
+\bibitem{fenwick} P. Fenwick, ``A New Data Structure for Cumulative Probability Tables,'' Technical Report 88, University of Auckland, May 1993. \url{https://www.cs.auckland.ac.nz/~peter-f/FTPfiles/TechRep88.pdf}.
+\end{thebibliography}
+\end{document}

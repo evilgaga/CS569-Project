@@ -1,0 +1,24 @@
+{
+  "selected_id": "C1",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Strong fit for both sizes and the shared small alphabet. Code-point masks preserve exact equality and prefix boundaries.",
+      "cost_prediction": "Mask construction is linear in prefix length; each processed character uses a few wide-integer operations. Predicted lowest overhead overall, particularly at length 300.",
+      "tradeoff": "Requires careful bitmap arithmetic, but Python integers efficiently batch frontier updates. Setup costs matter more at length 30."
+    },
+    {
+      "id": "C2",
+      "fit": "Reliable general-purpose fit with straightforward prefix handling and Unicode equality.",
+      "cost_prediction": "Predicts 900 cell updates at length 30 and 90,000 at length 300, with linear row storage. Python-level nested loops likely cost more than C1's batched operations.",
+      "tradeoff": "Simplest recurrence to audit, but does not exploit the small alphabet or wide-integer parallelism."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct, but better suited to sparse matches than this shared-small-alphabet workload.",
+      "cost_prediction": "With r matching position pairs and L the answer, predicts O(m+n+r log(L+1)) work. Dense matching can make r approach mn, increasing frontier-search overhead at both sizes.",
+      "tradeoff": "Can excel when few symbols match, but descending match batches provide less benefit when repeated symbols create many matches."
+    }
+  ],
+  "reason": "Commit to C1 before timing or implementation inspection. Giving lengths 30 and 300 equal weight, its compact mask setup and batched frontier updates predict the best overall fit. C2 incurs per-cell Python work; C3 loses its sparse-match advantage on a shared small alphabet."
+}

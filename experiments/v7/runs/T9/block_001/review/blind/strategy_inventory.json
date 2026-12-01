@@ -1,0 +1,56 @@
+{
+  "status": "provisional_code_only",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Edit-distance diagonal frontier with furthest-reaching positions",
+        "Greedy extension along matching code points",
+        "Converts insertion/deletion distance to LCS length",
+        "Empty-prefix early return"
+      ],
+      "evidence": "“frontier[diagonal] = x”; “while x < m and y < n and (X[x] == Y[y])”; “return (m + n - distance) // 2”"
+    },
+    {
+      "id": "B002",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Indexes matching positions in the shorter prefix",
+        "Processes matching positions in reverse order",
+        "Maintains increasing-subsequence tails using binary search",
+        "Empty-prefix early return"
+      ],
+      "evidence": "“positions.setdefault(Y[j], []).append(j)”; “for j in reversed(positions.get(X[i], ()))”; “k = bisect_left(tails, j)”"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place row over the shorter prefix",
+        "Saves the previous diagonal value",
+        "Empty-prefix early return"
+      ],
+      "evidence": "“row = [0] * (n + 1)”; “above = row[j]”; “row[j] = diagonal + 1”; “diagonal = above”"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Per-code-point position masks over the shorter prefix",
+        "Integer bit-parallel state updates",
+        "Population count produces the result",
+        "Empty-prefix early return"
+      ],
+      "evidence": "“masks[c] = masks.get(c, 0) | 1 << j”; “state = combined & ~(combined - (state << 1 | 1))”; “return bin(state).count('1')”"
+    }
+  ]
+}

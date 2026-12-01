@@ -1,0 +1,40 @@
+{
+  "task": "T3",
+  "mbpp_id": 13,
+  "condition": "C2",
+  "trial": 3,
+  "source_id": "D04",
+  "kind": "real",
+  "config_version": "t3-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Opened containers form a LIFO stack. A closing lid must match the exact latest-opened container; mismatched lids and unfinished containers are rejected.",
+    "mapping": "Each frequency-ranking subproblem is a container with its own identity-matched closing event. Its child subproblems must close before it can close. Closing a container combines its children's ranked candidates, so properly nested closure directly computes the final ranking rather than merely validating unrelated data.",
+    "plan": "Count exact tokens and record first-occurrence positions. Evaluate a balanced tree of ranking subproblems using explicit opening and closing events. Check each closing event against the latest open container. At closure, merge the children's best four candidates using frequency and first occurrence. Reject mismatched or unfinished enclosures and return the root's result.",
+    "reason": "Keeping four candidates per subtree is sufficient: any discarded candidate already has at least four globally better-ranked candidates in that subtree."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:17:23.101188+00:00"
+}

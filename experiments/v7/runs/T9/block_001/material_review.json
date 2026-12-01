@@ -1,0 +1,27 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "6d292fcb992248eb940334d15678b7e096c874a3349099ac70a5b26579a0f62a",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": false,
+    "no_extra_algorithm_or_formula": false,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": true,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "rolling_row_dp": "Both versions specify the same prefix states, recurrence, shorter-column orientation, two-row storage, complexity, and restrictions. Scheduler tasks and dependency edges correspond to states and recurrence dependencies without adding an execution requirement.",
+    "bit_parallel_frontier": "Both versions share the exact update formulas, masks, population-count result, and arbitrary-width caveat. However, only the direct version explains that S encodes differences between adjacent LCS lengths; the analogy merely calls it a frontier. That semantic invariant is not stated in the shared core.",
+    "indexed_match_frontier": "Join keys, postings, and probes map to code points, Y-position lists, and scanned X characters. Both versions convey descending traversal, minimum-ending-position frontier maintenance, lower-bound updates, complexity, and the repeated-match caveat."
+  },
+  "issues": [
+    "Reject the set provisionally: bit_parallel_frontier provides asymmetric algorithmic information about the meaning of S. Identical formulas do not make the descriptions semantically equivalent when only one explains the represented differences.",
+    "The mechanisms are distinct, and the source frames are computing-domain mechanisms rather than merely renamed LCS tasks. No hidden inputs, measured timing, or answer encoding are apparent.",
+    "This is provisional LLM review, not human approval."
+  ],
+  "utc": "2026-11-27T20:58:10.024148+00:00"
+}

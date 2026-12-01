@@ -1,0 +1,16 @@
+{
+  "mbpp_id": 548,
+  "function": "longest_increasing_subsequence",
+  "interface": "longest_increasing_subsequence(arr)",
+  "title": "最长严格递增子序列长度",
+  "contract": "Implement longest_increasing_subsequence(arr). arr is a Python list of integers. Return the length of a longest strictly increasing subsequence, preserving input order without requiring contiguity. Equal values cannot extend a subsequence. Empty list gives 0. Return an int, not a subsequence. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.",
+  "clarification": "保留严格大于语义，重复值不能延长。空输入返回0，与原参考一致。",
+  "catalog": [
+    "quadratic endpoint dynamic programming",
+    "patience tails and binary search",
+    "coordinate compressed tree",
+    "memoized recursion",
+    "exhaustive subsequences"
+  ],
+  "probe": "from bisect import bisect_left\ndef longest_increasing_subsequence(arr):\n tails=[]\n for x in arr:\n  p=bisect_left(tails,x)\n  if p==len(tails):tails.append(x)\n  else:tails[p]=x\n return len(tails)\n"
+}

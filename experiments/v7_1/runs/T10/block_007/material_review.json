@@ -1,0 +1,47 @@
+{
+  "status": "provisional_accepted",
+  "human_reviewed": false,
+  "review_version": "v7.1-separated",
+  "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7_1\\reviews\\T10\\block_007\\review.json",
+  "dimensions": [
+    {
+      "id": "minimal_tails",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Hop counts correspond to represented lengths and cheapest endpoints to minimum tails. Sorted endpoints, lower-bound replacement, appending, and equality handling preserve the target mechanism structurally.",
+      "source_evidence": "Routing terminology supplies a mnemonic but no independently specified routing objective or grounded network process. This is weak source grounding, not a contradictory routing claim.",
+      "equivalence_evidence": "Total inputs specify identical minimum-tail storage, lower-bound updates, duplicate handling, output, complexity, and restrictions. Routing language adds no substantive operation or assumption.",
+      "public_information_evidence": "Uses only the supplied task contract and algorithmic guidance. No target outputs, timings, previous decisions, or hidden workload information appear.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "endpoint_dynamic_programming",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Jobs, priority labels, and chain scores correspond consistently to positions, values, and endpoint lengths. Earlier strictly lower-labelled predecessors implement the same eligibility rule and maximum-plus-one recurrence.",
+      "source_evidence": "The constructed scheduler is coherent, but lacks an independent scheduling objective or grounded operational context. Job terminology alone does not establish a sufficiently grounded source system.",
+      "equivalence_evidence": "Both total inputs provide initialization to one, exhaustive eligible-predecessor examination, identical recurrence, strict equality exclusion, maximum output, empty handling, costs, and restrictions. Scheduling adds no dependency input or computation.",
+      "public_information_evidence": "The material contains task-compatible algorithmic guidance without target outputs, execution measurements, prior judgments, or undisclosed workload facts.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "ranked_prefix_maximum",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Telemetry buckets correspond to increasing compressed ranks, including shared buckets for duplicates. Strict-prefix maximum queries and maximum updates correspond exactly to the target recurrence and data structure.",
+      "source_evidence": "Telemetry supplies bucket terminology without an independently specified measurement system or aggregation objective. The abstract process is coherent but insufficiently grounded, not invalid.",
+      "equivalence_evidence": "Both total inputs include compression, zero initialization, Fenwick prefix maxima, strict-lower queries, incrementing, maximum updates, outputs, costs, and restrictions. The direct equality explanation adds no substantive information beyond the shared query rule.",
+      "public_information_evidence": "All guidance concerns the supplied task and candidate algorithm. No target outputs, timings, previous decisions, external telemetry data, or hidden workload assumptions are supplied.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ]
+}

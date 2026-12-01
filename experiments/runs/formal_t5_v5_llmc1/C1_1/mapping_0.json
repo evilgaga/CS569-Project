@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Advance a cursor past keys smaller than the requested key. Because entries are ordered, equality establishes success, while a larger key or exhaustion establishes failure.",
+  "mapping": "The input list provides the ordered index entries, item is the requested key, and a list iterator supplies the forward-only cursor. The function leaves entries unchanged. Nondecreasing order guarantees that after encountering a larger value, no later entry can match.",
+  "plan": "Traverse the list in order. Continue while the current value is smaller than item. At the first value at least as large as item, return whether it equals item. Return False if traversal is exhausted. This uses O(n) worst-case time and O(1) auxiliary space.",
+  "reason": "The ordered cursor traversal directly implements the required mechanism and handles empty lists, duplicates, and negative integers without mutation."
+}

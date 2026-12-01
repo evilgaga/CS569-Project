@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxaSYiOtIc4ZX1tmKZLfQe6kGwuc",
+  "object": "chat.completion",
+  "created": 1795814160,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\n        \"Single in-place DP row with a saved previous diagonal\",\n        \"Swaps inputs to store the shorter prefix dimension\",\n        \"Returns 0 for an empty prefix\"\n      ],\n      \"evidence\": \"“row = [0] * (n + 1)”; “above = row[j]”; “row[j] = diagonal + 1”; “diagonal = above”\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\n        \"Indexes matching positions by character\",\n        \"Visits each character's matching positions in reverse order\",\n        \"Maintains increasing-subsequence tails using binary search\",\n        \"Swaps inputs to index the shorter prefix\"\n      ],\n      \"evidence\": \"“positions.setdefault(Y[j], []).append(j)”; “for j in reversed(positions.get(X[i], ()))”; “k = bisect_left(tails, j)”; “tails[k] = j”\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"Myers-style insertion/deletion edit-distance frontier\",\n        \"Tracks furthest-reaching positions on edit-graph diagonals\",\n        \"Greedily extends equal-character runs\",\n        \"Converts minimum insertion/deletion distance to LCS length\"\n      ],\n      \"evidence\": \"“frontier = {1: 0}”; “for distance in range(m + n + 1)”; “frontier[diagonal] = x”; “return (m + n - distance) // 2”\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\n        \"Encodes character match positions as integer bit masks\",\n        \"Updates a packed LCS frontier with bitwise operations and subtraction\",\n        \"Counts frontier bits for the result\",\n        \"Swaps inputs to use the shorter prefix as the bit dimension\"\n      ],\n      \"evidence\": \"“masks[ch] = masks.get(ch, 0) | 1 << j”; “state = combined & ~(combined - (state << 1 | 1))”; “return state.bit_count()”\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1054,
+    "completion_tokens": 511,
+    "total_tokens": 1565,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1051,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

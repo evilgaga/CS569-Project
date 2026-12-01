@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Prepare a denied-tag registry, then exclude each arriving record exactly when its tag belongs to that registry; append all allowed arrivals in order without deduplicating them.",
+  "mapping": "Each character in string is an incoming record whose tag is its Unicode code point. The characters in second_string form the denied registry. Registry membership determines exclusion, while sequential output construction preserves order and every surviving repetition.",
+  "plan": "Build a set from second_string. Traverse string once, retaining each character only if it is absent from that set, and join the retained characters. This uses case-sensitive Unicode code-point matching without normalization or input mutation.",
+  "reason": "The registry-based exclusion directly implements the required filtering decision and preserves the complete string contract."
+}

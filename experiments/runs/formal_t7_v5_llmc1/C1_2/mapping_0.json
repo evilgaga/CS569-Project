@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Advance a maximum-evidence trellis whose states track the previous output and whether any pulse has occurred. Silence is always permitted; a pulse is permitted only after silence. Accept only pulse-bearing paths for nonempty frames.",
+  "mapping": "Each array position is a clocked symbol. Selecting its value emits a pulse with that signed score; skipping it emits silence with zero score. Forbidding consecutive pulses prevents adjacent selections, and requiring a pulse ensures a nonempty subsequence even when all values are negative.",
+  "plan": "Maintain scores for the three reachable states: silence without any pulse, silence after a pulse, and pulse after a pulse has occurred. For each value, update all states simultaneously, retaining the maximum score for each destination. Use None for unreachable states. Return the best pulse-bearing score, or zero for empty input. Runtime is O(n), with O(1) auxiliary space.",
+  "reason": "The trellis directly enforces both nonadjacency and mandatory selection without mutating the input."
+}

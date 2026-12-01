@@ -1,0 +1,452 @@
+[
+  {
+    "args": [
+      "",
+      "a",
+      0,
+      1
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "abc",
+      "ac",
+      3,
+      2
+    ],
+    "expected": 2
+  },
+  {
+    "args": [
+      "abc",
+      "abc",
+      1,
+      3
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "Aa",
+      "aA",
+      2,
+      2
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "aaaa",
+      "aa",
+      4,
+      2
+    ],
+    "expected": 2
+  },
+  {
+    "args": [
+      "aaabAb中中中中bb",
+      "aAaAa中aabba",
+      8,
+      11
+    ],
+    "expected": 5
+  },
+  {
+    "args": [
+      "中babaaaAAbbaaa中中aaA",
+      "AbAbA中ba中a中baAb",
+      8,
+      4
+    ],
+    "expected": 2
+  },
+  {
+    "args": [
+      "bAaaA中中bAbAa中中A中bb中中bb中",
+      "baaaaA中A中b中Abaaab中中ba中A",
+      10,
+      20
+    ],
+    "expected": 9
+  },
+  {
+    "args": [
+      "A中b",
+      "AaA中A",
+      2,
+      4
+    ],
+    "expected": 2
+  },
+  {
+    "args": [
+      "abaAAA中bbaaaAAbA中",
+      "中AbAA中Aa中中bbA",
+      5,
+      11
+    ],
+    "expected": 3
+  },
+  {
+    "args": [
+      "b中中",
+      "Ab中",
+      3,
+      0
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "AaaA中abAA",
+      "A中中",
+      1,
+      2
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "abAaAa中AbA中中中b中中",
+      "中baAaa中中aa中中b中中baAAa",
+      13,
+      15
+    ],
+    "expected": 8
+  },
+  {
+    "args": [
+      "a中ba中a中中bAA",
+      "bAbabA中A中",
+      1,
+      4
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "abA中aa中A中中A中中AA中bab中bba",
+      "b",
+      22,
+      0
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "中aaa中中Ab中abab中Abb",
+      "Abaababbbb中AA中b中bba中中Ab",
+      2,
+      14
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "aaAAA中中baAa中A中中",
+      "aaaabAbAAb中a中aAbA中b中abA",
+      9,
+      21
+    ],
+    "expected": 9
+  },
+  {
+    "args": [
+      "A中ab中中中ab",
+      "中bbaaAA中Aa中中A中baa中bAba中A",
+      7,
+      22
+    ],
+    "expected": 6
+  },
+  {
+    "args": [
+      "b中中中A中AAAab中a中",
+      "AA中中a中中",
+      8,
+      5
+    ],
+    "expected": 2
+  },
+  {
+    "args": [
+      "中baAAab中b",
+      "A中aAbAAb中bAAbAAA中AA",
+      7,
+      11
+    ],
+    "expected": 5
+  },
+  {
+    "args": [
+      "AbAbabba中中aa中中aaa中AaaA",
+      "bA中中中中babbaAa",
+      6,
+      2
+    ],
+    "expected": 2
+  },
+  {
+    "args": [
+      "b",
+      "中",
+      1,
+      1
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "bA中A中AAaaa",
+      "中中中中中aba中aAaabAbAa中",
+      0,
+      10
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "ab中中ba中中abbba中bbaAbaAbaa",
+      "b中Aa中AAa中中AA中baAabaaAa",
+      0,
+      19
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "a中中baa中AaaaA",
+      "中babbaa",
+      4,
+      5
+    ],
+    "expected": 2
+  },
+  {
+    "args": [
+      "bbbAAaaa中中AaabAabb",
+      "abbA中aaab中aa中AaA中A中A中Aaa",
+      15,
+      3
+    ],
+    "expected": 2
+  },
+  {
+    "args": [
+      "abbbbb",
+      "baAAAbaAb中中AAa中aAA中bbA中A",
+      6,
+      5
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "中a中中中babAbba",
+      "aaaaAAbAbAaa中AA中abaa中AAb",
+      11,
+      22
+    ],
+    "expected": 6
+  },
+  {
+    "args": [
+      "aaA中AA中bab中中abb中b中中b",
+      "AAbAAb中",
+      19,
+      7
+    ],
+    "expected": 5
+  },
+  {
+    "args": [
+      "bA中Abbb中b",
+      "AAAa中中AAAb",
+      7,
+      0
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "中AAb中A",
+      "中A中中中aaAaabA中ab",
+      0,
+      7
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "b中baa",
+      "Aaa中baaAbbAb中A",
+      1,
+      5
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "bA中aAa中",
+      "abAa中aaA",
+      0,
+      5
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "bAb中a中中AA中abAAaAbbAA",
+      "AbabAAaabA中AA中bA中A",
+      2,
+      5
+    ],
+    "expected": 2
+  },
+  {
+    "args": [
+      "A中",
+      "Aa",
+      2,
+      2
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "AbAAa中AaAbabbb",
+      "aA中aaAbbaAbaabaA中A中a中中bA",
+      2,
+      18
+    ],
+    "expected": 2
+  },
+  {
+    "args": [
+      "bab中",
+      "中aAa中中bbbb中a中中a中中a中中中AaA",
+      4,
+      11
+    ],
+    "expected": 3
+  },
+  {
+    "args": [
+      "中中bA中中aAab中中",
+      "Aa中bb中abaAaAaa",
+      6,
+      11
+    ],
+    "expected": 4
+  },
+  {
+    "args": [
+      "中baabA中aabb中bbA中中中Aa",
+      "中A中AAaab中b",
+      5,
+      1
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "中中Aa中bab中aa中A",
+      "AA中AA中bAb中b",
+      7,
+      2
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "AaAaAabAA中Aaaa中Aaaba",
+      "ba中abbAb",
+      16,
+      5
+    ],
+    "expected": 3
+  },
+  {
+    "args": [
+      "中bAbAab中bb中bb中中中a中b中b",
+      "abaA",
+      5,
+      2
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "b中",
+      "中aa中中a中中中bbA",
+      0,
+      2
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "AA",
+      "AaAaaA",
+      0,
+      2
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "中AAAababAaba中中A中AaaAA",
+      "abAA中bAbbAbaaa中ba",
+      21,
+      6
+    ],
+    "expected": 5
+  },
+  {
+    "args": [
+      "AabbAb中",
+      "abaAbabb",
+      1,
+      2
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "bbbbb中bb中中abAAAb中中a中",
+      "b中中baAa中中A中bA中",
+      10,
+      8
+    ],
+    "expected": 4
+  },
+  {
+    "args": [
+      "b中A中中AbA中Aa",
+      "AaAabbaaAbAAAbaa中",
+      0,
+      10
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "中Ab",
+      "aa",
+      1,
+      0
+    ],
+    "expected": 0
+  },
+  {
+    "args": [
+      "中",
+      "中aaAAAbA中中b中中ba中baAb中中",
+      1,
+      8
+    ],
+    "expected": 1
+  }
+]

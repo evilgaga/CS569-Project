@@ -1,0 +1,92 @@
+[
+  {
+    "blind_id": "B001",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    transposed = n > m\n    width = min(m, n) + 1\n    height = max(m, n) + 1\n    dp = [0] * width\n    dp[0] = cost[0][0]\n    for j in range(1, width):\n        value = cost[j][0] if transposed else cost[0][j]\n        dp[j] = dp[j - 1] + value\n    for i in range(1, height):\n        diagonal = dp[0]\n        dp[0] += cost[0][i] if transposed else cost[i][0]\n        for j in range(1, width):\n            above = dp[j]\n            value = cost[j][i] if transposed else cost[i][j]\n            dp[j] = value + min(above, dp[j - 1], diagonal)\n            diagonal = above\n    return dp[-1]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B002",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    transposed = n > m\n    height, width = (n + 1, m + 1) if transposed else (m + 1, n + 1)\n    dp = [0] * width\n    for i in range(height):\n        diagonal = 0\n        for j in range(width):\n            above = dp[j]\n            value = cost[j][i] if transposed else cost[i][j]\n            if i == 0:\n                dp[j] = value if j == 0 else dp[j - 1] + value\n            elif j == 0:\n                dp[j] = above + value\n            else:\n                dp[j] = min(above, dp[j - 1], diagonal) + value\n            diagonal = above\n    return dp[-1]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B003",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    best = [0] * (n + 1)\n    best[0] = cost[0][0]\n    for j in range(1, n + 1):\n        best[j] = best[j - 1] + cost[0][j]\n    for i in range(1, m + 1):\n        upper_left = best[0]\n        best[0] += cost[i][0]\n        for j in range(1, n + 1):\n            above = best[j]\n            best[j] = cost[i][j] + min(above, best[j - 1], upper_left)\n            upper_left = above\n    return best[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B004",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    dp = [0] * (n + 1)\n    dp[0] = cost[0][0]\n    for j in range(1, n + 1):\n        dp[j] = dp[j - 1] + cost[0][j]\n    for i in range(1, m + 1):\n        diagonal = dp[0]\n        dp[0] += cost[i][0]\n        for j in range(1, n + 1):\n            above = dp[j]\n            dp[j] = cost[i][j] + min(above, dp[j - 1], diagonal)\n            diagonal = above\n    return dp[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B005",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    transposed = n > m\n    rows, cols = (n + 1, m + 1) if transposed else (m + 1, n + 1)\n    dp = [0] * cols\n    dp[0] = cost[0][0]\n    for j in range(1, cols):\n        value = cost[j][0] if transposed else cost[0][j]\n        dp[j] = dp[j - 1] + value\n    for i in range(1, rows):\n        diagonal = dp[0]\n        dp[0] += cost[0][i] if transposed else cost[i][0]\n        for j in range(1, cols):\n            above = dp[j]\n            value = cost[j][i] if transposed else cost[i][j]\n            dp[j] = value + min(above, dp[j - 1], diagonal)\n            diagonal = above\n    return dp[-1]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B006",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    transposed = n > m\n    rows, cols = (n + 1, m + 1) if transposed else (m + 1, n + 1)\n    dp = [0] * cols\n    dp[0] = cost[0][0]\n    for j in range(1, cols):\n        value = cost[j][0] if transposed else cost[0][j]\n        dp[j] = dp[j - 1] + value\n    for i in range(1, rows):\n        diagonal = dp[0]\n        dp[0] += cost[0][i] if transposed else cost[i][0]\n        for j in range(1, cols):\n            above = dp[j]\n            value = cost[j][i] if transposed else cost[i][j]\n            dp[j] = value + min(above, dp[j - 1], diagonal)\n            diagonal = above\n    return dp[-1]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B007",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    totals = [0] * (n + 1)\n    totals[0] = cost[0][0]\n    for j in range(1, n + 1):\n        totals[j] = totals[j - 1] + cost[0][j]\n    for i in range(1, m + 1):\n        diagonal = totals[0]\n        totals[0] += cost[i][0]\n        for j in range(1, n + 1):\n            above = totals[j]\n            totals[j] = cost[i][j] + min(above, totals[j - 1], diagonal)\n            diagonal = above\n    return totals[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B008",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    dp = [0] * (n + 1)\n    for i in range(m + 1):\n        diagonal = 0\n        for j in range(n + 1):\n            above = dp[j]\n            if i == 0 and j == 0:\n                dp[j] = cost[i][j]\n            elif i == 0:\n                dp[j] = dp[j - 1] + cost[i][j]\n            elif j == 0:\n                dp[j] = above + cost[i][j]\n            else:\n                dp[j] = min(above, dp[j - 1], diagonal) + cost[i][j]\n            diagonal = above\n    return dp[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B009",
+    "strategy": "parametric binary search with grid dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    lower = 0\n    upper = 0\n    for i in range(m + 1):\n        for j in range(n + 1):\n            value = cost[i][j]\n            if value < 0:\n                lower += value\n            else:\n                upper += value\n\n    def feasible(limit):\n        remaining = [0] * (n + 1)\n        for i in range(m + 1):\n            diagonal = 0\n            for j in range(n + 1):\n                above = remaining[j]\n                if i == 0 and j == 0:\n                    budget = limit\n                elif i == 0:\n                    budget = remaining[j - 1]\n                elif j == 0:\n                    budget = above\n                else:\n                    budget = max(above, remaining[j - 1], diagonal)\n                remaining[j] = budget - cost[i][j]\n                diagonal = above\n        return remaining[n] >= 0\n    while lower < upper:\n        middle = (lower + upper) // 2\n        if feasible(middle):\n            upper = middle\n        else:\n            lower = middle + 1\n    return lower\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B010",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    previous = None\n    for row in range(m + 1):\n        current = []\n        for col in range(n + 1):\n            if row == 0 and col == 0:\n                current.append(cost[0][0])\n                continue\n            candidates = []\n            if row > 0:\n                candidates.append(previous[col])\n            if col > 0:\n                candidates.append(current[col - 1])\n            if row > 0 and col > 0:\n                candidates.append(previous[col - 1])\n            baseline = max(candidates)\n            tallies = {}\n            for candidate, path_cost in enumerate(candidates):\n                ballot_count = baseline - path_cost + 1\n                tallies.setdefault(candidate, 0)\n                tallies[candidate] += ballot_count\n            leader = max(tallies, key=tallies.get)\n            leading_total = tallies[leader]\n            best_predecessor = baseline + 1 - leading_total\n            current.append(best_predecessor + cost[row][col])\n        previous = current\n    return previous[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B011",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    dp = [0] * (n + 1)\n    dp[0] = cost[0][0]\n    for j in range(1, n + 1):\n        dp[j] = dp[j - 1] + cost[0][j]\n    for i in range(1, m + 1):\n        diagonal = dp[0]\n        dp[0] += cost[i][0]\n        for j in range(1, n + 1):\n            above = dp[j]\n            dp[j] = cost[i][j] + min(above, dp[j - 1], diagonal)\n            diagonal = above\n    return dp[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B012",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n\n    def qualify(arrivals):\n        qualifiers = []\n        for arrival in arrivals:\n            if not qualifiers:\n                qualifiers.append(arrival)\n            elif arrival < qualifiers[0]:\n                qualifiers[0] = arrival\n        return qualifiers[0]\n    previous = None\n    for i in range(m + 1):\n        current = []\n        for j in range(n + 1):\n            if i == 0 and j == 0:\n                current.append(cost[0][0])\n                continue\n\n            def arrivals():\n                cell_cost = cost[i][j]\n                if i > 0:\n                    yield (previous[j] + cell_cost)\n                if j > 0:\n                    yield (current[j - 1] + cell_cost)\n                if i > 0 and j > 0:\n                    yield (previous[j - 1] + cell_cost)\n            current.append(qualify(arrivals()))\n        previous = current\n    return previous[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B013",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    totals = [0] * (n + 1)\n    for i in range(m + 1):\n        diagonal = 0\n        for j in range(n + 1):\n            above = totals[j]\n            if i == 0 and j == 0:\n                totals[j] = cost[i][j]\n            elif i == 0:\n                totals[j] = totals[j - 1] + cost[i][j]\n            elif j == 0:\n                totals[j] = above + cost[i][j]\n            else:\n                totals[j] = min(above, totals[j - 1], diagonal) + cost[i][j]\n            diagonal = above\n    return totals[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B014",
+    "strategy": "exhaustive path recursion",
+    "code_evidence": "def min_cost(cost, m, n):\n    stack = [(0, 0, -1, cost[0][0], 0, 0)]\n    answer = None\n    while stack:\n        r, c, incoming, total, best, before = stack.pop()\n        if r == m and c == n:\n            candidate = total - best\n            if answer is None or candidate < answer:\n                answer = candidate\n            continue\n        for direction, dr, dc in ((0, 0, 1), (1, 1, 0)):\n            nr, nc = (r + dr, c + dc)\n            if nr > m or nc > n:\n                continue\n            next_best = best\n            next_before = before\n            if incoming != -1:\n                if incoming != direction:\n                    next_best = max(best, before + cost[r][c])\n                next_before = best\n            stack.append((nr, nc, direction, total + cost[nr][nc], next_best, next_before))\n    return answer\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B015",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def min_cost(cost, m, n):\n    transposed = n > m\n    height, width = (n + 1, m + 1) if transposed else (m + 1, n + 1)\n    dp = [0] * width\n    dp[0] = cost[0][0]\n    for j in range(1, width):\n        value = cost[j][0] if transposed else cost[0][j]\n        dp[j] = dp[j - 1] + value\n    for i in range(1, height):\n        diagonal = dp[0]\n        dp[0] += cost[0][i] if transposed else cost[i][0]\n        for j in range(1, width):\n            above = dp[j]\n            value = cost[j][i] if transposed else cost[i][j]\n            dp[j] = value + min(above, dp[j - 1], diagonal)\n            diagonal = above\n    return dp[-1]\n",
+    "status": "provisional_blind_static_pending_human"
+  }
+]

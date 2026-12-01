@@ -1,0 +1,115 @@
+{
+  "status": "provisional_code_only",
+  "items": [
+    {
+      "id": "B003",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Lower-bound search prevents equal values from extending the subsequence",
+        "Maintains minimum tails by subsequence length"
+      ],
+      "evidence": "\"index = bisect_left(tails, value)\"; \"tails.append(value)\" or \"tails[index] = value\"; \"return len(tails)\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "One length per input endpoint",
+        "Strict predecessor comparison",
+        "Empty and non-increasing input early returns"
+      ],
+      "evidence": "\"lengths = [1] * n\"; \"for j in range(i)\"; \"if arr[j] < arr[i]: lengths[i] = max(lengths[i], lengths[j] + 1)\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Coordinate-compressed bit-parallel subsequence state, without a tree",
+        "Non-increasing input early return",
+        "Returns population count of final bit state"
+      ],
+      "evidence": "\"positions = {value: index for index, value in enumerate(sorted(set(arr)))}\"; \"state = union & ~(union - shifted)\"; \"return state.bit_count()\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B007",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "Fenwick tree storing prefix maxima",
+        "Queries ranks strictly below the current value",
+        "Point maximum updates propagate upward"
+      ],
+      "evidence": "\"index = rank - 1\"; \"best = max(best, tree[index])\"; \"index -= index & -index\"; \"tree[index] = max(tree[index], current)\"; \"index += index & -index\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B001",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "explicit-stack take-or-skip exploration",
+        "strict increase required for take branch",
+        "remaining-length upper-bound pruning",
+        "empty and nonincreasing input early gates",
+        "provisional pending human review"
+      ],
+      "evidence": "Stack states hold index, last selected value, and selected length. Updates explore skipping or taking each value, while pruning states that cannot improve best.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B002",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "longest common subsequence dynamic programming against sorted distinct values",
+        "two rolling rows",
+        "empty and nonincreasing input early gates",
+        "provisional pending human review"
+      ],
+      "evidence": "Each input value updates a row over sorted(set(arr)): matching values use previous[j - 1] + 1, and other cells use max(previous[j], current[j - 1]). This is prefix-pair dynamic programming, not endpoint dynamic programming or a tree.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "longest common subsequence dynamic programming against sorted distinct values",
+        "single in-place rolling row",
+        "saved diagonal cell",
+        "empty and nonincreasing input early gates",
+        "provisional pending human review"
+      ],
+      "evidence": "The row tracks prefix-pair results against sorted(set(arr)). Matches use the saved previous-row diagonal plus one; other cells take the maximum of above and left.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B008",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "explicit-stack take-or-skip exploration",
+        "strict increase required for take branch",
+        "remaining-length upper-bound pruning",
+        "empty and nonincreasing input early gates",
+        "provisional pending human review"
+      ],
+      "evidence": "Stack states hold index, last selected value, and selected length. Updates explore skipping or taking each value, while pruning states that cannot improve best.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

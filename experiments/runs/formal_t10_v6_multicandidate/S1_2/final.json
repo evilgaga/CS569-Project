@@ -1,0 +1,55 @@
+{
+  "task": "T10",
+  "condition": "S1",
+  "trial": 2,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "T10_B2_A3",
+  "source_id": "T10_B2_A3",
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "T10_B2_A3",
+    "evaluations": [
+      {
+        "id": "T10_B2_A3",
+        "mechanism": "Process positions forward, assigning each vertex one plus the maximum depth among earlier vertices with smaller labels. Aggregate eligible predecessor depths using a coordinate-compressed prefix-maximum Fenwick tree rather than enumerating dependency edges.",
+        "fit_reason": "Dependency paths correspond exactly to strictly increasing subsequences. Forward processing preserves input order; querying ranks strictly below the current rank excludes equal values. Maximum vertex depth is the required integer length, with zero for an empty list.",
+        "time_complexity": "O(n log n) including coordinate compression; O(n log m) for depth processing, where m is the number of distinct values.",
+        "space_complexity": "O(m) auxiliary space for compressed labels, rank lookup, and prefix maxima; no explicit edges or input mutation.",
+        "python_cost": "Sorting distinct values uses standard-library built-ins; rank lookup and Fenwick operations add dictionary accesses and Python loops. Predicted overhead is modest at length 100 and substantially less than quadratic predecessor scanning at length 10000.",
+        "applicable_regimes": "Applies to both public lengths and all families. Duplicates share ranks but cannot extend each other. Decreasing inputs produce depth one throughout; increasing inputs accumulate depths through n. Random inputs use the same bounded prefix operations.",
+        "rejection_or_advantage": "Preserves the source's dependency-depth recurrence while avoiding unnecessary explicit edges and repeated predecessor inspection. Coordinate compression and logarithmic operations remain overhead on simple monotone inputs, but provide predictable efficiency across all specified families."
+      }
+    ],
+    "ranking": [
+      "T10_B2_A3"
+    ],
+    "selection_reason": "The sole supplied source has an exact structural correspondence: increasing subsequences are paths through the forward dependency graph, and longest path depth gives their length. Its predecessor-maximum operation can be aggregated without changing the recurrence. A compressed prefix-maximum Fenwick tree avoids the quadratic edge enumeration that would be costly at length 10000. These are complexity-based predictions, not benchmark results.",
+    "selected_core": "Forward acyclic-graph depth dynamic programming with implicit dependencies. For each input value, compute one plus the maximum previously established depth at a strictly smaller value, update the maximum depth stored for its value, and retain the overall maximum. Use a coordinate-compressed Fenwick tree to implement the predecessor-depth aggregation.",
+    "mapping": "Input positions are vertices and input integers are labels. An eligible predecessor has an earlier position and smaller label. Previously processed vertices are represented by their maximum depths in a rank-indexed Fenwick tree. A prefix query ending before the current rank returns exactly the eligible predecessor maximum. Updating after querying preserves the forward dependency interpretation.",
+    "plan": "Return zero for empty input. Build sorted distinct labels and their one-based ranks without modifying arr. Allocate a zero-initialized prefix-maximum Fenwick tree. Traverse arr in order: query the maximum through rank minus one, add one, propagate that depth through a maximum update at the current rank, and update the overall answer. Return the answer as an int. No explicit graph, I/O, or external state is needed."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:52:51.146028+00:00"
+}

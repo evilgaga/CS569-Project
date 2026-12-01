@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "A position-grid scheduler preserves FIFO order by consuming either head alone for zero credit, or identical heads together for one credit, maximizing accumulated credits; exhausted traces yield zero further credits.",
+  "mapping": "The two string prefixes are bounded command traces, and Unicode code points are exact command tags. Consumed positions identify grid states. Issuing equal heads together selects one common subsequence character; consuming a head alone skips it. FIFO consumption preserves subsequence order, so maximum coalescing credits equal the LCS length.",
+  "plan": "Compute suffix-grid values backward with one rolling row. Each cell maximizes skipping either head and, only when the heads match, consuming both for one credit plus the diagonal value. Empty suffixes have value zero. Use the shorter prefix as the row width for O(min(m,n)) memory and O(m*n) time.",
+  "reason": "The credit-maximizing FIFO transitions directly compute the required case-sensitive longest common subsequence length."
+}

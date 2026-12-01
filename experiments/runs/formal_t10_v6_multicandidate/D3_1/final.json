@@ -1,0 +1,77 @@
+{
+  "task": "T10",
+  "condition": "D3",
+  "trial": 1,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "P1",
+  "source_id": null,
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "P1",
+    "evaluations": [
+      {
+        "id": "P1",
+        "mechanism": "Maintain minimal ending values for increasing subsequences of each length. Use bisect_left to replace the first ending value greater than or equal to each input value, or append.",
+        "fit_reason": "Processing left to right preserves input order. Lower-bound replacement prevents equal values from extending subsequences. The number of ending values is the required integer length; empty input yields zero. Only separate auxiliary storage is modified.",
+        "time_complexity": "O(n log(L+1)), where L is the LIS length; decreasing inputs take O(n), increasing inputs O(n log n).",
+        "space_complexity": "O(L) auxiliary space, at most O(n).",
+        "python_cost": "Standard-library bisect_left performs binary search in native code on typical CPython. One list traversal, searches, and occasional appends avoid nested Python loops, sorting, and coordinate dictionaries.",
+        "applicable_regimes": "Suitable for lengths 100 and 10000. Random duplicates use lower-bound replacement; decreasing inputs keep one ending value; increasing inputs grow the ending-value list to n.",
+        "rejection_or_advantage": "Best predicted general-purpose cost and simplest efficient core. Stores only useful ending values and does not reconstruct an unrequested subsequence."
+      },
+      {
+        "id": "P2",
+        "mechanism": "Dynamic programming by position: initialize each position's length to one, then inspect all earlier positions and extend only from smaller values. Return the maximum, or zero when empty.",
+        "fit_reason": "Earlier indices enforce order, strict comparison excludes duplicates, and a separate length array leaves input untouched. Directly computes an integer answer without needing subsequence reconstruction.",
+        "time_complexity": "O(n squared) across all workload families.",
+        "space_complexity": "O(n) auxiliary space.",
+        "python_cost": "Nested Python loops perform n(n-1)/2 comparisons. Straightforward operations and no imports, but interpreter overhead is predicted to dominate at length 10000.",
+        "applicable_regimes": "Reasonable for length 100. At length 10000, random duplicates, decreasing sequences, and increasing sequences all require roughly 50 million pair inspections; increasing inputs also trigger many updates.",
+        "rejection_or_advantage": "Simple recurrence, but rejects no irrelevant earlier positions cheaply. Its quadratic scanning is unnecessary when only the LIS length is requested."
+      },
+      {
+        "id": "P3",
+        "mechanism": "Coordinate-compress values, then scan input using a Fenwick tree of prefix maximum lengths. Query ranks strictly below the current rank, add one, and update that rank.",
+        "fit_reason": "Sequential processing preserves order. Querying only smaller ranks ensures strict increase despite duplicates. Separate compression and tree structures preserve input and produce an integer length, including zero for empty input.",
+        "time_complexity": "O(n log n) worst case including compression; tree processing O(n log(m+1)) for m distinct values.",
+        "space_complexity": "O(m) auxiliary space, at most O(n).",
+        "python_cost": "Requires distinct-value collection, sorting, a rank dictionary, and Python-level Fenwick query/update loops. Predicted overhead exceeds native bisect searches for this length-only problem.",
+        "applicable_regimes": "Correct for both lengths and every family. Random duplicates reduce tree size; increasing and decreasing distinct inputs require n ranks. Decreasing input still incurs sorting and tree processing.",
+        "rejection_or_advantage": "Useful for richer rank-based dynamic programs, but compression and prefix-max infrastructure are unnecessary here and do not exploit decreasing inputs as effectively as P1."
+      }
+    ],
+    "ranking": [
+      "P1",
+      "P3",
+      "P2"
+    ],
+    "selection_reason": "Commit to P1 based on the contract and predicted costs, not measurements. It directly computes strict LIS length, preserves inputs, and uses standard-library binary search. It scales to 10000 elements without quadratic Python loops and handles decreasing inputs with a constant-size working list. P3 has competitive asymptotics but additional preprocessing and interpreted tree operations; P2 is simple but incurs quadratic work.",
+    "selected_core": "Maintain a list whose entry at index k is the smallest achievable final value of a strictly increasing subsequence of length k+1 in the processed prefix. For each value, locate its lower-bound position with bisect_left and replace or append there. Return the list length.",
+    "mapping": "P1 maps directly to longest_increasing_subsequence(arr): arr supplies values in original order; a fresh local list stores minimal endings; bisect_left enforces strictness; the local list length supplies the integer result. No input mutation, reconstruction, I/O, external state, or nonstandard dependency is needed. P2 and P3 are evaluated alternatives only.",
+    "plan": "Implement only the committed P1 core using standard-library bisect_left and local auxiliary storage. Start with an empty ending-value list, process each input value once, replace its lower-bound entry or append when no such entry exists, and return the final length. Empty input naturally returns zero. Do not add reconstruction, sorting, coordinate compression, or strategy switching."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:51:14.446489+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxggmJK2aVoq4p16mbedv1k0EI9M",
+  "object": "chat.completion",
+  "created": 1795814546,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"selected_id\": \"C3\",\n  \"comparisons\": [\n    {\n      \"id\": \"C1\",\n      \"fit\": \"Correct for strict LIS, including empty input, using separate rank and score storage.\",\n      \"cost_prediction\": \"Predicted O(n log n) time and O(n) space at both sizes. Decreasing inputs still require compression and Fenwick operations.\",\n      \"tradeoff\": \"General-purpose prefix scoring adds overhead without exploiting the single attainable length in this workload.\"\n    },\n    {\n      \"id\": \"C2\",\n      \"fit\": \"Correct, but decreasing inputs do not eliminate the required inspection of every earlier position.\",\n      \"cost_prediction\": \"Predicts 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000, with O(n) auxiliary space.\",\n      \"tradeoff\": \"Simple recurrence, but quadratic scanning spends work rejecting every predecessor. Particularly unfavorable at 3000.\"\n    },\n    {\n      \"id\": \"C3\",\n      \"fit\": \"Correct for strict LIS; equal values replace rather than extend. Separate summary storage preserves the input.\",\n      \"cost_prediction\": \"Predicted O(n) time and O(1) auxiliary space on strictly decreasing inputs: the summary stays length one at both sizes.\",\n      \"tradeoff\": \"Requires the terminal-value dominance invariant, but avoids both rank-index overhead and exhaustive predecessor scans.\"\n    }\n  ],\n  \"reason\": \"Commit to C3 with both public sizes weighted equally. Its summary remains length one throughout decreasing inputs, predicting the least work at both 100 and 3000. It also supports the full contract, returning zero for empty input and an integer length otherwise.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1018,
+    "completion_tokens": 356,
+    "total_tokens": 1374,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

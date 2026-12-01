@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozSUSTtCutbEeDsaE3xUgVHpj14Z",
+  "object": "chat.completion",
+  "created": 1795821354,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"Empty-prefix early return\", \"Bit masks over shorter prefix\", \"Unicode-character mask dictionary\", \"Population-count result\"],\n      \"evidence\": \"Builds masks with 'masks[ch] = masks.get(ch, 0) | bit'; updates 'state = union & ~(union - shifted)'; returns 'state.bit_count()'.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"Empty-prefix early return\", \"Bit masks over shorter prefix\", \"Indexed prefix traversal\", \"Population-count result\"],\n      \"evidence\": \"Builds masks using 'ch = Y[j]'; updates 'state = union & ~(union - (state << 1 | 1))'; returns 'state.bit_count()'.\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"Empty-prefix early return\", \"Bit masks over shorter prefix\", \"Integer frontier representation\", \"Population-count result\"],\n      \"evidence\": \"Computes 'union = frontier | masks.get(X[i], 0)' and 'frontier = union & ~(union - (frontier << 1 | 1))'; returns 'frontier.bit_count()'.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"Empty-prefix early return\", \"Single in-place row over shorter prefix\", \"Saved diagonal and left values\", \"Sliced inner prefix\"],\n      \"evidence\": \"Allocates 'row = [0] * (n + 1)'; saves 'upper = row[j]'; matches set 'left = diagonal + 1'; returns 'row[n]'.\"\n    },\n    {\n      \"id\": \"B005\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"Empty-prefix early return\", \"Single in-place row over shorter prefix\", \"Saved diagonal value\", \"Left value read from row\"],\n      \"evidence\": \"Saves 'above = row[j]'; matches set 'row[j] = diagonal + 1'; otherwise copies larger left via 'row[j] = row[j - 1]'.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"Empty-prefix early return\", \"Single in-place row over shorter prefix\", \"Saved diagonal and left values\", \"Indexed prefix traversal\"],\n      \"evidence\": \"Allocates 'row = [0] * (n + 1)'; matches set 'value = diagonal + 1'; writes 'row[j] = value'; preserves 'diagonal = upper'.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1367,
+    "completion_tokens": 607,
+    "total_tokens": 1974,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1364,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

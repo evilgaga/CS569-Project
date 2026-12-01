@@ -1,0 +1,54 @@
+{
+  "task": "T9",
+  "kind": "generated_candidate",
+  "code_sha256": "185ccc49337aadcaadd52bc58278999421f5e67020aed93572e593fb210f88cd",
+  "utc": "2026-11-27T21:14:26.024388+00:00",
+  "workload": {
+    "id": "disjoint_n30_r5",
+    "profile": "disjoint",
+    "size": 30,
+    "replicate": 5,
+    "batch": 5
+  },
+  "timing": {
+    "status": "pass",
+    "samples": [
+      {
+        "elapsed_ns": 145300,
+        "batch": 5,
+        "per_call_ns": 29060.0
+      },
+      {
+        "elapsed_ns": 66700,
+        "batch": 5,
+        "per_call_ns": 13340.0
+      },
+      {
+        "elapsed_ns": 33600,
+        "batch": 5,
+        "per_call_ns": 6720.0
+      },
+      {
+        "elapsed_ns": 36400,
+        "batch": 5,
+        "per_call_ns": 7280.0
+      },
+      {
+        "elapsed_ns": 72200,
+        "batch": 5,
+        "per_call_ns": 14440.0
+      }
+    ],
+    "median_ns": 13340.0,
+    "clock": "perf_counter_ns",
+    "warmups": 1
+  },
+  "memory": {
+    "status": "pass",
+    "peak_working_set_bytes": 21807104,
+    "peak_mib": 20.796875,
+    "before_call_rss_bytes": 21807104,
+    "method": "Windows process peak working set including interpreter, input, expected and result",
+    "unit": "bytes"
+  }
+}

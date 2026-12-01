@@ -1,0 +1,92 @@
+[
+  {
+    "blind_id": "B001",
+    "strategy": "take skip dynamic programming",
+    "code_evidence": "def max_sum_subseq(A):\n    if not A:\n        return 0\n    two_back = one_back = 0\n    largest = A[0]\n    for value in A:\n        largest = max(largest, value)\n        two_back, one_back = (one_back, max(one_back, two_back + value))\n    return largest if largest < 0 else one_back\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B002",
+    "strategy": "parametric binary search with dynamic-programming feasibility",
+    "code_evidence": "def max_sum_subseq(A):\n    if not A:\n        return 0\n    largest = max(A)\n    if largest <= 0:\n        return largest\n    low = largest\n    high = sum((value for value in A if value > 0))\n\n    def feasible(target):\n        two_back = 0\n        one_back = 0\n        for value in A:\n            current = max(one_back, two_back + value)\n            if current >= target:\n                return True\n            two_back, one_back = (one_back, current)\n        return False\n    while low < high:\n        middle = (low + high + 1) // 2\n        if feasible(middle):\n            low = middle\n        else:\n            high = middle - 1\n    return low\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B003",
+    "strategy": "parametric binary search with dynamic-programming feasibility",
+    "code_evidence": "def max_sum_subseq(A):\n    if not A:\n        return 0\n    low = max(A)\n    if low <= 0:\n        return low\n    high = sum((value for value in A if value > 0))\n\n    def feasible(target):\n        two_back = 0\n        one_back = 0\n        for value in A:\n            current = max(one_back, two_back + value)\n            if current >= target:\n                return True\n            two_back, one_back = (one_back, current)\n        return False\n    while low < high:\n        middle = (low + high + 1) // 2\n        if feasible(middle):\n            low = middle\n        else:\n            high = middle - 1\n    return low\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B004",
+    "strategy": "weighted common-subsequence dynamic programming",
+    "code_evidence": "def max_sum_subseq(A):\n    n = len(A)\n    if n == 0:\n        return 0\n    largest = max(A)\n    if largest <= 0:\n        return largest\n    next_row = [0] * (n + 2)\n    two_ahead = [0] * (n + 2)\n    for i in range(n - 1, -1, -1):\n        current = [0] * (n + 2)\n        for j in range(n - 1, -1, -1):\n            best = max(next_row[j], current[j + 1])\n            if i == j:\n                best = max(best, A[i] + two_ahead[j + 2])\n            current[j] = best\n        two_ahead, next_row = (next_row, current)\n    return next_row[0]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B005",
+    "strategy": "take skip dynamic programming",
+    "code_evidence": "def max_sum_subseq(A):\n    if not A:\n        return 0\n    two_back = 0\n    one_back = 0\n    largest = A[0]\n    for value in A:\n        largest = max(largest, value)\n        two_back, one_back = (one_back, max(one_back, two_back + value))\n    return max(one_back, largest) if largest >= 0 else largest\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B006",
+    "strategy": "take skip dynamic programming",
+    "code_evidence": "def max_sum_subseq(A):\n    if not A:\n        return 0\n    previous_two = 0\n    previous_one = 0\n    largest = A[0]\n    for value in A:\n        if value > largest:\n            largest = value\n        current = max(previous_one, previous_two + value)\n        previous_two, previous_one = (previous_one, current)\n    return largest if largest < 0 else previous_one\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B007",
+    "strategy": "take skip dynamic programming",
+    "code_evidence": "def max_sum_subseq(A):\n    if not A:\n        return 0\n    silent_unused = 0\n    silent_used = None\n    pulse_used = None\n    for value in A:\n        next_silent_used = silent_used\n        if pulse_used is not None:\n            if next_silent_used is None or pulse_used > next_silent_used:\n                next_silent_used = pulse_used\n        best_silent = silent_unused\n        if silent_used is not None and silent_used > best_silent:\n            best_silent = silent_used\n        next_pulse_used = best_silent + value\n        silent_used, pulse_used = (next_silent_used, next_pulse_used)\n    if silent_used is None:\n        return pulse_used\n    return max(silent_used, pulse_used)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B008",
+    "strategy": "take skip dynamic programming",
+    "code_evidence": "def max_sum_subseq(A):\n\n    def qualify(scores):\n        boundary_time = None\n        for score in scores:\n            arrival_time = -score\n            if boundary_time is None:\n                boundary_time = arrival_time\n            elif arrival_time < boundary_time:\n                boundary_time = arrival_time\n        return -boundary_time\n    if not A:\n        return 0\n    two_back = None\n    one_back = A[0]\n    for i in range(1, len(A)):\n        value = A[i]\n        if two_back is None:\n            current = qualify((one_back, value))\n        else:\n            current = qualify((one_back, value, two_back + value))\n        two_back, one_back = (one_back, current)\n    return one_back\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B009",
+    "strategy": "take skip dynamic programming",
+    "code_evidence": "def max_sum_subseq(A):\n    if not A:\n        return 0\n    states = {(False, False): 0}\n    for value in A:\n        next_states = {}\n        for (previous_selected, any_selected), score in states.items():\n            skip_state = (False, any_selected)\n            if skip_state not in next_states or score > next_states[skip_state]:\n                next_states[skip_state] = score\n            if not previous_selected:\n                select_state = (True, True)\n                selected_score = score + value\n                if select_state not in next_states or selected_score > next_states[select_state]:\n                    next_states[select_state] = selected_score\n        states = next_states\n    return max((score for (_, any_selected), score in states.items() if any_selected))\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B010",
+    "strategy": "take skip dynamic programming",
+    "code_evidence": "def max_sum_subseq(A):\n    if not A:\n        return 0\n    no_pulse = 0\n    silence_seen = None\n    pulse = None\n    for value in A:\n        predecessor = no_pulse\n        if silence_seen is not None:\n            predecessor = max(predecessor, silence_seen)\n        next_pulse = predecessor + value\n        next_silence_seen = silence_seen\n        if pulse is not None:\n            if next_silence_seen is None:\n                next_silence_seen = pulse\n            else:\n                next_silence_seen = max(next_silence_seen, pulse)\n        pulse = next_pulse\n        silence_seen = next_silence_seen\n    if silence_seen is None:\n        return pulse\n    return max(silence_seen, pulse)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B011",
+    "strategy": "take skip dynamic programming",
+    "code_evidence": "def max_sum_subseq(A):\n    if not A:\n        return 0\n    two_back = 0\n    one_back = 0\n    largest = A[0]\n    for value in A:\n        largest = max(largest, value)\n        two_back, one_back = (one_back, max(one_back, two_back + value))\n    return largest if largest < 0 else one_back\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B012",
+    "strategy": "take skip dynamic programming",
+    "code_evidence": "def max_sum_subseq(A):\n    if not A:\n        return 0\n    no_pulse = 0\n    seen_silence = None\n    seen_pulse = None\n    for value in A:\n        next_silence = seen_silence\n        if seen_pulse is not None:\n            if next_silence is None or seen_pulse > next_silence:\n                next_silence = seen_pulse\n        pulse_predecessor = no_pulse\n        if seen_silence is not None and seen_silence > pulse_predecessor:\n            pulse_predecessor = seen_silence\n        next_pulse = pulse_predecessor + value\n        seen_silence, seen_pulse = (next_silence, next_pulse)\n    if seen_silence is None:\n        return seen_pulse\n    return max(seen_silence, seen_pulse)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B013",
+    "strategy": "take skip dynamic programming",
+    "code_evidence": "def max_sum_subseq(A):\n    if not A:\n        return 0\n    two_back = 0\n    one_back = 0\n    largest = A[0]\n    for value in A:\n        largest = max(largest, value)\n        two_back, one_back = (one_back, max(one_back, two_back + value))\n    return one_back if largest >= 0 else largest\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B014",
+    "strategy": "period compression and max-plus transition exponentiation",
+    "code_evidence": "def max_sum_subseq(A):\n    n = len(A)\n    if n == 0:\n        return 0\n    period = n\n    for shift in range(1, n + 1):\n        if all((A[i] == A[(i + shift) % n] for i in range(n))):\n            period = shift\n            break\n\n    def multiply(left, right):\n        result = []\n        for row in range(2):\n            for col in range(2):\n                best = None\n                for k in range(2):\n                    a = left[2 * row + k]\n                    b = right[2 * k + col]\n                    if a is not None and b is not None:\n                        value = a + b\n                        if best is None or value > best:\n                            best = value\n                result.append(best)\n        return tuple(result)\n    identity = (0, None, None, 0)\n    block = identity\n    for i in range(period):\n        transition = (0, A[i], 0, None)\n        block = multiply(transition, block)\n    repetitions = n // period\n    combined = identity\n    while repetitions:\n        if repetitions & 1:\n            combined = multiply(block, combined)\n        repetitions >>= 1\n        if repetitions:\n            block = multiply(block, block)\n    best = max((value for value in combined[:2] if value is not None))\n    return best if best > 0 else max(A)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B015",
+    "strategy": "take skip dynamic programming",
+    "code_evidence": "def max_sum_subseq(A):\n    if not A:\n        return 0\n    states = {(False, False): 0}\n    for value in A:\n        next_states = {}\n        for (previous_selected, any_selected), score in states.items():\n            skip_state = (False, any_selected)\n            if skip_state not in next_states or score > next_states[skip_state]:\n                next_states[skip_state] = score\n            if not previous_selected:\n                select_state = (True, True)\n                selected_score = score + value\n                if select_state not in next_states or selected_score > next_states[select_state]:\n                    next_states[select_state] = selected_score\n        states = next_states\n    return max((score for (_, any_selected), score in states.items() if any_selected))\n",
+    "status": "provisional_blind_static_pending_human"
+  }
+]

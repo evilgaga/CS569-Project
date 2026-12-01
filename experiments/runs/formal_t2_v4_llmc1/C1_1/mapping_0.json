@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Build an exact denylist membership index, then scan the ordered trace, rejecting entries solely on membership and preserving every other entry unchanged and in order.",
+  "mapping": "Characters in string are packets, and each character is its exact identifier. Characters in second_string form the denylist. Set membership compares Unicode characters exactly without normalization, while ordered filtering preserves surviving repetitions.",
+  "plan": "Build a set from second_string. Scan string in its original order and join all characters absent from that set. Return string directly when either input is empty.",
+  "reason": "The denylist membership decision directly determines character survival and preserves the complete contract."
+}

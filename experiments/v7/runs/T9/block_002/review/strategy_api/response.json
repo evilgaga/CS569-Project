@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxZw8ipHXgUeUjXYCZlNAOXUIyVO",
+  "object": "chat.completion",
+  "created": 1795814128,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"items\":[{\"id\":\"B001\",\"families\":[\"bitset LCS\"],\"features\":[\"Swaps inputs to use the shorter prefix as the bitset dimension\",\"Builds per-character position masks\",\"Returns population count of the final state\"],\"evidence\":\"\\\"masks[c] = masks.get(c, 0) | 1 << j\\\"; \\\"state = combined & ~(combined - shifted)\\\"; \\\"return state.bit_count()\\\"\"},{\"id\":\"B002\",\"families\":[\"other_pending\"],\"features\":[\"Myers-style insertion/deletion edit-distance frontier\",\"Tracks furthest reachable position per diagonal\",\"Greedily extends equal-character runs\",\"Converts minimum edit distance to LCS length\"],\"evidence\":\"\\\"for distance in range(m + n + 1)\\\"; \\\"next_frontier[diagonal] = x\\\"; \\\"while x < m and y < n and (X[x] == Y[y])\\\"; \\\"return (m + n - distance) // 2\\\"\"},{\"id\":\"B003\",\"families\":[\"rolling row dynamic programming\"],\"features\":[\"Single in-place row with saved diagonal value\",\"Swaps inputs to minimize row width\",\"Retains the above value when no improvement is available\"],\"evidence\":\"\\\"row = [0] * (n + 1)\\\"; \\\"above = row[j]\\\"; \\\"row[j] = diagonal + 1\\\"; \\\"row[j] = row[j - 1]\\\"; \\\"diagonal = above\\\"\"},{\"id\":\"B004\",\"families\":[\"sparse matching subsequence algorithm\"],\"features\":[\"Indexes matching positions by character\",\"Processes matching positions in descending order for each input character\",\"Maintains increasing-subsequence tails using binary search\",\"Swaps inputs to index the shorter prefix\"],\"evidence\":\"\\\"positions.setdefault(Y[j], []).append(j)\\\"; \\\"for j in reversed(positions.get(X[i], ()))\\\"; \\\"k = bisect_left(tails, j)\\\"; \\\"tails[k] = j\\\"; \\\"return len(tails)\\\"\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1078,
+    "completion_tokens": 427,
+    "total_tokens": 1505,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1075,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

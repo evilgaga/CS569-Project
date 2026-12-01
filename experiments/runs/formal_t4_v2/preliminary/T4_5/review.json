@@ -1,0 +1,15 @@
+{
+  "task": "T4",
+  "trial": 5,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "Physical trays in a top-access-only vertical pile, narrated by a bracket inspector.",
+  "relations_evidence": "Three tray shapes map to bracket types; wrong or absent top rejects, and leftover trays reject at end.",
+  "action_evidence": "([)] requests a round removal while the top tray is square; empty input leaves an acceptable empty pile.",
+  "raw_evidence_excerpt": "Imagine a bracket inspector stacking three shapes of tray: round, square, and curly.\n\n**Objects and relations:** Each opening bracket supplies a tray of its shape. Trays form one vertical pile; only the top tray is accessible. Each closing bracket is a request to remove a tray of its corresponding shape.\n\n**Actions:** Read the expression from left to right. For an opening bracket, place its tray on top. For a closing bracket, inspect the top tray. If the pile is empty or the top tray has the wrong shape, reject immediately. Otherwise, remove that tray. After reading everything, accept exactly when the pile is empty.\n\n**Source-to-target mapping:**\n- Tray shapes → bracket types: `()`, `[]`, `{}`.\n- Placing a tray → recording an unmatched opening bracket.\n- Top-only removal → closing the most recently opened bracket first.\n- Wrong-shaped or absent top tray → mismatched or unmatched closing bracket.\n- Trays left at the end → unmatched opening brackets.\n- Acceptance/rejection → Python `True`/`False`.\n\n**Concrete checkable decision:** In `([)]`, the first two symbols place a round tray and then a square tray. The next symbol, `)`, requests a round tray, but the top is square, so reject rather than reaching underneath.\n\nAn empty expression leaves an empty pile and is accepted. Adjacent balanced expressions are accepted because each can empty the pile before the next begins. The expression itself is never changed.",
+  "caveats": "The frame explicitly mentions a bracket inspector and closely restates the target. The source mechanism is physical tray handling, but independent domain depth is weak; human review should confirm the outside-computing criterion.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

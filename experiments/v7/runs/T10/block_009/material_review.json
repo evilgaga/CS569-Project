@@ -1,0 +1,26 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "6a2a500f0aaa78979c815dcff596fc08c7eb06de78a9178c39001a1938787590",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": false,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "tails_binary_search": "Both versions specify the same tails invariant, lower-bound search, replacement/append behavior, strictness, return, restrictions, and complexity. However, the 'database index' simply renames the tails list: its slots still directly represent subsequence lengths and minimum endings, without an independently described database mechanism.",
+    "fenwick_prefix_maximum": "Both versions specify ascending coordinate compression, strict-prefix maximum queries, incrementing by one, maximum updates, and identical boundary and resource rules. Telemetry channels and hierarchical summaries provide a computing-domain aggregation mapping, although the framing is thin.",
+    "quadratic_dynamic_programming": "Both versions convey the same initialization and predecessor recurrence. The dependency-graph framing supplies a recognizable longest-path mechanism with implicit forward edges; it does not require edge materialization or add a different algorithm."
+  },
+  "issues": [
+    "Reject provisionally: tails_binary_search uses a merely renamed target-task representation rather than a distinct source mechanism. Generic database indexing does not independently explain why slots represent minimum attainable endings by subsequence length.",
+    "This is a provisional LLM audit, not human approval; no model outputs or measured timings were supplied or used."
+  ],
+  "utc": "2026-11-27T21:21:28.627424+00:00"
+}

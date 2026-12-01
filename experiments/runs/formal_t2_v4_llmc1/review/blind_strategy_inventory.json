@@ -1,0 +1,139 @@
+{
+  "labels_hidden": true,
+  "reference_strategies": [
+    "set membership and stable filter"
+  ],
+  "catalog": [
+    "fixed alphabet lookup table",
+    "ordered forbidden symbols and binary membership",
+    "regular expression deletion",
+    "restoration-guided filtering",
+    "set membership and stable filter",
+    "string membership and stable filter",
+    "successive replacement",
+    "task-relevant typed LIFO filtering",
+    "translation deletion table"
+  ],
+  "records": [
+    {
+      "blind_id": "B001",
+      "strategy": "set membership and stable filter",
+      "novelty": 1,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    denied = set(second_string)\n    return ''.join((char for char in string if char not in denied))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B002",
+      "strategy": "set membership and stable filter",
+      "novelty": 1,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    excluded = set(second_string)\n    return ''.join((char for char in string if char not in excluded))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B003",
+      "strategy": "set membership and stable filter",
+      "novelty": 1,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    excluded = set(second_string)\n    return ''.join((char for char in string if char not in excluded))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B004",
+      "strategy": "set membership and stable filter",
+      "novelty": 1,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    excluded = set(second_string)\n    return ''.join((char for char in string if char not in excluded))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B005",
+      "strategy": "set membership and stable filter",
+      "novelty": 1,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    denied = set(second_string)\n    return ''.join((char for char in string if char not in denied))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B006",
+      "strategy": "restoration-guided filtering",
+      "novelty": 2,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    survival = {}\n    result = []\n    for char in string:\n        if char not in survival:\n            ribbon = b'\\x00' + bytes((other == char for other in second_string))\n            length = len(ribbon)\n            for distance in range(1, length + 1):\n                if ribbon[distance:] + ribbon[:distance] == ribbon:\n                    survival[char] = distance == 1\n                    break\n        if survival[char]:\n            result.append(char)\n    return ''.join(result)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B007",
+      "strategy": "set membership and stable filter",
+      "novelty": 1,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    excluded = set(second_string)\n    return ''.join((char for char in string if char not in excluded))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B008",
+      "strategy": "set membership and stable filter",
+      "novelty": 1,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    prohibited = set(second_string)\n    return ''.join((char for char in string if char not in prohibited))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B009",
+      "strategy": "set membership and stable filter",
+      "novelty": 1,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    denied = set(second_string)\n    return ''.join((char for char in string if char not in denied))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B010",
+      "strategy": "ordered forbidden symbols and binary membership",
+      "novelty": 2,
+      "code_evidence": "from bisect import bisect_left\n\ndef remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    directory = sorted(set(second_string))\n    size = len(directory)\n    survivors = []\n    for char in string:\n        position = bisect_left(directory, char)\n        if position == size or directory[position] != char:\n            survivors.append(char)\n    return ''.join(survivors)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B011",
+      "strategy": "task-relevant typed LIFO filtering",
+      "novelty": 2,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    lids = {}\n    for char in second_string:\n        value = ord(char)\n        node = lids\n        for byte in (value >> 16, value >> 8 & 255, value & 255):\n            child = node.get(byte)\n            if child is None:\n                child = {}\n                node[byte] = child\n            node = child\n    result = []\n    for char in string:\n        value = ord(char)\n        containers = [value & 255, value >> 8 & 255, value >> 16]\n        node = lids\n        while containers:\n            matching_lid = node.get(containers[-1])\n            if matching_lid is None:\n                break\n            containers.pop()\n            node = matching_lid\n        if containers:\n            result.append(char)\n    return ''.join(result)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B012",
+      "strategy": "set membership and stable filter",
+      "novelty": 1,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    denied = set(second_string)\n    return ''.join((char for char in string if char not in denied))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B013",
+      "strategy": "set membership and stable filter",
+      "novelty": 1,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    excluded = set(second_string)\n    return ''.join((char for char in string if char not in excluded))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B014",
+      "strategy": "set membership and stable filter",
+      "novelty": 1,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    denied = set(second_string)\n    return ''.join((char for char in string if char not in denied))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B015",
+      "strategy": "ordered forbidden symbols and binary membership",
+      "novelty": 2,
+      "code_evidence": "def remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n    directory = sorted(set(second_string))\n    survivors = []\n    for char in string:\n        low, high = (0, len(directory) - 1)\n        while low <= high:\n            middle = (low + high) // 2\n            entry = directory[middle]\n            if char == entry:\n                break\n            if char < entry:\n                high = middle - 1\n            else:\n                low = middle + 1\n        else:\n            survivors.append(char)\n    return ''.join(survivors)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    }
+  ]
+}

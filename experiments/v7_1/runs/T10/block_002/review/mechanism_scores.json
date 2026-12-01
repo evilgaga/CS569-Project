@@ -1,0 +1,82 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B002",
+      "source_ids": [
+        "position_dynamic_programming"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": null,
+      "evidence": {
+        "relations": "D1–D2: \"stack.append((index + 1, last, length))\" advances through input positions; \"if last is None or value > last:\" permits only strictly increasing extensions. These transitions implicitly follow the valid predecessor-chain relationship.",
+        "actions": "D3 is replaced by explicit search: \"index, last, length = stack.pop()\" and two branch pushes. There is no per-position ending-length table or predecessor maximization recurrence.",
+        "decisions": "D4: \"return 0\" and \"return best\" implement the output decisions, but exhaustive branching does not retain the specified O(n²) time bound. D5: the visible code reads arr without modifying it and uses local state only."
+      },
+      "execution_example": "Illustratively, on [2, 1, 3], separate branches can retain either 2 or 1 before extending with 3; no ending-length value is stored for position 2.",
+      "ambiguity": "Provisional static audit only; no execution or timing evidence. The chain relation survives, but its distinctive dynamic-programming realization is replaced. Primary is therefore left unresolved rather than treating relational overlap as full mechanism preservation.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "position_dynamic_programming"
+      ],
+      "relations_preserved": null,
+      "actions_preserved": false,
+      "decisions_preserved": true,
+      "committed_core_realized": false,
+      "primary": null,
+      "evidence": {
+        "relations": "D1 is represented by \"ordered = sorted(set(arr))\" combined with \"for value in arr:\". D2's explicit position-predecessor relationship is not represented as such; the code instead relates input prefixes to sorted-reference prefixes.",
+        "actions": "D3 is replaced by LCS updates: \"current[j] = previous[j - 1] + 1\" on equality and \"current[j] = max(previous[j], current[j - 1])\" otherwise.",
+        "decisions": "D4: \"return 0\" handles empty input and \"return previous[-1]\" supplies an integer length. The nested input/reference scans have O(n²) worst-case time and the two rows use O(n) auxiliary space. D5: \"sorted(set(arr))\" creates separate data; no input mutation or prohibited operation is visible."
+      },
+      "execution_example": "Illustratively, [2, 1, 3] produces reference [1, 2, 3]; successive LCS rows aggregate matches against reference prefixes rather than lengths ending at particular input positions.",
+      "ambiguity": "Provisional static audit only. Strict order is operationally encoded, but preservation of D2 as a source-specific relation is unresolved: mathematical correspondence to increasing chains is not itself an implementation of the position DAG.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B006",
+      "source_ids": [
+        "position_dynamic_programming"
+      ],
+      "relations_preserved": null,
+      "actions_preserved": false,
+      "decisions_preserved": true,
+      "committed_core_realized": false,
+      "primary": null,
+      "evidence": {
+        "relations": "D1 is represented through \"reference = sorted(set(arr))\" and input-order processing. D2's position-to-position predecessor relation is replaced by input-prefix/reference-prefix alignment.",
+        "actions": "D3 is not realized: \"current[j] = previous[j - 1] + 1\" and \"max(previous[j], current[j - 1])\" are LCS transitions, not maximization over earlier smaller-valued input endpoints.",
+        "decisions": "D4: empty input returns zero; the final row supplies the returned integer length. At most n reference entries are scanned for each input entry, with two O(n) rows, retaining the stated worst-case bounds. D5: the visible operations do not mutate arr or use prohibited facilities."
+      },
+      "execution_example": "Illustratively, duplicate input values are matched against a reference containing each distinct value once, rather than being filtered by an explicit arr[j] < arr[i] predecessor test.",
+      "ambiguity": "Provisional static audit only. As with B003, task-level strictness is visibly encoded, but source-specific DAG-relation preservation remains unresolved. No Fenwick or minimum-tail realization is inferred from names or proposal claims.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B007",
+      "source_ids": [
+        "position_dynamic_programming"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": null,
+      "evidence": {
+        "relations": "D1–D2: \"combinations(range(n), length)\" supplies increasing position sequences, and \"arr[indices[j - 1]] < arr[indices[j]]\" checks exactly the strict-value relation between consecutive selected positions.",
+        "actions": "D3 is replaced by \"for length in range(n, 1, -1):\" and enumeration of index combinations. No ending-length initialization or predecessor recurrence appears.",
+        "decisions": "D4: \"return 0\", \"return length\", and \"return 1\" implement the integer-output cases, but exhaustive combination validation does not retain the O(n²) time bound. D5: itertools is standard-library code, and the visible implementation does not mutate the input or perform prohibited operations."
+      },
+      "execution_example": "Illustratively, for [2, 1, 3], the size-three candidate fails its strict comparisons; size-two index combinations are then checked until an increasing pair is encountered.",
+      "ambiguity": "Provisional static audit only; no measured outcome is claimed. Valid DAG paths are explicitly tested, but the distinctive endpoint-DP actions are replaced, leaving primary unresolved.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    {
+      "id": "bitset",
+      "strategy": "Retain exact bit-parallel LCS, with character masks over the shorter prefix and a scan over the longer prefix. Return the population count of the final state.",
+      "mechanism": "Retain dictionary masks keyed by Unicode characters and the standard shift/subtract recurrence. Change orientation when needed to minimize integer width. Reject rolling DP and match-position processing for deployment because dense small-alphabet matches favor word-parallel operations.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(m):\n        ch = X[i]\n        masks[ch] = masks.get(ch, 0) | bit\n        bit <<= 1\n\n    state = 0\n    for j in range(n):\n        matches = masks.get(Y[j], 0)\n        combined = state | matches\n        state = combined & ~(combined - ((state << 1) | 1))\n    return state.bit_count()\n"
+    },
+    {
+      "id": "rolling_dp",
+      "strategy": "Retain the conventional exact LCS recurrence using one row over the shorter prefix. Preserve the old diagonal value while updating each cell.",
+      "mechanism": "Retain equality-based diagonal increments and maximum-of-neighbors updates on mismatches. Change full-matrix storage to one mutable row. Reject bitset encoding here to provide a straightforward baseline, though Python-level cell updates have higher predicted cost at length 300.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    row = [0] * (m + 1)\n    for j in range(n):\n        diagonal = 0\n        ch = Y[j]\n        left = 0\n        for i in range(1, m + 1):\n            above = row[i]\n            if X[i - 1] == ch:\n                value = diagonal + 1\n            else:\n                value = above if above >= left else left\n            row[i] = value\n            diagonal = above\n            left = value\n    return row[m]\n"
+    }
+  ],
+  "selected_id": "bitset",
+  "comparisons": [
+    {
+      "id": "bitset",
+      "reason": "At equal lengths 30 and 300, requires respectively 30 and 300 mask-building steps plus the same number of scan steps. Each scan uses a constant number of integer operations over the shorter width. Small shared alphabets limit dictionary entries; setup is modest but not measured."
+    },
+    {
+      "id": "rolling_dp",
+      "reason": "Uses linear row storage but requires 900 cell updates at length 30 and 90000 at length 300. It remains a simple exact baseline; no measured crossover is assumed."
+    }
+  ],
+  "selection_reason": "Commit to bitset before tests or timing. Its modest setup is suitable for length 30, while integer-level parallelism avoids 90000 Python cell updates at length 300. Retain the supplied exact recurrence; reject sparse-match processing because shared small alphabets predict many matching pairs. No empirical speed claim is made."
+}

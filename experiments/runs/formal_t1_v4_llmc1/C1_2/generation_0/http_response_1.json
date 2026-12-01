@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eocrnjmjkk9RPLuHP4Y0lBxmpsuwE",
+  "object": "chat.completion",
+  "created": 1795734511,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Heapify a private queue snapshot, then repeatedly remove its minimum timestamp until the dispatch budget or queue is exhausted, preserving duplicate records and leaving the original queue unchanged.\",\n  \"mapping\": \"Input integers serve as event timestamps, list1 is the original queue, and n is the dispatch budget. A copied minimum heap retains repeated values as separate entries. Each removal dispatches the earliest remaining timestamp, producing the required ascending list.\",\n  \"plan\": \"Return an empty list when n is zero. Otherwise copy list1, heapify the copy, and pop its minimum min(n, len(list1)) times into the result. This takes O(len(list1) + min(n, len(list1)) log(len(list1) + 1)) time and O(len(list1)) space.\",\n  \"reason\": \"The heap's minimum-removal invariant directly produces the smallest values in ascending order without mutating the input.\"\n}\n```\n\n```python\nimport heapq\n\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n\n    pending = list1.copy()\n    heapq.heapify(pending)\n    return [heapq.heappop(pending) for _ in range(min(n, len(pending)))]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 832,
+    "completion_tokens": 276,
+    "total_tokens": 1108,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

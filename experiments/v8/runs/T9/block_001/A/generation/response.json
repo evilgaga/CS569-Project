@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozK5bbtDVmtTEhoQeKKDLFPUz20X",
+  "object": "chat.completion",
+  "created": 1795820833,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Index the shorter prefix with character-position bit masks and scan the longer prefix using the standard bit-parallel LCS recurrence. Count the final state bits.\",\n      \"mechanism\": \"Use established bit-parallel LCS rather than either supplied mapping. Retain exact character-position membership from S_POSTINGS, but replace posting traversal and endpoint searches with integer operations. State bits encode adjacent DP-length differences; neither database execution nor image filtering transfers.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m > n:\\n        X, Y = Y, X\\n        m, n = n, m\\n    masks = {}\\n    bit = 1\\n    for i in range(m):\\n        ch = X[i]\\n        masks[ch] = masks.get(ch, 0) | bit\\n        bit <<= 1\\n    state = 0\\n    for j in range(n):\\n        matches = masks.get(Y[j], 0)\\n        union = state | matches\\n        state = union & ~(union - ((state << 1) | 1))\\n    return state.bit_count()\\n\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Compute prefix-pair LCS lengths using one mutable row over the shorter prefix. Save the upper value before overwriting it so it becomes the next diagonal.\",\n      \"mechanism\": \"Retain S_LINE's storage-lifetime relation and upper, left, diagonal dependencies. Equality extends the diagonal; otherwise select left only when strictly larger than upper. Change retained image samples to DP lengths. Reject convolution arithmetic and hardware throughput claims because they do not describe LCS.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m > n:\\n        X, Y = Y, X\\n        m, n = n, m\\n    row = [0] * (m + 1)\\n    for j in range(n):\\n        diagonal = 0\\n        ch = Y[j]\\n        for i in range(1, m + 1):\\n            upper = row[i]\\n            if X[i - 1] == ch:\\n                row[i] = diagonal + 1\\n            elif row[i - 1] > upper:\\n                row[i] = row[i - 1]\\n            diagonal = upper\\n    return row[m]\\n\"\n    }\n  ],\n  \"selected_id\": \"bitset\",\n  \"comparisons\": [\n    {\n      \"id\": \"bitset\",\n      \"reason\": \"For equal prefix lengths 30 and 300, builds 30 or 300 mask positions and performs 30 or 300 integer recurrence steps. Each step operates on integers proportional to the shorter prefix width. Shared small alphabets keep the mask dictionary small. These are predicted costs, not measured results.\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"reason\": \"Requires 900 or 90,000 Python-level cell updates for equal prefix lengths 30 or 300, respectively. Its O(min(m,n)) row storage and straightforward invariant are attractive, but the nested Python loop is predicted to cost more than the bitset recurrence at both supplied sizes.\"\n    }\n  ],\n  \"selection_reason\": \"Commit to bitset before testing or timing. At both lengths 30 and 300, packed integer operations avoid the quadratic Python-level update loop. Small shared alphabets favor compact masks. The recurrence supports exact Unicode code-point equality and arbitrary requested prefixes without sparse-match assumptions.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1460,
+    "completion_tokens": 807,
+    "total_tokens": 2267,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1457,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

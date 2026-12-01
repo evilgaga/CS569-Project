@@ -1,0 +1,26 @@
+{
+  "plans": [
+    {
+      "id": "bitset",
+      "strategy": "Build character-to-bitmask mappings for the shorter prefix. Scan the other prefix using the standard bit-parallel LCS update; return the final state’s population count.",
+      "fit": "Small shared alphabets keep mask storage compact. Suitable for both length 30 and length 300; Python integer operations process multiple positions together.",
+      "cost_prediction": "Mask construction takes linear many updates. Each scan update uses a constant number of integer operations spanning the shorter prefix. Actual speed depends on integer-operation and setup overhead.",
+      "mechanism_choice": "Choose established bit-parallel LCS instead of either supplied mechanism. Preserve exact Unicode equality through character keys; restrict processing to the specified prefixes."
+    },
+    {
+      "id": "rolling_row",
+      "strategy": "Use one-row dynamic programming with the shorter prefix as columns and a saved diagonal. Return the final row entry.",
+      "fit": "Simple, predictable baseline at both sizes. Length 30 requires 900 cell updates; length 300 requires 90,000. Repeated characters do not worsen its asymptotic cost.",
+      "cost_prediction": "O(mn) time and O(min(m,n)) auxiliary space, with Python-level work for each cell. Avoid substring copies by indexed prefix access.",
+      "mechanism_choice": "Retain S_LINE, swapping input roles when needed to minimize row storage. Save each upper predecessor before replacement; use exact character equality."
+    },
+    {
+      "id": "postings",
+      "strategy": "Map characters to positions in one prefix. Scan the other prefix, visiting matching positions backward and updating increasing-chain endpoints with bisect_left.",
+      "fit": "Consider only when matching position pairs are sparse. Shared small alphabets commonly produce dense matches at both 30 and 300, weakening this approach.",
+      "cost_prediction": "O(m+n+r log(min(m,n)+1)) time and O(min(m,n)) space when indexing the shorter prefix. Dense repetition can make r equal mn.",
+      "mechanism_choice": "Retain S_POSTINGS as a sparse-match alternative. Backward position visits prevent reusing one scanned character; lower-bound replacement enforces strictly increasing indexed positions."
+    }
+  ],
+  "selection_criteria": "Prefer bit-parallel LCS for the stated small-alphabet workload at both sizes; retain rolling-row DP for simplicity and predictable costs. Use postings only for sparse matches. Handle empty prefixes immediately. No measured speed ranking is claimed."
+}

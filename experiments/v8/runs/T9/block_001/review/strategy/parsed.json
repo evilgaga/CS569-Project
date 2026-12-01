@@ -1,0 +1,83 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "empty-prefix early return",
+        "shorter prefix used for bit positions",
+        "per-character bit masks",
+        "population-count result"
+      ],
+      "evidence": "`masks[ch] = masks.get(ch, 0) | bit`; `state = union & ~(union - (state << 1 | 1))`; `return state.bit_count()`."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "empty-prefix early return",
+        "row sized to shorter prefix",
+        "in-place single row",
+        "saved diagonal and left values"
+      ],
+      "evidence": "`row = [0] * (n + 1)`; `upper = row[j]`; `value = diagonal + 1`; `row[j] = value`; `return row[n]`."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "empty-prefix early return",
+        "shorter prefix used for bit positions",
+        "per-character bit masks",
+        "population-count result"
+      ],
+      "evidence": "`masks[ch] = masks.get(ch, 0) | bit`; `state = combined & ~(combined - (state << 1 | 1))`; `return state.bit_count()`."
+    },
+    {
+      "id": "B004",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "empty-prefix early return",
+        "shorter prefix used for bit positions",
+        "per-character bit masks",
+        "population-count result"
+      ],
+      "evidence": "`combined = frontier | matches`; `shifted = frontier << 1 | 1`; `frontier = combined & ~(combined - shifted)`; `return frontier.bit_count()`."
+    },
+    {
+      "id": "B005",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "empty-prefix early return",
+        "row sized to shorter prefix",
+        "in-place single row",
+        "saved diagonal and left values"
+      ],
+      "evidence": "`row = [0] * (m + 1)`; `above = row[i]`; `value = above if above >= left else left`; `row[i] = value`."
+    },
+    {
+      "id": "B006",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "empty-prefix early return",
+        "row sized to shorter prefix",
+        "in-place single row",
+        "saved diagonal",
+        "retains upper value when left is not larger"
+      ],
+      "evidence": "`upper = row[i]`; `row[i] = diagonal + 1`; `elif row[i - 1] > upper:`; `row[i] = row[i - 1]`; `diagonal = upper`."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoe7SOcuGY80d9O2KbRyzaPY73rs8",
+  "object": "chat.completion",
+  "created": 1795739326,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Advance a maximum-evidence trellis whose states record the previous symbol and whether any pulse has occurred. Silence can follow either symbol; a pulse can follow only silence. Accept only paths containing a pulse for nonempty frames.\",\n  \"mapping\": \"Each array position is a clocked symbol. Selecting its value is a pulse contributing signed evidence; skipping it is silence contributing zero. Forbidding consecutive pulses prevents adjacent selections, and accepting only pulse-bearing paths enforces a nonempty subsequence.\",\n  \"plan\": \"Maintain three reachable states: no selection yet, a selection has occurred and the previous position was skipped, and the previous position was selected. Update all states simultaneously for each value, retaining the maximum score for each state. Use None for unreachable states. Return the maximum pulse-bearing score, or zero for an empty input. Runtime is O(n), with O(1) auxiliary space.\",\n  \"reason\": \"The trellis transitions directly enforce both adjacency and nonempty-selection constraints, including for all-negative inputs.\"\n}\n```\n\n```python\ndef max_sum_subseq(A):\n    if not A:\n        return 0\n\n    # States: (previous was silence, no pulse), (silence, pulse seen),\n    # and (pulse, pulse seen). The fourth combination is unreachable.\n    no_pulse = 0\n    seen_silence = None\n    seen_pulse = None\n\n    for value in A:\n        next_silence = seen_silence\n        if seen_pulse is not None:\n            if next_silence is None or seen_pulse > next_silence:\n                next_silence = seen_pulse\n\n        pulse_predecessor = no_pulse\n        if seen_silence is not None and seen_silence > pulse_predecessor:\n            pulse_predecessor = seen_silence\n        next_pulse = pulse_predecessor + value\n\n        seen_silence, seen_pulse = next_silence, next_pulse\n\n    if seen_silence is None:\n        return seen_pulse\n    return max(seen_silence, seen_pulse)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 779,
+    "completion_tokens": 464,
+    "total_tokens": 1243,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofJt23bf6bDQ2BHZDJ96E1MZJiDE",
+  "object": "chat.completion",
+  "created": 1795743941,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Use the shorter requested prefix as the bit axis and build character-position masks without copying prefixes. Scan the other prefix, updating the packed LCS row state only for matching characters. Return its population count; empty prefixes return zero.\n\n```python\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(m):\n        char = X[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    state = 0\n    for j in range(n):\n        mask = masks.get(Y[j], 0)\n        if mask:\n            combined = state | mask\n            shifted = (state << 1) | 1\n            state = combined & ~(combined - shifted)\n\n    return state.bit_count()\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1777,
+    "completion_tokens": 215,
+    "total_tokens": 1992,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1774,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

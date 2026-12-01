@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozYPtmoRcVOBzOj8rRHyQfDYyGey",
+  "object": "chat.completion",
+  "created": 1795821721,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"tails_fast_append\",\n      \"strategy\": \"Maintain minimum tails for each subsequence length. Append values exceeding the last tail immediately; otherwise replace the lower-bound entry. This avoids binary searches on strictly increasing inputs while remaining correct for arbitrary integer lists.\",\n      \"mechanism\": \"Retain S_PATHS left-to-right processing, minimum-tail representatives, and lower-bound replacement, including replacement on equality. Change the search action by checking for append first. Reject S_FREQ coordinate compression and tree updates because they add unnecessary machinery for this length-only workload.\",\n      \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for x in arr:\\n        if not tails or x > tails[-1]:\\n            tails.append(x)\\n        else:\\n            tails[bisect_left(tails, x)] = x\\n    return len(tails)\\n\"\n    }\n  ],\n  \"selected_id\": \"tails_fast_append\",\n  \"comparisons\": [\n    {\n      \"id\": \"tails_standard\",\n      \"reason\": \"Correct and compact, but searching for every element incurs O(n log n) work on the specified increasing inputs. The selected append shortcut instead takes O(n) time at both lengths 100 and 3000.\"\n    },\n    {\n      \"id\": \"fenwick_max\",\n      \"reason\": \"Correct, but coordinate preparation and logarithmic prefix queries and updates add unnecessary work and storage structures at both public sizes. It offers no predicted advantage for this workload.\"\n    }\n  ],\n  \"selection_reason\": \"Commit tails_fast_append before testing or timing. For both equally weighted increasing sizes, 100 and 3000, it predicts O(n) time and O(n) auxiliary space. It preserves O(n log n) worst-case time, handles duplicates through lower-bound replacement, returns zero for empty input, and never mutates arr.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1356,
+    "completion_tokens": 411,
+    "total_tokens": 1767,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1353,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,136 @@
+{
+  "labels_hidden": true,
+  "reference_strategies": [
+    "bounded priority queue"
+  ],
+  "catalog": [
+    "bounded priority queue",
+    "bounded-domain counting",
+    "full ordering and prefix",
+    "ordered bounded candidate list",
+    "partition/selection then ordering",
+    "repeated minimum/removal"
+  ],
+  "records": [
+    {
+      "blind_id": "B001",
+      "strategy": "full-input min-heap extraction",
+      "novelty": 3,
+      "code_evidence": "import heapq\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n    snapshot = list(list1)\n    heapq.heapify(snapshot)\n    return [heapq.heappop(snapshot) for _ in range(min(n, len(snapshot)))]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B002",
+      "strategy": "full-input min-heap extraction",
+      "novelty": 3,
+      "code_evidence": "import heapq\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n    snapshot = list1.copy()\n    heapq.heapify(snapshot)\n    return [heapq.heappop(snapshot) for _ in range(min(n, len(snapshot)))]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B003",
+      "strategy": "full-input min-heap extraction",
+      "novelty": 3,
+      "code_evidence": "import heapq\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n    pending = list1.copy()\n    heapq.heapify(pending)\n    return [heapq.heappop(pending) for _ in range(min(n, len(pending)))]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B004",
+      "strategy": "bounded priority queue",
+      "novelty": 1,
+      "code_evidence": "from heapq import nsmallest\n\ndef small_nnum(list1, n):\n    return nsmallest(n, list1)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B005",
+      "strategy": "minimum-cost selection dynamic programming",
+      "novelty": 3,
+      "code_evidence": "def small_nnum(list1, n):\n    k = min(n, len(list1))\n    if k == 0:\n        return []\n    costs = [None] * (k + 1)\n    costs[0] = 0\n    choices = []\n    for i, value in enumerate(list1):\n        selected = bytearray(k + 1)\n        for j in range(min(i + 1, k), 0, -1):\n            predecessor = costs[j - 1]\n            if predecessor is not None:\n                candidate = predecessor + value\n                if costs[j] is None or candidate < costs[j]:\n                    costs[j] = candidate\n                    selected[j] = 1\n        choices.append(selected)\n    result = []\n    remaining = k\n    for i in range(len(list1) - 1, -1, -1):\n        if choices[i][remaining]:\n            result.append(list1[i])\n            remaining -= 1\n            if remaining == 0:\n                break\n    result.sort()\n    return result\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B006",
+      "strategy": "patience partition and k-way merge",
+      "novelty": 3,
+      "code_evidence": "from bisect import bisect_left\nfrom heapq import merge\nfrom itertools import islice\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n    tails = []\n    piles = []\n    for value in list1:\n        position = bisect_left(tails, value)\n        if position == len(tails):\n            tails.append(value)\n            piles.append([value])\n        else:\n            tails[position] = value\n            piles[position].append(value)\n    streams = (reversed(pile) for pile in piles)\n    return list(islice(merge(*streams), min(n, len(list1))))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B007",
+      "strategy": "full-input min-heap extraction",
+      "novelty": 3,
+      "code_evidence": "import heapq\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n    snapshot = list1.copy()\n    heapq.heapify(snapshot)\n    return [heapq.heappop(snapshot) for _ in range(min(n, len(snapshot)))]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B008",
+      "strategy": "bounded priority queue",
+      "novelty": 1,
+      "code_evidence": "from heapq import nsmallest\n\ndef small_nnum(list1, n):\n    return nsmallest(n, list1)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B009",
+      "strategy": "bounded priority queue",
+      "novelty": 1,
+      "code_evidence": "from heapq import nsmallest\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n    if n >= len(list1):\n        return sorted(list1)\n    return nsmallest(n, list1)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B010",
+      "strategy": "full ordering and prefix",
+      "novelty": 2,
+      "code_evidence": "def small_nnum(list1, n):\n    if n == 0:\n        return []\n    arrivals = sorted(list1)\n    prohibited_badges = range(n, len(arrivals))\n    return [value for badge, value in enumerate(arrivals) if badge not in prohibited_badges]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B011",
+      "strategy": "bounded priority queue",
+      "novelty": 1,
+      "code_evidence": "import heapq\n\ndef small_nnum(list1, n):\n    k = min(n, len(list1))\n    if k == 0:\n        return []\n    qualifiers = []\n    for value in list1:\n        if len(qualifiers) < k:\n            heapq.heappush(qualifiers, -value)\n        elif value < -qualifiers[0]:\n            heapq.heapreplace(qualifiers, -value)\n    return sorted((-value for value in qualifiers))\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B012",
+      "strategy": "minimum-cost selection dynamic programming",
+      "novelty": 3,
+      "code_evidence": "def small_nnum(list1, n):\n    k = min(n, len(list1))\n    if k == 0:\n        return []\n    costs = [None] * (k + 1)\n    histories = [None] * (k + 1)\n    costs[0] = 0\n    for processed, value in enumerate(list1, 1):\n        for count in range(min(processed, k), 0, -1):\n            predecessor_cost = costs[count - 1]\n            if predecessor_cost is None:\n                continue\n            candidate_cost = predecessor_cost + value\n            if costs[count] is None or candidate_cost < costs[count]:\n                costs[count] = candidate_cost\n                histories[count] = (value, histories[count - 1])\n    result = []\n    history = histories[k]\n    while history is not None:\n        value, history = history\n        result.append(value)\n    result.sort()\n    return result\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B013",
+      "strategy": "bounded priority queue",
+      "novelty": 1,
+      "code_evidence": "from heapq import nsmallest\n\ndef small_nnum(list1, n):\n    return nsmallest(n, list1)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B014",
+      "strategy": "full-input min-heap extraction",
+      "novelty": 3,
+      "code_evidence": "import heapq\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n    snapshot = list1.copy()\n    heapq.heapify(snapshot)\n    return [heapq.heappop(snapshot) for _ in range(min(n, len(snapshot)))]\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B015",
+      "strategy": "bounded priority queue",
+      "novelty": 1,
+      "code_evidence": "from heapq import nsmallest\n\ndef small_nnum(list1, n):\n    return nsmallest(n, list1)\n",
+      "novelty_note": "3 means absent from the frozen catalog, NOT a newly discovered algorithm. Library vs hand code alone does not establish novelty.",
+      "status": "provisional_local_static_pending_human"
+    }
+  ]
+}

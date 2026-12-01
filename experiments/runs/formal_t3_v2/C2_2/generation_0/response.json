@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eobt0oTE6KulaTVOGaFd13mNQznNx",
+  "object": "chat.completion",
+  "created": 1795730742,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Source-to-target mapping: Ribbon marks correspond to tokens, and their positions correspond to input indices. Matching appearances correspond to exact, case-sensitive token equality. The concrete source action retained is inspecting positions in increasing order; this preserves first-occurrence order for ties. Rotational matching is not used because it does not measure word frequency.\n\nImplementation plan: Count tokens in an insertion-ordered dictionary. Select at most four entries using a bounded heap, ranked by decreasing count and then first-occurrence order. This takes O(n + d) time and O(d) memory for n tokens and d distinct words, since the selection limit is fixed.\n\n```python\nfrom heapq import nsmallest\n\n\ndef count_common(words):\n    counts = {}\n    for word in words:\n        counts[word] = counts.get(word, 0) + 1\n\n    ranked = nsmallest(\n        4,\n        enumerate(counts.items()),\n        key=lambda entry: (-entry[1][1], entry[0]),\n    )\n    return [item for _, item in ranked]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 590,
+    "completion_tokens": 217,
+    "total_tokens": 807,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

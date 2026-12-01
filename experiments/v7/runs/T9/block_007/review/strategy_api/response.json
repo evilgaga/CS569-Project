@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoxac1LUFxlSaZ4V31tGSEzWnXP3i",
+  "object": "chat.completion",
+  "created": 1795814170,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"empty-prefix guard\", \"disjoint-character early exit\", \"shorter-prefix row storage\", \"in-place row with saved diagonal\"],\n      \"evidence\": \"\\\"old = row[j]\\\"; \\\"row[j] = diagonal + 1\\\"; \\\"row[j] = row[j - 1]\\\"; \\\"diagonal = old\\\"\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"exhaustive subsequence enumeration\", \"descending candidate lengths\", \"enumerates shorter prefix\", \"greedy subsequence verification using str.find\", \"empty-prefix and disjoint-character guards\"],\n      \"evidence\": \"\\\"for length in range(len(a), 0, -1)\\\"; \\\"combinations(range(len(a)), length)\\\"; \\\"position = b.find(a[index], position)\\\"\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"edit-distance wavefront search\", \"furthest-reaching position per diagonal\", \"greedy equal-character diagonal extension\", \"LCS length derived from insertion/deletion distance\", \"empty-prefix and disjoint-character guards\"],\n      \"evidence\": \"\\\"frontier = {1: 0}\\\"; \\\"next_frontier[diagonal] = x\\\"; \\\"while x < m and y < n and (a[x] == b[y])\\\"; \\\"return (m + n - distance) // 2\\\"\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"edit-distance wavefront search\", \"furthest-reaching position per diagonal\", \"greedy equal-character diagonal extension\", \"LCS length derived from insertion/deletion distance\", \"empty-prefix and disjoint-character guards\", \"fallback zero return\"],\n      \"evidence\": \"\\\"frontier[diagonal - 1] < frontier[diagonal + 1]\\\"; \\\"next_frontier[diagonal] = x\\\"; \\\"return (m + n - distance) // 2\\\"\"\n    },\n    {\n      \"id\": \"B005\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"exhaustive subsequence enumeration\", \"descending candidate lengths\", \"enumerates shorter prefix\", \"greedy subsequence verification using character scanning\", \"empty-prefix and disjoint-character guards\"],\n      \"evidence\": \"\\\"combinations(range(len(a)), length)\\\"; \\\"while position < len(b) and b[position] != target\\\"; \\\"return length\\\"\"\n    },\n    {\n      \"id\": \"B006\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"edit-distance wavefront search\", \"furthest-reaching position per diagonal\", \"greedy equal-character diagonal extension\", \"LCS length derived from insertion/deletion distance\", \"empty-prefix and disjoint-character guards\"],\n      \"evidence\": \"\\\"previous = {1: 0}\\\"; \\\"x = previous[diagonal - 1] + 1\\\"; \\\"current[diagonal] = x\\\"; \\\"return (m + n - distance) // 2\\\"\"\n    },\n    {\n      \"id\": \"B007\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"character-to-position index\", \"reverse traversal of matching positions\", \"binary-search increasing-subsequence tails\", \"indexes shorter prefix\", \"empty-prefix guard\"],\n      \"evidence\": \"\\\"positions.setdefault(ch, []).append(j)\\\"; \\\"for j in reversed(positions.get(ch, ()))\\\"; \\\"k = bisect_left(tails, j)\\\"; \\\"tails[k] = j\\\"\"\n    },\n    {\n      \"id\": \"B008\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"per-character integer bit masks\", \"bit-parallel state updates\", \"population-count result\", \"shorter-prefix bit width\", \"empty-prefix and disjoint-character guards\"],\n      \"evidence\": \"\\\"masks[ch] = masks.get(ch, 0) | 1 << j\\\"; \\\"state = combined & ~(combined - (state << 1 | 1))\\\"; \\\"return bin(state).count('1')\\\"\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2152,
+    "completion_tokens": 922,
+    "total_tokens": 3074,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2149,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozKlEWUlsXfQrbNFpdmhrmDdEv3x",
+  "object": "chat.completion",
+  "created": 1795820875,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Encode positions of each code point in the shorter prefix as integer masks. Scan the other prefix using the standard bit-parallel LCS recurrence; count final set bits.\",\n      \"fit\": \"Shared small alphabets need few masks. Suitable at both 30 and 300 characters; integer operations process many DP positions together.\",\n      \"cost_prediction\": \"Mask construction is linear in prefix length in operation count. Each scan step uses a constant number of arbitrary-precision integer operations over the shorter prefix width. Setup overhead matters more at size 30.\",\n      \"mechanism_choice\": \"Preferred candidate: established exact LCS bitset method using Python integers, dictionary masks, and population count. Unicode characters serve directly as dictionary keys.\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Use the standard LCS recurrence with one mutable row indexed by the shorter prefix, preserving the previous diagonal value during updates.\",\n      \"fit\": \"Simple and robust for both sizes. At size 30, modest setup may be competitive; at size 300, Python-level cell updates become more significant.\",\n      \"cost_prediction\": \"O(m*n) time and O(min(m,n)) auxiliary space. Equal-length inputs require 900 or 90000 cell updates, respectively, before optional shortcuts.\",\n      \"mechanism_choice\": \"Conventional exact baseline. Compare code points directly, return zero for empty prefixes, and allocate no full DP matrix.\"\n    },\n    {\n      \"id\": \"match_positions\",\n      \"strategy\": \"Use Hunt–Szymanski: index positions in one prefix, then process matching positions in descending order while maintaining increasing-subsequence tails with bisect.\",\n      \"fit\": \"Best when matching pairs are sparse. The shared small alphabet tends to create many matches, weakening suitability at both 30 and 300.\",\n      \"cost_prediction\": \"O(m+n+r*log(min(m,n)+1)) time and O(m+n) space, where r counts matching position pairs. Dense matches may erase its advantage over rolling DP.\",\n      \"mechanism_choice\": \"Known sparse-match alternative, not the default for this profile. Descending position traversal prevents reusing one scanned character.\"\n    }\n  ],\n  \"selection_criteria\": \"Prefer bitsets for the shared-small-alphabet profile at both sizes. Keep rolling DP as the simplest baseline; consider match-position processing only for sparse matches. No measured crossover is assumed. All candidates respect prefixes, Unicode equality, and input immutability.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 363,
+    "completion_tokens": 530,
+    "total_tokens": 893,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

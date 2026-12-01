@@ -1,0 +1,24 @@
+{
+  "selected_id": "C1",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for strict LIS. On decreasing inputs, the representative list stays at length one.",
+      "cost_prediction": "Predicted O(n) time and O(1) auxiliary space for this workload. Each arrival searches and replaces the sole representative, at both lengths 100 and 3000.",
+      "tradeoff": "Maintains less information than the alternatives while fully satisfying the length-only contract."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct, but decreasing inputs still require inspecting every earlier position despite having no eligible predecessors.",
+      "cost_prediction": "Predicted quadratic time: 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000, with O(n) auxiliary space.",
+      "tradeoff": "Straightforward recurrence, but unnecessary pairwise work makes it unattractive when both public sizes matter equally."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct; querying ranks strictly below the current rank excludes equal values.",
+      "cost_prediction": "Predicted O(n log n) time and O(n) auxiliary space on decreasing inputs, including compression and Fenwick operations at both sizes.",
+      "tradeoff": "Useful for richer prefix-maximum problems, but ranking and tree maintenance add unnecessary work compared with C1's single representative."
+    }
+  ],
+  "reason": "Commit to C1. Giving lengths 100 and 3000 equal importance, its constant-sized representative state offers the strongest predicted fit at each size. It preserves input order, can avoid input mutation, handles duplicates strictly, and returns zero for empty input."
+}

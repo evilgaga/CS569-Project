@@ -1,0 +1,34 @@
+[
+  {
+    "arm": "D",
+    "candidate": 1,
+    "source_id": "monotone_fast_path",
+    "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    n = len(arr)\n    for i in range(1, n):\n        if arr[i - 1] >= arr[i]:\n            break\n    else:\n        return n\n\n    tails = []\n    for value in arr:\n        pos = bisect_left(tails, value)\n        if pos == len(tails):\n            tails.append(value)\n        else:\n            tails[pos] = value\n    return len(tails)\n",
+    "mechanism": "Retain the indexed, slice-free scan and reject equality using >= to detect failure. Retain bisect_left replacement in the fallback so equal values cannot extend a subsequence. No input writes occur.",
+    "blind_id": "B001"
+  },
+  {
+    "arm": "M",
+    "candidate": 1,
+    "source_id": "tails_fast_append",
+    "code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        if not tails or x > tails[-1]:\n            tails.append(x)\n        else:\n            tails[bisect_left(tails, x)] = x\n    return len(tails)\n",
+    "mechanism": "Retain S_PATHS minimum-tail representatives, left-to-right processing, and lower-bound replacement, including equality replacement. Change lookup by checking for an append first: a value exceeding the final tail necessarily extends the frontier. Reject S_FREQ because coordinate compression and tree operations add unnecessary work.",
+    "blind_id": "B002"
+  },
+  {
+    "arm": "A",
+    "candidate": 1,
+    "source_id": "adaptive_tails",
+    "code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        if not tails or x > tails[-1]:\n            tails.append(x)\n        else:\n            tails[bisect_left(tails, x)] = x\n    return len(tails)\n",
+    "mechanism": "Retain S_PATHS dominance: smaller endings dominate larger endings of equal length, while different lengths remain separate. Retain lower-bound replacement so equality cannot extend. Change the update by adding an append fast path. Reject database cost tolerances because they do not establish subsequence dominance.",
+    "blind_id": "B003"
+  },
+  {
+    "arm": "D",
+    "candidate": 2,
+    "source_id": "append_optimized_tails",
+    "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        if not tails or value > tails[-1]:\n            tails.append(value)\n        else:\n            tails[bisect_left(tails, value)] = value\n    return len(tails)\n",
+    "mechanism": "Retain strict > for appending and bisect_left replacement for nonextending values. Reject the preliminary monotonicity scan to avoid rescanning arbitrary inputs. Equal values replace an existing tail rather than increase the length.",
+    "blind_id": "B004"
+  }
+]

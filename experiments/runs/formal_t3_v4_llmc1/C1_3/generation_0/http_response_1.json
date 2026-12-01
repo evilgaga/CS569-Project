@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoczq3T9Io8pWzaewdopeRtLHB6xf",
+  "object": "chat.completion",
+  "created": 1795735010,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Each exact label has a counter and an immutable first-arrival ordinal. Every arrival increments its counter; only discovery records an ordinal. Reporting ranks by descending count, then ascending discovery ordinal.\",\n  \"mapping\": \"The input list is the trace, strings are flow labels, and a dictionary is the accounting table. Exact string keys preserve case and empty tokens. Stored first-occurrence indices resolve frequency ties without modifying the input.\",\n  \"plan\": \"Scan once to record each token's count and first index. Use heapq.nsmallest to select at most four entries with ranking key (-count, first_index), then return their word-count pairs.\",\n  \"reason\": \"The accounting state and discovery-based tie ordering directly implement the source mechanism and satisfy the task contract.\"\n}\n```\n\n```python\nfrom heapq import nsmallest\n\n\ndef count_common(words):\n    accounting = {}\n    for ordinal, word in enumerate(words):\n        if word in accounting:\n            accounting[word][0] += 1\n        else:\n            accounting[word] = [1, ordinal]\n\n    ranked = nsmallest(\n        4,\n        accounting.items(),\n        key=lambda item: (-item[1][0], item[1][1]),\n    )\n    return [(word, record[0]) for word, record in ranked]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 892,
+    "completion_tokens": 291,
+    "total_tokens": 1183,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

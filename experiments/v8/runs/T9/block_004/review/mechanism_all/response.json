@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozWNyybi5h8F4dgGiswk3m5QprFD",
+  "object": "chat.completion",
+  "created": 1795821595,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"source_ids\": [\"S_POSTINGS\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, postings retain exact character-position membership; reversed traversal and bisect_left endpoint replacement implement the separately supplied ordering mechanism. Prefix swapping changes orientation, not the indexed relationship.\",\n      \"execution_example\": \"For a='aa', b='aa', each scanned character visits positions 1 then 0 and updates endpoints through bisect_left.\",\n      \"ambiguity\": \"Sequence-order machinery comes from the target derivation, not the database source.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"source_ids\": [\"S_LINE\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, one mutable row preserves upper and left dependencies; diagonal receives the saved upper value after each overwrite. Dimension swapping selects the shorter retained row.\",\n      \"execution_example\": \"At column j, upper reads row[j] before replacement; diagonal receives upper afterward for the next column.\",\n      \"ambiguity\": \"The alphabet guard is additional logic, not a positional posting-list implementation.\"\n    },\n    {\n      \"id\": \"B003\",\n      \"source_ids\": [\"S_POSTINGS\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": null,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, character-keyed bit masks encode exact occurrence positions and are probed per scanned character, partially realizing positional indexing. The bit-parallel update does not implement the supplied endpoint-list mechanism.\",\n      \"execution_example\": \"For b='aba', masks['a'] encodes positions 0 and 2; scanning 'a' retrieves that positional membership mask.\",\n      \"ambiguity\": \"Partial indexing transfer only; the supplied sources do not establish the bit-parallel ordering substitution or its dependency invariant.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"source_ids\": [\"S_LINE\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, row, left, and diagonal explicitly retain live dependencies. Each old upper value is read before overwrite and carried into the next diagonal; the shorter prefix determines row width.\",\n      \"execution_example\": \"Each iteration saves row[j] as upper, writes value, then advances diagonal=upper and left=value.\",\n      \"ambiguity\": \"The disjointness guard is independent of the transferred storage-lifetime mechanism.\"\n    },\n    {\n      \"id\": \"B005\",\n      \"source_ids\": [\"S_POSTINGS\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, exact position lists, candidate-only lookup, reverse traversal, and lower-bound endpoint updates realize the supplied mapping. Swapping dimensions indexes the shorter prefix without introducing database execution assumptions.\",\n      \"execution_example\": \"An absent character yields an empty tuple; a present character triggers reverse position visits and bisect_left replacement or append.\",\n      \"ambiguity\": \"No density-based algorithm selection appears; that optional consideration is not implemented.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"source_ids\": [\"S_LINE\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, one row plus diagonal and left retains the mapped dependency window. Above is captured before overwrite and subsequently becomes diagonal; swapping selects the shorter row dimension.\",\n      \"execution_example\": \"On unequal characters, value selects above or left; after writing row[j], diagonal takes the saved above.\",\n      \"ambiguity\": \"Equal candidates select left rather than upper; this differs from the suggested strict-left branch but not the storage-lifetime mechanism.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4840,
+    "completion_tokens": 1086,
+    "total_tokens": 5926,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 4837,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 191,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

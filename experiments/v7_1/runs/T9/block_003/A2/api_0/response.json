@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyQH5ivwW8NW6C5AZjwKRTxYVOjT",
+  "object": "chat.completion",
+  "created": 1795817373,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"edit_graph_frontier\",\n      \"strategy\": \"Find the shortest insertion/deletion edit path using diagonal frontiers, then derive the LCS length.\",\n      \"mechanism\": \"Preserve Unicode prefix equality, empty/disjoint shortcuts, and purity from C3. Replace rolling DP with edit-distance layers: retain the furthest reachable position per diagonal and greedily extend equal-character runs. If D insertions/deletions suffice, return (m+n-D)//2. This uses insertion/deletion distance, not substitution distance.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if set(a).isdisjoint(b):\\n        return 0\\n    frontier = {1: 0}\\n    for distance in range(m + n + 1):\\n        next_frontier = {}\\n        for diagonal in range(-distance, distance + 1, 2):\\n            if diagonal == -distance or (\\n                diagonal != distance\\n                and frontier[diagonal - 1] < frontier[diagonal + 1]\\n            ):\\n                i = frontier[diagonal + 1]\\n            else:\\n                i = frontier[diagonal - 1] + 1\\n            j = i - diagonal\\n            while i < m and j < n and a[i] == b[j]:\\n                i += 1\\n                j += 1\\n            if i >= m and j >= n:\\n                return (m + n - distance) // 2\\n            next_frontier[diagonal] = i\\n        frontier = next_frontier\\n    return 0\\n\"\n    },\n    {\n      \"id\": \"descending_subsequence_search\",\n      \"strategy\": \"Enumerate subsequences of the shorter prefix in descending length and test membership in the other prefix.\",\n      \"mechanism\": \"Preserve C3's prefix semantics, empty/disjoint decisions, and purity. Replace its DP action with exhaustive combinations of shorter-prefix indices. Greedy scanning decides whether each candidate is a subsequence of the other prefix. The first successful length is optimal. Worst-case search is exponential; the stated disjoint workload exits before enumeration.\",\n      \"code\": \"from itertools import combinations\\n\\n\\ndef longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if set(a).isdisjoint(b):\\n        return 0\\n    if len(a) > len(b):\\n        a, b = b, a\\n    for length in range(len(a), 0, -1):\\n        for indices in combinations(range(len(a)), length):\\n            position = 0\\n            for index in indices:\\n                position = b.find(a[index], position)\\n                if position == -1:\\n                    break\\n                position += 1\\n            else:\\n                return length\\n    return 0\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Two additional families are proposed: insertion/deletion edit-graph search and exhaustive subsequence search. Both replace rather than rename the frozen mechanisms. No third candidate is included to avoid padding with another scalar-DP, sparse-chain, or bit-parallel variant.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2577,
+    "completion_tokens": 984,
+    "total_tokens": 3561,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2574,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 229,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

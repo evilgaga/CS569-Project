@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofShmtmEwk1QXMY3NQAWwLpil7Rf",
+  "object": "chat.completion",
+  "created": 1795744487,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"status\": \"SELECTED\",\n  \"selected_id\": \"T10_B3_A1\",\n  \"evaluations\": [\n    {\n      \"id\": \"T10_B3_A2\",\n      \"mechanism\": \"Coordinate-compress values and maintain prefix maximum subsequence lengths in a Fenwick tree.\",\n      \"fit_reason\": \"Processing positions in order preserves subsequence order. Querying ranks strictly below the current rank excludes equal values. Empty input returns zero, and compression need not mutate the input.\",\n      \"time_complexity\": \"O(n + k log k + n log(k + 1)), where k is the number of distinct values.\",\n      \"space_complexity\": \"O(k) auxiliary space.\",\n      \"python_cost\": \"Sorting, rank dictionaries, and Python-level Fenwick query/update loops add overhead compared with standard-library binary search on a frontier.\",\n      \"applicable_regimes\": \"Correct for lengths 100 and 10000 across random duplicates, decreasing sequences, and increasing sequences. Small distinct-value counts reduce tree depth.\",\n      \"rejection_or_advantage\": \"Efficient but performs unnecessary coordinate compression and aggregation bookkeeping when only the final LIS length is required.\"\n    },\n    {\n      \"id\": \"T10_B3_A3\",\n      \"mechanism\": \"For each position, scan earlier positions and compute one plus the maximum depth among strictly smaller values.\",\n      \"fit_reason\": \"The dependency recurrence directly expresses a strictly increasing subsequence in input order. Equal values are excluded, empty input yields zero, and input mutation is unnecessary.\",\n      \"time_complexity\": \"O(n^2) time.\",\n      \"space_complexity\": \"O(n) auxiliary space.\",\n      \"python_cost\": \"Nested Python loops incur quadratic comparison and indexing overhead; length 10000 entails roughly 50 million predecessor inspections.\",\n      \"applicable_regimes\": \"Correct for every public family. Reasonable for length 100, but quadratic inspections remain on random, decreasing, and increasing inputs at length 10000.\",\n      \"rejection_or_advantage\": \"Simple recurrence, but repeatedly examines predecessors whose contributions can be summarized by a much smaller frontier.\"\n    },\n    {\n      \"id\": \"T10_B3_A1\",\n      \"mechanism\": \"Maintain minimum achievable ending values by subsequence length; replace the first ending value greater than or equal to each input value, or append.\",\n      \"fit_reason\": \"Ordered processing preserves input order. Lower-bound replacement prevents equal values from extending a subsequence. Frontier length is exactly the LIS length; empty input leaves it zero, without modifying the input.\",\n      \"time_complexity\": \"O(n log(L + 1)) time, where L is the LIS length.\",\n      \"space_complexity\": \"O(L) auxiliary space.\",\n      \"python_cost\": \"Standard-library bisect_left provides C-level binary search. Each item needs one search and one list replacement or amortized append, without sorting or rank dictionaries.\",\n      \"applicable_regimes\": \"Suitable for both lengths. Decreasing inputs keep one frontier entry; increasing inputs grow to n with logarithmic searches; random duplicates use lower-bound replacement correctly.\",\n      \"rejection_or_advantage\": \"Best predicted overall cost: directly maintains only the length-relevant frontier and avoids quadratic predecessor scans and coordinate-compression work.\"\n    }\n  ],\n  \"ranking\": [\n    \"T10_B3_A1\",\n    \"T10_B3_A2\",\n    \"T10_B3_A3\"\n  ],\n  \"selection_reason\": \"Select T10_B3_A1 for its exact strict-subsequence semantics, O(n log(L + 1)) time, and O(L) space. It handles all stated workloads without preprocessing and can use standard-library binary search rather than Python-level tree traversals. These are cost predictions, not measured benchmarks. The selected frontier core is committed.\",\n  \"selected_core\": \"Maintain a sorted frontier whose entry at index j is the smallest possible ending value of an increasing subsequence of length j + 1 among processed elements. For each value, replace the first entry greater than or equal to it, or append if none exists. Return the frontier length.\",\n  \"mapping\": \"Jobs map to input elements, resource thresholds to integer values, and pipeline depths to subsequence lengths. A strictly larger threshold corresponds to a valid increasing extension. Replacing a frontier threshold improves an attainable ending value without increasing length; appending establishes a new longer subsequence.\",\n  \"plan\": \"Use bisect_left from the standard library and a fresh empty frontier list. Traverse arr without mutation, locate each value's lower-bound position, and replace or append accordingly. Return len(frontier), which is an int and naturally equals zero for empty input. Use no I/O or external state.\"\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 861,
+    "completion_tokens": 985,
+    "total_tokens": 1846,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

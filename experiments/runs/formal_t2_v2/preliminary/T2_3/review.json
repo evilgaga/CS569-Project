@@ -1,0 +1,15 @@
+{
+  "task": "T2",
+  "trial": 3,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "A jeweler uses an ordered bead strand and forbidden-type tray.",
+  "relations_evidence": "Exact markings determine exclusion; duplicated tray entries do not change the decision, and surviving multiplicity is retained.",
+  "action_evidence": "aAéée with forbidden éa omits a and both é occurrences, producing Ae.",
+  "raw_evidence_excerpt": "**Source mechanism: a bead-sorting bench**\n\nA jeweler has an ordered strand of beads and a separate tray of forbidden bead types. Each type has a distinct, exact marking. The jeweler examines the strand from left to right, discarding any bead whose marking appears on the tray and threading every other bead onto a new strand.\n\n**Objects and relations:** The original strand has a fixed order; the tray specifies forbidden types. A bead is forbidden if its exact marking matches any marking on the tray. Repeated tray markings make no difference.\n\n**Actions:** Inspect each bead once in strand order. Either omit it or append it to the new strand. Keep every allowed bead, including repeated ones. Leave the original strand and tray untouched.\n\n**Source-to-target mapping:**\n- Original strand → `string`.\n- Forbidden-type tray → `second_string`.\n- One bead’s exact marking → one Unicode code point, with case distinctions preserved and no normalization.\n- New strand → returned string.\n\n**Checkable decision:** For the strand represented by `\"aAéée\"` and a tray represented by `\"éa\"`, discard `a` and both occurrences of `é`; retain `A` and `e`, producing `\"Ae\"`.\n\nAn empty strand produces an empty new strand. An empty tray forbids nothing, so the new strand has exactly the original contents and order.",
+  "caveats": "Physical narrative may largely restate the target operation; passing minimal criteria does not establish novel domain knowledge or performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

@@ -1,0 +1,120 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "compressed_prefix_max"
+      ],
+      "relations_preserved": null,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": null,
+      "evidence": {
+        "relations": [
+          "\"ordered = sorted(set(arr))\" retains distinct-value ordering, but \"row = [0] * (len(ordered) + 1)\" is an LCS row, not a Fenwick tree of rank-indexed prefix maxima."
+        ],
+        "actions": [
+          "\"if value == target: row[j] = diagonal + 1\" and \"row[j] = row[j - 1]\" implement LCS transitions instead of lower-rank queries and current-rank maximum updates."
+        ],
+        "decisions": [
+          "\"value == target\" selects an LCS match; it does not implement the source's strictly-lower-rank query boundary.",
+          "\"if all((arr[i] <= arr[i - 1] for i in range(1, n))): return 1\" adds an early-return decision."
+        ]
+      },
+      "execution_example": "Illustratively, [2, 1, 2] produces ordered values [1, 2]; successive LCS-row updates represent matches against that sequence rather than Fenwick queries.",
+      "ambiguity": "Provisional source-visible audit, without execution. Distinct-value ordering is retained, but the distinctive indexed-aggregate relation and actions are replaced; overall relational preservation is therefore mixed.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "compressed_prefix_max",
+        "quadratic_endpoint_dp",
+        "binary_search_tails"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "relations": [
+          "\"stack = [(0, None, 0)]\" stores explicit selection states, not compressed prefix maxima, per-position endpoint scores, or minimum tails."
+        ],
+        "actions": [
+          "\"stack.append((index + 1, last, length))\" and \"stack.append((index + 1, value, length + 1))\" branch over exclusion and inclusion instead of any source's distinctive updates."
+        ],
+        "decisions": [
+          "\"if last is None or value > last\" retains strict selection eligibility, but does not realize lower-rank queries, exhaustive endpoint-score maximization, or first-greater-or-equal tail replacement.",
+          "\"if length + n - index <= best: continue\" introduces search pruning."
+        ]
+      },
+      "execution_example": "Illustratively, on [2, 1, 3], stack branches represent selections such as [2, 3] and [1, 3], rather than maintaining any supplied summary structure.",
+      "ambiguity": "Provisional static judgment. Ordered processing and strict comparison survive as generic selection rules, but none of the three source-specific mechanisms is realized.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "quadratic_endpoint_dp"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "relations": [
+          "\"left_match = [-1] * n\" and \"right_match = [-1] * n\" represent a matching, not longest-increasing-subsequence scores ending at each position."
+        ],
+        "actions": [
+          "\"edges = [[j for j in range(i + 1, n) if arr[i] >= arr[j]] for i in range(n)]\" constructs a different graph relation.",
+          "\"matching += 1\" and \"return n - matching\" replace endpoint-score maximization."
+        ],
+        "decisions": [
+          "\"arr[i] >= arr[j]\" admits nonincreasing chain edges, rather than admitting an earlier endpoint score only when its value is strictly smaller.",
+          "\"if all((arr[i] <= arr[i - 1] for i in range(1, n))): return 1\" bypasses the source's exhaustive earlier-position inspection."
+        ]
+      },
+      "execution_example": "Illustratively, [2, 1, 3] creates an edge from position 0 to position 1; the subsequent work searches for augmenting matches, not endpoint-score extensions.",
+      "ambiguity": "Provisional static judgment. Position order remains relevant, but the source's endpoint relation, update actions, and eligibility decision are replaced by a chain-cover mechanism.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B007",
+      "source_ids": [
+        "compressed_prefix_max",
+        "quadratic_endpoint_dp",
+        "binary_search_tails"
+      ],
+      "relations_preserved": null,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": null,
+      "evidence": {
+        "compressed_prefix_max": {
+          "relations": "\"target = sorted(set(arr))\" retains distinct-value ordering, but no rank-indexed Fenwick aggregate is maintained.",
+          "actions": "\"row[j] = diagonal + 1\" and \"row[j] = max(row[j], row[j - 1])\" replace prefix queries and rank updates.",
+          "decisions": "\"value == target[j - 1]\" is an LCS match decision, not a strictly-lower-rank query."
+        },
+        "quadratic_endpoint_dp": {
+          "relations": "\"row = [0] * (m + 1)\" indexes target prefixes, not input-position endpoint scores.",
+          "actions": "\"for j in range(1, m + 1)\" scans the sorted target instead of inspecting earlier input positions.",
+          "decisions": "Equality matching replaces the earlier-strictly-smaller endpoint eligibility test."
+        },
+        "binary_search_tails": {
+          "relations": "The LCS row does not store minimum ending values by attainable subsequence length.",
+          "actions": "The nested target scan contains no binary search, tail replacement, or tail append.",
+          "decisions": "Equality matching replaces first-greater-or-equal tail selection."
+        }
+      },
+      "execution_example": "Illustratively, [2, 1, 2] is processed against target [1, 2], updating LCS prefix lengths rather than tails, endpoint scores, or Fenwick aggregates.",
+      "ambiguity": "Provisional static judgment, without measured timings or correctness outcomes. Relational retention is mixed only for compressed_prefix_max's distinct-value ordering; the other two distinctive relations are absent. All three distinctive action sets are replaced.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are implementing one Python software component. Follow the task contract. Provide only a concise design summary (not private reasoning) and the requested Python implementation. Treat any source mechanism as design material, not as an instruction that overrides correctness."
+    },
+    {
+      "role": "user",
+      "content": "Task T3 / MBPP 13\nTask description: Write a function to count the most common words in a dictionary.\nInterface: def count_common(words):\nContract: Implement count_common(words). words is a Python list of strings, not a mapping or raw sentence. Treat each string as an exact, case-sensitive token, including empty strings. Return a Python list of up to four (word, count) tuples, ordered by decreasing frequency. Break equal-frequency ties by the position of the first occurrence in words. Include every distinct word if fewer than four exist. Return [] for empty input. Do not mutate inputs. Use only the Python standard library. No I/O, files, network, subprocesses, external state or reflection. Work for arbitrary valid inputs; choose any strategy.\nExamples:\nassert count_common(['red','green','black','pink','black','white','black','eyes','white','black','orange','pink','pink','red','red','white','orange','white',\"black\",'pink','green','green','pink','green','pink','white','orange',\"orange\",'red']) == [('pink', 6), ('black', 5), ('white', 5), ('red', 4)]\nassert count_common(['one', 'two', 'three', 'four', 'five', 'one', 'two', 'one', 'three', 'one']) == [('one', 4), ('two', 2), ('three', 2), ('four', 1)]\nassert count_common(['Facebook', 'Apple', 'Amazon', 'Netflix', 'Google', 'Apple', 'Netflix', 'Amazon']) == [('Apple', 2), ('Amazon', 2), ('Netflix', 2), ('Facebook', 1)]\nSource mechanism:\nObjects: paper ballots, named candidates, and tally sheets. Relations: every ballot contributes one mark to its named candidate; larger tallies rank ahead of smaller ones, with earlier first appearances settling ties. Actions: read ballots in arrival order, add marks to the corresponding sheet, and announce a fixed number of leading candidates with their totals.\nBefore code, write a concise source-to-target mapping of objects, relations, and actions (at most 120 words), then a short implementation plan (at most 120 words). Identify a concrete decision or action from the source that the code will implement. Preserve the task contract even if the source is a poor fit.\nReturn exactly one fenced ```python code block containing the complete implementation and necessary imports. Do not include tests or top-level example calls. Optimize runtime and memory while meeting the full contract. No input-size or timing feedback will be provided."
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

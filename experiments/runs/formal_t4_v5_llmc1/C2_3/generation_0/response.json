@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EodR2mF4HvqUsrOm9ia9jlAhCpP06",
+  "object": "chat.completion",
+  "created": 1795736696,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"For a row of weighted plots, compute the best total using the recurrence best[i] = max(best[i-1], value[i] + best[i-2]); selecting a plot excludes its neighbor.\",\n  \"mapping\": \"Each gap between consecutive characters is a plot. A plot is plantable when its two characters form (), [], or {}, and its harvest is one removable pair. Neighboring plots share a character and therefore cannot both be selected for deletion. The maximum-harvest nonneighboring selection determines each deletion batch. Repeating these batches recognizes exactly the bracket strings reducible to empty by deleting adjacent matching pairs.\",\n  \"plan\": \"For each remaining string, use the source recurrence to maximize the number of disjoint adjacent matching pairs. Reconstruct the selected plots and delete their character pairs simultaneously. Return False if a nonempty string has no removable pair; return True when the string becomes empty. Deleting adjacent matching pairs preserves balancedness in both directions. Worst-case runtime is quadratic and auxiliary space is linear.\",\n  \"reason\": \"The nonneighboring maximum-harvest recurrence directly determines which characters are removed, so it contributes to the balance decision rather than serving as unrelated preprocessing.\"\n}\n```\n\n```python\ndef check_expression(exp):\n    matching = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n    remaining = exp\n\n    while remaining:\n        n = len(remaining)\n        if n % 2:\n            return False\n\n        # Plot p corresponds to the pair at positions p and p + 1.\n        plots = n - 1\n        best = [0] * (plots + 1)\n        take = [False] * (plots + 1)\n\n        for count in range(1, plots + 1):\n            p = count - 1\n            best[count] = best[count - 1]\n            if matching.get(remaining[p]) == remaining[p + 1]:\n                planted = 1 + best[max(0, count - 2)]\n                if planted > best[count]:\n                    best[count] = planted\n                    take[count] = True\n\n        if best[plots] == 0:\n            return False\n\n        removed = bytearray(n)\n        count = plots\n        while count > 0:\n            if take[count]:\n                p = count - 1\n                removed[p] = removed[p + 1] = 1\n                count -= 2\n            else:\n                count -= 1\n\n        remaining = \"\".join(\n            char for i, char in enumerate(remaining) if not removed[i]\n        )\n\n    return True\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 711,
+    "completion_tokens": 906,
+    "total_tokens": 1617,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 342,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

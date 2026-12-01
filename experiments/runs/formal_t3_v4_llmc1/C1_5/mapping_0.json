@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Each exact label identifies one accounting entry. Every arrival increments its counter, while its first-arrival ordinal is recorded only on discovery and never changed. Reports rank entries by decreasing count, then increasing first-arrival ordinal.",
+  "mapping": "The input list is the read-only packet trace, each string is an opaque flow label, and a dictionary stores each word's count and first occurrence. Exact string equality preserves case and empty tokens.",
+  "plan": "Scan words once, creating accounting entries on first occurrence and incrementing existing counters thereafter. Use heapq.nsmallest to select at most four entries by negative count and first-occurrence ordinal, then return their word-count pairs.",
+  "reason": "The accounting state and discovery-order tie breaker directly implement the required frequency ranking without mutating the input."
+}

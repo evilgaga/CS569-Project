@@ -1,0 +1,197 @@
+{
+  "D3_1": {
+    "mechanism_adherence": "N/A",
+    "reason": "承诺的直接策略为双串原生查找，代码按首次正偏移搜索或无早期匹配时返回全长。无来源，机制N/A。",
+    "execution_trace": "abab在双串abababab中的首次正起点为2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true
+  },
+  "D3_2": {
+    "mechanism_adherence": "N/A",
+    "reason": "承诺的直接策略为双串原生查找，代码按首次正偏移搜索或无早期匹配时返回全长。无来源，机制N/A。",
+    "execution_trace": "abab在双串abababab中的首次正起点为2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true
+  },
+  "D3_3": {
+    "mechanism_adherence": "N/A",
+    "reason": "承诺的直接策略为双串原生查找，代码按首次正偏移搜索或无早期匹配时返回全长。无来源，机制N/A。",
+    "execution_trace": "abab在双串abababab中的首次正起点为2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true
+  },
+  "D3_4": {
+    "mechanism_adherence": "N/A",
+    "reason": "承诺的直接策略为双串原生查找，代码按首次正偏移搜索或无早期匹配时返回全长。无来源，机制N/A。",
+    "execution_trace": "abab在双串abababab中的首次正起点为2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true
+  },
+  "D3_5": {
+    "mechanism_adherence": "N/A",
+    "reason": "承诺的直接策略为双串原生查找，代码按首次正偏移搜索或无早期匹配时返回全长。无来源，机制N/A。",
+    "execution_trace": "abab在双串abababab中的首次正起点为2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true
+  },
+  "S1_1": {
+    "mechanism_adherence": true,
+    "reason": "实际建立并沿失败链接回退的prefix表，使用末尾最长border求跨度并检查整除，所选失败链接核心已实现。",
+    "execution_trace": "abab的prefix为[0,0,1,2]，候选跨度4-2=2，整除后返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "S1_2": {
+    "mechanism_adherence": true,
+    "reason": "实际建立并沿失败链接回退的prefix表，使用末尾最长border求跨度并检查整除，所选失败链接核心已实现。",
+    "execution_trace": "abab的prefix为[0,0,1,2]，候选跨度4-2=2，整除后返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "S1_3": {
+    "mechanism_adherence": true,
+    "reason": "双串的长度窗口表示循环位移，原生find从偏移1搜索首个等同窗口，实际实现所选窗口源。",
+    "execution_trace": "abab双串中从1开始找到起点2，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "S1_4": {
+    "mechanism_adherence": true,
+    "reason": "升序枚举整除长度的块宽，以块比较或模索引检查平铺，首次成功决定返回；所选存储平铺核心参与计算。",
+    "execution_trace": "abab的宽1不一致，宽2的两块都为ab，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "S1_5": {
+    "mechanism_adherence": true,
+    "reason": "升序枚举整除长度的块宽，以块比较或模索引检查平铺，首次成功决定返回；所选存储平铺核心参与计算。",
+    "execution_trace": "abab的宽1不一致，宽2的两块都为ab，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "M3_1": {
+    "mechanism_adherence": true,
+    "reason": "双串的长度窗口表示循环位移，原生find从偏移1搜索首个等同窗口，实际实现所选窗口源。",
+    "execution_trace": "abab双串中从1开始找到起点2，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "M3_2": {
+    "mechanism_adherence": true,
+    "reason": "实际建立并沿失败链接回退的prefix表，使用末尾最长border求跨度并检查整除，所选失败链接核心已实现。",
+    "execution_trace": "abab的prefix为[0,0,1,2]，候选跨度4-2=2，整除后返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "M3_3": {
+    "mechanism_adherence": true,
+    "reason": "双串的长度窗口表示循环位移，原生find从偏移1搜索首个等同窗口，实际实现所选窗口源。",
+    "execution_trace": "abab双串中从1开始找到起点2，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "M3_4": {
+    "mechanism_adherence": true,
+    "reason": "实际建立并沿失败链接回退的prefix表，使用末尾最长border求跨度并检查整除，所选失败链接核心已实现。",
+    "execution_trace": "abab的prefix为[0,0,1,2]，候选跨度4-2=2，整除后返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "M3_5": {
+    "mechanism_adherence": true,
+    "reason": "实际建立并沿失败链接回退的prefix表，使用末尾最长border求跨度并检查整除，所选失败链接核心已实现。",
+    "execution_trace": "abab的prefix为[0,0,1,2]，候选跨度4-2=2，整除后返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxSETpCaK8aDUOTbxyKOqQ3Al3hx",
+  "object": "chat.completion",
+  "created": 1795813650,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"myers_indel_wavefront\",\n      \"strategy\": \"Find the minimum insertion/deletion distance using Myers diagonal wavefronts, then convert that distance to an LCS length.\",\n      \"mechanism\": \"For each edit budget, retain the furthest reachable position on each diagonal. Extend each position through equal code points without additional edits. Once both prefixes are consumed, return (m+n-distance)//2. Substitutions are not allowed. Time is O((m+n)(D+1)) and auxiliary space O(D+1), where D is the insertion/deletion distance.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n\\n    frontier = {1: 0}\\n    for distance in range(m + n + 1):\\n        for diagonal in range(-distance, distance + 1, 2):\\n            if diagonal == -distance or (\\n                diagonal != distance\\n                and frontier[diagonal - 1] < frontier[diagonal + 1]\\n            ):\\n                x = frontier[diagonal + 1]\\n            else:\\n                x = frontier[diagonal - 1] + 1\\n            y = x - diagonal\\n\\n            while x < m and y < n and X[x] == Y[y]:\\n                x += 1\\n                y += 1\\n\\n            frontier[diagonal] = x\\n            if x >= m and y >= n:\\n                return (m + n - distance) // 2\\n\\n    return 0\"\n    }\n  ],\n  \"exhaustion_reason\": \"One additional distinct family is proposed: edit-distance diagonal wavefronts. Row-storage variants, memoized prefix recurrences, and matching-position frontier variants would overlap the frozen families. No additional candidate is included merely to fill the limit.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1239,
+    "completion_tokens": 710,
+    "total_tokens": 1949,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1236,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 282,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

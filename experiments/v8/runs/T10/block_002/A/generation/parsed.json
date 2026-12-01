@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    {
+      "id": "tails",
+      "strategy": "Process values in input order, retaining the smallest achievable tail for each subsequence length. Use bisect_left to replace the first tail greater than or equal to the current value, or append. Return the number of tails without modifying the input.",
+      "mechanism": "S_PATHS retained: smaller tails dominate larger tails at equal lengths; different lengths remain separate. Retain lower-bound replacement and append actions. Equality replaces rather than extends. Reject database cost tolerances and richer comparison rules because only subsequence length and tail determine future extension usefulness.",
+      "code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n"
+    }
+  ],
+  "selected_id": "tails",
+  "comparisons": [
+    {
+      "id": "tails",
+      "reason": "Selected before tests or timing. For both n=100 and n=3000, predicted O(n log(L+1)) time and O(L) storage provide an efficient default. Standard-library binary search avoids a Python-level search loop."
+    },
+    {
+      "id": "fenwick",
+      "reason": "Correct alternative, but coordinate compression and Python-level prefix queries and updates add work without a supplied workload advantage. Its O(n log n) overall time and O(m) storage do not justify another implementation here."
+    },
+    {
+      "id": "quadratic_dp",
+      "reason": "Correct but checks 4,950 earlier-position pairs at n=100 and 4,498,500 at n=3000. With both sizes equally weighted, its O(n²) time makes it a weaker deployment choice."
+    }
+  ],
+  "selection_reason": "Commit tails for both equally weighted public sizes based on predicted costs, not measurements. It avoids compression, stores only one representative per achievable length, handles duplicates through lower-bound replacement, returns zero for empty input, and leaves the input unchanged."
+}

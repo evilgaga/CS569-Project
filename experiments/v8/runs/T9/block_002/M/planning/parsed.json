@@ -1,0 +1,26 @@
+{
+  "plans": [
+    {
+      "id": "bitset",
+      "strategy": "Build character-position integer masks for the shorter prefix. Scan the other prefix using the standard bit-parallel LCS frontier update; count set bits in the final frontier.",
+      "fit": "Strong candidate for both lengths 30 and 300. Shared small alphabets keep mask storage compact; Python integer operations process multiple frontier positions together.",
+      "cost_prediction": "Mask construction plus one sequence of integer operations per scanned character. Frontier operations scale with the shorter prefix's integer width; no measured-speed claim.",
+      "mechanism_choice": "Choose the established bit-parallel LCS method rather than either supplied mechanism when minimizing Python-level inner-loop work is the priority. Exact character masks preserve Unicode equality."
+    },
+    {
+      "id": "rolling_row",
+      "strategy": "Use one dynamic-programming row indexed by the shorter prefix, saving the upper entry as the next diagonal before each update.",
+      "fit": "Simple, predictable baseline at both sizes. Handles dense repetition naturally, although length 300 requires substantially more Python-level cell updates than length 30.",
+      "cost_prediction": "O(mn) time and O(min(m,n)) auxiliary space. Approximately 900 cell updates for equal lengths 30 and 90,000 for equal lengths 300.",
+      "mechanism_choice": "Retain S_LINE with prefix orientation chosen to minimize row storage. Prefer when implementation simplicity and an elementary correctness argument outweigh reducing interpreter work."
+    },
+    {
+      "id": "postings",
+      "strategy": "Build character-position lists for one prefix; scan the other, processing matching positions backward and updating minimal increasing-chain endpoints with bisect_left.",
+      "fit": "Useful when actual matches are sparse at either size. Shared small alphabets generally produce denser matches, making this less attractive as the default, especially at length 300.",
+      "cost_prediction": "O(m+n+r log(min(m,n)+1)) time and O(min(m,n)) auxiliary space with shorter-prefix postings; r is the number of matching position pairs and can equal mn.",
+      "mechanism_choice": "Use S_POSTINGS without materializing match pairs. Reverse position traversal prevents reuse of one scanned character; lower-bound replacement enforces strictly increasing matched positions."
+    }
+  ],
+  "selection_criteria": "Prefer bit-parallel LCS for the stated small-alphabet workload at both sizes. Keep rolling-row DP as the straightforward baseline. Select postings only when match sparsity justifies its per-match searches. All approaches use local state, honor prefix bounds, and return an integer."
+}

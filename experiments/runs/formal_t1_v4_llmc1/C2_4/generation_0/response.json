@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EocppFJhB6Dh4C2SQx0TLvShwHe1q",
+  "object": "chat.completion",
+  "created": 1795734389,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Maintain the smallest possible ending value for each achievable length of an arrival-order, strictly increasing subsequence. An arriving value extends the longest earlier subsequence whose ending is strictly smaller, preserving the maximum achievable length.\",\n  \"mapping\": \"Treat input integers as arriving boxes. Binary search over subsequence tails finds the longest display each value can extend. Store each value in the pile corresponding to its resulting display length. Each pile is nonincreasing because a tail is replaced only by an equal or smaller value. Reversing these piles therefore creates sorted streams containing every input occurrence; merging those streams produces the requested smallest values.\",\n  \"plan\": \"Use bisect_left to update minimal subsequence tails and append each value to its associated pile. Reverse each pile and lazily merge the resulting ascending streams with heapq.merge. Take at most n merged values with itertools.islice. Return immediately for n equal to zero. The input remains unchanged.\",\n  \"reason\": \"The increasing-subsequence state transition directly constructs the sorted streams used to compute the result, rather than serving as unrelated preprocessing. Equal values remain separate occurrences.\"\n}\n```\n\n```python\nfrom bisect import bisect_left\nfrom heapq import merge\nfrom itertools import islice\n\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n\n    tails = []\n    piles = []\n\n    for value in list1:\n        position = bisect_left(tails, value)\n        if position == len(tails):\n            tails.append(value)\n            piles.append([value])\n        else:\n            tails[position] = value\n            piles[position].append(value)\n\n    streams = (reversed(pile) for pile in piles)\n    return list(islice(merge(*streams), min(n, len(list1))))\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 826,
+    "completion_tokens": 652,
+    "total_tokens": 1478,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 260,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

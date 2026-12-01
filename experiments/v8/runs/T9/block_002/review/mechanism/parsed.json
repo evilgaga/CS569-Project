@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "B002",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes bounded predecessor storage: reads upper before overwrite, carries it as diagonal, and accesses updated left entries. Input-role exchange selects the shorter retained row.",
+      "execution_example": "At each inner iteration, upper receives row[i]; after the conditional update, diagonal receives that saved value.",
+      "ambiguity": "Assessment concerns visible storage-lifetime transfer only; image arithmetic and hardware properties are not transferred."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Provisionally preserves exact character-to-position membership through bit masks, builds a local index, and probes it per scanned character. Descending postings traversal and endpoint searches are replaced.",
+      "execution_example": "For indexed prefix 'aba', mask construction associates 'a' with bits zero and two; scanning probes masks.get(character, 0).",
+      "ambiguity": "Membership transfer is visible; ordering decisions use an independently supplied bit update. S_LINE's encoded dependency-lifetime correspondence remains unresolved."
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Provisionally realizes the posting-membership mechanism using character-keyed positional masks and per-character lookups. The code substitutes integer frontier operations for per-match traversal and minimal-endpoint searches.",
+      "execution_example": "Each Y position contributes one bit to masks[c]; each X character retrieves that indexed membership mask before the frontier update.",
+      "ambiguity": "Rejecting per-match searches does not remove membership transfer. Source-derived ordering decisions and S_LINE's encoded lifetime correspondence remain unresolved."
+    },
+    {
+      "id": "B005",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes one-row dependency retention, saved upper-to-diagonal handoff, left-to-right overwriting, and strict left-over-upper selection. Orientation explicitly limits retained row width.",
+      "execution_example": "Each row starts with diagonal zero; each column saves row[j] before any replacement and subsequently carries it forward.",
+      "ambiguity": "S_POSTINGS is not implemented; its rejection does not affect the visible S_LINE transfer. No execution or performance measurements are supplied."
+    }
+  ]
+}

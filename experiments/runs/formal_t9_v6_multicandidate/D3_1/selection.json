@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "P3",
+  "evaluations": [
+    {
+      "id": "P1",
+      "mechanism": "Rolling-row dynamic programming over prefix pairs, retaining only the previous and current score rows.",
+      "fit_reason": "Directly computes exact LCS length using case-sensitive Unicode character equality. Handles unequal prefix lengths and empty prefixes without modifying inputs.",
+      "time_complexity": "O(m*n).",
+      "space_complexity": "O(min(m,n)) auxiliary space.",
+      "python_cost": "Performs a Python-level update for every prefix pair. Predictable list access and integer operations, but nested-loop overhead is likely significant at length 300.",
+      "applicable_regimes": "Correct for shared small alphabets and disjoint alphabets at lengths 30 and 300. Unequal prefix lengths require no algorithmic changes.",
+      "rejection_or_advantage": "Simple baseline with bounded memory, but computes every cell even when alphabets are disjoint. Predicted slower than packed integer operations for the stated sizes."
+    },
+    {
+      "id": "P2",
+      "mechanism": "Hunt–Szymanski reduction: index character positions in one prefix, process matching positions in descending order, and maintain increasing-subsequence tails using binary search.",
+      "fit_reason": "Matching positions encode exactly the order-preserving, case-sensitive Unicode matches. Descending processing prevents reuse of one character. The tails length is the LCS length.",
+      "time_complexity": "O(m+n+r*log(min(m,n)+1)), where r is the number of matching position pairs.",
+      "space_complexity": "O(m+n) auxiliary space when prefixes and position lists are materialized; matches are streamed rather than stored.",
+      "python_cost": "Dictionary and list construction add setup costs. Standard-library bisect reduces search overhead, but each matching pair still triggers Python-level processing.",
+      "applicable_regimes": "Excellent predicted behavior for disjoint alphabets at both sizes because r=0. Shared small alphabets produce many matches, potentially approaching quadratic match volume.",
+      "rejection_or_advantage": "Avoids nonmatching pairs and favors sparse matches. Rejected because shared small alphabets undermine sparsity and increase repeated binary-search work."
+    },
+    {
+      "id": "P3",
+      "mechanism": "Bit-parallel LCS: encode positions of each character in the shorter prefix as integer masks and update a packed DP frontier using shifts, subtraction, and Boolean operations.",
+      "fit_reason": "The frontier represents adjacent LCS-score increments. Its population count gives the exact length. Unicode characters serve as dictionary keys, preserving code point equality and case sensitivity.",
+      "time_complexity": "Let a=max(m,n), b=min(m,n), d=distinct shorter-prefix characters, and W=ceil(b/w) machine limbs. O(m+n+(a+b)*W) with straightforward immutable-integer mask construction.",
+      "space_complexity": "O(m+n+(d+1)*W) including materialized prefixes and packed masks.",
+      "python_cost": "A few Python operations per scanned character delegate packed arithmetic to CPython integers. Dictionary setup and integer allocation remain; no external dependencies are needed.",
+      "applicable_regimes": "Shared small alphabets yield few masks and compact updates at lengths 30 and 300. Disjoint alphabets yield zero masks; skipping those updates avoids arithmetic. Unequal lengths use the shorter bit axis.",
+      "rejection_or_advantage": "Selected for predicted low interpreter overhead across both workload families. It avoids per-cell and per-match loops, although masks cost more space with many distinct characters."
+    }
+  ],
+  "ranking": [
+    "P3",
+    "P2",
+    "P1"
+  ],
+  "selection_reason": "Commit to P3. The public sizes fit into a small number of CPython integer limbs, allowing native packed arithmetic to replace Python-level quadratic work. Shared small alphabets particularly suit reusable character masks; disjoint alphabets permit skipping every frontier update after mask lookups. Setup overhead may narrow the benefit at length 30, but the same core covers both sizes and unequal prefixes exactly. These are cost predictions, not measured results.",
+  "selected_core": "Use the shorter prefix as bit positions. Build a character-to-position-mask dictionary. Start frontier S at zero. For each character of the longer prefix, obtain mask M; skip if zero. Otherwise set U=S OR M, V=(S shifted left one) OR 1, and S=U AND NOT(U−V). Return the population count of S.",
+  "mapping": "P1 maps to rolling-row LCS dynamic programming; P2 maps to sparse matching-position increasing-subsequence processing; P3 maps to packed LCS frontier arithmetic. The committed implementation will use only P3. Operate exclusively on X[:m] and Y[:n], orient by prefix length, preserve exact Unicode keys, return an integer population count, and leave both inputs unchanged.",
+  "plan": "Return zero immediately for an empty prefix. Materialize the requested prefixes and choose the shorter as the mask axis. Construct masks incrementally using character positions. Scan the longer prefix with the committed frontier recurrence, skipping absent characters. Count the final set bits using standard-library-compatible integer facilities. Use only local state and perform no I/O or external access."
+}

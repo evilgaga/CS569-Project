@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for Unicode prefixes; bit-parallel updates also handle disjoint alphabets.",
+      "cost_prediction": "Mask construction and one integer update per scanned character should be inexpensive at lengths 30 and 300, but perform unnecessary frontier arithmetic when no characters match.",
+      "tradeoff": "Compact and broadly efficient, but integer masks offer no matching-work advantage over empty posting-list lookups on this workload."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct and straightforward, but poorly matched to disjoint alphabets.",
+      "cost_prediction": "Predicts 900 cell updates at length 30 and 90,000 at length 300 for equal-length prefixes, despite every comparison failing.",
+      "tradeoff": "Predictable quadratic time and linear auxiliary space; simpler recurrence, but substantially more Python-level work than either indexed candidate."
+    },
+    {
+      "id": "C3",
+      "fit": "Best fit: disjoint alphabets produce no matching-position batches and leave the endpoint frontier empty.",
+      "cost_prediction": "Expected linear indexing and lookup work in the two prefix lengths, with no binary searches or endpoint updates. Predicted favorable at both equally weighted sizes.",
+      "tradeoff": "Stores occurrence lists and has dictionary overhead. Dense matching workloads could favor C1, but those are outside the stated public family."
+    }
+  ],
+  "reason": "Commit to C3. It directly exploits the absence of matches, avoiding both quadratic cell processing and per-character bit-frontier arithmetic. Its expected linear work suits both sizes without relying on an advantage only at length 300."
+}

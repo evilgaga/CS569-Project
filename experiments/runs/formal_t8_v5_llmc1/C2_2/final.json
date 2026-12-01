@@ -1,0 +1,40 @@
+{
+  "task": "T8",
+  "mbpp_id": 1,
+  "condition": "C2",
+  "trial": 2,
+  "source_id": "D05",
+  "kind": "real",
+  "config_version": "t8-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Binary search maintains two markers in an ordered domain, inspects the midpoint, and discards the half that cannot contain the sought boundary.",
+    "mapping": "The ordered directory becomes the integer range of possible path costs. The sought entry is the first feasible cost limit. Feasibility is monotone: if a path costs at most a limit, it also satisfies every larger limit. A midpoint feasibility check therefore determines which half can contain the minimum.",
+    "plan": "Bound the answer by the sums of negative and positive costs in the destination rectangle. Binary-search this interval. For each midpoint, propagate the greatest remaining budget to each cell from its allowed predecessors using one rolling row. Allow negative intermediate budgets because later negative costs may restore them. The destination is feasible exactly when its remaining budget is nonnegative.",
+    "reason": "The midpoint decision and ordered-interval elimination directly determine the returned minimum. Budget propagation handles negative costs without mutating the input."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 51,
+    "total": 51,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 51,
+    "total": 51,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 149,
+    "total": 149,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:31:56.998187+00:00"
+}

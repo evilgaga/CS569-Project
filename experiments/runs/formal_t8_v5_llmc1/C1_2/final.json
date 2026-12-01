@@ -1,0 +1,40 @@
+{
+  "task": "T8",
+  "mbpp_id": 1,
+  "condition": "C1",
+  "trial": 2,
+  "source_id": "LLM_T8_C1_01",
+  "kind": "real",
+  "config_version": "t8-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Trim states irrelevant to acceptance, then process the remaining acyclic automaton topologically, assigning each state its own signed charge plus the minimum accumulated charge of its incoming predecessors.",
+    "mapping": "Each matrix cell is a charged state. Right, down, and diagonal down-right moves are transitions; (0, 0) is initial and (m, n) is accepting. Restricting computation to rows 0 through m and columns 0 through n trims exactly the states that cannot participate in an accepting run. Row-major traversal is topological, so each cell receives the cheapest predecessor total plus its own cost, including negative costs.",
+    "plan": "Use a rolling array for topological state totals. Before updating a cell, preserve its previous-row total and the previous-row diagonal total. Combine applicable incoming totals from above, left, and diagonal, then add the cell charge. Initialize the initial state with its own charge. Return the accepting state's total. Time is O((m+1)(n+1)); auxiliary space is O(n+1).",
+    "reason": "The grid transitions form an acyclic weighted automaton, so the required minimum-cost recurrence directly realizes the source mechanism without mutating the matrix."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 51,
+    "total": 51,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 51,
+    "total": 51,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 149,
+    "total": 149,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:32:36.534989+00:00"
+}

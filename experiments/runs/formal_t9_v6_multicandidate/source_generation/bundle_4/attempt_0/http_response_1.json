@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofCnpcXyB7pDAik2AtlaHeLEX7ZN",
+  "object": "chat.completion",
+  "created": 1795743501,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"candidates\": [\n    {\n      \"source_domain\": \"computing: directed-acyclic dataflow scheduling\",\n      \"title\": \"Rolling wavefront over a prefix dependency grid\",\n      \"description\": \"Objects: Grid cells represent pairs of consumed string prefixes; boundary cells carry zero scores. Relations: Each cell depends on its upper, left, and diagonal predecessors. Actions: Sweep rows, extending the diagonal score when characters match and otherwise retaining the larger neighboring score. Keep only the preceding row and current row; the final cell reports the best ordered agreement.\",\n      \"core_mechanism\": \"Evaluate an acyclic dependency grid in topological order. Matching symbols extend a diagonal predecessor; nonmatching symbols select the larger score from two skip predecessors. Recycle completed rows because later computation needs only the immediate predecessor row.\",\n      \"mapping_rationale\": \"The two grid coordinates are consumed prefix lengths. Each score records the maximum number of order-preserving matches available within those prefixes. Restricting the grid to m by n enforces the requested boundaries; zero boundary scores handle empty prefixes.\"\n    },\n    {\n      \"source_domain\": \"computing: database inverted indexes and ordered joins\",\n      \"title\": \"Indexed equality events with an increasing-position frontier\",\n      \"description\": \"Objects: An inverted index associates each character in one prefix with its ordered positions; a frontier stores smallest ending positions for achievable chain lengths. Relations: Equal characters generate join events, and increasing positions preserve order. Actions: Scan the other prefix, process each matching position list backwards, and update frontier entries by binary search. Its length gives the maximum chain size.\",\n      \"core_mechanism\": \"Replace a full Cartesian comparison grid with indexed equality events. Maintain minimal ending positions for chains of each length using binary-search replacement. Visit each scanned character's matching positions in descending order so that one character cannot extend a chain multiple times.\",\n      \"mapping_rationale\": \"An increasing chain of equal-character position pairs is exactly an order-preserving common subsequence. The index includes only the selected prefix. Few matching pairs mean fewer events, whereas shared small alphabets can produce many events; no universal performance advantage is assumed.\"\n    },\n    {\n      \"source_domain\": \"computing: packed digital logic and arithmetic circuits\",\n      \"title\": \"Bit-sliced score increments updated by carry propagation\",\n      \"description\": \"Objects: Character masks mark positions in one prefix, and a packed state marks where adjacent prefix scores increase. Relations: Each bit represents one position; subtraction borrows transmit dependencies across positions. Actions: For each character of the other prefix, combine its mask with state, subtract a shifted state with an injected low bit, and retain newly exposed increments. Count final set bits.\",\n      \"core_mechanism\": \"Encode a monotone score row by its zero-or-one adjacent increments. With old state S and character mask M, form U = S OR M and V = (S shifted left once) OR 1; the next state is U AND NOT(U minus V). Integer subtraction propagates dependencies across packed positions.\",\n      \"mapping_rationale\": \"The packed increments describe the same prefix optimum that a scalar score row would contain. Character masks enforce exact code point equality. Iterating only the requested other prefix and indexing only the selected mask prefix respects m and n. The population count recovers the final optimum length.\"\n    }\n  ]\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 494,
+    "completion_tokens": 780,
+    "total_tokens": 1274,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 76,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

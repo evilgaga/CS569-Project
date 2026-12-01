@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoboJ9957mAhqI5eGYHDW8d70F0qg",
+  "object": "chat.completion",
+  "created": 1795730451,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Imagine a print-shop inspector checking a line of movable type against a tray of forbidden type specimens.\n\n**Objects and relations:** The line contains individual type pieces in a fixed order, including repeated pieces. The specimen tray contains every distinct character found in the second string. A piece is forbidden if its exact character appears anywhere in that tray.\n\n**Actions:** The inspector walks along the line once, from left to right. For each piece, they check the specimen tray. If an exact match exists, they leave that piece out; otherwise, they place a copy at the end of a fresh output line. The original line and specimen tray remain untouched.\n\n**Source-to-target mapping:**\n- Original type line → `string`\n- Forbidden specimen tray → characters occurring in `second_string`\n- One type piece → one Unicode code point, not necessarily one visually complete symbol\n- Exact specimen match → case-sensitive code-point equality, without normalization\n- Fresh output line → returned string\n\nRepeated permitted pieces are copied every time they appear, preserving their order. An empty original line produces an empty output line. An empty specimen tray permits every piece, so the output has exactly the original contents.\n\n**Checkable decision:** With original line `\"aAéa!\"` and forbidden specimens `\"a!\"`, reject both lowercase `\"a\"` pieces and `\"!\"`, but retain uppercase `\"A\"` and `\"é\"`. The result is `\"Aé\"`.",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 180,
+    "completion_tokens": 290,
+    "total_tokens": 470,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

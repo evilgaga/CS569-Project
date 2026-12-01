@@ -1,0 +1,18 @@
+{
+  "id": "LLM_T9_C1_01",
+  "domain": "computing",
+  "provenance": "llm-generated-independent-context",
+  "description": "Objects: Two bounded FIFO command traces carry exact command tags; a scheduler tracks consumed positions and accumulated coalescing credits. Relations: Commands retain their original order, and only identical tags can share an issue slot. Actions: Consume either head alone without credit, or consume identical heads together for one credit. Maximize total credits using a position grid; exhausted traces contribute no further credits.",
+  "title": "Dual-FIFO Command Coalescing",
+  "core_mechanism": "Each grid node represents consumed positions in both traces. Single-command consumption advances one coordinate with zero reward; joint issue advances both coordinates with unit reward and requires identical tags. All transitions move forward, so the grid is acyclic. Store the greatest attainable reward at each node, combining competing paths by maximum. The terminal node gives the optimal credit count; retaining only adjacent grid frontiers suffices when only the count is needed.",
+  "mapping_rationale": "The bounded command traces correspond to the specified string prefixes, and command tags correspond to Unicode code points compared exactly. FIFO ordering enforces subsequence order. Consuming a command alone omits a character, while joint issue selects one matching character from each prefix. Consequently, maximizing joint-issue credits gives the longest common subsequence length. An empty trace permits no joint issues and therefore yields zero.",
+  "provider": "OpenAI",
+  "model": "gpt-6.1-sol",
+  "response_id": "chatcmpl-EoeFQDU4BOme2BzhIQvTpHS5ZZjga",
+  "request_path": "runs\\formal_t9_v5_llmc1\\source_generation\\attempt_0\\request.json",
+  "response_path": "runs\\formal_t9_v5_llmc1\\source_generation\\attempt_0\\response.json",
+  "source_response_sha256": "103bd12cf50de6253157dff12654a56cdf95ccfacb73d8f99f09dedfbfd388dd",
+  "generation_attempt": 0,
+  "word_count": 62,
+  "utc": "2026-11-27T00:37:11.875650+00:00"
+}

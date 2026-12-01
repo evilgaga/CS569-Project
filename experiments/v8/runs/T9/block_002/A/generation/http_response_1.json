@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozKXWxJdocKUIhOxAQmfKCdPA8hw",
+  "object": "chat.completion",
+  "created": 1795820861,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Use integer bit masks over the shorter prefix. Represent adjacent LCS row-length increments as bits and update an entire row with integer arithmetic. Return the population count.\",\n      \"mechanism\": \"Use established bit-parallel LCS instead of either supplied mapping. Retain exact character-to-position membership from S_POSTINGS, but replace posting traversal and endpoint searches with masks. Replace S_LINE's explicit predecessor cells with encoded row increments; neither source alone supplies this update.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m > n:\\n        X, Y, m, n = Y, X, n, m\\n\\n    masks = {}\\n    bit = 1\\n    for i in range(m):\\n        ch = X[i]\\n        masks[ch] = masks.get(ch, 0) | bit\\n        bit <<= 1\\n\\n    state = 0\\n    for j in range(n):\\n        matches = masks.get(Y[j], 0)\\n        union = state | matches\\n        state = union & ~(union - ((state << 1) | 1))\\n    return state.bit_count()\\n\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Compute standard LCS dynamic programming with one mutable row over the shorter prefix. Save each old upper value before overwriting it, preserving the next diagonal dependency.\",\n      \"mechanism\": \"Retain S_LINE's storage-lifetime invariant, upper/left/diagonal dependencies, equality recurrence, and strict-left tie handling. Change the retained row width to the shorter prefix. Reject image arithmetic and hardware assumptions because they do not describe LCS computation.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m > n:\\n        X, Y, m, n = Y, X, n, m\\n\\n    row = [0] * (m + 1)\\n    for j in range(n):\\n        diagonal = 0\\n        ch = Y[j]\\n        for i in range(1, m + 1):\\n            upper = row[i]\\n            if X[i - 1] == ch:\\n                row[i] = diagonal + 1\\n            elif row[i - 1] > upper:\\n                row[i] = row[i - 1]\\n            diagonal = upper\\n    return row[m]\\n\"\n    }\n  ],\n  \"selected_id\": \"bitset\",\n  \"comparisons\": [\n    {\n      \"id\": \"bitset\",\n      \"reason\": \"For equal lengths 30 and 300, performs respectively 30 and 300 integer row updates after mask construction. Wider integers increase per-update cost, but avoid 900 and 90,000 Python-level DP cell updates. A small alphabet limits the number of stored masks. This is a cost prediction, not a measured ranking.\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"reason\": \"Provides a direct recurrence-based alternative with O(mn) time and O(min(m,n)) auxiliary space. Its roughly 900 cell updates at length 30 are modest, but 90,000 at length 300 predict more interpreter work than bit-parallel processing.\"\n    }\n  ],\n  \"selection_reason\": \"Commit bitset before testing or timing. Its compact mask construction and whole-row integer updates suit both equally weighted public sizes, especially length 300. Dense small-alphabet matches do not increase its update count, unlike postings traversal. Exact Unicode dictionary keys preserve the required equality semantics.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1526,
+    "completion_tokens": 812,
+    "total_tokens": 2338,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1523,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

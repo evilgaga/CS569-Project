@@ -1,0 +1,40 @@
+{
+  "task": "T3",
+  "mbpp_id": 13,
+  "condition": "C2",
+  "trial": 2,
+  "source_id": "D06",
+  "kind": "real",
+  "config_version": "t3-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Uniformly rotate a circular sequence by positive distances in increasing order, selecting the first distance that restores the entire original arrangement.",
+    "mapping": "Tokens are ribbon marks, and the input order is the visible arrangement. The smallest restoring rotation identifies a repeating block. Every token's total frequency equals its frequency within that block multiplied by the number of repetitions. First-occurrence positions also come from that block, preserving the required tie order.",
+    "plan": "Compute Z-match lengths on the doubled token sequence, allowing each circular rotation to be checked without repeatedly comparing overlapping regions. Examine positive rotation distances in increasing order and select the first whose match covers the original sequence. Count its repeating block, scale counts by the repetition factor, and select up to four entries by descending count and ascending first occurrence.",
+    "reason": "The first restoring rotation directly determines the block used to compute frequencies; it is not incidental preprocessing. Runtime is linear in input length, with linear auxiliary space."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:17:46.479073+00:00"
+}

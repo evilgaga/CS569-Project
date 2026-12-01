@@ -1,0 +1,23 @@
+{
+  "mbpp_id": 13,
+  "function": "count_common",
+  "interface": "count_common(words)",
+  "title": "统计出现次数最多的四个单词",
+  "contract": "Implement count_common(words). words is a Python list of strings, not a mapping or raw sentence. Treat each string as an exact, case-sensitive token, including empty strings. Return a Python list of up to four (word, count) tuples, ordered by decreasing frequency. Break equal-frequency ties by the position of the first occurrence in words. Include every distinct word if fewer than four exist. Return [] for empty input. Do not mutate inputs. Use only the Python standard library. No I/O, files, network, subprocesses, external state or reflection. Work for arbitrary valid inputs; choose any strategy.",
+  "clarification": "原文说 dictionary，但原始接口、代码和测试实际输入为单词列表。三个原始测试支持返回最多四个 (word,count) 元组；并列按首次出现顺序，不能改成字母顺序。",
+  "example": "count_common(['one','two','one','three','two']) == [('one',2),('two',2),('three',1)]",
+  "c1": {
+    "id": "CS03",
+    "domain": "computing",
+    "provenance": "human-constructed",
+    "description": "Objects: event messages, event categories, counters, and first arrival positions. Relations: messages in the same category contribute to one shared total; larger totals rank earlier, with earlier category appearance resolving ties. Actions: process messages in order, update their category counters, retain first arrival positions, and report four leading categories together with their totals."
+  },
+  "catalog": [
+    "Counter most_common",
+    "dictionary count and full sorting",
+    "dictionary count and bounded heap selection",
+    "repeated count and sorting",
+    "incremental ordered ranking"
+  ],
+  "probe": "from collections import Counter\ndef count_common(words):\n return Counter(words).most_common(4)\n"
+}

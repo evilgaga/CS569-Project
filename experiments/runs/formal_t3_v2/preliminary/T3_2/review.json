@@ -1,0 +1,15 @@
+{
+  "task": "T3",
+  "trial": 2,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "A clerk and physical tally cards for labeled tickets.",
+  "relations_evidence": "Tally increments do not change stored first-arrival position; empty and case-distinct labels remain separate categories.",
+  "action_evidence": "For blank,Pear,pear,Pear,blank the blank tally ties with Pear and is ranked first by first occurrence.",
+  "raw_evidence_excerpt": "Imagine a clerk counting labeled tickets as they arrive along a conveyor belt.\n\n**Objects and relations:** Each ticket bears a label, possibly blank. The clerk keeps one tally card per distinct label. Each card records the label, its tally, and the arrival position of its first ticket. Labels match only when they are exactly identical: “Apple” and “apple” get separate cards, and a blank label gets its own card.\n\n**Actions:** Moving from the first ticket to the last, the clerk creates a card with tally one when a label first appears. For later tickets with that exact label, the clerk increments its existing tally without changing its recorded first-arrival position. The tickets themselves remain untouched.\n\nAfter counting, the clerk arranges cards by highest tally first. Cards with equal tallies are arranged by earliest first arrival. The clerk reports the first four cards, or all cards if fewer than four exist. With no tickets, the report is empty.\n\n**Source-to-target mapping:** Tickets represent elements of `words`; exact labels represent case-sensitive strings; tally cards represent distinct-word records; arrival positions represent list indices; and the final report represents the returned list of `(word, count)` tuples.\n\n**Checkable decision:** For `[\"\", \"Pear\", \"pear\", \"Pear\", \"\"]`, the blank label and `\"Pear\"` each occur twice. The blank label ranks first because its first occurrence is earlier. The result is `[(\"\", 2), (\"Pear\", 2), (\"pear\", 1)]`.",
+  "caveats": "Physical narrative may largely restate the target operation; passing minimal criteria does not establish novel domain knowledge or performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

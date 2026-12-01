@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Append fast path for values exceeding the largest tail",
+        "Leftmost binary-search replacement prevents equal values from extending the subsequence",
+        "Uses a separate tails list without mutating input"
+      ],
+      "evidence": "`tails.append(value)` extends tails; `tails[bisect_left(tails, value)] = value` replaces a tail; `return len(tails)` returns the length."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Early return for lists shorter than two elements",
+        "Early return after detecting an entirely strictly increasing input",
+        "Leftmost binary-search replacement prevents equal values from extending the subsequence",
+        "Uses a separate tails list without mutating input"
+      ],
+      "evidence": "`if n < 2: return n`; increasing-input scan returns `n`; otherwise `bisect_left(tails, value)` selects append or replacement; `return len(tails)`."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Append fast path for values exceeding the largest tail",
+        "Leftmost binary-search replacement prevents equal values from extending the subsequence",
+        "Uses a separate tails list without mutating input"
+      ],
+      "evidence": "`tails.append(x)` extends tails; `tails[bisect_left(tails, x)] = x` replaces a tail; `return len(tails)` returns the length."
+    },
+    {
+      "id": "B004",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Append fast path for values exceeding the largest tail",
+        "Leftmost binary-search replacement prevents equal values from extending the subsequence",
+        "Uses a separate tails list without mutating input"
+      ],
+      "evidence": "`tails.append(x)` extends tails; `tails[bisect_left(tails, x)] = x` replaces a tail; `return len(tails)` returns the length."
+    }
+  ]
+}

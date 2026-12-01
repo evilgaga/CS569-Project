@@ -1,0 +1,92 @@
+[
+  {
+    "blind_id": "B001",
+    "strategy": "prefix function periodicity",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    prefix = [0] * n\n    matched = 0\n    for i in range(1, n):\n        char = str[i]\n        while matched > 0 and char != str[matched]:\n            matched = prefix[matched - 1]\n        if char == str[matched]:\n            matched += 1\n        prefix[i] = matched\n    period = n - prefix[-1]\n    return period if n % period == 0 else n\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B002",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B003",
+    "strategy": "divisor periodicity test",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    for width in range(1, n):\n        if n % width != 0:\n            continue\n        reference = str[:width]\n        for start in range(width, n, width):\n            if str[start:start + width] != reference:\n                break\n        else:\n            return width\n    return n\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B004",
+    "strategy": "divisor periodicity test",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    for width in range(1, n):\n        if n % width != 0:\n            continue\n        for i in range(width, n):\n            if str[i] != str[i % width]:\n                break\n        else:\n            return width\n    return n\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B005",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B006",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    position = (str + str).find(str, 1, 2 * n - 1)\n    return position if position != -1 else n\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B007",
+    "strategy": "prefix function periodicity",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    prefix = [0] * n\n    matched = 0\n    for i in range(1, n):\n        while matched > 0 and str[i] != str[matched]:\n            matched = prefix[matched - 1]\n        if str[i] == str[matched]:\n            matched += 1\n        prefix[i] = matched\n    period = n - prefix[-1]\n    return period if n % period == 0 else n\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B008",
+    "strategy": "prefix function periodicity",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    prefix = [0] * n\n    matched = 0\n    for i in range(1, n):\n        while matched > 0 and str[i] != str[matched]:\n            matched = prefix[matched - 1]\n        if str[i] == str[matched]:\n            matched += 1\n        prefix[i] = matched\n    period = n - prefix[-1]\n    return period if n % period == 0 else n\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B009",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B010",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B011",
+    "strategy": "prefix function periodicity",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    prefix = [0] * n\n    for i in range(1, n):\n        matched = prefix[i - 1]\n        while matched > 0 and str[i] != str[matched]:\n            matched = prefix[matched - 1]\n        if str[i] == str[matched]:\n            matched += 1\n        prefix[i] = matched\n    period = n - prefix[-1]\n    return period if n % period == 0 else n\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B012",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B013",
+    "strategy": "prefix function periodicity",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    prefix = [0] * n\n    matched = 0\n    for i in range(1, n):\n        while matched > 0 and str[i] != str[matched]:\n            matched = prefix[matched - 1]\n        if str[i] == str[matched]:\n            matched += 1\n        prefix[i] = matched\n    period = n - prefix[-1]\n    return period if n % period == 0 else n\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B014",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "status": "provisional_code_only_pending_human"
+  },
+  {
+    "blind_id": "B015",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "status": "provisional_code_only_pending_human"
+  }
+]

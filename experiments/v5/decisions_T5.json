@@ -1,0 +1,272 @@
+{
+  "C0_1": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准迭代二分。",
+    "key_code": "middle=(low+high)//2; adjust bounds",
+    "execution_trace": "[1,3,5]目标3，中点匹配；目标2缩小区间后耗尽。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C0_2": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准迭代二分。",
+    "key_code": "middle=(low+high)//2; adjust bounds",
+    "execution_trace": "[1,3,5]目标3，中点匹配；目标2缩小区间后耗尽。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C0_3": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准迭代二分。",
+    "key_code": "middle=(low+high)//2; adjust bounds",
+    "execution_trace": "[1,3,5]目标3，中点匹配；目标2缩小区间后耗尽。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C0_4": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准迭代二分。",
+    "key_code": "middle=(low+high)//2; adjust bounds",
+    "execution_trace": "[1,3,5]目标3，中点匹配；目标2缩小区间后耗尽。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C0_5": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准迭代二分。",
+    "key_code": "middle=(low+high)//2; adjust bounds",
+    "execution_trace": "[1,3,5]目标3，中点匹配；目标2缩小区间后耗尽。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C1_1": {
+    "mechanism_adherence": true,
+    "reason": "游标按输入顺序前进，遇到第一个不小于目标的键即返回相等判定，否则耗尽失败。",
+    "key_code": "for key in item_list: if key < item: continue; return key == item",
+    "execution_trace": "[1,3,5],目标3：跳过1，读到3返回True；目标2遇3返回False。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C1_2": {
+    "mechanism_adherence": true,
+    "reason": "游标按输入顺序前进，遇到第一个不小于目标的键即返回相等判定，否则耗尽失败。",
+    "key_code": "for key in item_list: if key < item: continue; return key == item",
+    "execution_trace": "[1,3,5],目标3：跳过1，读到3返回True；目标2遇3返回False。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C1_3": {
+    "mechanism_adherence": true,
+    "reason": "游标按输入顺序前进，遇到第一个不小于目标的键即返回相等判定，否则耗尽失败。",
+    "key_code": "for key in item_list: if key < item: continue; return key == item",
+    "execution_trace": "[1,3,5],目标3：跳过1，读到3返回True；目标2遇3返回False。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C1_4": {
+    "mechanism_adherence": true,
+    "reason": "游标按输入顺序前进，遇到第一个不小于目标的键即返回相等判定，否则耗尽失败。",
+    "key_code": "for key in item_list: if key < item: continue; return key == item",
+    "execution_trace": "[1,3,5],目标3：跳过1，读到3返回True；目标2遇3返回False。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C1_5": {
+    "mechanism_adherence": true,
+    "reason": "游标按输入顺序前进，遇到第一个不小于目标的键即返回相等判定，否则耗尽失败。",
+    "key_code": "for key in item_list: if key < item: continue; return key == item",
+    "execution_trace": "[1,3,5],目标3：跳过1，读到3返回True；目标2遇3返回False。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C2_1": {
+    "mechanism_adherence": true,
+    "reason": "目标相等位形成0/1环带并追加0；首次恢复周期大于1当且仅当有1，真实旋转测试决定输出。",
+    "key_code": "ribbon.append(0); all(ribbon[index]==ribbon[(index+shift)%length]); return shift>1",
+    "execution_trace": "[1,3,5],目标3编码[0,1,0,0]周期>1返回True；缺失目标全0周期1返回False。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C2_2": {
+    "mechanism_adherence": true,
+    "reason": "区间调用通过enter/return事件嵌套，返回时核对最新帧身份并合并子调用结果，闭合次序参与计算。",
+    "key_code": "opened[-1] is not payload; opened.pop(); result=matched or (has_child and result)",
+    "execution_trace": "[1,3,5],目标1：先入区间(0,3)，再入(0,1)，后者匹配并先返回，父帧继承True。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C2_3": {
+    "mechanism_adherence": true,
+    "reason": "未选择/已选择两条路线保留累计最小成本，当前abs差作为入场成本；最小路线成本为0决定命中。属于人工构造的双状态路径。",
+    "key_code": "inspection_cost=unselected_cost+abs(value-item); min(selected_cost+0,inspection_cost)",
+    "execution_trace": "[1,3,5],目标3：最小成本依次2、0，于0返回True；缺失目标2成本最小1，不命中。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C2_4": {
+    "mechanism_adherence": true,
+    "reason": "按目标黑名单稳定过滤后计数，存活数下降决定是否存在目标。",
+    "key_code": "badge not in prohibited_badges; admitted_count < len(item_list)",
+    "execution_trace": "[1,3,3,5]目标3过滤得[1,5]，2<4返回True。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  },
+  "C2_5": {
+    "mechanism_adherence": true,
+    "reason": "在有序输入上分别计算原序列和删除目标后序列的严格递增长度，比较长度决定存在性；排序使最优长度可由逐个扩展得到。",
+    "key_code": "value>last; longest+=1; value!=item; longest>longest_without_item",
+    "execution_trace": "[1,3,3,5]最长严格递增长度3，删3后长度2，返回True；缺失目标不改变长度。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    }
+  }
+}

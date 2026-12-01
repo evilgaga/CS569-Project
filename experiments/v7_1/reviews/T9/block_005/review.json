@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "id": "rolling_row_dp",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Spreadsheet cells correspond to prefix-pair LCS values; cell dependencies correspond to the recurrence, and recycled rows correspond to rolling storage. These are structurally consistent mappings.",
+      "source_evidence": "The spreadsheet framing illustrates the target computation but supplies no independent spreadsheet task or source-system goal. It is a coherent abstract model, not an invalid assertion.",
+      "equivalence_evidence": "Both total inputs specify identical prefix semantics, early exits, shorter-prefix columns, zero initialization, recurrence, rolling storage, return type, and restrictions. Spreadsheet terminology adds no substantive operation or cost cue.",
+      "public_information_evidence": "The framing uses only the supplied contract and shared algorithmic material. Disjoint-prefix handling is compatible with the public workload; no hidden outputs, timings, or previous decisions are introduced.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "bit_parallel_frontier",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Bitmap positions map to prefix positions, character masks encode occurrences, and frontier bits encode DP increases. The initialization, ordered scan, bitwise recurrence, and population-count result are consistent with that mapping.",
+      "source_evidence": "The bitmap engine is an organizational description of the target mechanism, without an independently specified source task or grounded system behavior. This makes the source weak rather than contradictory.",
+      "equivalence_evidence": "Both total inputs supply the same masks, shorter-prefix indexing, initialization, absent-mask behavior, exact update formulas using old S, scan order, population count, early exits, and restrictions. Neither adds substantive computational information.",
+      "public_information_evidence": "All algorithmic details are supplied symmetrically in the fixed material. Nothing asserts hidden workload characteristics, measured performance, target outputs, or prior judgments.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "sparse_match_lis",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Database keys correspond to characters and row identifiers to positions. Ordered traversal with descending matches prevents reuse of one X position; strictly increasing tails enforce increasing Y positions. The structural correspondence is consistent.",
+      "source_evidence": "Indexed joins provide recognizable terminology, but no independent database task or source goal is specified. The tails mechanism remains an abstract constructed process, with no specific false source assertion.",
+      "equivalence_evidence": "Both total inputs specify character-position indexing, ordered X traversal, descending matches and their rationale, identical bisect_left tails updates, return type, early exits, and operational restrictions. Database framing adds no extra operation or assumption.",
+      "public_information_evidence": "The material uses the public contract and equally shared candidate mechanism. Database terminology grants no external-state access and introduces no hidden data, timings, outputs, or prior decisions.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ],
+  "eligible": true,
+  "task": "T9",
+  "block": 5,
+  "material": "block_005",
+  "material_path": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7\\runs\\T9\\block_005\\source\\parsed.json",
+  "material_sha256": "7e2e975edda648cc50661a42817624a26a3778078decdc6831a786675728bf12",
+  "public_profile": "disjoint",
+  "human_reviewed": false,
+  "utc": "2026-11-27T22:06:56.910261+00:00",
+  "review_version": "v7.1-separated"
+}

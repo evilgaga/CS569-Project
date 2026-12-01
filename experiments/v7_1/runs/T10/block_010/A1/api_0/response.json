@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoycySOWFQT9VZ9K1nMFmII51gq9G",
+  "object": "chat.completion",
+  "created": 1795818160,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Reduce strict LIS to longest common subsequence with the sorted distinct input values, then evaluate LCS using integer bitsets. This is a different family from tails, endpoint DP, and Fenwick trees. With m distinct values, updates require O(nm) bit operations in a conservative bound, plus sorting.\",\n      \"mechanism\": \"Preserve input order, strictness, and nonmutation. Replace the supplied endpoint, tails, and prefix-tree actions with bit-parallel LCS against sorted unique values. Each bit encodes an adjacent LCS-row difference; subtraction propagates transitions. Unique reference values prevent duplicate extension. Return the final bit count.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    ranks = {value: index for index, value in enumerate(values)}\\n    state = 0\\n    for value in arr:\\n        matches = 1 << ranks[value]\\n        combined = state | matches\\n        shifted = (state << 1) | 1\\n        state = combined & ~(combined - shifted)\\n    return state.bit_count()\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"One additional, meaningfully distinct family is proposed. A common subsequence with the sorted distinct values is strictly increasing, and every strictly increasing input subsequence occurs in that reference. Variants of the three frozen families are excluded rather than presented as discoveries; this is not a claim that all possible strategies are exhausted.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2428,
+    "completion_tokens": 636,
+    "total_tokens": 3064,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2425,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 295,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

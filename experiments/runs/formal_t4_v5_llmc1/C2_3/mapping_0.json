@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "For a row of weighted plots, compute the best total using the recurrence best[i] = max(best[i-1], value[i] + best[i-2]); selecting a plot excludes its neighbor.",
+  "mapping": "Each gap between consecutive characters is a plot. A plot is plantable when its two characters form (), [], or {}, and its harvest is one removable pair. Neighboring plots share a character and therefore cannot both be selected for deletion. The maximum-harvest nonneighboring selection determines each deletion batch. Repeating these batches recognizes exactly the bracket strings reducible to empty by deleting adjacent matching pairs.",
+  "plan": "For each remaining string, use the source recurrence to maximize the number of disjoint adjacent matching pairs. Reconstruct the selected plots and delete their character pairs simultaneously. Return False if a nonempty string has no removable pair; return True when the string becomes empty. Deleting adjacent matching pairs preserves balancedness in both directions. Worst-case runtime is quadratic and auxiliary space is linear.",
+  "reason": "The nonneighboring maximum-harvest recurrence directly determines which characters are removed, so it contributes to the balance decision rather than serving as unrelated preprocessing."
+}

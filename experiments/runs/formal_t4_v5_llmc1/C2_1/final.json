@@ -1,0 +1,40 @@
+{
+  "task": "T4",
+  "mbpp_id": 771,
+  "condition": "C2",
+  "trial": 1,
+  "source_id": "D09",
+  "kind": "real",
+  "config_version": "t4-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Longest common subsequence: equal current steps extend the shared sequence; unequal steps compare skipping one step from either sequence, preserving relative order.",
+    "mapping": "For each consecutive run of closing brackets, the two recipes are the actual closing run and the closing brackets required by the corresponding top portion of the opening stack, in reverse stack order. Their longest common subsequence must span both entire sequences. This enforces exact type and nesting order; omitted steps cannot pass validation.",
+    "plan": "Store opening brackets on a stack. For each closing run, reject if there are too few openings. Construct its required closing sequence and compute its longest common subsequence with the actual run using rolling-row dynamic programming. Reject unless the subsequence covers the entire run; otherwise remove the matched openings. Finally require an empty stack.",
+    "reason": "The subsequence recurrence directly determines whether each closing run matches the pending openings in properly nested order. Runtime is O(n + sum of squared closing-run lengths), with O(n) auxiliary space."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 85,
+    "total": 85,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 85,
+    "total": 85,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 315,
+    "total": 315,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:43:58.702719+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofCTPLDPxNQLfxO96YqSummLMRoD",
+  "object": "chat.completion",
+  "created": 1795743481,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"candidates\": [\n    {\n      \"source_domain\": \"computing\",\n      \"title\": \"Streaming Raster Stencil with Two Scanlines\",\n      \"description\": \"Objects: A raster processor holds two scanlines of integer cells and two streams of labels. Relations: Each cell depends on its northern, western, and northwestern neighbors; label equality selects its update rule. Actions: Sweep left to right, reward matching labels from the diagonal, otherwise retain the larger neighboring score, then recycle the completed scanline.\",\n      \"core_mechanism\": \"A local dynamic program is evaluated in raster order. Only the previous scanline and the partially computed current scanline remain live. Equal labels extend the diagonal score by one; unequal labels select the maximum of the north and west scores. Boundary cells are zero.\",\n      \"mapping_rationale\": \"Use the two string prefixes as the label streams and interpret each cell as the optimal subsequence length for the corresponding pair of prefixes. Recycling scanlines reduces storage without changing dependencies. The shorter prefix can determine scanline width. The final cell supplies the requested integer.\"\n    },\n    {\n      \"source_domain\": \"computing\",\n      \"title\": \"Bitmap Query Engine with Arithmetic Frontier Propagation\",\n      \"description\": \"Objects: A bitmap query engine stores positional masks for symbols and a packed frontier of score increases. Relations: Matching positions activate candidate boundaries, while carries and borrows propagate dependencies across neighboring bit positions. Actions: Fetch a symbol mask, combine it with the frontier, shift boundary information, and use subtraction and masking to update many positions together.\",\n      \"core_mechanism\": \"Represent a monotone score row by bits marking its unit increases. Symbol occurrence masks expose all matches simultaneously. A shifted frontier supplies predecessor boundaries; subtraction propagates borrows between boundaries, and Boolean operations isolate the next row's increases. Population counting the final frontier recovers the score. Finite-width masking prevents unintended high bits.\",\n      \"mapping_rationale\": \"Index positions of one prefix into per-character integer masks, then process characters of the other prefix. Packed bits replace individual dynamic-programming cells while preserving the row's score increments. Python integers provide standard-library-compatible arbitrary-width arithmetic. Restrict masks to the selected prefix, and handle an empty prefix as zero.\"\n    },\n    {\n      \"source_domain\": \"computing\",\n      \"title\": \"Sparse Event Log Reconciliation by Ordered Anchors\",\n      \"description\": \"Objects: A reconciliation service maintains occurrence lists for event labels and a table of minimal ending positions for ordered anchor chains. Relations: Anchors must advance in both logs, and shorter ending positions leave more future choices. Actions: Visit the first log sequentially, enumerate matching positions in the second backwards, and update chain endpoints with binary search.\",\n      \"core_mechanism\": \"An inverted index exposes only equal-label position pairs. Maintaining the smallest possible ending position for each chain length supports binary-search updates. Process each first-log event's matching second-log positions in descending order so one event cannot extend a chain multiple times. The endpoint table's length is the maximum chain size.\",\n      \"mapping_rationale\": \"Equal-character position pairs are candidate subsequence anchors. A chain increasing in both prefix coordinates is precisely a common subsequence. Sparse matching avoids traversing unequal pairs, including when alphabets are disjoint, although repeated symbols can produce many pairs. Prefix-restricted occurrence lists and descending updates preserve correctness for unequal lengths.\"\n    }\n  ]\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 494,
+    "completion_tokens": 799,
+    "total_tokens": 1293,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 81,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

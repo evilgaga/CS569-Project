@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoypjp3zSIKqGGSwwiSvVMezyZXph",
+  "object": "chat.completion",
+  "created": 1795818951,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"items\":[{\"id\":\"B001\",\"families\":[\"other_pending\"],\"features\":[\"provisional pending human review\",\"sorted unique reference values\",\"value-indexed bit masks\",\"bit-parallel frontier updates\",\"population-count result\"],\"evidence\":\"Builds one bit per distinct value, then updates state using union, left shift, subtraction, and bitwise masking for each input value. Returns state.bit_count(); no tree, binary search, endpoint-length table, recursion, or subsequence enumeration is executed.\"},{\"id\":\"B006\",\"families\":[\"other_pending\"],\"features\":[\"provisional pending human review\",\"sorted unique reference values\",\"value-indexed bit masks\",\"bit-parallel frontier updates\",\"population-count result\"],\"evidence\":\"Builds one bit per distinct value and updates frontier as combined & ~(combined - shifted), where combined is frontier | masks[value] and shifted is frontier << 1 | 1. Returns frontier.bit_count(); this is the same executed mechanism as B001.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 437,
+    "completion_tokens": 204,
+    "total_tokens": 641,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

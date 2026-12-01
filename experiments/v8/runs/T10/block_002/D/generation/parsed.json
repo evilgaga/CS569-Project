@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    {
+      "id": "binary_search_tails",
+      "strategy": "Maintain the smallest possible ending value for every achievable subsequence length. Binary search locates each value's replacement position; return the number of tails.",
+      "mechanism": "Retain bisect_left, replacement of the first tail greater than or equal to the value, and append when no such tail exists. These actions enforce strict increase, including duplicates. Retain separate storage to avoid input mutation. Reject quadratic scans and coordinate compression as unnecessary work.",
+      "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        position = bisect_left(tails, value)\n        if position == len(tails):\n            tails.append(value)\n        else:\n            tails[position] = value\n    return len(tails)\n"
+    }
+  ],
+  "selected_id": "binary_search_tails",
+  "comparisons": [
+    {
+      "id": "quadratic_dynamic_programming",
+      "reason": "Correct with strict less-than comparisons, but requires 4,950 prior-position comparisons at length 100 and 4,498,500 at length 3000. Reject its pairwise scanning in favor of binary search."
+    },
+    {
+      "id": "compressed_fenwick_max",
+      "reason": "Correct when queries exclude the current rank, but sorting distinct values, rank construction, and Python-level tree operations add bookkeeping at both public sizes without providing a capability needed by this interface."
+    },
+    {
+      "id": "binary_search_tails",
+      "reason": "Predicts O(n log(L + 1)) time and O(L) auxiliary storage. Standard-library binary search limits Python-level work at both lengths 100 and 3000; equal values replace rather than extend tails. Empty input returns integer zero."
+    }
+  ],
+  "selection_reason": "Commit binary_search_tails before tests or timing. For equally weighted lengths 100 and 3000, its short loop and standard-library search offer modest overhead and scalable predicted costs. Retain the supplied strict-increase relation and separate tails storage; no additional machinery is needed."
+}

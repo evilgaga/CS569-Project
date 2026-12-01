@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for Unicode prefix LCS, but bitmap updates provide little benefit when there are no matches.",
+      "cost_prediction": "Mask construction and one wide-integer update per processed character are predicted to cost more than C3’s empty-match lookups at both lengths 30 and 300.",
+      "tradeoff": "Handles dense matching efficiently, but builds occurrence bitmaps and performs frontier arithmetic unnecessarily for this workload."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct and straightforward, but poorly suited to disjoint alphabets.",
+      "cost_prediction": "Visits 900 cells for two length-30 prefixes and 90,000 cells for two length-300 prefixes. Predicted to cost substantially more than either match-indexed approach.",
+      "tradeoff": "Predictable quadratic time and linear row storage, without exploiting the absence of matches."
+    },
+    {
+      "id": "C3",
+      "fit": "Best fit: disjoint alphabets produce empty matching-position batches and an empty endpoint frontier.",
+      "cost_prediction": "Predicted linear work in the combined prefix lengths: build the position index and perform lookups, with no endpoint searches or updates. Favored at both equally weighted sizes.",
+      "tradeoff": "Stores occurrence lists that remain unused here; dense matches can require many endpoint updates."
+    }
+  ],
+  "reason": "Commit to C3 before timings or implementations. It directly exploits the workload’s absence of matching code points, avoiding both quadratic cell evaluation and bitmap frontier arithmetic. Its predicted advantage applies to both public sizes, rather than relying only on the larger case."
+}

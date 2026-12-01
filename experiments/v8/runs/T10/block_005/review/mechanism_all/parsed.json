@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, the separate tails frontier realizes equal-length dominance through first-tail replacement and lower-bound replacement elsewhere; append retains a representative for a newly attained length.",
+      "execution_example": "For [3, 1, 2], frontier states are [3], [1], [1, 2]; the first-tail branch replaces before later extension.",
+      "ambiguity": "Minimum-tail meaning is inferred from the visible operations; no execution or external plan A/B context is supplied."
+    },
+    {
+      "id": "B002",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, endpoint comparisons specialize lower-bound handling, while interior bisect_left replacement realizes per-length dominance pruning. Separate frontier entries retain different lengths, and equality takes replacement branches.",
+      "execution_example": "For [2, 5, 3, 3], frontiers are [2], [2, 5], [2, 3], [2, 3].",
+      "ambiguity": "The dominance interpretation is target-derived rather than PostgreSQL behavior; no database comparison properties are implemented."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, bisect_left locates the replacement slot, append handles its absence, and the separate frontier retains per-length representatives. No rank compression or Fenwick block mechanism appears.",
+      "execution_example": "For [4, 2, 2, 3], frontiers are [4], [2], [2], [2, 3].",
+      "ambiguity": "S_FREQ is explicitly rejected and absent from code; that rejection does not negate the visible S_PATHS transfer."
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, the code realizes the committed dominance frontier: process values in order, replace the first tail at least as large, otherwise append, and retain separate entries by length.",
+      "execution_example": "For [2, 4, 1], frontiers are [2], [2, 4], [1, 4], illustrating that the frontier need not be a witness.",
+      "ambiguity": "Source-specific planner properties are intentionally excluded; only the target-derived dominance mechanism is visibly transferred."
+    },
+    {
+      "id": "B005",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, first-element initialization and endpoint branches retain the per-length frontier mechanism; interior lower-bound replacement preserves the committed pruning action. Fenwick ranks and block updates are absent.",
+      "execution_example": "For [3, 5, 4, 1], frontiers are [3], [3, 5], [3, 4], [1, 4].",
+      "ambiguity": "S_FREQ is rejected, not implemented. Workload-overhead claims are not assessed; labels concern visible mechanism only."
+    },
+    {
+      "id": "B006",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, the separate tails list, bisect_left lookup, replacement, and append directly realize the supplied per-length dominance frontier, including replacement rather than extension for equal values.",
+      "execution_example": "For [5, 3, 3, 4], frontiers are [5], [3], [3], [3, 4].",
+      "ambiguity": "The plan A reference is unresolved, but the visible implementation independently supports the supplied S_PATHS mapping."
+    }
+  ]
+}

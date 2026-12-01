@@ -1,0 +1,40 @@
+{
+  "task": "T10",
+  "bundle": 1,
+  "candidates": [
+    {
+      "source_domain": "computing",
+      "title": "Compact Frontier of Extendable Stream Histories",
+      "description": "Objects: Incoming events carry integer keys; frontier slots summarize histories of successive lengths. Relations: Each slot retains the smallest terminal key attainable for its length, keeping slots ordered. Actions: Process events in arrival order, locate the first terminal key not smaller than the event key, and replace it; append when none exists. Report the occupied slot count.",
+      "core_mechanism": "Maintain one minimum terminal key per attainable history length. Binary search finds the first frontier key greater than or equal to the incoming key. Replacement discards a dominated summary without claiming that all retained summaries form one actual history.",
+      "mapping_rationale": "An event is an array element, and a history is a strictly increasing subsequence. A smaller endpoint leaves at least as many future extension opportunities. Searching for the first greater-or-equal endpoint prevents equal values from extending the length. Empty state yields zero; the compact frontier supports logarithmic searches without modifying the input.",
+      "id": "T10_B1_A1",
+      "word_count": 57,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Ordered-Key Index with Prefix-Maximum Aggregates",
+      "description": "Objects: Records arrive with integer keys, and an ordered index stores maximum scores over key ranges. Relations: A record may depend only on earlier records with smaller keys. Actions: Assign dense ranks to distinct keys, query the maximum score strictly below each arriving rank, add one, and merge that score into the index. Retain the largest score observed.",
+      "core_mechanism": "Coordinate compression turns integer keys into ordered ranks. A Fenwick tree or segment tree maintains prefix maxima. For each arrival, query ranks strictly below its own, then perform a maximum update at its rank. Process records in original arrival order.",
+      "mapping_rationale": "The indexed score is the best increasing-subsequence length ending at a particular value. Arrival order enforces input order, while the strict prefix excludes equal values. Maximum updates retain the strongest available predecessor summary. This uses value-indexed aggregate state rather than one terminal value per length.",
+      "id": "T10_B1_A2",
+      "word_count": 58,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Longest Dependency Depth in an Acyclic Instruction Graph",
+      "description": "Objects: Instructions occupy fixed program positions and carry integer labels. Relations: A directed dependency exists from an earlier instruction to a later instruction exactly when the earlier label is smaller. Actions: Visit instructions in program order, assign each a depth one beyond its deepest predecessor, or one without predecessors, and retain the maximum depth; an empty graph has depth zero.",
+      "core_mechanism": "Use original position as a topological ordering. For each vertex, inspect earlier vertices and compute one plus the maximum depth among eligible predecessors. Edges need not be stored explicitly; the position and label conditions determine them during inspection.",
+      "mapping_rationale": "Every directed path corresponds to a strictly increasing subsequence, and every such subsequence defines a path. The maximum vertex depth therefore supplies the requested length. This direct per-position dynamic program is quadratic, making it a plausible correctness-oriented mechanism but potentially costly for the stated length-10000 workload.",
+      "id": "T10_B1_A3",
+      "word_count": 60,
+      "provenance": "independent_LLM_generated_candidate"
+    }
+  ],
+  "request_path": "runs\\formal_t10_v6_multicandidate\\source_generation\\bundle_1\\attempt_1\\request.json",
+  "response_path": "runs\\formal_t10_v6_multicandidate\\source_generation\\bundle_1\\attempt_1\\response.json",
+  "response_sha256": "cd32bdba1ee5f4478e91733daf9d1998a64f70bca9e5463d5700631bd541676a",
+  "format_repair": 1
+}

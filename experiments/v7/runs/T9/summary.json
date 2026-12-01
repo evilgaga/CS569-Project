@@ -1,0 +1,177 @@
+{
+  "task": "T9",
+  "counts": {
+    "initial": {
+      "submitted": 30,
+      "correct": 30,
+      "blocks_success": 0,
+      "blocks_pending": 0,
+      "added_near_blocks": 0
+    },
+    "A0": {
+      "submitted": 14,
+      "correct": 14,
+      "blocks_success": 0,
+      "blocks_pending": 5,
+      "added_near_blocks": 5
+    },
+    "A1": {
+      "submitted": 6,
+      "correct": 6,
+      "blocks_success": 0,
+      "blocks_pending": 2,
+      "added_near_blocks": 2
+    },
+    "A2": {
+      "submitted": 6,
+      "correct": 6,
+      "blocks_success": 0,
+      "blocks_pending": 2,
+      "added_near_blocks": 2
+    }
+  },
+  "contexts": {
+    "initial": {
+      "planned_blocks": 10,
+      "committed": 10,
+      "zero_candidate_exhaustion": 0,
+      "failures": []
+    },
+    "A0": {
+      "planned_blocks": 10,
+      "committed": 10,
+      "zero_candidate_exhaustion": 0,
+      "failures": []
+    },
+    "A1": {
+      "planned_blocks": 10,
+      "committed": 4,
+      "zero_candidate_exhaustion": 0,
+      "failures": [
+        {
+          "block": 1,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 2,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 3,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 5,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 6,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 9,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        }
+      ]
+    },
+    "A2": {
+      "planned_blocks": 10,
+      "committed": 4,
+      "zero_candidate_exhaustion": 0,
+      "failures": [
+        {
+          "block": 1,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 2,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 3,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 5,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 6,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 9,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        }
+      ]
+    }
+  },
+  "accepted_material_blocks": [
+    4,
+    7,
+    8,
+    10
+  ],
+  "accepted_subset_descriptive": {
+    "A0": {
+      "denominator": 4,
+      "discovery": 0,
+      "pending": 2,
+      "added_near": 2
+    },
+    "A1": {
+      "denominator": 4,
+      "discovery": 0,
+      "pending": 2,
+      "added_near": 2
+    },
+    "A2": {
+      "denominator": 4,
+      "discovery": 0,
+      "pending": 2,
+      "added_near": 2
+    }
+  },
+  "A_effects": [],
+  "B_paired_logloss_effect": {
+    "pairs": 10,
+    "mean_difference": 0.0,
+    "bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "unit": "paired block",
+    "interval": "percentile bootstrap; exploratory at n=10",
+    "exact_p": 1.0,
+    "test": "paired sign-flip randomization, exchangeability under the null"
+  },
+  "B_paired_nearfast_effect": {
+    "pairs": 10,
+    "mean_difference": 0.0,
+    "bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "unit": "paired block",
+    "interval": "percentile bootstrap; exploratory at n=10",
+    "discordant_positive": 0,
+    "discordant_negative": 0,
+    "exact_p": 1.0
+  },
+  "B_same_choice_pairs": 10,
+  "initial_near_blocks": 9,
+  "human_reviewed": false,
+  "exploratory_material_review": true
+}

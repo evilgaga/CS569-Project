@@ -1,0 +1,115 @@
+{
+  "status": "provisional_code_only",
+  "items": [
+    {
+      "id": "B002",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Exhaustively enumerates candidate subsequences in descending length",
+        "Tests candidates using greedy forward string searches",
+        "Filters characters absent from the other prefix",
+        "Enumerates candidates from the shorter filtered string"
+      ],
+      "evidence": "\"for indices in combinations(range(len(a)), length)\"; \"position = b.find(a[index], position)\"; \"return length\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Indexes matching positions by character",
+        "Processes each character's matching positions in reverse",
+        "Maintains increasing-subsequence tails by binary search",
+        "Indexes the shorter prefix"
+      ],
+      "evidence": "\"positions.setdefault(Y[j], []).append(j)\"; \"for j in reversed(positions.get(X[i], ()))\"; \"k = bisect_left(tails, j)\"; \"tails[k] = j\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Character-position bit masks",
+        "Uses the shorter prefix as the bitset dimension",
+        "Skips updates for characters without matches",
+        "Returns population count of final state"
+      ],
+      "evidence": "\"masks[c] = masks.get(c, 0) | 1 << j\"; \"state = merged & ~(merged - shifted)\"; \"return state.bit_count()\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place DP row with saved previous diagonal",
+        "Uses the shorter prefix as the row dimension",
+        "Early empty-prefix and disjoint-alphabet checks"
+      ],
+      "evidence": "\"row = [0] * (n + 1)\"; \"above = row[j]\"; \"row[j] = diagonal + 1\"; \"diagonal = above\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B008",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Edit-distance diagonal frontier with greedy matching runs",
+        "Converts insertion/deletion distance to LCS length",
+        "Early empty-prefix and disjoint-alphabet checks"
+      ],
+      "evidence": "\"frontier[diagonal] = x\"; \"while x < m and y < n and (a[x] == b[y])\"; \"return (m + n - distance) // 2\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "empty-prefix and disjoint-alphabet early returns",
+        "enumerates subsequences of the shorter prefix in descending length",
+        "greedy forward scan tests each candidate"
+      ],
+      "evidence": "Uses combinations of indices to enumerate candidates and returns the first length whose selected characters match in order in the other prefix. Provisional pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "empty-prefix and disjoint-alphabet early returns",
+        "edit-distance-layer diagonal frontier",
+        "furthest-reaching position per diagonal",
+        "greedy extension across equal characters"
+      ],
+      "evidence": "Updates a diagonal-to-position frontier from adjacent diagonals at each insertion/deletion distance, extends matching runs, and converts the terminal distance to an LCS length. Provisional pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B007",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "empty-prefix and disjoint-alphabet early returns",
+        "prefix slicing",
+        "edit-distance-layer diagonal frontier",
+        "furthest-reaching position per diagonal",
+        "greedy extension across equal characters"
+      ],
+      "evidence": "Builds each distance layer from adjacent frontier diagonals, advances through equal characters, and returns (m + n - d) // 2 upon reaching both prefix ends. Provisional pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

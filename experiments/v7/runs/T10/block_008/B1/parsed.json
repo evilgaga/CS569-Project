@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct, but poorly matched to decreasing inputs because it inspects every earlier position despite finding no eligible predecessors.",
+      "cost_prediction": "Predicts quadratic time: 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000, with linear auxiliary space.",
+      "tradeoff": "Simple recurrence, but unnecessary pairwise work makes it unattractive when both public sizes matter equally."
+    },
+    {
+      "id": "C2",
+      "fit": "Correctly enforces strict increase through queries below the current rank, but decreasing inputs do not benefit from its indexing machinery.",
+      "cost_prediction": "Predicts O(n log n) time and O(n) auxiliary space, including rank compression and Fenwick queries and updates at both sizes.",
+      "tradeoff": "Avoids quadratic scans, but adds sorting, rank storage, and index traversal compared with C3."
+    },
+    {
+      "id": "C3",
+      "fit": "Best match: strictly decreasing inputs keep exactly one representative, which each subsequent value replaces.",
+      "cost_prediction": "Predicts linear time and constant auxiliary space for this workload at both lengths 100 and 3000; general inputs require O(n log n) time and O(n) space.",
+      "tradeoff": "Returns only the requested length without mutating input. Its representative invariant needs explanation, but avoids both pairwise scans and rank-index overhead."
+    }
+  ],
+  "reason": "Commit to C3 before timing or implementations. Weighting both public sizes equally, its single-slot behavior predicts the lowest overhead at each size while satisfying strictness, order preservation, empty-input behavior, and input immutability."
+}

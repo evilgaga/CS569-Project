@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofJSJQZvAd5QI44STsErLpicJiPP",
+  "object": "chat.completion",
+  "created": 1795743914,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Use the shorter requested prefix for character-position bitmasks. Scan the longer prefix, updating a packed LCS frontier with integer arithmetic and skipping characters absent from the masks. Return the frontier’s population count; empty prefixes return zero.\n\n```python\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    shorter, longer = X[:m], Y[:n]\n    if m > n:\n        shorter, longer = longer, shorter\n\n    masks = {}\n    for position, char in enumerate(shorter):\n        masks[char] = masks.get(char, 0) | (1 << position)\n\n    frontier = 0\n    for char in longer:\n        mask = masks.get(char, 0)\n        if mask:\n            combined = frontier | mask\n            shifted = (frontier << 1) | 1\n            frontier = combined & ~(combined - shifted)\n\n    return frontier.bit_count()\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1757,
+    "completion_tokens": 207,
+    "total_tokens": 1964,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1754,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

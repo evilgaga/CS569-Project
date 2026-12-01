@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Ballots arrive sequentially, each adding one mark to its named candidate. Candidates rank by descending tally, with earlier first ballot appearances breaking ties; a fixed number of leaders is selected.",
+  "mapping": "For each dynamic-programming row, three candidates represent the upper, left, and matching-diagonal LCS alternatives. Their scores are nondecreasing as columns advance, so every score increase becomes a unit ballot for that candidate. Tally sheets therefore equal the alternatives' actual LCS scores. Selecting the single leading eligible candidate produces each DP cell. First ballot arrival breaks equal-score ties without changing the required LCS length. The diagonal candidate is eligible only when the current characters match.",
+  "plan": "Keep the previous DP row and construct the current row. Start fresh tally sheets for each row. At every column, issue enough unit ballots to bring each candidate's tally to its corresponding alternative score. Rank eligible candidates by tally and then first ballot arrival, selecting one leader. Return the final cell. Use the shorter prefix as the column dimension for O(min(m,n)) space and O(mn) time.",
+  "reason": "The tallying and leader selection directly compute the LCS recurrence rather than serving as unrelated preprocessing."
+}

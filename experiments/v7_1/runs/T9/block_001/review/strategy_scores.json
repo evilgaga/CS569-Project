@@ -1,0 +1,93 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B002",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place row over the shorter prefix",
+        "Saves the previous diagonal value",
+        "Empty-prefix early return"
+      ],
+      "evidence": "“row = [0] * (n + 1)”; “above = row[j]”; “row[j] = diagonal + 1”; “diagonal = above”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Edit-distance diagonal frontier with furthest-reaching positions",
+        "Greedy extension along matching code points",
+        "Converts insertion/deletion distance to LCS length",
+        "Empty-prefix early return"
+      ],
+      "evidence": "“frontier[diagonal] = x”; “while x < m and y < n and (X[x] == Y[y])”; “return (m + n - distance) // 2”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Indexes matching positions in the shorter prefix",
+        "Processes matching positions in reverse order",
+        "Maintains increasing-subsequence tails using binary search",
+        "Empty-prefix early return"
+      ],
+      "evidence": "“positions.setdefault(Y[j], []).append(j)”; “for j in reversed(positions.get(X[i], ()))”; “k = bisect_left(tails, j)”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Per-code-point position masks over the shorter prefix",
+        "Integer bit-parallel state updates",
+        "Population count produces the result",
+        "Empty-prefix early return"
+      ],
+      "evidence": "“masks[c] = masks.get(c, 0) | 1 << j”; “state = combined & ~(combined - (state << 1 | 1))”; “return bin(state).count('1')”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "insertion/deletion edit-distance frontier",
+        "furthest-reaching position per diagonal",
+        "separate frontier dictionary for each edit layer",
+        "greedy extension across equal code points",
+        "empty-prefix early return",
+        "provisional pending human review"
+      ],
+      "evidence": "Iterates edit distances and diagonals, selects x from adjacent diagonals, and extends x and y while characters match. Stores reached positions in next_frontier and derives the LCS length as (m + n - distance) // 2 upon reaching both prefix endpoints.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "insertion/deletion edit-distance frontier",
+        "furthest-reaching position per diagonal",
+        "in-place frontier dictionary updates",
+        "greedy extension across equal code points",
+        "empty-prefix early return",
+        "provisional pending human review"
+      ],
+      "evidence": "Iterates edit counts and diagonals, selects x from adjacent diagonals, and extends x and y while characters match. Updates frontier[diagonal] directly and derives the LCS length as (m + n - edits) // 2 upon reaching both prefix endpoints.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

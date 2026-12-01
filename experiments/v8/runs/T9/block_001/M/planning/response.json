@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozJ5s4bd01nO709BMpRPROMEkjzv",
+  "object": "chat.completion",
+  "created": 1795820771,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Build character-position integer masks for the shorter prefix. Scan the other prefix, updating a bit-vector LCS frontier using shifts, subtraction, and Boolean operations. Return its population count.\",\n      \"fit\": \"Shared small alphabets favor compact, reusable masks. Suitable at length 30 and especially attractive at 300, where integer operations process many frontier positions together.\",\n      \"cost_prediction\": \"Mask construction requires linear character visits plus integer operations. Each scanned character uses a constant number of arbitrary-precision operations across the shorter prefix's bit width. Small alphabets limit mask storage.\",\n      \"mechanism_choice\": \"Choose the established bit-parallel LCS recurrence rather than either supplied mechanism. Exact character-keyed masks preserve Unicode equality. Use only specified prefixes and local state.\"\n    },\n    {\n      \"id\": \"rolling_row\",\n      \"strategy\": \"Apply one-row dynamic programming, using the shorter prefix as columns. Preserve each upper entry before updating and carry the previous diagonal.\",\n      \"fit\": \"Straightforward for both 30 and 300. Predictable under dense repetition, but performs one Python-level update per prefix-position pair.\",\n      \"cost_prediction\": \"O(mn) time and O(min(m,n)) auxiliary space. Equal lengths require 900 or 90,000 cell updates, respectively; these are operation counts, not timing measurements.\",\n      \"mechanism_choice\": \"Retain S_LINE with shorter-row orientation. It directly implements the LCS recurrence and provides a simple, dependable alternative to bit-parallel processing.\"\n    },\n    {\n      \"id\": \"postings\",\n      \"strategy\": \"Index positions in the shorter prefix; visit matching positions backward for each character of the other prefix. Maintain strictly increasing minimal endpoints using standard-library lower-bound search.\",\n      \"fit\": \"Worth considering when actual matches are sparse at either size. A shared small alphabet often produces dense matches, weakening its advantage, particularly at 300.\",\n      \"cost_prediction\": \"O(m+n+r log(min(m,n)+1)) time and O(min(m,n)) auxiliary space, where r is the number of matching position pairs. Dense repetition can make r=mn.\",\n      \"mechanism_choice\": \"Retain S_POSTINGS without materializing match pairs. Reverse position visits prevent reuse of one scanned occurrence; lower-bound replacement enforces strict position growth.\"\n    }\n  ],\n  \"selection_criteria\": \"Prefer bit-parallel LCS for both stated sizes and the shared small alphabet. Use rolling-row DP when implementation simplicity dominates. Consider postings only with evidence of sparse matches. All approaches handle empty prefixes, exact Unicode equality, immutable inputs, and integer-only results.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 828,
+    "completion_tokens": 560,
+    "total_tokens": 1388,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

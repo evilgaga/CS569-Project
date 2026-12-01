@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "bisect_left prevents equal values extending the subsequence",
+        "auxiliary tails list",
+        "does not mutate input",
+        "empty input returns 0"
+      ],
+      "evidence": "`index = bisect_left(tails, value)` locates the replacement position; `tails.append(value)` or `tails[index] = value` updates tails; `return len(tails)` returns the length."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "bisect_left prevents equal values extending the subsequence",
+        "auxiliary tails list",
+        "does not mutate input",
+        "empty input returns 0"
+      ],
+      "evidence": "`position = bisect_left(tails, value)` locates the replacement position; `tails.append(value)` or `tails[position] = value` updates tails; `return len(tails)` returns the length."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "bisect_left prevents equal values extending the subsequence",
+        "auxiliary tails list",
+        "does not mutate input",
+        "empty input returns 0"
+      ],
+      "evidence": "`i = bisect_left(tails, x)` locates the replacement position; `tails.append(x)` or `tails[i] = x` updates tails; `return len(tails)` returns the length."
+    }
+  ]
+}

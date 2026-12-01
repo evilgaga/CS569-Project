@@ -1,0 +1,145 @@
+{
+  "candidates": [
+    {
+      "id": "tails_frontier",
+      "shared_core": [
+        {
+          "id": "T1",
+          "kind": "relation",
+          "text": "For a Python integer list, compute the length of a strictly increasing, order-preserving, not necessarily contiguous subsequence; equal values cannot extend it."
+        },
+        {
+          "id": "T2",
+          "kind": "relation",
+          "text": "Maintain a frontier whose entry k is the smallest achievable terminal value for a subsequence of length k+1."
+        },
+        {
+          "id": "T3",
+          "kind": "action",
+          "text": "Scan left to right; binary-search the first frontier entry greater than or equal to the current value, then replace it or append if none exists."
+        },
+        {
+          "id": "T4",
+          "kind": "decision",
+          "text": "Return the frontier length as an int, including 0 for empty input, without mutating the input."
+        },
+        {
+          "id": "T5",
+          "kind": "decision",
+          "text": "Use only standard-library facilities and local state, with no I/O or reflection; worst-case time is O(n log n), space O(n), and decreasing input keeps one frontier entry."
+        }
+      ],
+      "analogy": "Objects: routing-table slots map to subsequence lengths; route costs map to minimum terminal values. Relations: slot k stores the smallest ending for length k+1. Actions: process the Python integer list left-to-right; binary-search the first cost >= the value, replacing it, or append. This routing-table mapping computes strictly increasing, order-preserving, possibly noncontiguous subsequences; equality never extends them. Return the slot count as an int, or 0 when empty; leave input unchanged. Use only standard-library facilities and local state, without I/O or reflection. Worst-case time O(n log n), space O(n); decreasing input retains one slot.",
+      "direct": "Maintain frontier entries for subsequence lengths: entry k stores the smallest terminal value achievable for length k+1. Process the Python integer list left-to-right. Binary-search the first entry >= the current value and replace it; append when none exists. This computes the length of a strictly increasing, order-preserving, possibly noncontiguous subsequence, so equality never extends a subsequence. Return the frontier length as an int, or 0 when empty, without changing input. Use only standard-library facilities and local state, without I/O or reflection. Worst-case time O(n log n), space O(n); decreasing input retains one entry.",
+      "analogy_clause_ids": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "direct_clause_ids": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "information_alignment": "Routing slots correspond exactly to frontier entries, and route costs to minimum terminal values. Both presentations specify the same search boundary, update, return, restrictions, and complexity. Routing terminology adds imagery, not a routing algorithm or additional optimization."
+    },
+    {
+      "id": "endpoint_dynamic_programming",
+      "shared_core": [
+        {
+          "id": "D1",
+          "kind": "relation",
+          "text": "For a Python integer list, compute the length of a strictly increasing, order-preserving, not necessarily contiguous subsequence; equal values cannot extend it."
+        },
+        {
+          "id": "D2",
+          "kind": "relation",
+          "text": "Treat each position as an endpoint with an initially unit length."
+        },
+        {
+          "id": "D3",
+          "kind": "action",
+          "text": "Process positions left to right; for each earlier strictly smaller value, maximize the current endpoint length against that earlier endpoint length plus one."
+        },
+        {
+          "id": "D4",
+          "kind": "decision",
+          "text": "Return the maximum endpoint length as an int, or 0 for empty input, without mutating input."
+        },
+        {
+          "id": "D5",
+          "kind": "decision",
+          "text": "Use only standard-library facilities and local state, with no I/O or reflection; time is O(n²), space O(n), and decreasing input still scans all earlier positions."
+        }
+      ],
+      "analogy": "Objects: build-system tasks map to Python integer-list positions; task depths map to endpoint lengths, initially 1. Relations: an earlier task is eligible only when its value is strictly smaller. Actions: process left-to-right, scanning every earlier task and maximizing the current depth against each eligible depth plus one. This models strictly increasing, order-preserving, possibly noncontiguous subsequences; equal values cannot extend them. Return maximum depth as an int, or 0 when empty; preserve input. Use only standard-library facilities and local state, without I/O or reflection. Time O(n²), space O(n); decreasing input still scans every earlier position.",
+      "direct": "Assign each position in the Python integer list an endpoint length, initially 1. An earlier position can extend to the current position only if its value is strictly smaller. Process positions left-to-right, scanning every earlier position and maximizing the current length against each eligible length plus one. This computes strictly increasing, order-preserving, possibly noncontiguous subsequences; equal values cannot extend them. Return the maximum endpoint length as an int, or 0 when empty; preserve input. Use only standard-library facilities and local state, without I/O or reflection. Time O(n²), space O(n); decreasing input still scans every earlier position.",
+      "analogy_clause_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "direct_clause_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "information_alignment": "Build tasks correspond to positions, eligibility to an earlier strictly smaller value, and task depth to endpoint length. Both explicitly scan all predecessors rather than introducing a separate graph construction or scheduler. Initialization, empty handling, restrictions, and complexity match."
+    },
+    {
+      "id": "compressed_prefix_maximum",
+      "shared_core": [
+        {
+          "id": "F1",
+          "kind": "relation",
+          "text": "For a Python integer list, compute the length of a strictly increasing, order-preserving, not necessarily contiguous subsequence; equal values cannot extend it."
+        },
+        {
+          "id": "F2",
+          "kind": "action",
+          "text": "Coordinate-compress sorted distinct values into increasing ranks and initialize a Fenwick tree for prefix maxima to zero."
+        },
+        {
+          "id": "F3",
+          "kind": "action",
+          "text": "Scan original order; query the maximum over strictly smaller ranks, add one, and update the current rank using maximum."
+        },
+        {
+          "id": "F4",
+          "kind": "decision",
+          "text": "Return the maximum computed length as an int, or 0 for empty input, without mutating input."
+        },
+        {
+          "id": "F5",
+          "kind": "decision",
+          "text": "Use only standard-library facilities and local state, with no I/O or reflection; time is O(n log n), space O(n), and decreasing input gives length one when nonempty."
+        }
+      ],
+      "analogy": "Objects: database keys map to sorted distinct integer ranks; prefix-summary records map to a zero-initialized Fenwick tree of maxima. Actions: coordinate-compress the Python integer list; ingest original order, query strictly smaller ranks, add one, and maximize the current rank's summary. Relations: summaries encode strictly increasing, order-preserving, possibly noncontiguous subsequence lengths; equal keys cannot extend them. Return the largest computed length as an int, or 0 when empty; preserve input. Use only standard-library facilities and local state, without I/O or reflection. Time O(n log n), space O(n); nonempty decreasing input gives one.",
+      "direct": "Coordinate-compress sorted distinct values of the Python integer list into increasing ranks. Initialize a Fenwick tree of prefix maxima to zero. Scan original order: query the maximum over strictly smaller ranks, add one, and update the current rank using maximum. The computed lengths describe strictly increasing, order-preserving, possibly noncontiguous subsequences; equal values cannot extend them. Return the maximum computed length as an int, or 0 when empty; preserve input. Use only standard-library facilities and local state, without I/O or reflection. Time O(n log n), space O(n); nonempty decreasing input gives one.",
+      "analogy_clause_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "direct_clause_ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "information_alignment": "Database keys correspond to compressed ranks, ingestion to original-order traversal, and prefix-summary records to Fenwick maxima. The database is only a conceptual mapping, not external storage. Both presentations name the same structure and preserve compression, strict query boundary, update rule, restrictions, and complexity."
+    }
+  ]
+}

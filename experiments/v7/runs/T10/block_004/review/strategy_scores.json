@@ -1,0 +1,52 @@
+{
+  "human_reviewed": false,
+  "status": "provisional",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Append fast path for a new largest tail",
+        "Leftmost replacement prevents equal values from extending the subsequence"
+      ],
+      "evidence": "\"tails.append(value)\" or \"tails[bisect_left(tails, value)] = value\"; returns \"len(tails)\""
+    },
+    {
+      "id": "B002",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Bit-parallel LCS state against sorted distinct input values",
+        "Distinct-value bit-position encoding",
+        "Early return for strictly increasing input"
+      ],
+      "evidence": "\"reference = sorted(set(arr))\"; \"state = matches & ~(matches - shifted)\"; returns \"state.bit_count()\""
+    },
+    {
+      "id": "B003",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "Stores the best subsequence length ending at each index",
+        "Strict comparison excludes equal-value extensions"
+      ],
+      "evidence": "\"for j in range(i)\"; \"if arr[j] < arr[i]: best = max(best, lengths[j] + 1)\"; \"lengths[i] = best\""
+    },
+    {
+      "id": "B004",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "One-based distinct-value ranks",
+        "Fenwick tree storing prefix maxima",
+        "Queries ranks strictly below the current rank"
+      ],
+      "evidence": "\"index = rank - 1\"; \"index -= index & -index\"; \"tree[index] = max(tree[index], length)\"; \"index += index & -index\""
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "source_id": "LLM_T2_C1_01",
+  "review_stage": "before_formal_code_generation",
+  "description_preserved_exactly": true,
+  "computing_domain": true,
+  "structural_fit": true,
+  "inspectable_core_action": true,
+  "required_core": "Compile a denylist membership index; decide each packet independently by exact identifier membership; reject denied packets and forward allowed occurrences unchanged in arrival order.",
+  "evidence": "The source is a stateless computing firewall and ordered packet trace. Membership rejection, exact identifiers, stable forwarding and repeated packets directly correspond to the string contract; the core can be inspected in membership and output construction code.",
+  "caveats": "This is very close to the old fixed denied-record registry and may be little more than a computational restatement. Independent LLM provenance does not guarantee a new strategy. Retain the first valid source rather than resampling for novelty or performance.",
+  "status": "provisional_local_source_review_pending_human",
+  "human_reviewed": false,
+  "selection": "first_valid_source_response; no replacement for lack of novelty"
+}

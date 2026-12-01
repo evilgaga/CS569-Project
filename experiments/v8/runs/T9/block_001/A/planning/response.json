@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozJuYDNsFEmSolkYH3DvnK7rRpOG",
+  "object": "chat.completion",
+  "created": 1795820822,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Build character-to-position bit masks for the shorter prefix. Scan the other prefix using the standard bit-parallel LCS recurrence; count set bits in the final state. Return zero for an empty prefix.\",\n      \"fit\": \"Preferred for shared small alphabets at both lengths 30 and 300. Python integer operations process multiple DP positions together, avoiding a Python-level inner loop.\",\n      \"cost_prediction\": \"Linear prefix scans plus integer operations over the shorter prefix per scanned character. Mask storage scales with distinct characters times bit-vector width. No measured crossover is assumed.\",\n      \"mechanism_choice\": \"Use established bit-parallel LCS, independently of the supplied mappings. Position masks encode exact Unicode character matches; the state encodes adjacent DP-length differences.\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Maintain one DP row over the shorter prefix, saving the old diagonal before overwriting each entry. Equal characters extend the diagonal; otherwise retain the larger upper or left value.\",\n      \"fit\": \"Simple, predictable baseline for both 30 and 300. Small alphabets do not degrade its complexity, though Python-level cell updates make it less attractive than bitsets here.\",\n      \"cost_prediction\": \"O(mn) time and O(min(m,n)) auxiliary space. Equal-length prefixes require 900 or 90,000 cell updates, respectively, excluding initialization.\",\n      \"mechanism_choice\": \"Use S_LINE's storage-lifetime mapping directly: only upper, left, and diagonal predecessors remain necessary. Preserve the stated exact-equality recurrence and empty-prefix boundary.\"\n    },\n    {\n      \"id\": \"postings\",\n      \"strategy\": \"Index positions by character in one prefix. Scan the other prefix forward, visiting matching positions backward and maintaining minimal increasing-chain endpoints with bisect_left.\",\n      \"fit\": \"A known alternative for sparse matches, but generally unfavorable for shared small alphabets at both sizes because repeated characters generate many matching pairs.\",\n      \"cost_prediction\": \"O(m+n+r log(min(m,n)+1)) time and O(min(m,n)) auxiliary space when indexing the shorter prefix. Dense repetition permits r=mn, adding binary-search overhead.\",\n      \"mechanism_choice\": \"Use S_POSTINGS with Hunt–Szymanski ordering. Descending posting visits prevent reusing one scanned occurrence; lower-bound replacement enforces strictly increasing indexed positions.\"\n    }\n  ],\n  \"selection_criteria\": \"Choose standard bit-parallel LCS for both supplied sizes and the shared-small-alphabet profile. Retain rolling DP for implementation simplicity. Consider postings only for genuinely sparse matches; the supplied workload does not favor it. All approaches use only requested prefixes and exact code-point equality.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 828,
+    "completion_tokens": 573,
+    "total_tokens": 1401,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

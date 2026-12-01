@@ -1,0 +1,77 @@
+{
+  "task": "T10",
+  "condition": "M3",
+  "trial": 3,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "T10_B3_A1",
+  "source_id": "T10_B3_A1",
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "T10_B3_A1",
+    "evaluations": [
+      {
+        "id": "T10_B3_A2",
+        "mechanism": "Coordinate-compress values and maintain prefix maximum subsequence lengths in a Fenwick tree.",
+        "fit_reason": "Processing positions in order preserves subsequence order. Querying ranks strictly below the current rank excludes equal values. Empty input returns zero, and compression need not mutate the input.",
+        "time_complexity": "O(n + k log k + n log(k + 1)), where k is the number of distinct values.",
+        "space_complexity": "O(k) auxiliary space.",
+        "python_cost": "Sorting, rank dictionaries, and Python-level Fenwick query/update loops add overhead compared with standard-library binary search on a frontier.",
+        "applicable_regimes": "Correct for lengths 100 and 10000 across random duplicates, decreasing sequences, and increasing sequences. Small distinct-value counts reduce tree depth.",
+        "rejection_or_advantage": "Efficient but performs unnecessary coordinate compression and aggregation bookkeeping when only the final LIS length is required."
+      },
+      {
+        "id": "T10_B3_A3",
+        "mechanism": "For each position, scan earlier positions and compute one plus the maximum depth among strictly smaller values.",
+        "fit_reason": "The dependency recurrence directly expresses a strictly increasing subsequence in input order. Equal values are excluded, empty input yields zero, and input mutation is unnecessary.",
+        "time_complexity": "O(n^2) time.",
+        "space_complexity": "O(n) auxiliary space.",
+        "python_cost": "Nested Python loops incur quadratic comparison and indexing overhead; length 10000 entails roughly 50 million predecessor inspections.",
+        "applicable_regimes": "Correct for every public family. Reasonable for length 100, but quadratic inspections remain on random, decreasing, and increasing inputs at length 10000.",
+        "rejection_or_advantage": "Simple recurrence, but repeatedly examines predecessors whose contributions can be summarized by a much smaller frontier."
+      },
+      {
+        "id": "T10_B3_A1",
+        "mechanism": "Maintain minimum achievable ending values by subsequence length; replace the first ending value greater than or equal to each input value, or append.",
+        "fit_reason": "Ordered processing preserves input order. Lower-bound replacement prevents equal values from extending a subsequence. Frontier length is exactly the LIS length; empty input leaves it zero, without modifying the input.",
+        "time_complexity": "O(n log(L + 1)) time, where L is the LIS length.",
+        "space_complexity": "O(L) auxiliary space.",
+        "python_cost": "Standard-library bisect_left provides C-level binary search. Each item needs one search and one list replacement or amortized append, without sorting or rank dictionaries.",
+        "applicable_regimes": "Suitable for both lengths. Decreasing inputs keep one frontier entry; increasing inputs grow to n with logarithmic searches; random duplicates use lower-bound replacement correctly.",
+        "rejection_or_advantage": "Best predicted overall cost: directly maintains only the length-relevant frontier and avoids quadratic predecessor scans and coordinate-compression work."
+      }
+    ],
+    "ranking": [
+      "T10_B3_A1",
+      "T10_B3_A2",
+      "T10_B3_A3"
+    ],
+    "selection_reason": "Select T10_B3_A1 for its exact strict-subsequence semantics, O(n log(L + 1)) time, and O(L) space. It handles all stated workloads without preprocessing and can use standard-library binary search rather than Python-level tree traversals. These are cost predictions, not measured benchmarks. The selected frontier core is committed.",
+    "selected_core": "Maintain a sorted frontier whose entry at index j is the smallest possible ending value of an increasing subsequence of length j + 1 among processed elements. For each value, replace the first entry greater than or equal to it, or append if none exists. Return the frontier length.",
+    "mapping": "Jobs map to input elements, resource thresholds to integer values, and pipeline depths to subsequence lengths. A strictly larger threshold corresponds to a valid increasing extension. Replacing a frontier threshold improves an attainable ending value without increasing length; appending establishes a new longer subsequence.",
+    "plan": "Use bisect_left from the standard library and a fresh empty frontier list. Traverse arr without mutation, locate each value's lower-bound position, and replace or append accordingly. Return len(frontier), which is an int and naturally equals zero for empty input. Use no I/O or external state."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:55:09.511269+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "selected_id": "C1",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Directly satisfies strict increase by replacing the first tail greater than or equal to each value. Processes input order without mutation; empty input yields zero.",
+      "cost_prediction": "O(n log(L + 1)) time and O(L) space, where L is LIS length. Standard-library binary search should keep overhead low at both 100 and 3000 items.",
+      "tradeoff": "Requires a minimal-tail invariant, but avoids quadratic scans and coordinate-compression overhead."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct positional dynamic programming: only strictly smaller earlier values contribute. Supports duplicates, empty input, and nonmutation.",
+      "cost_prediction": "O(n²) time and O(n) space. Inspects 4,950 predecessor pairs at length 100 and 4,498,500 at length 3000, regardless of duplicates.",
+      "tradeoff": "Straightforward recurrence, but predicted quadratic work makes it less attractive when both public sizes matter equally."
+    },
+    {
+      "id": "C3",
+      "fit": "Correctly enforces strict increase by querying ranks below the current rank before updating. Compression can leave the input unchanged.",
+      "cost_prediction": "With m distinct values, compression takes O(n + m log m) expected time; Fenwick processing takes O(n log(m + 1)) time and O(m) space. Sorting, ranking, queries, and updates add overhead.",
+      "tradeoff": "Duplicates reduce the index size, but the additional machinery is unlikely to outperform C1 for this length-only task."
+    }
+  ],
+  "reason": "Commit to C1 before timings or implementations. It combines favorable scaling with low expected overhead at both equally weighted sizes, handles duplicates naturally, and needs neither coordinate compression nor pairwise predecessor scans."
+}

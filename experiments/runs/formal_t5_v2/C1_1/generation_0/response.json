@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobyumOAGlVN1EI9wRZKOmid6pvXn",
+  "object": "chat.completion",
+  "created": 1795731108,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**Source-to-target mapping:** The ordered table maps to `item_list`, the requested key to `item`, and the position markers to inclusive indices `low` and `high`. Sorted order lets the search discard positions that cannot contain the target. Concretely, when the middle value is smaller than `item`, the code moves `low` past the middle.\n\n**Implementation plan:** Repeatedly inspect the middle of the remaining interval. Return `True` on equality; otherwise retain only the appropriate half. Return `False` when the interval becomes empty. This handles empty lists and duplicates without mutation, using O(log n) time and O(1) auxiliary space.\n\n```python\ndef binary_search(item_list, item):\n    low, high = 0, len(item_list) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        value = item_list[mid]\n\n        if value == item:\n            return True\n        if value < item:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return False\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 463,
+    "completion_tokens": 230,
+    "total_tokens": 693,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

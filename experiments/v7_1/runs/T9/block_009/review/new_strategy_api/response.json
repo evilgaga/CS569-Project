@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyZg0xF7QImNbMnmXztvttSwOPLz",
+  "object": "chat.completion",
+  "created": 1795817956,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"empty-prefix and disjoint-alphabet early returns\",\n        \"enumerates subsequences of the shorter prefix in descending length\",\n        \"greedy forward scan tests each candidate\"\n      ],\n      \"evidence\": \"Uses combinations of indices to enumerate candidates and returns the first length whose selected characters match in order in the other prefix. Provisional pending human review.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"empty-prefix and disjoint-alphabet early returns\",\n        \"edit-distance-layer diagonal frontier\",\n        \"furthest-reaching position per diagonal\",\n        \"greedy extension across equal characters\"\n      ],\n      \"evidence\": \"Updates a diagonal-to-position frontier from adjacent diagonals at each insertion/deletion distance, extends matching runs, and converts the terminal distance to an LCS length. Provisional pending human review.\"\n    },\n    {\n      \"id\": \"B007\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"empty-prefix and disjoint-alphabet early returns\",\n        \"prefix slicing\",\n        \"edit-distance-layer diagonal frontier\",\n        \"furthest-reaching position per diagonal\",\n        \"greedy extension across equal characters\"\n      ],\n      \"evidence\": \"Builds each distance layer from adjacent frontier diagonals, advances through equal characters, and returns (m + n - d) // 2 upon reaching both prefix ends. Provisional pending human review.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1026,
+    "completion_tokens": 338,
+    "total_tokens": 1364,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

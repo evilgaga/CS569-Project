@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Reject each visitor whose badge belongs to the prohibited register; append every other visitor to the exit line in arrival order.",
+  "mapping": "Each integer occurrence is a visitor. Sorting a copy establishes ascending arrival order, and each occurrence receives its position as a unique badge. The prohibited register contains positions n and above. Stable admission filtering therefore retains precisely the smallest requested occurrences, including duplicates.",
+  "plan": "Return an empty list immediately when n is zero. Otherwise sort a copy of the input, represent prohibited positions with a range, and inspect each position for register membership. Append only unbarred values in their existing order.",
+  "reason": "Register membership directly determines which occurrences enter the result. Stable filtering preserves ascending order, unique positional badges preserve duplicates, and sorting a copy leaves the input unchanged."
+}

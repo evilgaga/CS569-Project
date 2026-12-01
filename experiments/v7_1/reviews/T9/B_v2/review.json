@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "id": "grid",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "grounded",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Spreadsheet dependencies map to prefix-score dependencies; row-order recalculation and safe storage recycling correspond to the LCS recurrence and two-row buffers. Zero boundaries and the terminal score agree with the contract.",
+      "source_evidence": "Spreadsheet formula recalculation supplies a recognizable source system and independent operational goal. Dependency scheduling and recycling consumed values provide concrete source actions rather than name-only framing.",
+      "equivalence_evidence": "Both presentations supply the same dependencies, recurrence, traversal, boundary conditions, storage policy, and output interpretation. Spreadsheet terminology adds no substantive operation, assumption, or cost cue.",
+      "public_information_evidence": "Uses only the supplied contract and general algorithmic material. It introduces no hidden workload details, target outputs, timings, or previous decisions.",
+      "admissible": true,
+      "class": "grounded_valid"
+    },
+    {
+      "id": "bits",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Keys, addresses, and posting bitmaps correspond to code points, prefix positions, and occurrence masks. The separate score-increment frontier, shared subtraction update, and final population count consistently implement the stated LCS mechanism.",
+      "source_evidence": "Bitmap indexing grounds the occurrence-mask representation, but no independent source objective explains the ordered frontier updates or population-count result. That mechanism is supplied as target scoring rather than an independently motivated index operation. This is weak, not contradictory.",
+      "equivalence_evidence": "Both sides receive identical frontier semantics, formula, prefix restrictions, borrow-propagation explanation, and population-count output. Posting-bitmap terminology adds no substantive computational information.",
+      "public_information_evidence": "The bitmap strategy and its explanation do not disclose hidden data or measured performance. No target outputs, timings, or prior decisions appear.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "sparse",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "grounded",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Equijoin keys and record addresses map to matching characters and positions. Descending batches prevent reuse of one arriving character; lower-bound endpoint replacement maintains strictly increasing chains and yields the LCS length.",
+      "source_evidence": "Indexed equijoin provides a concrete source operation: retrieving matching-address batches for arriving keys. The explicitly constructed ordered-chain frontier extends that grounded operation coherently; it does not falsely claim ordinary equijoins inherently compute longest chains.",
+      "equivalence_evidence": "Both presentations specify indexing, ordered arrivals, descending batches, minimal-endpoint replacement or append, frontier-length output, and in-memory dictionaries and lists. Source framing supplies no additional algorithmic or cost information.",
+      "public_information_evidence": "All indexing and chain-maintenance details are presented algorithmic guidance, not hidden evaluation information. No target outputs, timings, previous decisions, or undisclosed workload properties are supplied.",
+      "admissible": true,
+      "class": "grounded_valid"
+    }
+  ],
+  "eligible": true,
+  "task": "T9",
+  "block": 0,
+  "material": "B_v2",
+  "material_path": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7\\runs\\T9\\B_materials_v2.json",
+  "material_sha256": "7252bcf01fa7ae3dc87be9e20ea0a9adafbe197616ac53d55f2209014081a49d",
+  "public_profile": "all task profiles",
+  "human_reviewed": false,
+  "utc": "2026-11-27T22:07:39.116705+00:00",
+  "review_version": "v7.1-separated"
+}

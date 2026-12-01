@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxKQKuXpGTxcTIXgmw2jA1uCTHCf",
+  "object": "chat.completion",
+  "created": 1795813166,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"checks\": {\n    \"same_canonical_information\": true,\n    \"equivalent_mapping_information\": true,\n    \"no_extra_algorithm_or_formula\": true,\n    \"same_names_assumptions_exceptions\": true,\n    \"distinct_mechanisms\": true,\n    \"source_is_computing\": true,\n    \"no_hidden_input_or_timing\": true,\n    \"no_code_or_answer_encoding\": true\n  },\n  \"evidence\": {\n    \"grid_dynamic_programming\": \"Spreadsheet dependencies map to prefix-table dependencies. Both versions give identical initialization, recurrence, evaluation order, return value, and restrictions; no spreadsheet-specific behavior is required.\",\n    \"bit_parallel_frontier\": \"Packed-register positions and frontier bits map explicitly to Y positions and row increases. Masks, zero defaults, update formulas, and population-count return are identical and shared with the canonical core. Neither version requires fixed-width hardware.\",\n    \"indexed_match_chains\": \"Inverted-index postings map to matching Y positions, and summaries map to minimum chain endings. Both versions specify descending processing, identical binary-search replacement, and prevention of X-position reuse. Strict increase is explicit in the shared core and enforced by both descriptions.\"\n  },\n  \"issues\": [\n    \"Provisional LLM review only, not human approval. No target-model outputs or measured times were provided.\",\n    \"The computing analogies are close to the implementation representations, especially packed registers and inverted indexes, but identify recognizable source mechanisms rather than merely renaming LCS.\"\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2156,
+    "completion_tokens": 402,
+    "total_tokens": 2558,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2153,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 84,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

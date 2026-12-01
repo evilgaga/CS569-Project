@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxbJJR1mgOQftfGGJgPIqQDVzLGR",
+  "object": "chat.completion",
+  "created": 1795814213,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"Myers-style insertion/deletion edit-distance frontier\",\n        \"Stores furthest reachable x coordinate per diagonal\",\n        \"Extends matching runs and converts edit distance to LCS length\",\n        \"Explicit empty-prefix check and fallback return\"\n      ],\n      \"evidence\": \"\\\"frontier[diagonal] = x\\\"; \\\"while x < m and y < n and (X[x] == Y[y])\\\"; \\\"return (m + n - distance) // 2\\\"\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\n        \"Single in-place DP row\",\n        \"Saves previous diagonal value in a scalar\",\n        \"Orients shorter prefix as row width\",\n        \"Explicit empty-prefix check\"\n      ],\n      \"evidence\": \"\\\"row = [0] * (n + 1)\\\"; \\\"above = row[j]\\\"; \\\"row[j] = diagonal + 1\\\"; \\\"diagonal = above\\\"\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\n        \"Indexes matching positions by character\",\n        \"Processes each character's matching positions in descending order\",\n        \"Maintains increasing-subsequence tails with binary search\",\n        \"Orients shorter prefix as indexed sequence\"\n      ],\n      \"evidence\": \"\\\"positions.setdefault(Y[j], []).append(j)\\\"; \\\"for j in reversed(positions.get(X[i], ()))\\\"; \\\"k = bisect_left(tails, j)\\\"; \\\"tails[k] = j\\\"\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\n        \"Character-position masks stored as Python integers\",\n        \"Bit-parallel LCS state updates using shifts and subtraction\",\n        \"Returns population count of final state\",\n        \"Orients shorter prefix as bitset width\"\n      ],\n      \"evidence\": \"\\\"masks[ch] = masks.get(ch, 0) | 1 << j\\\"; \\\"state = merged & ~(merged - (state << 1 | 1))\\\"; \\\"return bin(state).count('1')\\\"\"\n    },\n    {\n      \"id\": \"B005\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"Myers-style insertion/deletion edit-distance frontier\",\n        \"Stores furthest reachable x coordinate per diagonal\",\n        \"Extends matching runs and converts edit distance to LCS length\",\n        \"Explicit empty-prefix check\"\n      ],\n      \"evidence\": \"\\\"frontier = {1: 0}\\\"; \\\"frontier[diagonal] = x\\\"; \\\"while x < m and y < n and (X[x] == Y[y])\\\"; \\\"return (m + n - distance) // 2\\\"\"\n    },\n    {\n      \"id\": \"B006\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"Myers-style insertion/deletion edit-distance frontier\",\n        \"Stores furthest reachable x coordinate per diagonal\",\n        \"Extends matching runs and converts edit distance to LCS length\",\n        \"Explicit empty-prefix check and fallback return\"\n      ],\n      \"evidence\": \"\\\"frontier[diagonal] = x\\\"; \\\"while x < m and y < n and (X[x] == Y[y])\\\"; \\\"return (m + n - distance) // 2\\\"\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1512,
+    "completion_tokens": 766,
+    "total_tokens": 2278,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1509,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

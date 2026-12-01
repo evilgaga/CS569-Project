@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eozc1Zynmep6JhCqvN5F7T9gojHVU",
+  "object": "chat.completion",
+  "created": 1795821945,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"tails_lower_bound\",\n      \"strategy\": \"Maintain minimum tails by subsequence length; use bisect_left to replace the first tail greater than or equal to each value, appending only when none exists.\",\n      \"fit\": \"Excellent for strictly decreasing inputs at both lengths 100 and 3000: the frontier stays at length one. Handles arbitrary inputs, duplicates, and empty lists without mutation.\",\n      \"cost_prediction\": \"O(n log(L + 1)) time and O(L) auxiliary space for LIS length L; decreasing inputs require O(n) time and O(1) space.\",\n      \"mechanism_choice\": \"Use S_PATHS with standard-library bisect_left. Equality replaces rather than extends, preserving strictness.\"\n    },\n    {\n      \"id\": \"tails_endpoint_fast_path\",\n      \"strategy\": \"Maintain tails; first replace tails[0] when x is no larger, otherwise append if x exceeds the last tail, and use bisect_left for remaining values.\",\n      \"fit\": \"Preferred for both decreasing workload sizes: every value after initialization takes the first-tail replacement path. Retains correctness for all other input orders.\",\n      \"cost_prediction\": \"O(n) time and O(1) auxiliary space on decreasing inputs; O(n log(L + 1)) time and O(L) space generally. Endpoint checks avoid binary-search calls on the supplied workload.\",\n      \"mechanism_choice\": \"Retain S_PATHS with endpoint shortcuts. Handle an empty frontier before indexing; return its length.\"\n    },\n    {\n      \"id\": \"fenwick_prefix_max\",\n      \"strategy\": \"Coordinate-compress values, then process ranks in input order, querying the maximum score below each rank and applying a maximum update.\",\n      \"fit\": \"Correct at both sizes, but unnecessarily expensive for decreasing inputs because compression and tree operations remain despite LIS length one.\",\n      \"cost_prediction\": \"O(n log n) overall time and O(m) auxiliary space for m distinct values; decreasing inputs have m = n, including lengths 100 and 3000.\",\n      \"mechanism_choice\": \"S_FREQ is valid but not preferred. Query rank minus one to exclude equal values; keep input unchanged.\"\n    }\n  ],\n  \"selection_criteria\": \"Select endpoint-fast-path tails for both supplied sizes: linear decreasing-input work and constant frontier storage, with general correctness preserved. Plain bisect tails favors simplicity. Fenwick adds unnecessary compression and storage for this length-only task. No measured performance claims.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 746,
+    "completion_tokens": 523,
+    "total_tokens": 1269,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

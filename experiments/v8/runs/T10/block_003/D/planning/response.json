@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoza8hkb775cFZm2tXuWR2u5h73W8",
+  "object": "chat.completion",
+  "created": 1795821828,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"tails_bisect\",\n      \"strategy\": \"Maintain minimum tails for increasing subsequences; use bisect_left to replace the first tail greater than or equal to each value, or append. Return the tails count.\",\n      \"fit\": \"Strong default for duplicate-rich random lists at both lengths 100 and 3000. Equal values replace rather than extend tails. Input remains unchanged; empty input returns zero.\",\n      \"cost_prediction\": \"O(n log(L+1)) time and O(L) auxiliary storage, where L is the LIS length. Standard-library binary search limits Python-level work. No measured performance claim.\",\n      \"mechanism_choice\": \"Prefer standard-library bisect_left on a separate tails list; its left-boundary semantics enforce strict increase.\"\n    },\n    {\n      \"id\": \"quadratic_dp\",\n      \"strategy\": \"For each position, compute one plus the largest subsequence length at an earlier position having a strictly smaller value. Return the maximum, defaulting to zero.\",\n      \"fit\": \"Straightforward at length 100, including duplicates. At length 3000, repeated pair comparisons make it less attractive than tails-based binary search.\",\n      \"cost_prediction\": \"O(n²) time and O(n) auxiliary storage. Processes n(n−1)/2 earlier-position pairs regardless of duplicate frequency.\",\n      \"mechanism_choice\": \"Use an integer DP list and strict comparisons. Retain as a simple reference approach, not the preferred shared implementation.\"\n    },\n    {\n      \"id\": \"compressed_fenwick\",\n      \"strategy\": \"Coordinate-compress values. Process input order, querying a Fenwick tree for the best length at strictly smaller ranks, then update the current rank.\",\n      \"fit\": \"Correct for both sizes and duplicates; repeated values share ranks. More bookkeeping than tails, especially at length 100, without an evident advantage for length-only results.\",\n      \"cost_prediction\": \"O(n log(m+1) + m log(m+1)) time and O(m) auxiliary storage, where m is the distinct-value count. Compression and Python-level tree operations add overhead.\",\n      \"mechanism_choice\": \"Query through rank minus one to exclude equal values. Consider when rank-based state is otherwise needed; unnecessary here.\"\n    }\n  ],\n  \"selection_criteria\": \"Choose tails_bisect for both equally weighted sizes: efficient asymptotic cost, compact storage, and direct duplicate handling. Avoid size-based switching without evidence. All candidates preserve the input and can return an integer zero for empty input.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 339,
+    "completion_tokens": 532,
+    "total_tokens": 871,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

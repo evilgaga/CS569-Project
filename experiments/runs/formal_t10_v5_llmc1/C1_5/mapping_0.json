@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Maintain ordered pile tops. For each key, binary-search the leftmost top greater than or equal to it; replace that top, or append a new pile if none qualifies. Each conceptual pile is nonincreasing from bottom to top.",
+  "mapping": "Pile tops represent the smallest achievable ending values for strictly increasing subsequences of each length. Replacing the leftmost top greater than or equal to a key preserves these ordered minimal endings. Equal keys replace rather than extend, ensuring strict increase. The number of piles equals the longest increasing subsequence length.",
+  "plan": "Keep a local list of pile tops. Process input values in order, using bisect_left to locate the replacement position. Replace the qualifying top or append when the position equals the pile count. Return the final count. This takes O(n log n) time and O(n) auxiliary space without mutating the input.",
+  "reason": "The required pile-top transition directly computes the requested strictly increasing subsequence length, including zero for empty input."
+}

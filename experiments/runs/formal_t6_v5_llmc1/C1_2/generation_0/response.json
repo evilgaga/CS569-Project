@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoe1LVDsNnQOk4vOhDcNmg0cfzHeC",
+  "object": "chat.completion",
+  "created": 1795738947,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Advance a probe head through successive positive circular displacements, returning the first whose complete-lap descriptor sequence equals the original head's sequence.\",\n  \"mapping\": \"Each Unicode code point is an immutable descriptor in a circular queue. Index zero is the original head; each candidate rotation is a probe head. Heads are equivalent exactly when their complete circular traversals match code point for code point.\",\n  \"plan\": \"Return zero for empty input. Try probe displacements from one through the string length in order. For each, compare every corresponding code point over a full lap, rejecting immediately on a mismatch. Return the first equivalent displacement. Full-length displacement guarantees termination. Worst-case runtime is O(n²), with O(1) auxiliary space.\",\n  \"reason\": \"The first equivalent probe head is exactly the smallest positive left rotation restoring the string.\"\n}\n```\n\n```python\ndef find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n\n    for displacement in range(1, n + 1):\n        probe = displacement % n\n        for original in range(n):\n            if str[original] != str[probe]:\n                break\n            probe += 1\n            if probe == n:\n                probe = 0\n        else:\n            return displacement\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 697,
+    "completion_tokens": 292,
+    "total_tokens": 989,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

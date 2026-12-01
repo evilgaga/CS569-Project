@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes per-length tail dominance through a separate frontier, strict append comparison, and bisect_left replacement. No coordinate compression or indexed maximum blocks implement S_FREQ.",
+      "execution_example": "For values 3, 1, 2, the frontier transitions through [3], [1], [1, 2]; equality takes the replacement branch.",
+      "ambiguity": "Minimum-tail meaning is implicit in the operations, not explicitly annotated. Assessment is source-visible only."
+    },
+    {
+      "id": "B002",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes dominance pruning in its fallback: bisect_left selects a per-length representative for replacement or append. The preliminary adjacent-comparison scan is separate from either supplied source mechanism.",
+      "execution_example": "For values 2, 2, the preliminary scan breaks; fallback appends 2, then replaces the same frontier entry.",
+      "ambiguity": "Early-return paths bypass the frontier; the fallback nevertheless implements the distinctive mechanism. No S_FREQ block aggregation is visible."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally preserves equal-length dominance and separate length representatives using strict append and lower-bound replacement. The declared rejection of S_FREQ matches the absence of ranks and indexed maximum updates.",
+      "execution_example": "For values 4, 2, 2, 3, frontier states are [4], [2], [2], [2, 3].",
+      "ambiguity": "Append-first branching changes search placement, not the visible frontier update mechanism. Source transfer remains an interpretation of code structure."
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes the supplied dominance frontier: exact comparisons append a new length or replace the lower-bound entry, retaining representatives across lengths without database-specific tolerances.",
+      "execution_example": "For values 1, 4, 2, the frontier becomes [1], [1, 4], then [1, 2].",
+      "ambiguity": "The source supplies the pruning principle, not this algorithm. No Fenwick-style mechanism is visible; declared search savings are not measured here."
+    }
+  ]
+}

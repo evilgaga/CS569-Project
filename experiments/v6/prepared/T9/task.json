@@ -1,0 +1,17 @@
+{
+  "mbpp_id": 187,
+  "function": "longest_common_subsequence",
+  "interface": "longest_common_subsequence(X, Y, m, n)",
+  "title": "最长公共子序列长度",
+  "contract": "Implement longest_common_subsequence(X,Y,m,n). X,Y are Python Unicode strings. m,n are integers with 0<=m<=len(X), 0<=n<=len(Y). Return the length of a longest common subsequence of X[:m] and Y[:n]. A subsequence preserves order but need not be contiguous. Exact case-sensitive code point equality; return an int, not a sequence. Empty prefix gives 0. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.",
+  "clarification": "原函数虽名为subsequence，实际返回长度。保留m,n作为前缀长度，不默认为整个字符串；非连续匹配有效。",
+  "catalog": [
+    "full table dynamic programming",
+    "rolling row dynamic programming",
+    "memoized recursion",
+    "naive recursion",
+    "bitset LCS",
+    "sparse matching subsequence algorithm"
+  ],
+  "probe": "def longest_common_subsequence(X,Y,m,n):\n row=[0]*(n+1)\n for x in X[:m]:\n  diag=0\n  for j in range(1,n+1):\n   old=row[j]\n   row[j]=diag+1 if x==Y[j-1] else max(row[j],row[j-1])\n   diag=old\n return row[n]\n"
+}

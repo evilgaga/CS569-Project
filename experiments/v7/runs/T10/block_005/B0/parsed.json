@@ -1,0 +1,24 @@
+{
+  "selected_id": "C1",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Excellent at both sizes. Strictly decreasing input keeps exactly one terminal-value slot; each arrival replaces it.",
+      "cost_prediction": "Predicted O(n) time and O(1) auxiliary space for this workload, with one-slot binary searches at lengths 100 and 3000.",
+      "tradeoff": "General inputs require O(n log n) time and O(n) space, but this workload keeps the summary minimal."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct, but poorly matched to decreasing inputs: every predecessor is inspected even though none qualifies.",
+      "cost_prediction": "Predicts 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000; O(n²) time and O(n) auxiliary space.",
+      "tradeoff": "Simple recurrence, but it cannot exploit the absence of increasing pairs and predicts substantially more work than C1."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct at both sizes, but decreasing inputs still require distinct ranks and Fenwick operations despite every resulting depth being one.",
+      "cost_prediction": "Predicted O(n log n) overall time and O(n) auxiliary space for compression and prefix-maximum processing at both sizes.",
+      "tradeoff": "Supports efficient rank-prefix aggregation generally, but introduces sorting, rank storage, and tree traversal that C1 avoids here."
+    }
+  ],
+  "reason": "Commit to C1 with both public sizes weighted equally. Its one-slot summary exploits decreasing order at either size, predicting linear processing and constant auxiliary space. All candidates can satisfy strictness, empty-input handling, and nonmutation; C1 has the best workload-specific cost prediction without unnecessary indexing or predecessor scans."
+}

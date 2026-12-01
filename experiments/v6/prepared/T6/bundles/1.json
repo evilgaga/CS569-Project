@@ -1,0 +1,40 @@
+{
+  "task": "T6",
+  "bundle": 1,
+  "candidates": [
+    {
+      "source_domain": "computing",
+      "title": "Failure-Link Framing for Repeated Packet Payloads",
+      "description": "Objects: A packet payload, prefix lengths, and failure links recording reusable partial matches. Relations: Each position links to the longest proper prefix matching its suffix. Actions: Scan symbols, retreat through failure links on mismatch, and extend matches on equality. Subtract the final border length from payload length; accept that span only when it divides the length, otherwise use the full length. Empty payloads return zero.",
+      "core_mechanism": "Construct a prefix-function table using failure links. The final border gives a candidate repeat span. A divisibility check distinguishes whole-payload repetition from an incomplete trailing repetition. Processing is linear in payload length, with linear auxiliary storage.",
+      "mapping_rationale": "A restoring rotation corresponds to a repeating block whose length divides the string length. Border information identifies the shortest candidate block without testing every rotation. Treat each Python Unicode code point as an exact symbol; handle empty input separately.",
+      "id": "T6_B1_A1",
+      "word_count": 65,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Recovering the Next Identical Ring Alignment",
+      "description": "Objects: A ring buffer of exact symbols, its linear contents, and a searchable view containing two consecutive copies. Relations: Every circular alignment appears as a length-sized window in that view. Actions: For nonempty contents, search for the original sequence beginning after offset zero; return the earliest matching offset. The full-length offset guarantees success. Empty contents have alignment distance zero.",
+      "core_mechanism": "Linearize circular alignments by concatenating the sequence with itself. Locate the first occurrence of the original sequence after the initial position using exact substring search. Its starting offset is the next identical alignment.",
+      "mapping_rationale": "Every positive left rotation is represented by a window beginning at the corresponding offset in the doubled string. The earliest exact occurrence therefore gives the smallest restoring distance, including the full-length fallback. Standard-library string searching preserves exact code-point equality.",
+      "id": "T6_B1_A2",
+      "word_count": 59,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Exact Tiling Validation for Repeated Storage Extents",
+      "description": "Objects: A logical extent of symbols, candidate tile widths, and a reference tile at its beginning. Relations: A valid tile width divides the extent length, and every position equals the reference position indexed modulo that width. Actions: Enumerate divisor widths in increasing order, reject each on its first unequal symbol, and accept the first complete validation. Empty extents return zero.",
+      "core_mechanism": "Restrict candidates to divisors of the sequence length. For each candidate in ascending order, verify exact repetition through modular indexing, stopping on the first mismatch. The full length is always a valid candidate. This explicitly trades repeated validation work for a simple candidate space.",
+      "mapping_rationale": "The smallest restoring rotation must divide the total length and describe an exact repeated tile. Testing divisors avoids constructing every rotated string, while exact comparisons avoid probabilistic fingerprints. This mechanism differs from both border preprocessing and searching a doubled representation.",
+      "id": "T6_B1_A3",
+      "word_count": 60,
+      "provenance": "independent_LLM_generated_candidate"
+    }
+  ],
+  "request_path": "runs\\formal_t6_v6_multicandidate\\source_generation\\bundle_1\\attempt_1\\request.json",
+  "response_path": "runs\\formal_t6_v6_multicandidate\\source_generation\\bundle_1\\attempt_1\\response.json",
+  "response_sha256": "1338d73fc28be0a8e692ce8f52743b6062fd3db0b4cbc3b9fb585025d5676f8d",
+  "format_repair": 1
+}

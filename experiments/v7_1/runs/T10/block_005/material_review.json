@@ -1,0 +1,47 @@
+{
+  "status": "provisional_accepted",
+  "human_reviewed": false,
+  "review_version": "v7.1-separated",
+  "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7_1\\reviews\\T10\\block_005\\review.json",
+  "dimensions": [
+    {
+      "id": "tails_frontier",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Routing slots correspond to subsequence lengths and route costs to minimum terminal values. The first-greater-or-equal replacement rule, append condition, and slot-count result preserve the frontier mechanism and strictness.",
+      "source_evidence": "Routing terminology supplies labels but no independently specified routing goal or grounded routing process. This is weak source framing, not a contradictory claim.",
+      "equivalence_evidence": "Shared core and both presentations supply identical frontier invariants, search boundaries, updates, output handling, restrictions, and complexity cues. Routing imagery adds no substantive operations or assumptions.",
+      "public_information_evidence": "Decreasing-input frontier behavior follows from the supplied algorithm and public workload family. No target outputs, timings, hidden cases, or previous decisions are supplied.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "endpoint_dynamic_programming",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Tasks map to positions, eligible predecessors to earlier strictly smaller values, and depths to endpoint lengths. Unit initialization and predecessor-depth-plus-one maximization correctly preserve the endpoint recurrence.",
+      "source_evidence": "The build-system vocabulary lacks an independent build objective or grounded dependency-generation process. The abstract task-depth process is coherent, so insufficient grounding does not make it invalid.",
+      "equivalence_evidence": "Both total inputs specify the same predecessor scan, eligibility condition, recurrence, initialization, result, restrictions, and quadratic cost. No additional graph construction or scheduling operation is introduced.",
+      "public_information_evidence": "Scanning earlier positions on decreasing input is an explicit algorithm property consistent with the public workload. There are no measured timings, target responses, or private evaluation details.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "compressed_prefix_maximum",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Keys correspond to compressed ranks, ingestion preserves original order, and prefix summaries implement Fenwick maxima. Strictly smaller-rank queries followed by maximum updates correctly implement increasing-subsequence endpoint lengths.",
+      "source_evidence": "Database terms frame a coherent abstract summary process but provide no independent database goal or real-system grounding. Naming Fenwick records does not establish source richness or create a contradiction.",
+      "equivalence_evidence": "Shared core and both presentations specify compression, zero initialization, strict prefix queries, incrementing, maximum updates, output handling, restrictions, and matching complexity. Database wording adds no storage operation or extra assumption.",
+      "public_information_evidence": "The decreasing-input length-one statement is a mathematical algorithm property for a publicly specified family, not a withheld target output. No timings or previous decisions appear.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ]
+}

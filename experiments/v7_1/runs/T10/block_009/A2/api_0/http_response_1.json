@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoycwAUU1vxvZ0MjW6PJyGEkld8ab",
+  "object": "chat.completion",
+  "created": 1795818158,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Reduce strict LIS to longest common subsequence with the sorted distinct input values. Compute the LCS length using integer bitsets rather than tails, positional LIS dynamic programming, or a prefix-maximum tree.\",\n      \"mechanism\": \"Preserve C1's sorted-distinct preprocessing, but replace ranks and Fenwick queries with bit masks for LCS against that sequence. Update a bitset LCS frontier for each input value. Its population count is the answer. Unique reference values enforce strictness; sequential processing preserves input order. All state is local and input remains unchanged.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    masks = {value: 1 << index for index, value in enumerate(values)}\\n    frontier = 0\\n    for value in arr:\\n        matches = masks[value]\\n        merged = frontier | matches\\n        shifted = (frontier << 1) | 1\\n        frontier = merged & ~(merged - shifted)\\n    return bin(frontier).count('1')\\n\"\n    },\n    {\n      \"id\": \"descending_subsequence_enumeration\",\n      \"strategy\": \"Enumerate subsequences in descending length order and return the first length admitting a strictly increasing candidate. Exponential worst-case work, but strictly increasing inputs succeed on the first candidate in linear time.\",\n      \"mechanism\": \"Preserve C2's input-order and strict-comparison requirements, but replace ending-position dynamic programming and its recurrence with exhaustive combinations. Combinations preserve positional order. Search lengths from largest to smallest, accepting only candidates whose adjacent values strictly increase. Return zero for empty input. No input mutation or external state is used.\",\n      \"code\": \"from itertools import combinations\\n\\ndef longest_increasing_subsequence(arr):\\n    for length in range(len(arr), 0, -1):\\n        for candidate in combinations(arr, length):\\n            if all(candidate[index - 1] < candidate[index]\\n                   for index in range(1, length)):\\n                return length\\n    return 0\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Two additional distinct families are proposed: bit-parallel LCS reduction and exhaustive subsequence search. No third candidate is included to avoid repackaging the frozen tails, ending-position dynamic programming, or ranked prefix-maximum families.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2278,
+    "completion_tokens": 764,
+    "total_tokens": 3042,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2275,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 238,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

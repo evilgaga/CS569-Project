@@ -1,0 +1,39 @@
+{
+  "task": "T9",
+  "mbpp_id": 187,
+  "condition": "C2",
+  "trial": 4,
+  "source_id": "D03",
+  "kind": "real",
+  "config_version": "t9-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Each arriving ballot adds one mark to its named candidate. Candidates rank by descending tally, with earlier first appearances breaking ties; a fixed number of leaders is selected.",
+    "mapping": "Each prefix-pair election has candidates representing subsequences inherited by skipping either final character and, when the characters match, a subsequence extended by that character. Every character in a candidate witness supplies one ballot naming that candidate. Tallies measure subsequence lengths. Candidates are registered in arrival order, and the single leading candidate becomes the retained witness. Equal tallies retain the earlier candidate.",
+    "plan": "Maintain rolling dynamic-programming rows of subsequence witnesses. At each cell, construct valid candidates, register their tally sheets in arrival order, and add one mark per witness character. Scan the sheets in registration order, replacing the leader only for a strictly larger tally. Return the final witness length. Runtime is O(m*n*(L+1)) and auxiliary space is O((min(m,n)+1)*(L+1)), where L is the LCS length.",
+    "reason": "All candidates are valid common subsequences, and prefix decomposition includes an optimal candidate. Ballot accumulation and stable leader selection directly determine the witness retained at every cell. No private attribute access is used."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 1,
+  "initial_dev": {
+    "status": "evaluator_policy_rejection",
+    "error_type": "PolicyError",
+    "error": "private attribute access"
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:38:55.244516+00:00"
+}

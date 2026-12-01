@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Advance a probe around a circular sequence one slot at a time and return the first positive displacement whose complete-lap observations equal those from the original head.",
+  "mapping": "Each Unicode code point is an immutable queue descriptor. String index zero is the original read head; each successive rotation distance is a probe head. Heads are equivalent exactly when all corresponding code points encountered during one circular lap match.",
+  "plan": "Return zero for an empty string. Examine probe displacements in ascending order from one through the string length. For each probe, compare the original sequence against one complete circular traversal, rejecting on the first mismatch. Return the first displacement with no mismatch. This uses constant auxiliary space and O(n²) worst-case time.",
+  "reason": "Circular traversal preserves exact code-point comparisons, and testing consecutive positive displacements guarantees the minimum restoring rotation. A full-length displacement always succeeds."
+}

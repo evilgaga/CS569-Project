@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Each arriving box extends the longest earlier display whose final box is strictly smaller. Retaining the best display lengths preserves arrival order and strict growth.",
+  "mapping": "Array elements represent arriving boxes. A display is an increasing subsequence. Processing elements left to right enforces arrival order; querying only smaller values enforces strict increase. A Fenwick tree stores the maximum achievable display length by final-value rank.",
+  "plan": "Coordinate-compress the values. For each element, query the Fenwick prefix ending just below its rank, add one, and update its rank with that length. Track the maximum length. Empty input returns zero. Runtime is O(n log n), with O(n) auxiliary space and no input mutation.",
+  "reason": "The prefix maximum selects the best eligible earlier display, and the update records the display formed by appending the current element."
+}

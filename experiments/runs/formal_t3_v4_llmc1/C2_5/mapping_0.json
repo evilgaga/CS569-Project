@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Each arriving ballot increments exactly one candidate's tally. Candidates rank by descending tally, with first arrival breaking ties; only the four leaders are announced.",
+  "mapping": "Each string is a candidate name and each list occurrence is a ballot. A dictionary holds each token's tally and first occurrence position, preserving exact, case-sensitive identity, including empty strings.",
+  "plan": "Scan the input once, incrementing the appropriate tally and recording the index only on first occurrence. Use heapq.nsmallest to select up to four tokens by negative tally and first occurrence index, then return their tokens and counts.",
+  "reason": "The tally updates directly determine frequencies, and recorded arrival order directly resolves ties without modifying the input."
+}

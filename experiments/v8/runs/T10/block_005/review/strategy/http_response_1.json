@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozgbWByrFdomGQcajjeNoa6AzqrR",
+  "object": "chat.completion",
+  "created": 1795822229,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\"Empty tails initialization\", \"Minimum-tail replacement fast path\", \"Left-biased binary search prevents equal values extending length\", \"Does not mutate input\"],\n      \"evidence\": \"`tails.append(value)` initializes; `value <= tails[0]` replaces the minimum; `bisect_left(tails, value)` locates subsequent append or replacement positions; `return len(tails)`.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\"Empty tails initialization\", \"Minimum-tail replacement fast path\", \"Maximum-tail extension fast path\", \"Left-biased binary search for remaining values\", \"Does not mutate input\"],\n      \"evidence\": \"`value` is not used: `tails.append(x)` initializes; `x <= tails[0]` replaces; `x > tails[-1]` extends; otherwise `tails[bisect_left(tails, x)] = x`.\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\"Binary search for every value\", \"Append or replace a tail\", \"Equal values cannot extend length\", \"Does not mutate input\"],\n      \"evidence\": \"`position = bisect_left(tails, x)`; `position == len(tails)` selects `tails.append(x)`; otherwise `tails[position] = x`; `return len(tails)`.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\"Binary search for every value\", \"Append or replace a tail\", \"Equal values cannot extend length\", \"Does not mutate input\"],\n      \"evidence\": \"`i = bisect_left(tails, x)`; `i == len(tails)` selects `tails.append(x)`; otherwise `tails[i] = x`; `return len(tails)`.\"\n    },\n    {\n      \"id\": \"B005\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\"Explicit empty-input return\", \"Tails seeded from first input element\", \"Minimum-tail replacement fast path\", \"Maximum-tail extension fast path\", \"Left-biased binary search for remaining values\", \"Does not mutate input\"],\n      \"evidence\": \"`if not arr: return 0`; `tails = [arr[0]]`; `x <= tails[0]` replaces; `x > tails[-1]` extends; otherwise `tails[bisect_left(tails, x)] = x`.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\"Binary search for every value\", \"Append or replace a tail\", \"Equal values cannot extend length\", \"Does not mutate input\"],\n      \"evidence\": \"`index = bisect_left(tails, value)`; `index == len(tails)` selects `tails.append(value)`; otherwise `tails[index] = value`; `return len(tails)`.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 851,
+    "completion_tokens": 677,
+    "total_tokens": 1528,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

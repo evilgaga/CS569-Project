@@ -1,0 +1,17 @@
+{
+  "candidates": [
+    {
+      "id": "edit_distance_frontier",
+      "strategy": "Find the shortest insertion/deletion edit script using Myers-style diagonal frontiers, then derive the LCS length.",
+      "mechanism": "Preserve prefix boundaries, exact equality, integer output, and input immutability. Replace supplied row, mask, and matching-position updates with furthest-reaching edit diagonals and greedy equal-character runs. Declare an empty/disjoint-prefix early return. If the shortest insertion/deletion distance is d, return (m+n-d)//2; substitutions are not permitted.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a = X[:m]\n    b = Y[:n]\n    if set(a).isdisjoint(b):\n        return 0\n    frontier = {1: 0}\n    for d in range(m + n + 1):\n        current = {}\n        for k in range(-d, d + 1, 2):\n            if k == -d or (k != d and frontier[k - 1] < frontier[k + 1]):\n                x = frontier[k + 1]\n            else:\n                x = frontier[k - 1] + 1\n            y = x - k\n            while x < m and y < n and a[x] == b[y]:\n                x += 1\n                y += 1\n            current[k] = x\n            if x >= m and y >= n:\n                return (m + n - d) // 2\n        frontier = current\n    return 0\n"
+    },
+    {
+      "id": "descending_subsequence_search",
+      "strategy": "Enumerate subsequences of the shorter prefix by decreasing length and greedily check membership in the other prefix.",
+      "mechanism": "Preserve prefix boundaries, exact equality, integer output, and input immutability. Replace all supplied recurrence and frontier actions with exhaustive index-combination enumeration and greedy subsequence verification. Explicit optimizations: reject empty/disjoint prefixes, enumerate the shorter prefix, and stop at the first success. Correct but exponential in the shorter prefix length.",
+      "code": "from itertools import combinations\n\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a = X[:m]\n    b = Y[:n]\n    if set(a).isdisjoint(b):\n        return 0\n    if len(a) > len(b):\n        a, b = b, a\n    for length in range(len(a), 0, -1):\n        for indices in combinations(range(len(a)), length):\n            j = 0\n            for i in indices:\n                while j < len(b) and b[j] != a[i]:\n                    j += 1\n                if j == len(b):\n                    break\n                j += 1\n            else:\n                return length\n    return 0\n"
+    }
+  ],
+  "exhaustion_reason": "Two additional distinct families are proposed: insertion/deletion edit frontiers and exhaustive subsequence search. The supplied mechanisms reproduce the three frozen families, so they are not repeated as discoveries. This is not a claim that all possible strategies are exhausted."
+}

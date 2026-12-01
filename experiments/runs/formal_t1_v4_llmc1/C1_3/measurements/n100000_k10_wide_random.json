@@ -1,0 +1,58 @@
+{
+  "task": "T1",
+  "condition": "C1",
+  "trial": 3,
+  "workload": {
+    "size": 100000,
+    "k": 10,
+    "batch": 1,
+    "distribution": "wide_random",
+    "id": "n100000_k10_wide_random"
+  },
+  "timing": {
+    "status": "pass",
+    "samples": [
+      {
+        "elapsed_ns": 2477000,
+        "batch": 1,
+        "per_call_ns": 2477000.0
+      },
+      {
+        "elapsed_ns": 2310700,
+        "batch": 1,
+        "per_call_ns": 2310700.0
+      },
+      {
+        "elapsed_ns": 2391300,
+        "batch": 1,
+        "per_call_ns": 2391300.0
+      },
+      {
+        "elapsed_ns": 2301400,
+        "batch": 1,
+        "per_call_ns": 2301400.0
+      },
+      {
+        "elapsed_ns": 2367400,
+        "batch": 1,
+        "per_call_ns": 2367400.0
+      }
+    ],
+    "median_ns": 2367400.0,
+    "clock": "perf_counter_ns",
+    "warmups": 1
+  },
+  "memory": {
+    "status": "pass",
+    "peak_working_set_bytes": 29339648,
+    "peak_mib": 27.98046875,
+    "before_call_rss_bytes": 27729920,
+    "method": "Windows process peak working set, including interpreter, inputs, expected and output",
+    "unit": "bytes",
+    "result_length": 10
+  },
+  "source_sha256": "d242945c5d1174daed6e6e1dd7b43807d6309273fbcf8138c2ddf95e04c1d3b8",
+  "evaluator_version": "original-T1",
+  "prompt_version": "v4-llmc1",
+  "utc": "2026-11-26T23:09:25.124327+00:00"
+}

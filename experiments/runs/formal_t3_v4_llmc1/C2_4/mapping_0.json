@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Longest common subsequence: matching current steps extend a shared ordered sequence; mismatching steps select the better result from skipping one step in either sequence.",
+  "mapping": "For each distinct word, treat the input as one recipe and a sequence containing that word repeated len(words) times as the other. Their longest common subsequence length is exactly the word's frequency: every occurrence can match, and no other token can match. Thus the source mechanism directly computes the counts used for ranking.",
+  "plan": "Record distinct words in first-occurrence order. Compute each frequency with rolling-row longest-common-subsequence dynamic programming against its repeated-word recipe. Sort by decreasing frequency using a stable sort, which preserves first-occurrence order for ties, and return the first four pairs. The input is never modified.",
+  "reason": "The ordered-subsequence recurrence computes the required frequencies directly, preserving both the source mechanism and the complete output contract."
+}

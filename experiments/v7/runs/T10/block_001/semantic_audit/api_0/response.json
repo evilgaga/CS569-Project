@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxexQ39spl9Br3Sg6hNwD2aOEPAW",
+  "object": "chat.completion",
+  "created": 1795814439,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"checks\": {\n    \"same_canonical_information\": true,\n    \"equivalent_mapping_information\": true,\n    \"no_extra_algorithm_or_formula\": true,\n    \"same_names_assumptions_exceptions\": true,\n    \"distinct_mechanisms\": false,\n    \"source_is_computing\": true,\n    \"no_hidden_input_or_timing\": true,\n    \"no_code_or_answer_encoding\": true\n  },\n  \"evidence\": {\n    \"binary_search_tails\": \"Both versions convey the same tails invariant, lower-bound search, replacement/append rule, equality exclusion, output contract, and complexity. However, the compiler frontier is only a relabeling of tails slots and values; no independent compiler mechanism is described.\",\n    \"quadratic_dynamic_programming\": \"Both versions specify the same left-to-right per-position recurrence, eligible predecessors, initialization, output, and complexity. Build tasks and dependencies merely rename positions and predecessor relationships defined directly by the LIS condition.\",\n    \"compressed_fenwick_max\": \"Both versions specify identical compression, zero-initialized Fenwick prefix maxima, strict r−1 boundary, maximum updates, output, and complexity. The database index framing reuses the target's ranks and Fenwick operations rather than supplying a distinct source mechanism.\"\n  },\n  \"issues\": [\n    \"Reject the set: all three analogy sources are computing-domain but merely rename the target algorithms rather than describe independently grounded source mechanisms.\",\n    \"The three target strategies are algorithmically distinct from one another; that does not resolve the lack of distinct source mechanisms within the analogy presentations.\",\n    \"This is provisional LLM review, not human approval; no model outputs or measured times were supplied or used.\"\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2036,
+    "completion_tokens": 443,
+    "total_tokens": 2479,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2033,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 84,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

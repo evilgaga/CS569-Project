@@ -1,0 +1,24 @@
+{
+  "selected_id": "C1",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Strong fit at both sizes: dense matches from a small alphabet are handled collectively by integer bit operations.",
+      "cost_prediction": "Mask construction is linear in indexed positions, followed by one wide-integer update per processed symbol. Predicted best overall across lengths 30 and 300.",
+      "tradeoff": "Less immediately readable than row-based dynamic programming; correctness requires exact frontier arithmetic and prefix-restricted masks."
+    },
+    {
+      "id": "C2",
+      "fit": "Reliable for all inputs, including Unicode and empty prefixes, but does not exploit the shared small alphabet.",
+      "cost_prediction": "Performs 900 cell updates at length 30 and 90,000 at length 300, with linear row storage. Predicted slower than C1, especially at 300.",
+      "tradeoff": "Straightforward recurrence and predictable memory use, at the cost of quadratic Python-level work."
+    },
+    {
+      "id": "C3",
+      "fit": "Best suited to sparse matches; the shared small alphabet instead creates many matching-position pairs.",
+      "cost_prediction": "With r matching pairs and shorter length k, predicted work is O(m+n+r log(k+1)). Dense matches likely make it less competitive than C1 at both sizes.",
+      "tradeoff": "Can avoid unmatched grid cells, but posting-list traversal and endpoint searches lose their advantage when matches are abundant."
+    }
+  ],
+  "reason": "Commit to C1 before timing or implementations. Python integer operations process the score frontier collectively, making it the strongest predicted choice when lengths 30 and 300 matter equally. Prefix-restricted code-point masks and final population count satisfy the contract without constructing a subsequence."
+}

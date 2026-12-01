@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    {
+      "id": "monotone_fast_path",
+      "strategy": "Scan adjacent values for strict increase and return the input length if successful. Otherwise compute LIS with minimum tails and binary search. Predicted increasing-input cost is O(n) time and O(1) auxiliary space at both public sizes.",
+      "mechanism": "Retain the indexed, slice-free scan and reject equality using >= to detect failure. Retain bisect_left replacement in the fallback so equal values cannot extend a subsequence. No input writes occur.",
+      "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    n = len(arr)\n    for i in range(1, n):\n        if arr[i - 1] >= arr[i]:\n            break\n    else:\n        return n\n\n    tails = []\n    for value in arr:\n        pos = bisect_left(tails, value)\n        if pos == len(tails):\n            tails.append(value)\n        else:\n            tails[pos] = value\n    return len(tails)\n"
+    },
+    {
+      "id": "append_optimized_tails",
+      "strategy": "Maintain minimum tails in one pass, appending directly when possible and binary-searching otherwise. Predicted increasing-input cost is O(n) time and O(n) auxiliary space; worst-case time is O(n log n).",
+      "mechanism": "Retain strict > for appending and bisect_left replacement for nonextending values. Reject the preliminary monotonicity scan to avoid rescanning arbitrary inputs. Equal values replace an existing tail rather than increase the length.",
+      "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        if not tails or value > tails[-1]:\n            tails.append(value)\n        else:\n            tails[bisect_left(tails, value)] = value\n    return len(tails)\n"
+    }
+  ],
+  "selected_id": "monotone_fast_path",
+  "comparisons": [
+    {
+      "id": "monotone_fast_path",
+      "reason": "For increasing lengths 100 and 3000, predicts respectively 99 and 2999 adjacent comparisons, with no tails allocation and constant auxiliary space. Arbitrary inputs remain correct with O(n log n) worst-case time."
+    },
+    {
+      "id": "append_optimized_tails",
+      "reason": "For increasing lengths 100 and 3000, predicts respectively 100 and 3000 append operations and stores that many tails. Its one-pass structure avoids a preliminary scan on arbitrary inputs, but that benefit does not target the supplied workload."
+    }
+  ],
+  "selection_reason": "Commit monotone_fast_path before testing or timing. With lengths 100 and 3000 weighted equally, both supplied increasing cases use a linear scan and constant auxiliary space, avoiding tails storage and updates. Retain the established binary-search fallback for correctness on arbitrary inputs; no empirical speed claim is made."
+}

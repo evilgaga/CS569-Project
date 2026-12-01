@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correctly models strictly increasing subsequences using predecessor depths without mutating input.",
+      "cost_prediction": "Predicts O(n²) time and O(n) space: 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000.",
+      "tradeoff": "Straightforward recurrence, but exhaustive predecessor inspection is a poor fit for the larger size even when both sizes receive equal weight."
+    },
+    {
+      "id": "C2",
+      "fit": "Correctly handles strictness by querying only ranks below the current value.",
+      "cost_prediction": "Predicts O(n log n) time and O(n) space, including coordinate compression and Fenwick queries and updates at both sizes.",
+      "tradeoff": "Scales well, but compression and index maintenance add overhead and complexity compared with C3 for this length-only task."
+    },
+    {
+      "id": "C3",
+      "fit": "Directly computes the required length; lower-bound replacement prevents equal values from extending a subsequence.",
+      "cost_prediction": "Predicts O(n log n) time and O(n) space for strictly increasing inputs. Each item uses one binary search and appends a representative.",
+      "tradeoff": "Maintains only minimal terminal values rather than explicit predecessor depths. That is sufficient because the interface requires only a length."
+    }
+  ],
+  "reason": "Commit to C3 with lengths 100 and 3000 weighted equally. It avoids C1’s quadratic scans and C2’s compression and Fenwick bookkeeping. Standard-library binary search supports a compact, non-mutating implementation. This selection is based on predicted costs, not measured timings."
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "mock_not_empirical",
+  "candidates": [
+    {
+      "id": "P1",
+      "strategy": "fixture",
+      "mechanism": "fixture only",
+      "code": "from bisect import bisect_left\ndef longest_increasing_subsequence(arr):\n    tails=[]\n    for x in arr:\n        p=bisect_left(tails,x)\n        if p==len(tails):tails.append(x)\n        else:tails[p]=x\n    return len(tails)\n"
+    }
+  ],
+  "exhaustion_reason": "Reduced offline fixture"
+}

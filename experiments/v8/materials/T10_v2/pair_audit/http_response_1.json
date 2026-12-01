@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozX3dIXTnHyFDghT9CQcoLPHEC68",
+  "object": "chat.completion",
+  "created": 1795821637,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"cards\": [\n    {\n      \"source_id\": \"S_PATHS\",\n      \"source_sufficiency\": \"grounded\",\n      \"mapping_correctness\": \"correct\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"source_evidence\": \"Provisionally grounded in the supplied PostgreSQL commentary paraphrase: plan alternatives are compared on relevant properties, dominated alternatives are pruned, and useful incomparable alternatives remain. This supports the stated pruning principle, not an independently sourced subsequence algorithm.\",\n      \"mapping_evidence\": \"Equal-length smaller tails preserve every future extension available to larger tails. The prefix induction justifies minimum tails, lower-bound replacement, appending, and strict handling of equality. Keeping separate lengths avoids incorrectly collapsing incomparable extension possibilities.\",\n      \"equivalence_evidence\": \"Both versions specify the same minimum-tail invariant, left-to-right traversal, first-greater-or-equal search, replacement or append, equality behavior, integer length result, empty case, nonmutation, complexity, and comparison-cost caveat. The analogy adds source context, not additional target operations or assumptions.\",\n      \"boundary_evidence\": \"The materials explicitly separate target-specific dominance and induction proofs from database planning. They exclude fuzzy comparisons and richer plan properties, warn that tails need not form a witness, and use only public task information and supplied source material.\"\n    },\n    {\n      \"source_id\": \"S_FREQ\",\n      \"source_sufficiency\": \"grounded\",\n      \"mapping_correctness\": \"correct\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"source_evidence\": \"Provisionally grounded in the supplied Fenwick report paraphrase: cumulative frequencies are maintained through binary-indexed interval blocks, prefix decomposition, and containing-block updates. These mechanisms support structural reuse while leaving maximum aggregation and subsequence recurrence to separate justification.\",\n      \"mapping_evidence\": \"Order-preserving ranks and prefix queries through r minus one enforce strict increase. Processing positions sequentially enforces input order. Associative maximum with zero identity and monotone maximum updates preserves block summaries, yielding the stated longest-ending-subsequence recurrence.\",\n      \"equivalence_evidence\": \"Both versions provide coordinate compression, equal-value ranks, zero-initialized maximum summaries, the same recurrence and update order, strict-prefix exclusion, interval invariants, answer tracking, empty behavior, complexity, and forbidden sum-specific operations. Source narrative introduces no additional target algorithm requirement.\",\n      \"boundary_evidence\": \"Coordinate compression, dynamic programming, and the change from sums to maxima are explicitly target-only deductions. Subtraction, inverse cumulative search, decreases, and deletion are excluded. Separate storage preserves input, and no hidden inputs, prior results, or measured performance claims appear.\"\n    }\n  ],\n  \"human_reviewed\": false\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3222,
+    "completion_tokens": 633,
+    "total_tokens": 3855,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 3219,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 49,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

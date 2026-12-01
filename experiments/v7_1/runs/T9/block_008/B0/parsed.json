@@ -1,0 +1,24 @@
+{
+  "selected_id": "C2",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for Unicode prefixes, but a shared small alphabet produces many matching-position visits.",
+      "cost_prediction": "With r matching position pairs, expected algorithmic cost is O(m+n+r log(min(m,n)+1)). Dense matches could make it costly at length 300.",
+      "tradeoff": "Attractive for sparse matches; this workload reduces that advantage and requires Python-level traversal and frontier searches."
+    },
+    {
+      "id": "C2",
+      "fit": "Correctly represents prefix scores with code-point masks. A shared small alphabet keeps the mask table compact.",
+      "cost_prediction": "Predicted best at both 30 and 300: one frontier update per scanned character, using Python integer operations across the bitmap rather than visiting individual cells.",
+      "tradeoff": "Requires careful prefix masking and the exact subtraction formula. Integer operations grow with bitmap width, but both public widths are modest."
+    },
+    {
+      "id": "C3",
+      "fit": "Direct, dependable recurrence supporting Unicode equality and empty prefixes.",
+      "cost_prediction": "O(mn) time and O(min(m,n)) auxiliary storage with suitable orientation. Equal-length inputs require 900 or 90,000 cell updates, respectively.",
+      "tradeoff": "Simple correctness argument and predictable storage, but Python-level cell processing is predicted to cost more than C2 at both sizes."
+    }
+  ],
+  "reason": "Commit to C2, weighting lengths 30 and 300 equally. Its compact masks suit the shared small alphabet, and wide-integer updates are predicted to avoid the dominant Python-level work of both alternatives. This selection is a prediction, not a measured timing result."
+}

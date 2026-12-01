@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EocNNAqSq3IierrAf3V0NSFrbCrak",
+  "object": "chat.completion",
+  "created": 1795732625,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"A prepared denied-tag registry determines exclusion for each incoming record; every non-denied record is appended in arrival order without deduplicating repeated arrivals.\",\n  \"mapping\": \"Each character in string is a record whose tag is its Unicode code point. The characters of second_string form the denied-tag registry. Registry membership excludes a character; nonmembership preserves that occurrence and its original position relative to other survivors.\",\n  \"plan\": \"Build a set from second_string, then traverse string in order and join exactly the characters absent from that set. This preserves repeated survivors and performs case-sensitive code-point matching without normalization or input mutation.\",\n  \"reason\": \"The registry directly controls character survival, preserving the source mechanism and the complete string-filtering contract.\"\n}\n```\n\n```python\ndef remove_dirty_chars(string, second_string):\n    denied = set(second_string)\n    return \"\".join(char for char in string if char not in denied)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 732,
+    "completion_tokens": 211,
+    "total_tokens": 943,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

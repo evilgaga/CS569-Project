@@ -1,0 +1,55 @@
+{
+  "task": "T9",
+  "condition": "S1",
+  "trial": 1,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "T9_B1_A3",
+  "source_id": "T9_B1_A3",
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "T9_B1_A3",
+    "evaluations": [
+      {
+        "id": "T9_B1_A3",
+        "mechanism": "Index matching character positions in one prefix. Scan the other prefix in order, processing each character's postings in descending order. Maintain minimal chain endpoints using bisect_left replacements or extensions.",
+        "fit_reason": "An increasing chain of matching positions corresponds exactly to a common subsequence. Descending postings prevent one scanned character from contributing twice. Character-keyed postings preserve case-sensitive Unicode equality, and prefix-bounded indexing respects m and n.",
+        "time_complexity": "O(m+n+r log(L+1)), where r is the number of equal-character position pairs and L is the LCS length; worst case O(mn log(min(m,n)+1)).",
+        "space_complexity": "O(min(m,n)) auxiliary space when indexing the shorter prefix, including postings and the endpoint frontier.",
+        "python_cost": "Dictionary lookup per scanned character, Python iteration per matching pair, and standard-library bisect_left per pair. Bisect reduces search overhead, but dense matches can produce more work than a quadratic DP; no timing claim is made.",
+        "applicable_regimes": "Works for lengths 30 and 300, unequal prefixes, and arbitrary Unicode. Disjoint alphabets yield no posting events and linear work. Shared small alphabets can generate dense events, reaching the stated worst case.",
+        "rejection_or_advantage": "Selected for exact structural fit and efficient avoidance of nonmatching pairs. It performs unnecessary endpoint updates on highly repetitive shared alphabets, but remains practical in scale for the stated lengths without an unrelated fallback."
+      }
+    ],
+    "ranking": [
+      "T9_B1_A3"
+    ],
+    "selection_reason": "The sole supplied source directly models LCS as increasing chains among matching position pairs. Its descending per-record traversal enforces distinct positions in the scanned prefix, while minimal endpoints retain precisely the information needed for maximum chain length. Predicted costs favor disjoint alphabets and sparse matches; dense shared alphabets incur matching-pair processing and binary-search overhead. This is a coherent exact strategy across both public size families.",
+    "selected_core": "Posting-list joins with a minimal-endpoint frontier: build ascending occurrence lists for characters in the shorter prefix, scan the longer prefix, and visit each matching list backwards. Use bisect_left to replace the first frontier endpoint not smaller than the position, or append when none exists. Return frontier length.",
+    "mapping": "Characters are index keys; positions in the shorter prefix are postings; each character encountered in the longer prefix is one record. Frontier entry k stores the smallest possible final indexed position of a common subsequence of length k+1. Strictly increasing indexed positions enforce order. Reverse posting traversal prevents extending a chain twice with the same scanned character.",
+    "plan": "Return 0 for an empty prefix. Choose the shorter effective prefix for indexing without mutating inputs or slicing unnecessarily. Build occurrence lists using only positions within its supplied bound. Scan the other bounded prefix, process matching postings in reverse, and update the frontier with standard-library bisect_left. Return its integer length. Retain this core for every input regime."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:41:22.838123+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Maintain the maximum-length arrival-ordered subsequence with strictly increasing values: each arriving value extends an earlier subsequence whose last value is smaller.",
+  "mapping": "For each candidate rotation, stream matching positions in the original string, processing rotated characters in order and each character's matching positions in descending order. A strictly increasing subsequence selects order-preserving character matches. Descending positions prevent selecting multiple matches for one rotated character. Thus its maximum length is the longest common subsequence length, which equals the string length exactly when the rotation restores the string.",
+  "plan": "Index original character positions. Test positive rotation distances in ascending order. Compute the matching-position stream's strictly increasing subsequence length using minimum-tail states and binary search. Reject a candidate early if even matching every remaining character cannot reach the original length. Return the first successful distance, or the full length. Handle empty input separately.",
+  "reason": "The increasing-subsequence mechanism directly decides whether each candidate rotation is identical, preserving both arrival order and strict increase."
+}

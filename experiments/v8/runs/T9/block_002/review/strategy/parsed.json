@@ -1,0 +1,81 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place row sized to the shorter prefix",
+        "Saved diagonal and explicit left-value scalar",
+        "Empty-prefix early return"
+      ],
+      "evidence": "`row = [0] * (m + 1)`; `value = diagonal + 1`; `value = above if above >= left else left`; `row[i] = value`."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place row sized to the shorter prefix",
+        "Saved diagonal",
+        "Mismatch leaves upper value unchanged unless left is larger",
+        "Empty-prefix early return"
+      ],
+      "evidence": "`upper = row[i]`; `row[i] = diagonal + 1`; `elif row[i - 1] > upper:`; `row[i] = row[i - 1]`; `diagonal = upper`."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Per-character integer masks for the shorter prefix",
+        "Bit-parallel frontier update using subtraction",
+        "Population-count result",
+        "Empty-prefix early return"
+      ],
+      "evidence": "`masks[ch] = masks.get(ch, 0) | bit`; `state = union & ~(union - (state << 1 | 1))`; `return state.bit_count()`."
+    },
+    {
+      "id": "B004",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Per-character integer masks for the shorter prefix",
+        "Bit-parallel frontier update using subtraction",
+        "Population-count result",
+        "Empty-prefix early return"
+      ],
+      "evidence": "`masks[c] = masks.get(c, 0) | bit`; `frontier = union & ~(union - (frontier << 1 | 1))`; `return frontier.bit_count()`."
+    },
+    {
+      "id": "B005",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place row sized to the shorter prefix",
+        "Saved diagonal",
+        "Mismatch leaves upper value unchanged unless left is larger",
+        "Empty-prefix early return"
+      ],
+      "evidence": "`upper = row[j]`; `row[j] = diagonal + 1`; `elif row[j - 1] > upper:`; `row[j] = row[j - 1]`; `diagonal = upper`."
+    },
+    {
+      "id": "B006",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Per-character integer masks for the shorter prefix",
+        "Bit-parallel frontier update using subtraction",
+        "Population-count result",
+        "Empty-prefix early return"
+      ],
+      "evidence": "`masks[ch] = masks.get(ch, 0) | bit`; `state = combined & ~(combined - (state << 1 | 1))`; `return state.bit_count()`."
+    }
+  ]
+}

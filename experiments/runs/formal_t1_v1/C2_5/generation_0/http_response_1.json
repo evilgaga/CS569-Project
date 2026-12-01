@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobQzOx4NrMgZIGHi6NXWWK0H22qV",
+  "object": "chat.completion",
+  "created": 1795729005,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**Source-to-target mapping:** Visitors correspond to integer occurrences, badges to their values, and the exit line to the result. The concrete source action retained is inspecting values to decide which enter the result. Badge-based exclusion and arrival-order preservation do not fit this contract: selection must preserve duplicates and return values in ascending order.\n\n**Implementation plan:** Use the standard library’s `heapq.nsmallest` to select and order the requested values without mutating the input. Return immediately for zero; sort a copy when all values are requested. For smaller selections, heap-based selection uses O(n) auxiliary space.\n\n```python\nfrom heapq import nsmallest\n\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n    if n >= len(list1):\n        return sorted(list1)\n    return nsmallest(n, list1)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 539,
+    "completion_tokens": 179,
+    "total_tokens": 718,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

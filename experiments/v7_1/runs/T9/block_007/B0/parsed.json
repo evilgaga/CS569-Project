@@ -1,0 +1,24 @@
+{
+  "selected_id": "C1",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Excellent for disjoint alphabets: every matching-position lookup is empty, so the endpoint frontier remains empty.",
+      "cost_prediction": "Expected O(m+n) time for indexing and lookups, with O(n) storage. Neither size requires matching-position traversal or binary search.",
+      "tradeoff": "Dictionary and occurrence-list allocation add overhead, but absent matches eliminate the main processing cost."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct, but does not exploit the absence of shared code points.",
+      "cost_prediction": "O(mn) time: 900 cell updates at length 30 and 90,000 at length 300. Two rows require O(n) storage.",
+      "tradeoff": "Simple, predictable recurrence with bounded storage, but evaluates every pair despite the uniformly zero result."
+    },
+    {
+      "id": "C3",
+      "fit": "Good: absent symbols yield zero masks and the frontier remains zero.",
+      "cost_prediction": "Mask construction scans one prefix; updates scan the other. At widths 30 and 300, Python integer operations should be compact, but each update still performs several arithmetic and bitwise operations.",
+      "tradeoff": "Compact bitmaps and strong general-purpose performance, but mask construction and arithmetic may cost more than empty matching-position lookups on this workload."
+    }
+  ],
+  "reason": "Commit to C1, weighting lengths 30 and 300 equally. Disjoint alphabets eliminate all match processing at both sizes, leaving straightforward indexing and lookups. C2 retains quadratic work; C3 adds bitmap arithmetic without useful matches. This selection is a cost prediction, not a measured speed claim."
+}

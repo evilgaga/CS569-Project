@@ -1,0 +1,16 @@
+{
+  "kind": "real",
+  "task": "T1",
+  "trial": 5,
+  "outside_computing": true,
+  "outside_evidence": "**Source mechanism: selecting numbered tokens from a tray**",
+  "relations_fit": true,
+  "relations_evidence": "The source preserves separate physical occurrences, integer-label order, a fixed count cap, and leaving originals unchanged. The explicit mapping preserves duplicates and ascending output.",
+  "inspectable_action": true,
+  "action_evidence": "**Checkable decision:** Before each transfer, check whether the output already contains **n** tokens. If so, stop. Thus, when **n = 0**, no token is transferred and the result is empty. If **n** exceeds the number of tokens, the line empties first, yielding every value in ascending order.",
+  "caveats": "These physical arrangements mostly restate copying, ordering and taking a prefix; passing these three checks does not establish independently useful domain knowledge, novelty, or performance benefit. Signed thickness/weight are artificial labels, not physically negative magnitudes.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "reviewer": "local assistant evidence review; no external scoring API",
+  "collection_order": "Collected after formal T1 code generation/measurement in a separate context; not used to choose or change main source bank."
+}

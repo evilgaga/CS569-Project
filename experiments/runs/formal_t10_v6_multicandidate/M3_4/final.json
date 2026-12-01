@@ -1,0 +1,77 @@
+{
+  "task": "T10",
+  "condition": "M3",
+  "trial": 4,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "T10_B4_A1",
+  "source_id": "T10_B4_A1",
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "T10_B4_A1",
+    "evaluations": [
+      {
+        "id": "T10_B4_A2",
+        "mechanism": "Coordinate-compress values; query a Fenwick prefix maximum below each value's rank, then publish the resulting subsequence length.",
+        "fit_reason": "Processing in input order preserves subsequence order. Querying only lower ranks excludes equal values. An initially zero maximum handles empty input without mutation.",
+        "time_complexity": "O(n log n) overall, including compression; updates and queries cost O(log m), where m is the number of distinct values.",
+        "space_complexity": "O(m) auxiliary space.",
+        "python_cost": "Predicted overhead includes sorting unique values, building a rank dictionary, and Python-level Fenwick query/update loops.",
+        "applicable_regimes": "Correct for lengths 100 and 10000, random duplicates, decreasing inputs, and increasing inputs. Duplicates reduce the rank directory, but compression and tree processing remain.",
+        "rejection_or_advantage": "Efficient but performs unnecessary rank compression and aggregate-tree maintenance compared with a direct frontier representation."
+      },
+      {
+        "id": "T10_B4_A3",
+        "mechanism": "For every position, inspect earlier positions with smaller values and cache one plus their maximum subsequence length.",
+        "fit_reason": "The predecessor relation exactly matches strict increasing subsequences. Return the maximum cached depth, defaulting to zero for empty input; input need not change.",
+        "time_complexity": "O(n²) for direct predecessor inspection.",
+        "space_complexity": "O(n) auxiliary space.",
+        "python_cost": "Predicted Python-level nested-loop comparisons dominate at length 10000; caching depths does not eliminate predecessor scans.",
+        "applicable_regimes": "Correct for both lengths and all three input families. Reasonable for length 100, but quadratic scans persist for random duplicates, decreasing inputs, and increasing inputs.",
+        "rejection_or_advantage": "Simple exact recurrence, but inspecting all earlier elements performs unnecessary work and scales worse than either other candidate."
+      },
+      {
+        "id": "T10_B4_A1",
+        "mechanism": "Maintain the minimum attainable terminal value for each subsequence length; replace the first frontier value at least equal to each arrival, or append.",
+        "fit_reason": "Input-order processing preserves order. Lower-bound replacement prevents equal values from extending a subsequence. Frontier length is the required integer, including zero for empty input; only a separate list changes.",
+        "time_complexity": "O(n log(L + 1)) time, where L is the LIS length; O(n) on decreasing inputs.",
+        "space_complexity": "O(L) auxiliary space.",
+        "python_cost": "Predicted low overhead: standard-library bisect_left searches plus list replacement or amortized append; no sorting, rank dictionary, or Python-level predecessor scans.",
+        "applicable_regimes": "Suitable for lengths 100 and 10000. Random duplicates use strict lower-bound replacement; decreasing inputs keep one frontier entry; increasing inputs grow the frontier to n.",
+        "rejection_or_advantage": "Directly maintains exactly the summary needed for length, avoiding both quadratic predecessor scans and rank-indexed aggregation setup."
+      }
+    ],
+    "ranking": [
+      "T10_B4_A1",
+      "T10_B4_A2",
+      "T10_B4_A3"
+    ],
+    "selection_reason": "Select T10_B4_A1 for its exact strict-subsequence semantics, adaptive frontier space, and predicted low CPython overhead using bisect_left. It handles every public workload family efficiently without preprocessing. Rank aggregation is valid but adds compression and tree operations; predecessor-depth scanning is valid but quadratic. These are analytical cost predictions, not benchmark results.",
+    "selected_core": "A sorted frontier stores the smallest possible ending value for each attainable positive subsequence length. Each input value replaces the first frontier entry greater than or equal to it, or extends the frontier if none exists. Return the frontier length.",
+    "mapping": "Jobs correspond to input integers, pipeline depth to subsequence length, and terminal requirements to minimal subsequence tails. Processing arrivals follows original indices. The first-at-least boundary implements strict increase because equal arrivals replace rather than extend. A separate frontier preserves the input, and its initially empty state yields zero.",
+    "plan": "Implement longest_increasing_subsequence(arr) using a local frontier list and standard-library bisect_left. Traverse arr once, locate each value's lower-bound index, and replace or append accordingly. Return len(frontier). Use no I/O, external state, or input mutation. The implementation will retain this selected frontier core."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:53:34.396104+00:00"
+}

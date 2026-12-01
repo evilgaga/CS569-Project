@@ -1,0 +1,32 @@
+[
+  {
+    "task": "T6",
+    "trial": 1,
+    "source_id": "D04",
+    "description": "Objects: nested containers, their distinct lids, and an inspector. Relations: the most recently opened container must be closed before an enclosing container can be closed; each lid fits only its own container type. Actions: remember newly opened containers, compare each offered lid with the latest open container, and reject any mismatch or unfinished enclosure."
+  },
+  {
+    "task": "T6",
+    "trial": 2,
+    "source_id": "D02",
+    "description": "Objects: visitors, badges, a prohibited badge register, and an exit line. Relations: a visitor is barred when their badge appears in the register; admitted visitors retain their arrival order. Actions: inspect each badge against the register, turn away barred visitors, and direct all other visitors into the exit line without rearranging them."
+  },
+  {
+    "task": "T6",
+    "trial": 3,
+    "source_id": "D06",
+    "description": "Objects: a circular ribbon carrying repeated colored marks and a fixed viewing window. Relations: turning the ribbon shifts every mark by the same number of positions; some turns restore all marks to their initial appearance. Actions: try positive turning distances in increasing order and report the first distance at which the entire visible arrangement matches its starting arrangement."
+  },
+  {
+    "task": "T6",
+    "trial": 4,
+    "source_id": "D10",
+    "description": "Objects: boxes arriving on a conveyor and a selection of boxes for a display. Relations: selected boxes keep their arrival order, and each selected box must be strictly larger than the preceding selected box. Actions: examine each arriving box, consider which earlier display it could extend, and retain the largest number of boxes achievable under these restrictions."
+  },
+  {
+    "task": "T6",
+    "trial": 5,
+    "source_id": "D07",
+    "description": "Objects: a row of planting plots and a harvest value for each plot. Relations: two neighboring plots cannot both be planted; separated plots contribute their values together. Actions: advance along the row, compare the best total obtained by leaving the current plot empty with the total obtained by planting it and leaving its neighbor empty, and retain the better total."
+  }
+]

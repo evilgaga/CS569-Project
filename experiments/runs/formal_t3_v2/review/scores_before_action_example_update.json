@@ -1,0 +1,557 @@
+[
+  {
+    "blind_id": "B001",
+    "strategy": "Counter most_common",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    return Counter(words).most_common(4)",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    return Counter(words).most_common(4)",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B002",
+    "strategy": "dictionary count and bounded heap selection",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    for word in words:\n    return [item for _, item in ranked]",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“相邻不可同时选择约束下累计收益的取舍”；当前代码策略“dictionary count and bounded heap selection”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    for word in words:\n    return [item for _, item in ranked]",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D07",
+    "source_description": "Objects: a row of planting plots and a harvest value for each plot. Relations: two neighboring plots cannot both be planted; separated plots contribute their values together. Actions: advance along the row, compare the best total obtained by leaving the current plot empty with the total obtained by planting it and leaving its neighbor empty, and retain the better total.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B003",
+    "strategy": "Counter most_common",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    return Counter(words).most_common(4)",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "按单词类别累计频次，并按频次及首次出现次序给出前四项；符合类别计数与排名关系。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    return Counter(words).most_common(4)",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS03",
+    "source_description": "Objects: event messages, event categories, counters, and first arrival positions. Relations: messages in the same category contribute to one shared total; larger totals rank earlier, with earlier category appearance resolving ties. Actions: process messages in order, update their category counters, retain first arrival positions, and report four leading categories together with their totals.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B004",
+    "strategy": "Counter most_common",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    return Counter(words).most_common(4)",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "按单词类别累计频次，并按频次及首次出现次序给出前四项；符合类别计数与排名关系。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    return Counter(words).most_common(4)",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS03",
+    "source_description": "Objects: event messages, event categories, counters, and first arrival positions. Relations: messages in the same category contribute to one shared total; larger totals rank earlier, with earlier category appearance resolving ties. Actions: process messages in order, update their category counters, retain first arrival positions, and report four leading categories together with their totals.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B005",
+    "strategy": "Counter most_common",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    return Counter(words).most_common(4)",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“最近打开的嵌套容器优先关闭并检查配对类型”；当前代码策略“Counter most_common”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    return Counter(words).most_common(4)",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D04",
+    "source_description": "Objects: nested containers, their distinct lids, and an inspector. Relations: the most recently opened container must be closed before an enclosing container can be closed; each lid fits only its own container type. Actions: remember newly opened containers, compare each offered lid with the latest open container, and reject any mismatch or unfinished enclosure.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B006",
+    "strategy": "Counter most_common",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    return Counter(words).most_common(4)",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "按单词类别累计频次，并按频次及首次出现次序给出前四项；符合类别计数与排名关系。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    return Counter(words).most_common(4)",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS03",
+    "source_description": "Objects: event messages, event categories, counters, and first arrival positions. Relations: messages in the same category contribute to one shared total; larger totals rank earlier, with earlier category appearance resolving ties. Actions: process messages in order, update their category counters, retain first arrival positions, and report four leading categories together with their totals.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B007",
+    "strategy": "Counter most_common",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    return Counter(words).most_common(4)",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    return Counter(words).most_common(4)",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B008",
+    "strategy": "dictionary count and bounded heap selection",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    for word in words:\n    return [item for _, item in ranked]",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "按单词类别累计频次，并按频次及首次出现次序给出前四项；符合类别计数与排名关系。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    for word in words:\n    return [item for _, item in ranked]",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS03",
+    "source_description": "Objects: event messages, event categories, counters, and first arrival positions. Relations: messages in the same category contribute to one shared total; larger totals rank earlier, with earlier category appearance resolving ties. Actions: process messages in order, update their category counters, retain first arrival positions, and report four leading categories together with their totals.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B009",
+    "strategy": "dictionary count and bounded heap selection",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    for word in words:\n    return [item for _, item in ranked]",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“寻找最小正转动距离使完整图案恢复”；当前代码策略“dictionary count and bounded heap selection”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    for word in words:\n    return [item for _, item in ranked]",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D06",
+    "source_description": "Objects: a circular ribbon carrying repeated colored marks and a fixed viewing window. Relations: turning the ribbon shifts every mark by the same number of positions; some turns restore all marks to their initial appearance. Actions: try positive turning distances in increasing order and report the first distance at which the entire visible arrangement matches its starting arrangement.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B010",
+    "strategy": "Counter most_common",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    return Counter(words).most_common(4)",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    return Counter(words).most_common(4)",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B011",
+    "strategy": "Counter most_common",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    return Counter(words).most_common(4)",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    return Counter(words).most_common(4)",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B012",
+    "strategy": "dictionary count and bounded heap selection",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    for word in words:\n    return [item for _, item in leaders]",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "按单词类别累计频次，并按频次及首次出现次序给出前四项；符合类别计数与排名关系。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    for word in words:\n    return [item for _, item in leaders]",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D03",
+    "source_description": "Objects: paper ballots, named candidates, and tally sheets. Relations: every ballot contributes one mark to its named candidate; larger tallies rank ahead of smaller ones, with earlier first appearances settling ties. Actions: read ballots in arrival order, add marks to the corresponding sheet, and announce a fixed number of leading candidates with their totals.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B013",
+    "strategy": "Counter most_common",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    return Counter(words).most_common(4)",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“保留两个序列相对顺序的共同子序列决策”；当前代码策略“Counter most_common”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    return Counter(words).most_common(4)",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D09",
+    "source_description": "Objects: two printed recipes and their ordered steps. Relations: shared steps must occur in the same relative order in both recipes, although intervening steps may be omitted. Actions: compare the current steps, extend the shared sequence when they agree, and otherwise compare the possibilities obtained by moving past one recipe step at a time.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B014",
+    "strategy": "dictionary count and bounded heap selection",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    for word in words:\n    return [item for _, item in leaders]",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "按单词类别累计频次，并按频次及首次出现次序给出前四项；符合类别计数与排名关系。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    for word in words:\n    return [item for _, item in leaders]",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS03",
+    "source_description": "Objects: event messages, event categories, counters, and first arrival positions. Relations: messages in the same category contribute to one shared total; larger totals rank earlier, with earlier category appearance resolving ties. Actions: process messages in order, update their category counters, retain first arrival positions, and report four leading categories together with their totals.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B015",
+    "strategy": "Counter most_common",
+    "strategy_family": "counting and bounded top-four selection",
+    "novelty": 1,
+    "novelty_key_code": "    return Counter(words).most_common(4)",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "count_common",
+    "reliability_key_code": "    return Counter(words).most_common(4)",
+    "execution_example": {
+      "args": [
+        [
+          "x"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          1
+        ]
+      ]
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Turn a circular sequence by positive distances in increasing order and select the first distance that restores the entire original arrangement.",
+  "mapping": "Bracket characters are the ribbon's colored marks. A turn is a cyclic string rotation. The first restoring distance identifies the shortest repeating block. This block determines the answer: a repetition is balanced exactly when its repeated block is balanced. Thus the restoring distance controls how much of the expression must undergo nesting validation.",
+  "plan": "Return True for an empty expression. Otherwise, try cyclic rotations at increasing positive distances until one equals the original expression. Validate only the prefix of that length using a bracket stack. Reject mismatched or unmatched closing brackets, and accept only if the stack finishes empty.",
+  "reason": "The first restoring rotation gives a period dividing the expression length. If the block is balanced, every repetition is balanced. Conversely, a balanced repetition forces its block to have zero net bracket depth, no negative prefix depth, and no type mismatch, so the block is balanced."
+}

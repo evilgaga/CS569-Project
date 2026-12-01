@@ -1,0 +1,142 @@
+[
+  {
+    "task": "T4",
+    "condition": "C0",
+    "trial": 1,
+    "source": null
+  },
+  {
+    "task": "T4",
+    "condition": "C0",
+    "trial": 2,
+    "source": null
+  },
+  {
+    "task": "T4",
+    "condition": "C0",
+    "trial": 3,
+    "source": null
+  },
+  {
+    "task": "T4",
+    "condition": "C0",
+    "trial": 4,
+    "source": null
+  },
+  {
+    "task": "T4",
+    "condition": "C0",
+    "trial": 5,
+    "source": null
+  },
+  {
+    "task": "T4",
+    "condition": "C1",
+    "trial": 1,
+    "source": {
+      "id": "CS04",
+      "domain": "computing",
+      "provenance": "human-constructed",
+      "description": "Objects: function calls, call types, pending return records, and completion events. Relations: the most recently started unfinished call must complete before an enclosing call; each completion event must match its call type. Actions: save each new call record, compare each completion against the latest pending record, reject mismatches, and accept only when no unfinished calls remain."
+    }
+  },
+  {
+    "task": "T4",
+    "condition": "C1",
+    "trial": 2,
+    "source": {
+      "id": "CS04",
+      "domain": "computing",
+      "provenance": "human-constructed",
+      "description": "Objects: function calls, call types, pending return records, and completion events. Relations: the most recently started unfinished call must complete before an enclosing call; each completion event must match its call type. Actions: save each new call record, compare each completion against the latest pending record, reject mismatches, and accept only when no unfinished calls remain."
+    }
+  },
+  {
+    "task": "T4",
+    "condition": "C1",
+    "trial": 3,
+    "source": {
+      "id": "CS04",
+      "domain": "computing",
+      "provenance": "human-constructed",
+      "description": "Objects: function calls, call types, pending return records, and completion events. Relations: the most recently started unfinished call must complete before an enclosing call; each completion event must match its call type. Actions: save each new call record, compare each completion against the latest pending record, reject mismatches, and accept only when no unfinished calls remain."
+    }
+  },
+  {
+    "task": "T4",
+    "condition": "C1",
+    "trial": 4,
+    "source": {
+      "id": "CS04",
+      "domain": "computing",
+      "provenance": "human-constructed",
+      "description": "Objects: function calls, call types, pending return records, and completion events. Relations: the most recently started unfinished call must complete before an enclosing call; each completion event must match its call type. Actions: save each new call record, compare each completion against the latest pending record, reject mismatches, and accept only when no unfinished calls remain."
+    }
+  },
+  {
+    "task": "T4",
+    "condition": "C1",
+    "trial": 5,
+    "source": {
+      "id": "CS04",
+      "domain": "computing",
+      "provenance": "human-constructed",
+      "description": "Objects: function calls, call types, pending return records, and completion events. Relations: the most recently started unfinished call must complete before an enclosing call; each completion event must match its call type. Actions: save each new call record, compare each completion against the latest pending record, reject mismatches, and accept only when no unfinished calls remain."
+    }
+  },
+  {
+    "task": "T4",
+    "condition": "C2",
+    "trial": 1,
+    "source": {
+      "id": "D09",
+      "domain": "cooking",
+      "provenance": "human-constructed",
+      "description": "Objects: two printed recipes and their ordered steps. Relations: shared steps must occur in the same relative order in both recipes, although intervening steps may be omitted. Actions: compare the current steps, extend the shared sequence when they agree, and otherwise compare the possibilities obtained by moving past one recipe step at a time."
+    }
+  },
+  {
+    "task": "T4",
+    "condition": "C2",
+    "trial": 2,
+    "source": {
+      "id": "D10",
+      "domain": "physical packing",
+      "provenance": "human-constructed",
+      "description": "Objects: boxes arriving on a conveyor and a selection of boxes for a display. Relations: selected boxes keep their arrival order, and each selected box must be strictly larger than the preceding selected box. Actions: examine each arriving box, consider which earlier display it could extend, and retain the largest number of boxes achievable under these restrictions."
+    }
+  },
+  {
+    "task": "T4",
+    "condition": "C2",
+    "trial": 3,
+    "source": {
+      "id": "D07",
+      "domain": "agriculture",
+      "provenance": "human-constructed",
+      "description": "Objects: a row of planting plots and a harvest value for each plot. Relations: two neighboring plots cannot both be planted; separated plots contribute their values together. Actions: advance along the row, compare the best total obtained by leaving the current plot empty with the total obtained by planting it and leaving its neighbor empty, and retain the better total."
+    }
+  },
+  {
+    "task": "T4",
+    "condition": "C2",
+    "trial": 4,
+    "source": {
+      "id": "D07",
+      "domain": "agriculture",
+      "provenance": "human-constructed",
+      "description": "Objects: a row of planting plots and a harvest value for each plot. Relations: two neighboring plots cannot both be planted; separated plots contribute their values together. Actions: advance along the row, compare the best total obtained by leaving the current plot empty with the total obtained by planting it and leaving its neighbor empty, and retain the better total."
+    }
+  },
+  {
+    "task": "T4",
+    "condition": "C2",
+    "trial": 5,
+    "source": {
+      "id": "D06",
+      "domain": "decorative crafts",
+      "provenance": "human-constructed",
+      "description": "Objects: a circular ribbon carrying repeated colored marks and a fixed viewing window. Relations: turning the ribbon shifts every mark by the same number of positions; some turns restore all marks to their initial appearance. Actions: try positive turning distances in increasing order and report the first distance at which the entire visible arrangement matches its starting arrangement."
+    }
+  }
+]

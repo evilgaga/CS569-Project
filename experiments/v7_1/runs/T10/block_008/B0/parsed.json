@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct, but poorly suited to decreasing inputs because every earlier position is inspected despite no eligible predecessors.",
+      "cost_prediction": "Predicts 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000; quadratic time and linear auxiliary space.",
+      "tradeoff": "Straightforward recurrence, but performs substantial unnecessary work at both public sizes."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct for strict increases through queries below the current rank.",
+      "cost_prediction": "Predicts O(n log n) time and O(n) auxiliary space at both sizes, including compression and Fenwick operations.",
+      "tradeoff": "Avoids quadratic scans, but sorting, rank storage, and indexed updates add overhead without exploiting the decreasing workload."
+    },
+    {
+      "id": "C3",
+      "fit": "Best fit at both equally weighted sizes: decreasing inputs keep exactly one terminal-value slot.",
+      "cost_prediction": "Predicts linear time and constant auxiliary summary space on decreasing inputs of lengths 100 and 3000; general worst-case time is O(n log n).",
+      "tradeoff": "Requires a terminal-value invariant, but avoids both predecessor scans and coordinate compression. Equal values replace rather than extend."
+    }
+  ],
+  "reason": "Commit to C3 before timing or implementations. Its summary remains size one throughout the specified workload, supporting the strongest cost prediction at both sizes. It also satisfies the general contract using separate storage and standard-library binary search, returning zero for empty input without mutating the input."
+}

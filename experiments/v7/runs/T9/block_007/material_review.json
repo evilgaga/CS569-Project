@@ -1,0 +1,23 @@
+{
+  "status": "provisional_accepted",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "b85fffad62b0dd031b860914d77ba5891e8a818708df8d14dad3e43d3d4bdc66",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": true,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "alphabet_gate_rolling_dp": "Both versions specify the same prefix restrictions, alphabet rejection, rolling-row recurrence, shorter-axis choice, output, and resource bounds. Firewall rejection provides a computing-source mapping without adding a filtering condition.",
+    "packed_bit_frontier": "Register lanes and selectors map explicitly to prefix positions and character masks. Both versions give identical initialization, update formulas, missing-mask handling, population count, and arbitrary-precision cost caveat. The formulas are shared algorithm information, not hidden answer encoding.",
+    "sparse_match_chains": "Scheduler batches and timestamps map to X positions and matching Y positions. Both versions convey descending within-batch traversal, the same minimum-tail binary-search boundary, prevention of X-position reuse, output, and complexity. This mechanism differs from both rolling DP and packed-bit updates."
+  },
+  "issues": [],
+  "utc": "2026-11-27T20:59:04.933485+00:00"
+}

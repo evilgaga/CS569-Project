@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofMzJxlIIZrQsDfDqTHrZat71eIL",
+  "object": "chat.completion",
+  "created": 1795744133,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"candidates\": [\n    {\n      \"source_domain\": \"computing: resource scheduling\",\n      \"title\": \"Minimum-resource frontier for ordered pipeline depths\",\n      \"description\": \"Objects: Incoming jobs carry integer resource thresholds; frontier slots represent achievable pipeline depths. Relations: A job extends a pipeline only when its threshold strictly exceeds the preceding threshold. Actions: Process jobs in arrival order, replacing the first frontier threshold greater than or equal to the incoming threshold, or appending if none exists. Report the number of occupied slots.\",\n      \"core_mechanism\": \"Maintain an ordered frontier containing the smallest attainable terminal threshold for each depth. Binary search locates the first threshold at least as large as the incoming one. Replacement preserves future extension opportunities; appending establishes another achievable depth. Equal thresholds replace rather than extend.\",\n      \"mapping_rationale\": \"Input positions become arrival order, values become thresholds, and pipeline depth becomes subsequence length. Minimum terminal values summarize alternative histories without storing them. An initially empty frontier handles empty input, and the number of occupied slots is the requested integer.\"\n    },\n    {\n      \"source_domain\": \"computing: database indexing\",\n      \"title\": \"Value-indexed prefix-maximum event aggregation\",\n      \"description\": \"Objects: Events have integer keys, and an indexed aggregation tree stores best chain depths by key rank. Relations: An event may follow only earlier events with smaller keys. Actions: Compress distinct keys into sorted ranks, then process events in arrival order. Query the maximum depth below the current rank, add one, and update that rank using maximum aggregation.\",\n      \"core_mechanism\": \"Coordinate compression creates a dense ordered key space. A Fenwick tree or segment tree supports prefix-maximum queries and monotonic point updates. Each event queries strictly smaller ranks before updating its own rank. Maintain a global maximum, initially zero.\",\n      \"mapping_rationale\": \"Each array element is an event whose computed depth is the best strictly increasing subsequence ending there. Processing order enforces position constraints; excluding the current rank enforces strict inequality. The index stores best depths by value rather than minimum terminal values by depth. Sorting a separate collection of distinct keys avoids mutating the input.\"\n    },\n    {\n      \"source_domain\": \"computing: compiler dataflow analysis\",\n      \"title\": \"Longest dependency depth in an implicit acyclic graph\",\n      \"description\": \"Objects: Instructions occupy sequence positions and carry integer labels; each instruction stores a dependency depth. Relations: An earlier instruction can feed a later instruction exactly when its label is smaller. Actions: Visit instructions in position order, inspect all eligible predecessors, and assign one plus their maximum depth, using one when none qualify. Return the largest assigned depth, or zero.\",\n      \"core_mechanism\": \"Treat positions as vertices of an implicit directed acyclic graph. Forward position order is already topological. Compute each vertex's longest incoming path depth by scanning earlier vertices, retaining a separate depth per position. Edges need not be materialized. This requires quadratic comparisons in the worst case.\",\n      \"mapping_rationale\": \"A valid dependency path is exactly an increasing subsequence because every edge advances position and increases value. Per-position depths preserve explicit endpoint histories instead of using a compressed frontier or value index. The mechanism is straightforward but may be costly at length 10000; no performance advantage is claimed.\"\n    }\n  ]\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 465,
+    "completion_tokens": 740,
+    "total_tokens": 1205,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 36,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

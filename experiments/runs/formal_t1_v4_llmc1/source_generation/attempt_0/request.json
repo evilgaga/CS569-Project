@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the analogy-source generator in an experiment. Generate one computing-domain source mechanism for a separate code-writing model. You do not write target code. You will not receive generated implementations, evaluation feedback or performance results."
+    },
+    {
+      "role": "user",
+      "content": "Target task: Write a function to get the n smallest items from a dataset.\nInterface: small_nnum(list1, n)\nContract: Implement small_nnum(list1, n). list1 is a Python list of integers (possibly empty, negative, or repeated). n is a nonnegative integer. Return a Python list of the min(n, len(list1)) smallest values in ascending order. Preserve repeated occurrences. Return [] when n is zero. If n exceeds the input length, return all values in ascending order. Do not mutate list1. Only Python standard library is allowed. Do not perform I/O, access files, network, subprocesses, or external state. Choose any strategy. The function must work for arbitrary valid inputs, not only examples.\nPublic examples:\nassert small_nnum([10, 20, 50, 70, 90, 20, 50, 40, 60, 80, 100],2)==[10,20]\nassert small_nnum([10, 20, 50, 70, 90, 20, 50, 40, 60, 80, 100],5)==[10,20,20,40,50]\nassert small_nnum([10, 20, 50, 70, 90, 20, 50, 40, 60, 80, 100],3)==[10,20,20]\nPropose ONE source mechanism from a computing subsystem or computational process with structurally corresponding objects, relations and actions. It should be a source description rather than target Python pseudocode or a mere renamed restatement. Do not give multiple candidates or Python code. Return exactly one fenced JSON object with string fields source_domain (must be computing), source_title, description, core_mechanism, mapping_rationale. description must be 45–65 whitespace-delimited words total and use the format Objects: ... Relations: ... Actions: ... . It must be self-contained: this exact description alone will be passed to the code model. core_mechanism may use at most 100 words and mapping_rationale at most 120. No examples of previous sources are supplied; select one source without access to target implementations or benchmarks."
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

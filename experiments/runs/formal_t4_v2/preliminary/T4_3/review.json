@@ -1,0 +1,15 @@
+{
+  "task": "T4",
+  "trial": 3,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "A kitchen stack of round, square and hexagonal serving trays.",
+  "relations_evidence": "Last tray added remains above all earlier pending trays; top-only matching rejects crossing matches.",
+  "action_evidence": "A request for a round tray when a square tray lies on top rejects ([)] immediately.",
+  "raw_evidence_excerpt": "**Analogy: a stack of three kinds of serving trays**\n\nImagine a kitchen with round, square, and hexagonal trays. A tray can be added only on top of the pile, and only the top tray can be removed.\n\n**Objects and relations:** Each tray has one of three shapes. Trays form an ordered pile: the most recently added tray sits above every earlier tray still present.\n\n**Actions:** Read the bracket string from left to right. An opening bracket means “put a tray of this shape on top.” A closing bracket means “remove the top tray, which must have this shape.” If the pile is empty or the top tray has a different shape, reject immediately. After all instructions, accept exactly when the pile is empty.\n\n**Source-to-target mapping:**\n- Round, square, hexagonal trays → `()`, `[]`, `{}` bracket types.\n- Adding a tray → recording an unmatched opening bracket.\n- Removing the matching top tray → matching a closing bracket to the latest unmatched opening.\n- Empty final pile → `True`; any failed removal or leftover tray → `False`.\n\n**Concrete check:** For `([)]`, the round tray is added, then the square tray. The next instruction, `)`, requests removal of a round tray, but the square tray is on top. Reject; reaching beneath it would permit a crossing match.\n\nAn empty string leaves the pile empty, so it is accepted. Adjacent balanced groups each empty the pile before the next begins. The string itself is never changed.",
+  "caveats": "Physical narrative may largely restate the target operation; passing minimal criteria does not establish novel domain knowledge or performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

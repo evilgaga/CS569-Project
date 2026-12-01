@@ -1,0 +1,613 @@
+[
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:26:38.233457+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:28:11.887508+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:28:58.433662+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:26:34.285826+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:27:42.837971+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T7_C1_01",
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Advance a maximum-evidence trellis whose states record the previous pulse output and whether any pulse has occurred. A pulse may follow only silence; acceptance requires at least one pulse for a nonempty frame.",
+      "mapping": "Each array position is a clocked symbol. Selecting its integer is a pulse with that signed score; skipping it is silence with score zero. The forbidden consecutive-pulse transition enforces nonadjacent selections, and the pulse-seen flag enforces a nonempty subsequence.",
+      "plan": "Maintain maximum scores for reachable (previous_selected, any_selected) states. At each element, allow skipping from every state and selecting only from states whose previous position was skipped. Merge paths reaching the same state by maximum score. Return the best pulse-bearing terminal score, or zero for empty input.",
+      "reason": "The trellis directly computes the required constrained maximum, including all-negative inputs, in O(n) time and O(1) auxiliary space without mutating the input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:28:45.977008+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T7_C1_01",
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Advance a maximum-evidence trellis whose states track the previous output and whether any pulse has occurred. Silence is always permitted; a pulse is permitted only after silence. Accept only pulse-bearing paths for nonempty frames.",
+      "mapping": "Each array position is a clocked symbol. Selecting its value emits a pulse with that signed score; skipping it emits silence with zero score. Forbidding consecutive pulses prevents adjacent selections, and requiring a pulse ensures a nonempty subsequence even when all values are negative.",
+      "plan": "Maintain scores for the three reachable states: silence without any pulse, silence after a pulse, and pulse after a pulse has occurred. For each value, update all states simultaneously, retaining the maximum score for each destination. Use None for unreachable states. Return the best pulse-bearing score, or zero for empty input. Runtime is O(n), with O(1) auxiliary space.",
+      "reason": "The trellis directly enforces both nonadjacency and mandatory selection without mutating the input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:26:54.671467+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T7_C1_01",
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Advance a maximum-evidence trellis whose states record the previous symbol and whether any pulse has occurred. Silence can follow either symbol; a pulse can follow only silence. Accept only paths containing a pulse for nonempty frames.",
+      "mapping": "Each array position is a clocked symbol. Selecting its value is a pulse contributing signed evidence; skipping it is silence contributing zero. Forbidding consecutive pulses prevents adjacent selections, and accepting only pulse-bearing paths enforces a nonempty subsequence.",
+      "plan": "Maintain three reachable states: no selection yet, a selection has occurred and the previous position was skipped, and the previous position was selected. Update all states simultaneously for each value, retaining the maximum score for each state. Use None for unreachable states. Return the maximum pulse-bearing score, or zero for an empty input. Runtime is O(n), with O(1) auxiliary space.",
+      "reason": "The trellis transitions directly enforce both adjacency and nonempty-selection constraints, including for all-negative inputs."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:28:54.740131+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T7_C1_01",
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Advance a maximum-score trellis whose states track the previous pulse and whether any pulse has occurred. Permit a pulse only after silence, and accept only pulse-bearing paths for nonempty frames.",
+      "mapping": "Each array position is a clocked symbol. Selecting its value is a pulse with signed evidence A[i]; skipping it is silence with zero evidence. Forbidding consecutive pulses enforces nonadjacent selections. Tracking whether a pulse occurred ensures a nonempty selection even when all values are negative.",
+      "plan": "Maintain the best score for each reachable (previous_selected, any_selected) state. At each value, allow skipping from every state and selection only from states whose previous position was skipped. Merge equivalent destination states by maximum score. Return the best pulse-bearing score, or zero for empty input. Runtime is O(n), with O(1) auxiliary space.",
+      "reason": "The trellis transitions directly enforce adjacency and nonempty-selection constraints while maximizing the required sum without mutating the input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:26:46.305592+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T7_C1_01",
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Advance a maximum-score trellis whose states record the previous output and whether any pulse has occurred. A pulse may follow only silence; silence may follow either output. Accept only paths containing a pulse for nonempty frames.",
+      "mapping": "Each array position is a clocked symbol. Selecting its value is a pulse contributing signed evidence; skipping it is silence contributing zero. The pulse-adjacency prohibition enforces nonadjacent selected positions, and pulse-bearing acceptance enforces a nonempty subsequence.",
+      "plan": "Maintain scores for three reachable states: no pulse yet, previous output silence with a pulse already seen, and previous output pulse. Compute each step solely from the prior states, retaining the maximum score for each destination. Use None for unreachable states. Return the best pulse-bearing score, or zero for empty input.",
+      "reason": "The trellis directly enumerates valid selection paths while merging paths with identical future constraints, preserving optimal scores even for all-negative inputs."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:28:20.002791+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D05",
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Binary search maintains two bounds in an ordered domain, inspects a midpoint, and discards the half that cannot contain the sought boundary.",
+      "mapping": "Directory entries become integer candidate sums. The sought boundary is the largest achievable sum. Feasibility is monotone: if a nonadjacent subsequence reaches a threshold, it reaches every smaller threshold. A midpoint feasibility decision therefore determines which half of the candidate interval can be discarded.",
+      "plan": "Handle empty and all-nonpositive inputs directly. Otherwise, bound the answer between the largest element and the sum of positive elements. Binary-search this interval using a dynamic-programming threshold oracle with constant auxiliary space. Positive thresholds ensure that any successful selection is nonempty. Runtime is O(n log(R + 1)), where R is the initial interval width; auxiliary space is O(1).",
+      "reason": "The ordered midpoint inspection and half-interval elimination directly determine the returned optimum while preserving nonadjacency and nonempty-selection requirements."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:28:37.740333+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D09",
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Ordered common-subsequence alignment extends a shared sequence when current steps match and explores alternative alignments by advancing one recipe at a time.",
+      "mapping": "Both recipes contain input position identifiers in order. Matching identifiers selects the corresponding value. Advancing both recipes by two after a match excludes adjacent input positions. Independent one-recipe skips explore omitted elements and alternative alignments. Weighted matches are optional, preserving correctness for negative values.",
+      "plan": "Handle empty input first. If every value is nonpositive, return the largest value, enforcing a nonempty selection. Otherwise compute weighted suffix alignment scores using independent skip transitions and matching transitions that advance two positions. Keep three rows for O(n) auxiliary memory and O(n²) runtime. A positive input value guarantees that the optimal alignment is nonempty.",
+      "reason": "The explicit nonpositive case fixes empty-selection answers for all-negative inputs. The remaining computation retains ordered matching and independent recipe-skip transitions as its optimization mechanism."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 1,
+    "initial_dev": {
+      "status": "fail",
+      "passed": 53,
+      "total": 56,
+      "failures": [
+        {
+          "case": 1,
+          "args": [
+            [
+              -5
+            ]
+          ],
+          "error": "AssertionError: expected -5; got 0"
+        },
+        {
+          "case": 2,
+          "args": [
+            [
+              -5,
+              -2
+            ]
+          ],
+          "error": "AssertionError: expected -2; got 0"
+        },
+        {
+          "case": 7,
+          "args": [
+            [
+              -2,
+              -1,
+              -3
+            ]
+          ],
+          "error": "AssertionError: expected -1; got 0"
+        }
+      ]
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:28:08.062958+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D06",
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Try positive uniform circular shifts in increasing order and select the first shift restoring the entire arrangement.",
+      "mapping": "The array is the ribbon, and integer values are its marks. Its first restoring circular shift identifies the shortest repeating block. That block's nonadjacent-selection transition is composed once and raised to the number of repetitions, so the detected rotational symmetry directly determines the computation of the answer.",
+      "plan": "Find the first restoring shift by comparing all positions under each positive rotation. Build a two-state max-plus transition for the resulting block, then apply it repeatedly using matrix exponentiation. The states track optimal sums for consecutive prefix lengths, preserving adjacency constraints across block boundaries. Allow an empty selection internally; if its optimum is zero, return the largest array element to enforce nonempty selection.",
+      "reason": "The rotational restoration search supplies the repeating unit and repetition count used to compute the required optimum. Empty input is handled separately."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:27:39.015676+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D05",
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Binary search maintains two markers around an ordered section, inspects its midpoint, and discards the half that cannot contain the sought boundary.",
+      "mapping": "The ordered directory consists of candidate sum thresholds. A threshold is feasible when some nonadjacent subsequence reaches it. Feasibility is monotone: every threshold below a feasible threshold is also feasible. The sought boundary is the largest feasible threshold, which equals the required maximum sum. Midpoint feasibility determines which half of the marked interval remains.",
+      "plan": "Return 0 for empty input and the largest element when all elements are nonpositive. Otherwise, binary-search between the largest element and the sum of positive elements. Evaluate each midpoint using rolling nonadjacent-subsequence dynamic programming, stopping as soon as that threshold is reached. Positive thresholds ensure that any successful selection is nonempty. Use constant auxiliary space without modifying the input.",
+      "reason": "The midpoint decisions and ordered interval elimination directly determine the returned optimum while preserving the nonempty-selection contract."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:27:22.428451+00:00"
+  },
+  {
+    "task": "T7",
+    "mbpp_id": 895,
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D01",
+    "kind": "real",
+    "config_version": "t7-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Fill a fixed-size qualifying group, then replace its slowest member only when a strictly faster arrival appears. Report qualifiers in increasing time order.",
+      "mapping": "Each candidate subsequence sum is a racer whose finish time is the negated sum. Each dynamic-programming state has one qualifying place: the smallest finish time identifies the largest valid sum. The first candidate fills the place; subsequent candidates replace its boundary only if strictly faster. With one place, the final qualifier is already in increasing time order.",
+      "plan": "Track optimal nonempty sums for the preceding two prefixes. At each element, qualifying candidates are the previous prefix optimum, the element alone, and the element appended to the optimum ending within the prefix two positions earlier. Use the one-place admission-and-replacement mechanism to select each new optimum. Handle empty input separately. Runtime is O(n), with O(1) auxiliary space.",
+      "reason": "Every transition uses the required qualifying-boundary mechanism to select among valid subsequences. Nonempty candidates preserve correctness for all-negative inputs."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 56,
+      "total": 56,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 149,
+      "total": 149,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:27:07.978067+00:00"
+  }
+]

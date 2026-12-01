@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "You participate in a controlled software-planning study. Use only this context; do not claim unseen tests or timings. Give concise design justifications, not private reasoning."
+  },
+  {
+    "role": "user",
+    "content": "Task contract: Implement longest_common_subsequence(X,Y,m,n). X,Y are Python Unicode strings. m,n are integers with 0<=m<=len(X), 0<=n<=len(Y). Return the length of a longest common subsequence of X[:m] and Y[:n]. A subsequence preserves order but need not be contiguous. Exact case-sensitive code point equality; return an int, not a sequence. Empty prefix gives 0. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nInterface: longest_common_subsequence(X, Y, m, n)\nPublic examples: [\"assert longest_common_subsequence(\\\"AGGTAB\\\" , \\\"GXTXAYB\\\", 6, 7) == 4\", \"assert longest_common_subsequence(\\\"ABCDGH\\\" , \\\"AEDFHR\\\", 6, 6) == 3\", \"assert longest_common_subsequence(\\\"AXYT\\\" , \\\"AYZX\\\", 4, 4) == 2\"]\nPublic workload profile: Disjoint alphabets, both prefix lengths 30 and 300 matter equally.\nReturn JSON {candidates:[{id,strategy,mechanism,code}],exhaustion_reason}. Propose up to THREE meaningfully different correct strategies, each with complete Python source in code implementing the stated interface. Each strategy/mechanism <=60 words. Do not rename one strategy three times. If fewer are coherent, provide fewer and explain; no invented duplicates. No I/O, external state or tests. No measured performance claims. Code must implement the proposed mechanism; optimized changes to supplied source actions must be explicitly declared in mechanism. No source labels in code comments."
+  }
+]

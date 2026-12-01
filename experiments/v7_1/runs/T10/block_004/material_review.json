@@ -1,0 +1,47 @@
+{
+  "status": "provisional_accepted",
+  "human_reviewed": false,
+  "review_version": "v7.1-separated",
+  "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7_1\\reviews\\T10\\block_004\\review.json",
+  "dimensions": [
+    {
+      "id": "binary_search_tails",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Table slots correspond to subsequence lengths and costs to minimum tails. Ordered storage, lower-bound replacement, appending, and table length preserve the target mechanism, including strictness.",
+      "source_evidence": "Routing terminology supplies labels but no independent routing objective or grounded routing process. The constructed table mechanism is coherent, so weak grounding is not an invalid assertion.",
+      "equivalence_evidence": "Shared core and both presentations supply identical state, search boundary, updates, output, empty handling, nonmutation, and complexity. Routing language adds no substantive operations or assumptions.",
+      "public_information_evidence": "Uses only the supplied task and algorithm description. No target outputs, timings, hidden workloads, or previous decisions are introduced.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "quadratic_endpoint_dp",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Jobs map to positions, eligible dependencies to earlier smaller values, and build depths to endpoint lengths. Initialization and maximum predecessor-depth recurrence correspond structurally and functionally.",
+      "source_evidence": "Build dependencies and depths form a coherent abstract process, but no independent build-system objective or concrete grounding is specified. This supports weak sufficiency rather than invalidity.",
+      "equivalence_evidence": "Both total inputs specify the same earlier-position scan, strict comparison, initialization, recurrence, result, empty handling, nonmutation, and complexity. Build terminology adds no graph-construction requirement or extra computational information.",
+      "public_information_evidence": "The description contains no target outputs, measurements, previous judgments, or hidden information. Its quadratic cost is explicitly supplied equally to both arms.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "compressed_prefix_max",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Channels correspond to ranks, readings to input values, and maxima to subsequence lengths. Compression, original-order processing, prefix queries through r-1, and maximum updates preserve the target computation.",
+      "source_evidence": "The telemetry subsystem is an abstract relabeling without an independently specified monitoring goal or real-system context. Its maximum-index mechanism is coherent; lack of grounding does not make it invalid.",
+      "equivalence_evidence": "Both total inputs include identical rank compression, zero initialization, Fenwick operations, strict query boundary, ordering, result, empty handling, nonmutation, and complexity. Telemetry framing supplies no additional operations or cost cues.",
+      "public_information_evidence": "No external telemetry collection is required. The material introduces no target outputs, timings, hidden workload details, or previous decisions; algorithmic information is supplied to both arms.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ]
+}

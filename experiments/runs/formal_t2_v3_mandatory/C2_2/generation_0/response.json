@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EocN8ohHxhE9PUbT3rMAexJsXe8zd",
+  "object": "chat.completion",
+  "created": 1795732610,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"A circular arrangement is shifted uniformly through positive distances in increasing order; the first shift restoring the entire arrangement is reported.\",\n  \"mapping\": \"For each distinct candidate character, construct a circular binary ribbon: an initial zero followed by one mark per character in second_string, indicating equality with the candidate. The initial zero ensures that the ribbon is constant exactly when the candidate is absent. Its first restoring rotation is therefore one exactly when the candidate should survive; otherwise it is greater than one.\",\n  \"plan\": \"Double each ribbon to represent circular rotations. Use bytes.find starting at offset one to locate the earliest positive offset whose full window equals the original ribbon. This searches possible restoring offsets in increasing order. Cache the resulting survival decision for each distinct input character, and append every surviving occurrence in original order.\",\n  \"reason\": \"The first restoring rotation directly determines survival. The zero sentinel prevents an all-matching second string from being confused with absence. Character comparisons remain case-sensitive Unicode code-point comparisons.\"\n}\n```\n\n```python\ndef remove_dirty_chars(string, second_string):\n    survives = {}\n    result = []\n\n    for character in string:\n        if character not in survives:\n            ribbon = b\"\\x00\" + bytes(\n                other == character for other in second_string\n            )\n            first_restoring_rotation = (ribbon + ribbon).find(ribbon, 1)\n            survives[character] = first_restoring_rotation == 1\n\n        if survives[character]:\n            result.append(character)\n\n    return \"\".join(result)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 729,
+    "completion_tokens": 645,
+    "total_tokens": 1374,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 306,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

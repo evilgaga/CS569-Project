@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for both sizes; querying below the current rank enforces strict increase.",
+      "cost_prediction": "O(n log n) time and O(n) space, including compression. Predicted to cost more than C3 at both sizes because of sorting, rank mapping, and Fenwick traversal.",
+      "tradeoff": "Supports richer prefix-score queries, but adds machinery unnecessary for returning only LIS length."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct, but strictly increasing inputs make every earlier position an eligible predecessor.",
+      "cost_prediction": "O(n²) time and O(n) space: 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000. Predicted to be substantially less competitive at 3000.",
+      "tradeoff": "Simple recurrence and direct correctness argument, but quadratic work is unfavorable when both sizes matter equally."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct for both sizes; first-not-smaller search prevents equal values from extending subsequences.",
+      "cost_prediction": "O(n log n) time and O(n) space. Increasing inputs append after each search. Standard-library binary search and no compression predict favorable costs at both sizes.",
+      "tradeoff": "Maintains minimal terminal values rather than explicit predecessor scores, which is sufficient because only the length is required."
+    }
+  ],
+  "reason": "Commit to C3 before timings or implementations. It combines favorable predicted costs at both equally weighted sizes with a compact structure, strict-increase handling, and no need to mutate the input."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeBbHB58aHsXT5CEHqDiSM1iYHPg",
+  "object": "chat.completion",
+  "created": 1795739583,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"For a row of weighted plots, retain the better of skipping the current plot or taking its value plus the optimum before its neighbor. Thus selected plots cannot be adjacent.\",\n  \"mapping\": \"Enumerate right/down paths as skeletons. An internal skeleton vertex can be removed exactly when its incident steps turn, replacing those two steps with a diagonal. Its harvest value is the removed cell's cost. Adjacent vertices cannot both be removed because their replacements would share a step. Maximizing nonadjacent removal savings minimizes the skeleton's cost. Every permitted path has such a skeleton expansion, so minimizing over skeletons yields the required answer, including with negative costs.\",\n  \"plan\": \"Depth-first enumerate skeleton prefixes without recursion. Carry their accumulated cell cost and the two rolling independent-set optima. Each new step determines whether the preceding vertex is removable; update by comparing skipping it against removing it plus the optimum before its neighbor. At each destination, subtract the maximum savings from the skeleton cost. Inputs remain unchanged. Runtime is exponential in the destination dimensions; auxiliary space is O(m+n).\",\n  \"reason\": \"The nonadjacent-selection recurrence directly optimizes valid diagonal replacements and therefore contributes to the returned minimum.\"\n}\n```\n\n```python\ndef min_cost(cost, m, n):\n    # State: row, column, incoming direction, skeleton cost,\n    # best removal savings, savings before the latest processed vertex.\n    stack = [(0, 0, -1, cost[0][0], 0, 0)]\n    answer = None\n\n    while stack:\n        r, c, incoming, total, best, before = stack.pop()\n\n        if r == m and c == n:\n            candidate = total - best\n            if answer is None or candidate < answer:\n                answer = candidate\n            continue\n\n        for direction, dr, dc in ((0, 0, 1), (1, 1, 0)):\n            nr, nc = r + dr, c + dc\n            if nr > m or nc > n:\n                continue\n\n            next_best = best\n            next_before = before\n\n            # The outgoing step now determines whether (r, c) is a turn.\n            # Never remove the starting vertex.\n            if incoming != -1:\n                if incoming != direction:\n                    next_best = max(best, before + cost[r][c])\n                next_before = best\n\n            stack.append((\n                nr,\n                nc,\n                direction,\n                total + cost[nr][nc],\n                next_best,\n                next_before,\n            ))\n\n    return answer\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 838,
+    "completion_tokens": 1030,
+    "total_tokens": 1868,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 471,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

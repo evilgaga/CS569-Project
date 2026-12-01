@@ -1,0 +1,40 @@
+{
+  "task": "T4",
+  "mbpp_id": 771,
+  "condition": "C1",
+  "trial": 5,
+  "source_id": "LLM_T4_C1_01",
+  "kind": "real",
+  "config_version": "t4-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Entry pushes a frame recording its required return convention. A return may pop only the newest frame and faults if the stack is empty or the convention differs. Success requires an empty stack at completion.",
+    "mapping": "Opening brackets are procedure entries; each pushes a frame containing its required closing bracket. Closing brackets are return events tagged by bracket type. A closing bracket must match the newest frame's required return convention, preventing unmatched and crossing pairs.",
+    "plan": "Maintain a list of required closing brackets. Push the corresponding closer for each opener. For each closer, return False if the list is empty or its newest entry differs; otherwise pop that entry. Return whether the list is empty after processing the expression.",
+    "reason": "The call-stack return discipline directly enforces matching bracket types, proper nesting, and complete closure in O(n) time and O(n) worst-case space."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 85,
+    "total": 85,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 85,
+    "total": 85,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 315,
+    "total": 315,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:44:36.573437+00:00"
+}

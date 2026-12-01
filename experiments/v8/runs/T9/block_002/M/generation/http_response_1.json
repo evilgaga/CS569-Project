@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozLNnZH0CT4flrnW3ns6MZBBLQBc",
+  "object": "chat.completion",
+  "created": 1795820913,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Encode positions of the shorter prefix as character masks, then update a bit-parallel LCS frontier for each character of the other prefix.\",\n      \"mechanism\": \"Use the established update S = U & ~(U - ((S << 1) | 1)), where U = S | mask[c]. Frontier bits encode adjacent DP-length increases. Replace S_LINE's scalar cell actions with integer operations; reject S_POSTINGS' per-match searches because small alphabets can produce dense matches.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if n > m:\\n        X, Y = Y, X\\n        m, n = n, m\\n    masks = {}\\n    bit = 1\\n    for j in range(n):\\n        c = Y[j]\\n        masks[c] = masks.get(c, 0) | bit\\n        bit <<= 1\\n    frontier = 0\\n    for i in range(m):\\n        union = frontier | masks.get(X[i], 0)\\n        frontier = union & ~(union - ((frontier << 1) | 1))\\n    return frontier.bit_count()\\n\"\n    },\n    {\n      \"id\": \"rolling_row\",\n      \"strategy\": \"Compute prefix-pair LCS lengths with one row indexed by the shorter prefix and a saved diagonal.\",\n      \"mechanism\": \"Retain S_LINE's equality recurrence, strict left-over-upper comparison, saved upper-to-diagonal action, and empty-prefix result. Change orientation to minimize row storage. Reject S_POSTINGS' position lists and searches because dense matches offer no clear benefit for this baseline.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if n > m:\\n        X, Y = Y, X\\n        m, n = n, m\\n    row = [0] * (n + 1)\\n    for i in range(m):\\n        diagonal = 0\\n        c = X[i]\\n        for j in range(1, n + 1):\\n            upper = row[j]\\n            if c == Y[j - 1]:\\n                row[j] = diagonal + 1\\n            elif row[j - 1] > upper:\\n                row[j] = row[j - 1]\\n            diagonal = upper\\n    return row[n]\\n\"\n    }\n  ],\n  \"selected_id\": \"bitset\",\n  \"comparisons\": [\n    {\n      \"id\": \"bitset\",\n      \"reason\": \"At equal lengths 30 and 300, performs respectively 30 and 300 frontier updates after mask construction. Each update uses integer operations over the shorter prefix's bit width. Small alphabets limit distinct masks; no per-matching-pair loop is needed.\"\n    },\n    {\n      \"id\": \"rolling_row\",\n      \"reason\": \"Uses O(min(m,n)) row storage and O(mn) time. Equal lengths 30 and 300 require 900 and 90,000 Python-level cell updates respectively. It is an elementary baseline, but predicts more interpreter work than bit-parallel processing at both public sizes.\"\n    }\n  ],\n  \"selection_reason\": \"Commit bitset before testing or timing. At both public sizes, integer frontier operations predict less Python-level work than cell-by-cell DP. Small alphabets also favor compact mask dictionaries over per-match searches. Exact character lookup preserves Unicode equality; all state is local and only specified prefixes are accessed.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1430,
+    "completion_tokens": 796,
+    "total_tokens": 2226,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1427,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

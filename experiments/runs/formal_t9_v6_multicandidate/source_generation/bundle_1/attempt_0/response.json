@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofBOs6yGQMH0NSyLi6Y2bynRrWU7",
+  "object": "chat.completion",
+  "created": 1795743414,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"candidates\": [\n    {\n      \"source_domain\": \"computing: raster graphics processing\",\n      \"title\": \"Scanline Processing of a Dependency Grid\",\n      \"description\": \"Objects: A raster contains cells with local compatibility labels and integer scores; two scanline buffers hold neighboring rows. Relations: Each score depends on its upper, left, and upper-left neighbors. Actions: Sweep left to right, extending the diagonal score when labels agree and otherwise retaining the larger axial score; rotate buffers after each completed row.\",\n      \"core_mechanism\": \"A locally dependent grid is evaluated in scanline order. Only the preceding row and the current partial row remain live. Boundary scores are zero, and each interior update selects either a compatible diagonal extension or the better neighboring score.\",\n      \"mapping_rationale\": \"Use prefix lengths as grid coordinates and character equality as compatibility. The terminal score gives the requested length. Keeping the shorter prefix along the buffered dimension reduces auxiliary storage; unequal prefix lengths and empty boundaries fit naturally.\"\n    },\n    {\n      \"source_domain\": \"computing: digital arithmetic circuits\",\n      \"title\": \"Packed Frontier Updates Through Borrow Propagation\",\n      \"description\": \"Objects: Wide registers encode Boolean frontier increments, while symbol masks mark compatible lane positions. Relations: A monotone score frontier is represented by differences between adjacent lanes. Actions: Combine a symbol mask with the frontier, subtract a shifted frontier carrying an injected boundary bit, then retain combined bits excluded by the subtraction result; count surviving increments.\",\n      \"core_mechanism\": \"Represent a monotone frontier using one bit per unit increase. Given frontier S and compatibility mask M, form U as their bitwise union and V as S shifted left with a low boundary bit inserted. The next frontier retains bits in U absent from U minus V. Population count recovers its score.\",\n      \"mapping_rationale\": \"Build character-position masks for one prefix and process the other prefix in order. Python integers provide wide bit operations and arithmetic borrow propagation. The frontier represents all column scores compactly rather than storing each score separately. Masks must reflect only the requested prefix, with ordinary case-sensitive Unicode equality.\"\n    },\n    {\n      \"source_domain\": \"computing: database indexing and ordered query execution\",\n      \"title\": \"Posting-List Joins with a Minimal-Endpoint Frontier\",\n      \"description\": \"Objects: An inverted index stores sorted occurrence positions for each key; a frontier records minimal ending positions for chains of each length. Relations: Events arrive in record order, but positions within one record are visited descending. Actions: Look up compatible postings and use binary search to replace or extend frontier endpoints without reusing the current record.\",\n      \"core_mechanism\": \"An indexed equality join emits only compatible position pairs. Processing first-coordinate groups in order and second coordinates in descending order converts admissible chains into a strictly increasing endpoint problem. A sorted minimal-endpoint frontier supports each event through binary search; descending group order prevents multiple events from one group extending each other.\",\n      \"mapping_rationale\": \"Characters are join keys and their prefix positions are postings. An increasing chain of matching position pairs is a common subsequence. The frontier length supplies the answer. Disjoint alphabets emit no matching events, while repeated symbols can produce many events; no measured advantage is assumed.\"\n    }\n  ]\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 494,
+    "completion_tokens": 779,
+    "total_tokens": 1273,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 87,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

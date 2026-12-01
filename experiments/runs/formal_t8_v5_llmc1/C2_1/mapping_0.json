@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "For a row of weighted plots, retain the better of skipping the current plot or taking its value plus the optimum before its neighbor. Thus selected plots cannot be adjacent.",
+  "mapping": "Enumerate right/down paths as skeletons. An internal skeleton vertex can be removed exactly when its incident steps turn, replacing those two steps with a diagonal. Its harvest value is the removed cell's cost. Adjacent vertices cannot both be removed because their replacements would share a step. Maximizing nonadjacent removal savings minimizes the skeleton's cost. Every permitted path has such a skeleton expansion, so minimizing over skeletons yields the required answer, including with negative costs.",
+  "plan": "Depth-first enumerate skeleton prefixes without recursion. Carry their accumulated cell cost and the two rolling independent-set optima. Each new step determines whether the preceding vertex is removable; update by comparing skipping it against removing it plus the optimum before its neighbor. At each destination, subtract the maximum savings from the skeleton cost. Inputs remain unchanged. Runtime is exponential in the destination dimensions; auxiliary space is O(m+n).",
+  "reason": "The nonadjacent-selection recurrence directly optimizes valid diagonal replacements and therefore contributes to the returned minimum."
+}

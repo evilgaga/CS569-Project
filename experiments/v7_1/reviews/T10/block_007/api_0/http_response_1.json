@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyOrtWIcgjWwqCrqsMhNpjPT0IBD",
+  "object": "chat.completion",
+  "created": 1795817285,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"candidates\":[{\"id\":\"minimal_tails\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Hop counts correspond to represented lengths and cheapest endpoints to minimum tails. Sorted endpoints, lower-bound replacement, appending, and equality handling preserve the target mechanism structurally.\",\"source_evidence\":\"Routing terminology supplies a mnemonic but no independently specified routing objective or grounded network process. This is weak source grounding, not a contradictory routing claim.\",\"equivalence_evidence\":\"Total inputs specify identical minimum-tail storage, lower-bound updates, duplicate handling, output, complexity, and restrictions. Routing language adds no substantive operation or assumption.\",\"public_information_evidence\":\"Uses only the supplied task contract and algorithmic guidance. No target outputs, timings, previous decisions, or hidden workload information appear.\"},{\"id\":\"endpoint_dynamic_programming\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Jobs, priority labels, and chain scores correspond consistently to positions, values, and endpoint lengths. Earlier strictly lower-labelled predecessors implement the same eligibility rule and maximum-plus-one recurrence.\",\"source_evidence\":\"The constructed scheduler is coherent, but lacks an independent scheduling objective or grounded operational context. Job terminology alone does not establish a sufficiently grounded source system.\",\"equivalence_evidence\":\"Both total inputs provide initialization to one, exhaustive eligible-predecessor examination, identical recurrence, strict equality exclusion, maximum output, empty handling, costs, and restrictions. Scheduling adds no dependency input or computation.\",\"public_information_evidence\":\"The material contains task-compatible algorithmic guidance without target outputs, execution measurements, prior judgments, or undisclosed workload facts.\"},{\"id\":\"ranked_prefix_maximum\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Telemetry buckets correspond to increasing compressed ranks, including shared buckets for duplicates. Strict-prefix maximum queries and maximum updates correspond exactly to the target recurrence and data structure.\",\"source_evidence\":\"Telemetry supplies bucket terminology without an independently specified measurement system or aggregation objective. The abstract process is coherent but insufficiently grounded, not invalid.\",\"equivalence_evidence\":\"Both total inputs include compression, zero initialization, Fenwick prefix maxima, strict-lower queries, incrementing, maximum updates, outputs, costs, and restrictions. The direct equality explanation adds no substantive information beyond the shared query rule.\",\"public_information_evidence\":\"All guidance concerns the supplied task and candidate algorithm. No target outputs, timings, previous decisions, external telemetry data, or hidden workload assumptions are supplied.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2555,
+    "completion_tokens": 546,
+    "total_tokens": 3101,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2552,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

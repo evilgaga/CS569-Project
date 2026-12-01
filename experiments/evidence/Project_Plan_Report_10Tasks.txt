@@ -1,0 +1,282 @@
+Analogy-Guided Planning for LLM-Generated
+Software Components
+Changqing Li
+Computer Science, College of Engineering
+Oregon State University
+Corvallis, Oregon, USA
+Abstract—We test whether analogy helps an LLM generate
+faster software components. The study uses ten tasks from MBPP
+and three conditions: direct generation, in-domain analogy, and
+a random distant concept. Each condition has five independent
+generations per task, giving 150 implementations. We check
+correctness and measure runtime, memory, strategy novelty,
+and whether the supplied analogy appears in the code. A
+preliminary study checks the quality of LLM-generated cross-
+domain analogies. We complete the full experiment for one task
+before starting the next.
+I. INTRODUCTION
+A. Problem statement
+Correct code can use different strategies with different costs.
+To select ten scores, a component can sort the entire input or
+keep only the current ten best values. We study whether giving
+an LLM an analogy during planning improves the performance
+of its generated implementation.
+B. Motivation
+Planning helps a model choose an algorithm before writing
+code [1], [2]. Analogy has supported engineering design and
+scientific problem solving [3], [4]. We test its value for small
+software components using tasks with checkable outputs.
+C. Relation with software engineering research
+Existing workflows use planning, examples, and test feed-
+back to improve generated code [1], [5], [6]. We compare
+analogy inputs under the same generation and testing proce-
+dure.
+D. Key Insight or Idea
+An analogy connects a familiar source mechanism to a
+target task. A structural mapping identifies the corresponding
+objects, relationships, and actions. We inspect whether the
+generated code uses those actions.
+E. Assumptions
+Each task has a clear input/output contract and indepen-
+dently checkable results. We use one model and Python
+environment across all conditions.
+F . Research questions
+RQ1:Do in-domain and random distant analogies improve
+runtime over direct generation?
+RQ2:Does the supplied analogy appear in correct code?
+The preliminary study asks whether the LLM can generate
+cross-domain analogies whose relationships fit each task.
+G. Evaluation Dataset
+We select ten MBPP tasks [7]. Table I lists their IDs and
+performance measures.
+H. Evaluation metrics
+Correctness is required for performance comparisons. We
+report runtime, speedup over direct generation, peak memory,
+novelty, and successful use of the supplied analogy.
+II. BACKGROUND ANDMOTIVATION
+A. Background
+A software component exposes an operation with defined
+inputs and outputs. An in-domain analogy comes from com-
+puting. A distant analogy comes from another field. A baseline
+is the reference used for comparison.
+B. Motivation
+Developers need components that return correct results
+within acceptable time and memory limits. An analogy may
+suggest a useful strategy during planning. We test the resulting
+code to see whether it improves those costs.
+III. RELATEDWORK
+A. Planning in LLM code generation
+LLM coding workflows guide different stages of devel-
+opment through explicit plans, execution feedback, or coor-
+dination among agents and edits [1], [2], [5], [6], [8], [9].
+These approaches all break coding into smaller decisions, but
+differ in what they guide: which solution to implement, which
+behavior to repair, or which step to take next. Before coding,
+a model can outline one solution or explore several plans
+built from different observations [1], [2], while test failures or
+intermediate variable values can guide later repairs [5], [8], and
+coordinated workflows can build plans from recalled examples
+or update edit plans as repository dependencies change [6],
+[9]. Planning matters because it determines which strategies
+the workflow explores: PlanSearch found that searching over
+1
+plans increased solution diversity on coding benchmarks [2],
+motivating our test of whether a supplied analogy also changes
+the strategy implemented in code and its measured cost.
+B. Cross-domain analogy in discovery and design
+Analogy has been used to guide the design of physical
+products and software systems and to help solve mathematical
+and programming problems [3], [10], [11]. One line of work
+studies whether LLMs can recover the relationships that make
+two systems analogous. SCAR tests this skill on scientific
+examples across 13 fields and finds that it remains challenging
+for LLMs [12]. Another line uses analogy to suggest a solution
+strategy in programming, product design, and scientific discov-
+ery. In open-ended scientific tasks, generating analogies from
+shared relational structures increased solution diversity and
+novelty, with four biomedical case studies testing the resulting
+solutions [4], [11], [13]. Benchmarks such as AnaloBench and
+AnalogyKB evaluate whether models recognize corresponding
+stories or relations between concepts [14], [15]. On sev-
+eral reasoning tasks, randomly generated examples performed
+comparably to or better than relevant ones [16]. We therefore
+include a random distant concept condition and inspect which
+supplied relationships appear in correct code. Our experiment
+compares these inputs on executable software components.
+Code-generation creativity benchmarks evaluate whether
+models devise strategies that satisfy increasingly restrictive
+constraints [17]. Our evaluation measures a different property:
+whether correct implementations use mechanisms that differ
+from a predefined catalog of policies.
+IV. APPROACH
+The preliminary study generates five cross-domain analogies
+for each task. Reviewers record whether each source is outside
+computing and whether its relationships fit the task. The main
+experiment compares three types of input and checks their
+generated implementations (Figure 1).
+For example, a race admits only the current bestkqualifiers.
+Its cutoff corresponds to the worst retained value in a selection
+component. This mapping suggests keepingkcandidates and
+replacing the cutoff when a better candidate arrives.
+V. EVALUATION
+A. Dataset
+We retain the MBPP interfaces and expected outputs. For
+T5, we remove the instruction to use binary search so the
+model can choose its strategy. We add larger inputs for timing
+and independently verify their expected outputs. The added
+timing inputs are prepared for this study.
+B. Metrics
+Correctness.Each implementation must pass the bench-
+mark tests and our additional tests. Report passing implemen-
+tations out of five for every task and condition.
+Performance.Measure runtime and peak memory on identi-
+cal inputs. Use the median runtime of passing direct-generation
+implementations as the baseline. Speedup equals baseline
+TABLE I
+SELECTED TASKS AND PERFORMANCE MEASURES. IDS REFER TOMBPP.
+Task Operation ID Measures
+T1 Select the smallest k values 10 Time, memory
+T2 Remove blocked characters 18 Time, memory
+T3 Find the four most frequent words 13 Time, memory
+T4 Check balanced brackets 771 Time, memory
+T5 Find a value in a sorted list 492 Time, memory
+T6 Find the shortest repeating period 9 Time, memory
+T7 Maximize a sum without adjacent items 895 Time, memory
+T8 Find a minimum-cost grid path 1 Time, memory
+T9 Find a common subsequence length 187 Time, memory
+T10 Find an increasing subsequence length 548 Time, memory
+runtime divided by candidate runtime; a value above 1 means
+faster. Report individual results and the median for each
+condition [18].
+Novelty.Reviewers score the strategy as 1 for the same
+strategy as Direct, 2 for a different known strategy, or 3 for a
+strategy absent from the task’s predefined catalog. Use passing
+Direct outputs as references and record the relevant code.
+Reliability.Record true when a correct implementation uses
+the relationship or action supplied by the analogy, and false
+otherwise. Report the count out of five for each analogy
+condition.
+C. Experiment Procedure
+The main experiment usesC0 Direct Generation,C1 In-
+domain Analogy, andC2 Random Distant Concept. C0
+receives the task. C1 also receives a computing analogy pre-
+pared before generation. C2 receives a human-prepared non-
+computing source randomly sampled from a fixed bank. Both
+analogy conditions request a source-to-task mapping before
+coding. Fix source descriptions before inspecting generated
+results.
+Each task has five fresh generations per condition:3×5 =
+15implementations. Ten tasks give 150 implementations.
+Hold the model, output budget, task instructions, development
+examples, and repair rules constant. Allow at most one re-
+pair using development-test feedback. Save prompts, sources,
+code, feedback, and outcomes. The preliminary study adds 50
+analogy-generation calls, giving at most 350 calls including
+repairs.
+Use the same CPU host and Python version. Run one warm-
+up and five timing repeats per input. Exclude input creation
+and correctness checks from timing. Measure peak memory
+in a separate run. Use held-out input seeds for measurement.
+Record failures alongside passing counts. Compute speedup
+only when Direct has a passing implementation.
+Start with T1 and complete source review, all 15 imple-
+mentations, correctness checks, timing, and scoring. Then
+complete T2 through T10 one at a time. Days 1–2 cover T1,
+days 3–12 cover the remaining tasks, and days 13–14 cover
+analysis and writing. A third week is reserved for repeated
+measurements, review, and final revisions.
+2
+Fig. 1. Analogy-guided code generation overview from the presentation. The experiment compares direct, in-domain, and random distant inputs.
+D. Results
+We inspected the SCAR release, selected ten MBPP tasks,
+and updated the study protocol.
+VI. DISCUSSION ANDTHREATS TOVALIDITY
+This is a preliminary exploration of analogy-guided code
+generation. If analogy provides no clear benefit, examine
+whether the source fits the task, whether its mechanism
+appears in code, and whether added work increases runtime or
+memory. Use those observations to choose a focused follow-
+up. Five generations per condition and ten selected tasks
+provide an initial view of variability.
+VII. CONTRIBUTIONS
+The project will provide a ten-task comparison of analogy
+inputs, with generated code, correctness results, performance
+measurements, and review scores.
+Assistance.OpenAI Codex assisted with literature dis-
+covery, resource inspection, drafting, translation, and artifact
+preparation.
+REFERENCES
+[1] X. Jiang, Y . Dong, L. Wang, F. Zheng, Q. Shang, G. Li,
+Z. Jin, and W. Jiao, “Self-planning code generation with large
+language models,” ACM TOSEM, 2024. [Online]. Available: https:
+//doi.org/10.1145/3672456
+[2] E. Wang, F. Cassano, C. Wu, Y . Bai, W. Song, V . Nath,
+Z. Han, S. Hendryx, S. Yue, and H. Zhang, “Planning in natural
+language improves LLM search for code generation,” inInternational
+Conference on Learning Representations, 2025. [Online]. Available:
+https://arxiv.org/abs/2409.03733
+[3] A. K. Goel and S. R. Bhatta, “Use of design patterns in analogy-based
+design,” Advanced Engineering Informatics, 2004. [Online]. Available:
+https://doi.org/10.1016/j.aei.2004.09.003
+[4] A. Shen, S. Druckmann, and J. Zou, “Unlocking LLM creativity
+in science through analogical reasoning,” arXiv:2605.11258, 2026.
+[Online]. Available: https://arxiv.org/abs/2605.11258v1
+[5] T. Ridnik, D. Kredo, and I. Friedman, “Code generation with
+alphacodium: From prompt engineering to flow engineering,”
+arXiv:2401.08500, 2024. [Online]. Available: https://arxiv.org/abs/
+2401.08500
+[6] M. A. Islam, M. E. Ali, and M. R. Parvez, “Mapcoder: Multi-agent
+code generation for competitive problem solving,” ACL, 2024. [Online].
+Available: https://aclanthology.org/2024.acl-long.269/
+[7] J. Austin, A. Odena, M. Nye, M. Bosma, H. Michalewski, D. Dohan,
+E. Jiang, C. Cai, M. Terry, Q. Le, and C. Sutton, “Program synthesis with
+large language models,” arXiv:2108.07732, 2021. [Online]. Available:
+https://github.com/google-research/google-research/tree/master/mbpp
+[8] L. Zhong, Z. Wang, and J. Shang, “Debug like a human: A
+large language model debugger via verifying runtime execution
+step by step,” inFindings of the Association for Computational
+Linguistics: ACL 2024, 2024, pp. 851–870. [Online]. Available:
+https://aclanthology.org/2024.findings-acl.49/
+[9] R. Bairi, A. Sonwane, A. Kanade, V . D. C, A. Iyer, S. Parthasarathy,
+S. Rajamani, B. Ashok, and S. Shet, “CodePlan: Repository-level
+coding using LLMs and planning,” ACM International Conference on
+the Foundations of Software Engineering, 2024. [Online]. Available:
+https://arxiv.org/abs/2309.12499
+[10] P. Gomes, N. Seco, F. C. Pereira, P. Paiva, P. Carreiro, J. L.
+Ferreira, and C. Bento, “The importance of retrieval in creative design
+analogies,” Knowledge-Based Systems, 2006. [Online]. Available:
+https://doi.org/10.1016/j.knosys.2006.04.006
+[11] M. Yasunaga, X. Chen, Y . Li, P. Pasupat, J. Leskovec, P. Liang, E. H.
+Chi, and D. Zhou, “Large language models as analogical reasoners,”
+ICLR, 2024. [Online]. Available: https://arxiv.org/abs/2310.01714
+[12] S. Yuan, J. Chen, X. Ge, Y . Xiao, and D. Yang, “Beneath surface
+similarity: Large language models make reasonable scientific analogies
+after structure abduction,” Findings of EMNLP, 2023. [Online].
+Available: https://aclanthology.org/2023.findings-emnlp.160/
+[13] Q. E. Liu, M. Dubova, H. Conklin, T. Harada, and T. L. Griffiths,
+“Serendipity by design: Evaluating the impact of cross-domain
+mappings on human and llm creativity,” arXiv:2603.19087, preprint,
+2026. [Online]. Available: https://arxiv.org/abs/2603.19087
+[14] X. Ye, A. Wang, J. Choi, Y . Lu, S. Sharma, L. Shen, V . M. Tiyyala,
+N. Andrews, and D. Khashabi, “Analobench: Benchmarking the
+identification of abstract and long-context analogies,” EMNLP, 2024.
+[Online]. Available: https://aclanthology.org/2024.emnlp-main.725/
+[15] S. Yuan, J. Chen, C. Sun, J. Liang, Y . Xiao, and D. Yang,
+“Analogykb: Unlocking analogical reasoning of language models with
+a million-scale knowledge base,” ACL, 2024. [Online]. Available:
+https://aclanthology.org/2024.acl-long.68/
+[16] C. Qin, W. Xia, T. Wang, F. Jiao, Y . Hu, B. Ding, R. Chen,
+and S. Joty, “Relevant or random: Can LLMs truly perform
+analogical reasoning?” arXiv:2404.12728, 2025. [Online]. Available:
+https://arxiv.org/abs/2404.12728
+[17] Y . Lu, D. Wang, T. Li, D. Jiang, S. Khudanpur, M. Jiang, and
+D. Khashabi, “Benchmarking language model creativity: A case study
+3
+on code generation,” inProceedings of NAACL-HLT 2025, 2025.
+[Online]. Available: https://aclanthology.org/2025.naacl-long.141/
+[18] Y . Qing, B. Zhu, M. Du, Z. Guo, T. Y . Zhuo, Q. Zhang,
+J. M. Zhang, H. Cui, S.-M. Yiu, D. Huang, S.-K. Ng, and
+A. T. Luu, “Effibench-x: A multi-language benchmark for measuring
+efficiency of llm-generated code,” NeurIPS, 2025. [Online]. Available:
+https://arxiv.org/abs/2505.13004
+4

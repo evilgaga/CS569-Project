@@ -1,0 +1,50 @@
+[
+  {
+    "arm": "D",
+    "candidate": 2,
+    "source_id": "B",
+    "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        if not tails:\n            tails.append(value)\n        elif value <= tails[0]:\n            tails[0] = value\n        else:\n            index = bisect_left(tails, value)\n            if index == len(tails):\n                tails.append(value)\n            else:\n                tails[index] = value\n    return len(tails)\n",
+    "mechanism": "Retain plan B's minimum-tail invariant and value <= tails[0] replacement action. Initialize on the first iteration; otherwise retain bisect_left for remaining values. This avoids binary-search calls on decreasing inputs while preserving strictness and leaving the input untouched.",
+    "blind_id": "B001"
+  },
+  {
+    "arm": "A",
+    "candidate": 1,
+    "source_id": "tails_fast_path",
+    "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        if not tails:\n            tails.append(x)\n        elif x <= tails[0]:\n            tails[0] = x\n        elif x > tails[-1]:\n            tails.append(x)\n        else:\n            tails[bisect_left(tails, x)] = x\n    return len(tails)\n",
+    "mechanism": "Retain S_PATHS's equal-length dominance relation: smaller final values admit every extension of larger ones. Retain lower-bound replacement and separate representatives for different lengths. Change boundary handling to direct comparisons; reject database cost tolerances as irrelevant. Equality replaces rather than extends.",
+    "blind_id": "B002"
+  },
+  {
+    "arm": "M",
+    "candidate": 2,
+    "source_id": "plain_tails",
+    "code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        position = bisect_left(tails, x)\n        if position == len(tails):\n            tails.append(x)\n        else:\n            tails[position] = x\n    return len(tails)\n",
+    "mechanism": "Retain S_PATHS unchanged: process in order, maintain minimum tails, replace the first tail greater than or equal to each value, and append only when none exists. Equality never extends. Reject S_FREQ because rank construction and tree storage do not benefit decreasing inputs.",
+    "blind_id": "B003"
+  },
+  {
+    "arm": "A",
+    "candidate": 2,
+    "source_id": "tails",
+    "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        i = bisect_left(tails, x)\n        if i == len(tails):\n            tails.append(x)\n        else:\n            tails[i] = x\n    return len(tails)\n",
+    "mechanism": "Retain S_PATHS's equal-length dominance relation, lower-bound replacement, and separate representatives for different lengths. Reject database-specific tolerances and richer comparability rules because they do not apply. The frontier summarizes possible extensions and need not itself be a subsequence.",
+    "blind_id": "B004"
+  },
+  {
+    "arm": "M",
+    "candidate": 1,
+    "source_id": "endpoint_tails",
+    "code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n\n    tails = [arr[0]]\n    for i in range(1, len(arr)):\n        x = arr[i]\n        if x <= tails[0]:\n            tails[0] = x\n        elif x > tails[-1]:\n            tails.append(x)\n        else:\n            tails[bisect_left(tails, x)] = x\n    return len(tails)\n",
+    "mechanism": "Retain S_PATHS minimum-tail invariants, left-to-right processing, and equality replacement. Change lookup by handling first-tail replacement and last-tail extension directly; retain lower-bound search internally. Reject S_FREQ compression and tree updates as unnecessary overhead for this workload.",
+    "blind_id": "B005"
+  },
+  {
+    "arm": "D",
+    "candidate": 1,
+    "source_id": "A",
+    "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n",
+    "mechanism": "Retain plan A's separate tails list and bisect_left replacement relation: equal values replace rather than extend. Reject quadratic predecessor scanning because its work is unnecessary on both public sizes. Input is never modified.",
+    "blind_id": "B006"
+  }
+]

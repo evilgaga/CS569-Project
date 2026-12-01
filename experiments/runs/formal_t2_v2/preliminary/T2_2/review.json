@@ -1,0 +1,15 @@
+{
+  "task": "T2",
+  "trial": 2,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "A print-shop inspector checks movable type against forbidden type specimens.",
+  "relations_evidence": "Each type piece maps to one code point; allowed copies append in original order, including repetitions.",
+  "action_evidence": "The example rejects lowercase a and !, retains A and é, and returns Aé.",
+  "raw_evidence_excerpt": "Imagine a print-shop inspector checking a line of movable type against a tray of forbidden type specimens.\n\n**Objects and relations:** The line contains individual type pieces in a fixed order, including repeated pieces. The specimen tray contains every distinct character found in the second string. A piece is forbidden if its exact character appears anywhere in that tray.\n\n**Actions:** The inspector walks along the line once, from left to right. For each piece, they check the specimen tray. If an exact match exists, they leave that piece out; otherwise, they place a copy at the end of a fresh output line. The original line and specimen tray remain untouched.\n\n**Source-to-target mapping:**\n- Original type line → `string`\n- Forbidden specimen tray → characters occurring in `second_string`\n- One type piece → one Unicode code point, not necessarily one visually complete symbol\n- Exact specimen match → case-sensitive code-point equality, without normalization\n- Fresh output line → returned string\n\nRepeated permitted pieces are copied every time they appear, preserving their order. An empty original line produces an empty output line. An empty specimen tray permits every piece, so the output has exactly the original contents.\n\n**Checkable decision:** With original line `\"aAéa!\"` and forbidden specimens `\"a!\"`, reject both lowercase `\"a\"` pieces and `\"!\"`, but retain uppercase `\"A\"` and `\"é\"`. The result is `\"Aé\"`.",
+  "caveats": "Physical narrative may largely restate the target operation; passing minimal criteria does not establish novel domain knowledge or performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

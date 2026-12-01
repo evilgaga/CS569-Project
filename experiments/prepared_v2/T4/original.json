@@ -1,0 +1,12 @@
+{
+  "text": "Write a function to check if the given expression is balanced or not.",
+  "code": "from collections import deque\r\ndef check_expression(exp):\r\n    if len(exp) & 1:\r\n        return False\r\n    stack = deque()\r\n    for ch in exp:\r\n        if ch == '(' or ch == '{' or ch == '[':\r\n            stack.append(ch)\r\n        if ch == ')' or ch == '}' or ch == ']':\r\n            if not stack:\r\n                return False\r\n            top = stack.pop()\r\n            if (top == '(' and ch != ')') or (top == '{' and ch != '}' or (top == '[' and ch != ']')):\r\n                return False\r\n    return not stack",
+  "task_id": 771,
+  "test_setup_code": "",
+  "test_list": [
+    "assert check_expression(\"{()}[{}]\") == True",
+    "assert check_expression(\"{()}[{]\") == False",
+    "assert check_expression(\"{()}[{}][]({})\") == True"
+  ],
+  "challenge_test_list": []
+}

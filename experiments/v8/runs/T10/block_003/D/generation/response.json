@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozaJQJucRza4WABKKvPizZrriFkQ",
+  "object": "chat.completion",
+  "created": 1795821839,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"tails_bisect\",\n      \"strategy\": \"Maintain the minimum possible ending value for each increasing subsequence length. Return the number of maintained tails.\",\n      \"mechanism\": \"Retain bisect_left and replace-or-append actions: the first tail greater than or equal to a value is replaced, so equal values never extend a subsequence. Retain separate storage to preserve the input. Reject quadratic comparisons and rank-tree bookkeeping as unnecessary.\",\n      \"code\": \"from bisect import bisect_left\\n\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for value in arr:\\n        index = bisect_left(tails, value)\\n        if index == len(tails):\\n            tails.append(value)\\n        else:\\n            tails[index] = value\\n    return len(tails)\\n\"\n    }\n  ],\n  \"selected_id\": \"tails_bisect\",\n  \"comparisons\": [\n    {\n      \"id\": \"quadratic_dp\",\n      \"reason\": \"Correct with strict earlier-value comparisons, but requires O(n²) time and O(n) storage. Its simplicity is reasonable at length 100, yet repeated pair comparisons are less attractive at length 3000.\"\n    },\n    {\n      \"id\": \"compressed_fenwick\",\n      \"reason\": \"Correct when querying only ranks below the current rank. Compression and Python-level tree operations introduce bookkeeping without an evident benefit for this length-only task at either public size.\"\n    }\n  ],\n  \"selection_reason\": \"Commit tails_bisect before testing or timing. Predicted O(n log(L+1)) time and O(L) auxiliary storage suit both equally weighted lengths, 100 and 3000. Standard-library binary search handles duplicates directly, preserves input, and naturally returns integer zero for an empty list. No size-based switching is justified.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 932,
+    "completion_tokens": 399,
+    "total_tokens": 1331,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

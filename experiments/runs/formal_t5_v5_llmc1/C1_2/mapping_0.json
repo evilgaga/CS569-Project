@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Advance a cursor through ordered entries only while their keys are smaller than the requested key. Equality succeeds; a larger key or exhaustion fails, since subsequent keys cannot be smaller.",
+  "mapping": "The unchanged sorted list supplies the ordered index entries, each integer is its entry's key, item is the requested key, and a list iterator supplies the forward cursor. Nondecreasing order guarantees that encountering a value larger than item rules out all remaining entries.",
+  "plan": "Traverse the list from left to right. Continue past values smaller than item. At the first value at least as large as item, return whether it equals item. Return False if traversal exhausts the list. Use constant auxiliary space without mutating the input.",
+  "reason": "The forward cursor and ordered stopping rule directly implement the required mechanism while handling empty lists, duplicates, and negative integers."
+}

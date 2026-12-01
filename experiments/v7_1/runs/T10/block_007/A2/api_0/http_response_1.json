@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoycJqEvjeF5ZPlTiucxeztfCcky2",
+  "object": "chat.completion",
+  "created": 1795818119,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Reduce strict LIS to the longest common subsequence between the input and its sorted distinct values. Compute the LCS length using integer bitsets, processing many dynamic-programming columns per operation. This is a different family from tails search, endpoint comparisons, and Fenwick prefix maxima.\",\n      \"mechanism\": \"Preserve the interface, strictness, input immutability, and operational restrictions. Replace the supplied algorithms' recurrences and data structures with bit-parallel LCS. Sorted distinct reference values prevent duplicate extension. Each input value updates a bitset encoding adjacent LCS-row differences; its final population count is the answer. Integer operations scale with bitset width.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    masks = {value: 1 << index for index, value in enumerate(values)}\\n    state = 0\\n    for value in arr:\\n        matches = state | masks[value]\\n        shifted = (state << 1) | 1\\n        state = matches & ~(matches - shifted)\\n    return state.bit_count()\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"One additional distinct strategy is provided. LCS against sorted distinct values enforces both original order and strict increase. Alternative search or prefix-maximum data structures risk duplicating the frozen families; no claim of exhaustive algorithm discovery is made.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2321,
+    "completion_tokens": 587,
+    "total_tokens": 2908,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2318,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 264,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

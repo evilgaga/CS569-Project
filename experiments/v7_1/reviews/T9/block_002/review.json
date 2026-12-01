@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "id": "rolling_row",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Processor cells, predecessor connections, and streaming updates correspond consistently to prefix-pair states, recurrence dependencies, and rolling-row evaluation. Preserving the old diagonal supports the stated update.",
+      "source_evidence": "The streaming processor is an abstract framing of the target computation, without an independently specified source-system goal or concrete processor behavior beyond the LCS mechanism. This is weak grounding, not a contradiction.",
+      "equivalence_evidence": "Both total inputs specify identical prefix handling, column choice, initialization, recurrence, storage, output, restrictions, and complexity. Streaming terminology adds no substantive operation or cost assumption.",
+      "public_information_evidence": "The material uses the supplied task contract and openly stated algorithmic details. It introduces no hidden workload facts, target outputs, timings, or prior decisions.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "bit_parallel",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Packed lanes correspond to column bits, symbol masks to matching positions, and the frontier to row-increase indicators. Bit orientation, arithmetic update, and population-count output preserve the functional correspondence.",
+      "source_evidence": "Hardware lanes provide a plausible abstract packing metaphor, but no independently specified hardware system or source task is developed. The bit-width caveat avoids asserting constant-time arbitrary-width hardware behavior.",
+      "equivalence_evidence": "Both total inputs supply the same masks, initialization, missing-symbol handling, arithmetic formula, state interpretation, output, and bit-width cost caveat. Hardware terminology supplies no additional implementation requirement.",
+      "public_information_evidence": "The formula and algorithmic guidance are explicitly supplied to both conditions. No hidden evaluation data, measured performance, target outputs, or previous judgments appear.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "indexed_matches",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Postings correspond to indexed symbol positions and checkpoints to minimal ending positions. Descending traversal prevents reuse of one X symbol, while replacement at the first greater-or-equal position preserves the tails mechanism.",
+      "source_evidence": "Database postings offer recognizable real-system terminology, but no independent database goal or source process explains the checkpoint mechanism beyond restating the target algorithm. Grounding is therefore weak rather than invalid.",
+      "equivalence_evidence": "Both total inputs specify identical indexing, descending visits, tails invariant, replacement boundary, output, restrictions, and matching-pair-dependent complexity. Database language adds no persistence, query operation, or external-state assumption.",
+      "public_information_evidence": "The matching-pair parameter is an openly defined algorithmic quantity, not hidden workload information. The material contains no target outputs, timings, or previous decisions.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ],
+  "eligible": true,
+  "task": "T9",
+  "block": 2,
+  "material": "block_002",
+  "material_path": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7\\runs\\T9\\block_002\\source\\parsed.json",
+  "material_sha256": "e7716638daaa08b37b84114ea0749b5923eca2a5510c96d5b111055fb8511911",
+  "public_profile": "dense",
+  "human_reviewed": false,
+  "utc": "2026-11-27T22:06:30.439075+00:00",
+  "review_version": "v7.1-separated"
+}

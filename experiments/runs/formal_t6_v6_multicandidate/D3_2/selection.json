@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "P1",
+  "evaluations": [
+    {
+      "id": "P1",
+      "mechanism": "Search for the original string in its doubled form, starting at index 1 and excluding the full-length starting position. Return the match index, or the original length when no match exists.",
+      "fit_reason": "Each eligible occurrence corresponds exactly to a positive restoring left rotation. The earliest occurrence is minimal. Exact Python Unicode substring matching preserves code-point equality, case, and normalization distinctions. Handle empty input separately.",
+      "time_complexity": "O(n) construction; substring-search complexity depends on the Python implementation. Modern CPython uses optimized search with linear worst-case behavior for sufficiently large searches; a conservative portable bound is O(n^2).",
+      "space_complexity": "O(n) auxiliary space for the doubled Unicode string; no explicit candidate substrings.",
+      "python_cost": "One concatenation and one bounded str.find call keep the main work in native library code. Allocates roughly twice the original character storage, with Unicode representation-dependent byte costs.",
+      "applicable_regimes": "Suitable for lengths 100 and 10000. Repeated blocks yield early matches; strings without a shorter restoring period require searching the bounded doubled string. Handles arbitrary Unicode identically.",
+      "rejection_or_advantage": "Selected for low Python-level overhead and direct contract mapping. Doubling allocates unnecessary characters when a very short period exists, but remains modest at the stated lengths."
+    },
+    {
+      "id": "P2",
+      "mechanism": "Compute the KMP prefix-function array. Let p equal n minus the final prefix value. Return p if it divides n; otherwise return n.",
+      "fit_reason": "The border-derived candidate is the minimal repeating-block length when it divides n, exactly the smallest restoring rotation. Explicit empty handling avoids indexing an empty prefix array.",
+      "time_complexity": "O(n) worst-case time, independent of substring-search implementation.",
+      "space_complexity": "O(n) auxiliary space for the prefix array.",
+      "python_cost": "Requires Python loops, Unicode indexing, integer-array or list accesses, and fallback transitions. A conventional integer list can consume substantially more memory than a doubled compact Unicode string.",
+      "applicable_regimes": "Predictable for both lengths and both repeated-block and no-short-period families. Exact comparisons support all Unicode code points.",
+      "rejection_or_advantage": "Strongest explicit portable linear-time guarantee, but expected Python interpreter overhead exceeds native substring search. Computes prefix information not otherwise needed by the requested scalar result."
+    },
+    {
+      "id": "P3",
+      "mechanism": "Enumerate proper divisors of n in ascending order. For each candidate d, compare the string with repetitions of its first d characters. Return the first successful divisor, otherwise n.",
+      "fit_reason": "Every minimal restoring distance divides n. Ascending divisor checks therefore return the minimum, and direct string equality provides exact Unicode semantics. Empty input is handled separately.",
+      "time_complexity": "O(sqrt(n) + n*tau(n)) worst-case time, where tau(n) counts divisors; successful early candidates reduce work.",
+      "space_complexity": "O(n + tau(n)) auxiliary space for candidate repetition and stored divisors.",
+      "python_cost": "Divisor discovery uses Python arithmetic and sorting; repetition and equality run natively. Repeated candidate construction introduces allocations and potentially redundant full-string processing.",
+      "applicable_regimes": "At both lengths, attractive for very short repeated blocks or lengths with few divisors. No-short-period inputs with many divisors incur multiple candidate allocations and comparisons.",
+      "rejection_or_advantage": "Can stop quickly on highly repetitive inputs, but workload-sensitive repeated allocation and redundant comparisons make it less broadly attractive than one native search."
+    }
+  ],
+  "ranking": [
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "selection_reason": "Select P1 before implementation. It directly represents restoring rotations as bounded substring occurrences and delegates scanning to optimized native Unicode operations. For lengths 100 and 10000, its linear allocation is modest, and predicted interpreter overhead is lower than KMP. Unlike divisor testing, it avoids repeated candidate construction. These are structural cost predictions, not measured benchmarks; portable search complexity remains implementation-dependent.",
+  "selected_core": "For nonempty input of length n, form the doubled string and search for the input starting at index 1 with exclusive end 2*n-1. This admits occurrence starts 1 through n-1 only. Return the occurrence index when found, otherwise n. Return 0 for empty input.",
+  "mapping": "The function name is find_Rotations and its single argument is the supplied Unicode string. Occurrence at offset d in the doubled string means that left rotation by d reproduces the original exactly. The first permitted occurrence establishes minimality; absent a proper occurrence, full-length rotation is the minimum. Only local immutable-string operations are required.",
+  "plan": "Implement the committed bounded doubled-string search with an empty-input guard and full-length fallback. Preserve exact Unicode matching without normalization or encoding. Use only built-in string operations and local values, with no mutation, I/O, external state, or reflection."
+}

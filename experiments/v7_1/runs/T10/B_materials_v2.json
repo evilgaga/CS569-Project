@@ -1,0 +1,104 @@
+{
+  "kind": "manual_B_quality_revision_v2_before_targets",
+  "candidates": [
+    {
+      "id": "tails",
+      "shared_core": [
+        {
+          "id": "K1",
+          "kind": "relation",
+          "text": "One slot represents each attainable length; its value is the smallest possible terminal requirement for that length."
+        },
+        {
+          "id": "K2",
+          "kind": "action",
+          "text": "Process arrivals in original order and use binary search for the first slot not smaller than the new value."
+        },
+        {
+          "id": "K3",
+          "kind": "decision",
+          "text": "Replace that slot or append when absent; equal values replace, and occupied slots give the result."
+        }
+      ],
+      "analogy": "A dominance-pruning search keeps one resource summary for each progress depth. Among states at the same depth, a smaller required terminal threshold dominates a larger one because every future extension available to the latter remains available to the former. Map progress depth to subsequence length and resource threshold to terminal value. Maintain ordered representatives while processing arrivals in order. Binary search finds the first representative at least as large as the new value; replace it or append if absent. Equal values replace rather than extend. Count occupied depths at completion.",
+      "direct": "Maintain one terminal-value summary for each attainable subsequence length. Among subsequences of the same length, a smaller terminal value dominates a larger one because every future extension available to the latter remains available to the former. Length is the progress depth and terminal value is the extension threshold. Maintain ordered representatives while processing input values in order. Binary search finds the first representative at least as large as the new value; replace it or append if absent. Equal values replace rather than extend. Count occupied lengths at completion.",
+      "analogy_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "direct_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "information_alignment": "Manual pre-target quality revision: explicit source objects, dependence/state relation and action map to target roles. Original canonical clauses and fixed reference implementations are unchanged. Both renderings convey the same decisions, operators, assumptions and output interpretation. Independent provisional re-audit required."
+    },
+    {
+      "id": "tree",
+      "shared_core": [
+        {
+          "id": "K1",
+          "kind": "relation",
+          "text": "Only earlier records with strictly smaller keys may contribute to a new record’s predecessor score."
+        },
+        {
+          "id": "K2",
+          "kind": "action",
+          "text": "Compress keys into ordered ranks, query a Fenwick prefix maximum below the current rank, and add one."
+        },
+        {
+          "id": "K3",
+          "kind": "decision",
+          "text": "Apply maximum updates at the current rank after querying and retain the largest score; empty input gives zero."
+        }
+      ],
+      "analogy": "An online database index assigns ordered ranks to keys and stores maximum aggregate scores over rank prefixes. An arriving record queries earlier records with strictly smaller keys before publishing its new score. Map records to input items, key ranks to compressed values, and stored scores to best ending depths. Query below the current rank, add one, then propagate maximum updates at its rank through the index nodes. Shared keys cannot extend each other. Retain the greatest published score. The specified index structure and rank updates are exactly those in the shared core.",
+      "direct": "Compress distinct input values into ordered ranks and store maximum ending depths over rank prefixes. Each input item queries earlier items with strictly smaller values before publishing its new depth. Items are records, compressed values are key ranks, and ending depths are stored scores. Query below the current rank, add one, then propagate maximum updates at its rank through the indexed nodes. Equal values cannot extend each other. Retain the greatest published depth. The specified index structure and rank updates are exactly those in the shared core.",
+      "analogy_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "direct_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "information_alignment": "Manual pre-target quality revision: explicit source objects, dependence/state relation and action map to target roles. Original canonical clauses and fixed reference implementations are unchanged. Both renderings convey the same decisions, operators, assumptions and output interpretation. Independent provisional re-audit required."
+    },
+    {
+      "id": "quadratic",
+      "shared_core": [
+        {
+          "id": "K1",
+          "kind": "relation",
+          "text": "An earlier position precedes the current position exactly when its label is strictly smaller."
+        },
+        {
+          "id": "K2",
+          "kind": "action",
+          "text": "Visit positions in order and individually inspect every earlier position, retaining the largest eligible cached depth."
+        },
+        {
+          "id": "K3",
+          "kind": "decision",
+          "text": "Cache that maximum plus one, using one without predecessors; return the greatest depth, or zero for empty input."
+        }
+      ],
+      "analogy": "A build system evaluates the critical dependency depth of an acyclic artifact graph. Each artifact has a position and compatibility label; dependencies point forward and require a strictly smaller earlier label. Map artifacts to input items, dependencies to eligible predecessor positions, and build depth to ending subsequence length. Evaluate artifacts in positional topological order. Individually inspect every earlier artifact, retain the greatest eligible cached depth and add one. Use depth one without eligible predecessors. Return the greatest depth, or zero for an empty graph. No edges need explicit storage.",
+      "direct": "Evaluate ending subsequence depths in an acyclic position graph. Each input item has its position and integer value; eligible edges point forward and require a strictly smaller earlier value. Input items are vertices, eligible predecessor positions are dependencies, and vertex depth is ending subsequence length. Evaluate vertices in positional topological order. Individually inspect every earlier item, retain the greatest eligible cached depth and add one. Use depth one without eligible predecessors. Return the greatest depth, or zero for an empty input. No edges need explicit storage.",
+      "analogy_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "direct_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "information_alignment": "Manual pre-target quality revision: explicit source objects, dependence/state relation and action map to target roles. Original canonical clauses and fixed reference implementations are unchanged. Both renderings convey the same decisions, operators, assumptions and output interpretation. Independent provisional re-audit required."
+    }
+  ]
+}

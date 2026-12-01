@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeOlcFjEyDLX5kEM5nTnncVRaMal",
+  "object": "chat.completion",
+  "created": 1795740399,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"source_domain\": \"computing\",\n  \"source_title\": \"Patience-sorting pile construction\",\n  \"description\": \"Objects: A sorting engine consumes a stream of numeric keys and maintains piles represented by their top keys. Relations: Pile tops remain ordered from smallest to largest; each pile is nonincreasing from bottom to top. Actions: For each arriving key, binary-search the leftmost top greater than or equal to it and replace that top, or append a new pile if none qualifies.\",\n  \"core_mechanism\": \"The pile-building phase of patience sorting compresses its state to ordered pile tops. Replacing a top with a smaller key preserves the pile count while making that position easier for future keys to surpass. Equality reuses an existing pile rather than creating another. The number of piles is the length of a longest strictly increasing subsequence; retaining pile contents is unnecessary when only that length is needed.\",\n  \"mapping_rationale\": \"Input integers correspond to arriving sorting keys, and stream consumption preserves input order. Each pile position represents an attainable subsequence length, while its top records the smallest available ending value for that length. A new pile certifies one additional attainable length. Replacing an existing top preserves the attainable length while improving its future extension opportunities. The greater-than-or-equal placement rule prevents equal values from extending a strictly increasing subsequence. No keys produce no piles, so the empty case yields zero. Separate pile-top storage leaves the input unchanged.\"\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 428,
+    "completion_tokens": 503,
+    "total_tokens": 931,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 188,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

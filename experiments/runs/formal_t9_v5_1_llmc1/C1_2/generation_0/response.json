@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeGAHE7uRP1TRplcJezF4dpDpclK",
+  "object": "chat.completion",
+  "created": 1795739866,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"A position-grid scheduler consumes either FIFO head alone for zero credit or identical heads together for one credit, preserving trace order and maximizing accumulated credits. Exhausted traces yield zero additional credit.\",\n  \"mapping\": \"The bounded traces are X[:m] and Y[:n], and command tags are Unicode code points. Consumed positions identify suffixes still available. Jointly consuming equal heads selects one common-subsequence character; consuming either head alone skips it. Thus maximum coalescing credits equal the LCS length.\",\n  \"plan\": \"Evaluate the suffix-position grid backwards using one rolling row. At each cell, maximize skipping either head and, when heads match, jointly consuming them for one plus the diagonal value. Initialize exhausted-trace boundaries to zero. Place the shorter prefix along the row for O(min(m,n)) auxiliary space and O(m*n) time.\",\n  \"reason\": \"The scheduler transitions directly compute the required order-preserving, case-sensitive common-subsequence length without mutating either input.\"\n}\n```\n\n```python\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    dp = [0] * (n + 1)\n\n    for i in range(m - 1, -1, -1):\n        diagonal = 0\n        for j in range(n - 1, -1, -1):\n            below = dp[j]\n            best = max(below, dp[j + 1])\n            if X[i] == Y[j]:\n                best = max(best, 1 + diagonal)\n            dp[j] = best\n            diagonal = below\n\n    return dp[0]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 775,
+    "completion_tokens": 394,
+    "total_tokens": 1169,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

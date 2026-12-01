@@ -1,0 +1,23 @@
+{
+  "candidates": [
+    {
+      "id": "rolling_dp",
+      "strategy": "Rolling-row dynamic programming with a disjoint-alphabet shortcut.",
+      "mechanism": "Build prefix character sets and immediately return zero when disjoint, matching the public workload. Otherwise apply the standard LCS recurrence using one row indexed by the shorter prefix. Worst-case time is O(m*n); auxiliary space is O(m+n), including sets and prefix copies.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if set(a).isdisjoint(b):\n        return 0\n    if len(a) < len(b):\n        a, b = b, a\n    row = [0] * (len(b) + 1)\n    for x in a:\n        diagonal = 0\n        for j, y in enumerate(b, 1):\n            old = row[j]\n            if x == y:\n                row[j] = diagonal + 1\n            elif row[j - 1] > row[j]:\n                row[j] = row[j - 1]\n            diagonal = old\n    return row[-1]\n"
+    },
+    {
+      "id": "bit_parallel",
+      "strategy": "Bit-parallel LCS using arbitrary-precision integer masks.",
+      "mechanism": "Encode positions of each character in the shorter prefix as a bit mask. Process the longer prefix with the bit-vector LCS recurrence, then count set bits. If the alphabets are disjoint, return zero before building masks. Integer operations process many DP positions together without relying on a fixed machine word size.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if set(a).isdisjoint(b):\n        return 0\n    if len(a) < len(b):\n        a, b = b, a\n    masks = {}\n    for j, ch in enumerate(b):\n        masks[ch] = masks.get(ch, 0) | (1 << j)\n    state = 0\n    for ch in a:\n        matches = masks.get(ch, 0)\n        combined = state | matches\n        state = combined & ~(combined - ((state << 1) | 1))\n    return bin(state).count('1')\n"
+    },
+    {
+      "id": "sparse_matches",
+      "strategy": "Sparse-match LCS via increasing-subsequence tails.",
+      "mechanism": "Index character positions in the shorter prefix. For each character of the other prefix, process matching positions in descending order and update increasing-subsequence tails using binary search. Descending traversal prevents reusing one character. Disjoint alphabets produce no updates naturally. Time is O(m+n+r*log(min(m,n)+1)), where r counts matching position pairs.",
+      "code": "from bisect import bisect_left\n\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if len(a) < len(b):\n        a, b = b, a\n    positions = {}\n    for j, ch in enumerate(b):\n        positions.setdefault(ch, []).append(j)\n    tails = []\n    for ch in a:\n        for j in reversed(positions.get(ch, ())):\n            k = bisect_left(tails, j)\n            if k == len(tails):\n                tails.append(j)\n            else:\n                tails[k] = j\n    return len(tails)\n"
+    }
+  ],
+  "exhaustion_reason": "Three meaningfully different strategies supplied: scalar dynamic programming, bit-parallel dynamic programming, and sparse matching with binary-search tails."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofHpBCFCkbrDlPqI2udNsYHQpz3P",
+  "object": "chat.completion",
+  "created": 1795743813,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Use the shorter requested prefix for character-position bit masks. Scan the other prefix, updating a bitset that represents increases in LCS length across a dynamic-programming row. Skip characters absent from the masks. Return the final set-bit count; empty prefixes return zero.\n\n```python\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        shorter, shorter_length = X, m\n        longer, longer_length = Y, n\n    else:\n        shorter, shorter_length = Y, n\n        longer, longer_length = X, m\n\n    masks = {}\n    bit = 1\n    for i in range(shorter_length):\n        char = shorter[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    state = 0\n    for i in range(longer_length):\n        mask = masks.get(longer[i], 0)\n        if mask:\n            union = state | mask\n            shifted = (state << 1) | 1\n            state = union & ~(union - shifted)\n\n    return state.bit_count()\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1670,
+    "completion_tokens": 253,
+    "total_tokens": 1923,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1667,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

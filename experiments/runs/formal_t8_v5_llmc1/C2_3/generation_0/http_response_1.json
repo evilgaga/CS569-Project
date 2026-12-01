@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeCH7CP7wHnyi8wi4829gdArH5N5",
+  "object": "chat.completion",
+  "created": 1795739625,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"A fixed-capacity qualifying group admits arrivals until full, then replaces its slowest qualifier only for a strictly smaller arrival. Final qualifiers are ordered increasingly.\",\n  \"mapping\": \"Each cell runs a qualification contest with one place. Racers are path costs arriving from its legal predecessors; smaller costs rank ahead. The sole qualifier is also the boundary racer, replaced only by a cheaper arrival. A singleton is already in increasing order. Its cost becomes the cell's minimum path cost. This remains valid with negative costs because all moves advance through an acyclic grid.\",\n  \"plan\": \"Process the destination rectangle row by row. For each cell, stream candidate costs from above, left, and diagonally above-left through a one-place qualifying group. Store its winner as the cell's result. Initialize the origin with its own cost. Retain only the previous and current rows, using O((m+1)(n+1)) time and O(n+1) auxiliary space.\",\n  \"reason\": \"The qualifying boundary replacement directly selects the optimal predecessor contribution at every cell; it is part of the result-producing computation.\"\n}\n```\n\n```python\ndef min_cost(cost, m, n):\n    def qualify(arrivals):\n        qualifiers = []\n        for arrival in arrivals:\n            if not qualifiers:\n                qualifiers.append(arrival)\n            elif arrival < qualifiers[0]:\n                qualifiers[0] = arrival\n        # With one place, the qualifiers are already increasingly ordered.\n        return qualifiers[0]\n\n    previous = None\n\n    for i in range(m + 1):\n        current = []\n        for j in range(n + 1):\n            if i == 0 and j == 0:\n                current.append(cost[0][0])\n                continue\n\n            def arrivals():\n                cell_cost = cost[i][j]\n                if i > 0:\n                    yield previous[j] + cell_cost\n                if j > 0:\n                    yield current[j - 1] + cell_cost\n                if i > 0 and j > 0:\n                    yield previous[j - 1] + cell_cost\n\n            current.append(qualify(arrivals()))\n\n        previous = current\n\n    return previous[n]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 834,
+    "completion_tokens": 735,
+    "total_tokens": 1569,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 259,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

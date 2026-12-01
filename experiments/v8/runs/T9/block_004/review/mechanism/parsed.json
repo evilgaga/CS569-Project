@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, character postings preserve positional membership; reversed visits and bisect_left implement the mapped ordering decisions. Code probes only matching positions and replaces or appends endpoints.",
+      "execution_example": "For X='aa', Y='aa', each scanned character visits positions 1 then 0, applying lower-bound endpoint updates.",
+      "ambiguity": "Prefix roles may swap; this retains the positional-index mechanism rather than literal indexing of the original Y."
+    },
+    {
+      "id": "B002",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, one mutable row retains live predecessors. Each update saves upper before overwrite, consumes the saved diagonal, and selects left only when strictly greater.",
+      "execution_example": "At each column, upper captures row[j]; after the update, diagonal receives upper for the next column.",
+      "ambiguity": "The alphabet guard overlaps membership reasoning but does not establish transfer of the distinctive positional-postings mechanism."
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, row, left, and diagonal realize retained dependency storage. Code reads upper before replacement and advances both scalar dependencies after writing the current entry.",
+      "execution_example": "Within each inner iteration, upper saves the old entry; value replaces it, then diagonal and left advance.",
+      "ambiguity": "Substring copies add storage beyond the retained DP row; the alphabet guard alone does not demonstrate positional-postings transfer."
+    },
+    {
+      "id": "B005",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, increasing occurrence lists preserve membership. Forward input scans, reversed postings, and bisect_left endpoint replacement implement the supplied candidate-selection and strict-order mechanisms.",
+      "execution_example": "For X='ab', Y='ba', probes visit position 1 then position 0, replacing the existing endpoint through bisect_left.",
+      "ambiguity": "Orientation may swap to index the shorter prefix. S_LINE's retained-row mechanism is not implemented."
+    }
+  ]
+}

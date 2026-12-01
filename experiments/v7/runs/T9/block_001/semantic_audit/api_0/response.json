@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxJ42H9se0dxP03NyOpMkoUZVfRl",
+  "object": "chat.completion",
+  "created": 1795813082,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"checks\": {\n    \"same_canonical_information\": true,\n    \"equivalent_mapping_information\": false,\n    \"no_extra_algorithm_or_formula\": false,\n    \"same_names_assumptions_exceptions\": true,\n    \"distinct_mechanisms\": true,\n    \"source_is_computing\": true,\n    \"no_hidden_input_or_timing\": true,\n    \"no_code_or_answer_encoding\": true\n  },\n  \"evidence\": {\n    \"rolling_row_dp\": \"Both versions specify the same prefix states, recurrence, shorter-column orientation, two-row storage, complexity, and restrictions. Scheduler tasks and dependency edges correspond to states and recurrence dependencies without adding an execution requirement.\",\n    \"bit_parallel_frontier\": \"Both versions share the exact update formulas, masks, population-count result, and arbitrary-width caveat. However, only the direct version explains that S encodes differences between adjacent LCS lengths; the analogy merely calls it a frontier. That semantic invariant is not stated in the shared core.\",\n    \"indexed_match_frontier\": \"Join keys, postings, and probes map to code points, Y-position lists, and scanned X characters. Both versions convey descending traversal, minimum-ending-position frontier maintenance, lower-bound updates, complexity, and the repeated-match caveat.\"\n  },\n  \"issues\": [\n    \"Reject the set provisionally: bit_parallel_frontier provides asymmetric algorithmic information about the meaning of S. Identical formulas do not make the descriptions semantically equivalent when only one explains the represented differences.\",\n    \"The mechanisms are distinct, and the source frames are computing-domain mechanisms rather than merely renamed LCS tasks. No hidden inputs, measured timing, or answer encoding are apparent.\",\n    \"This is provisional LLM review, not human approval.\"\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2418,
+    "completion_tokens": 437,
+    "total_tokens": 2855,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2415,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 67,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

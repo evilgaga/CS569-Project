@@ -1,0 +1,60 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "minimal_tails",
+        "ranked_prefix_maximum",
+        "endpoint_dynamic_programming"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "minimal_tails": {
+          "relations": "The stored state is \"state = 0\", not a sorted list of minimum attainable tails.",
+          "actions": "\"state = matches & ~(matches - shifted)\" replaces lower-bound search and tail replacement/appending.",
+          "decisions": "\"return state.bit_count()\" is not the specified auxiliary-list-length return; no equal-tail replacement operation is present."
+        },
+        "ranked_prefix_maximum": {
+          "relations": "\"values = sorted(set(arr))\" and the enumerated bit masks retain increasing distinct-value coordinates, but no zero-initialized Fenwick prefix-maximum tree is represented.",
+          "actions": "\"masks = {value: 1 << index for index, value in enumerate(values)}\" realizes compression into bit positions. The subsequent bitwise recurrence does not perform strict-prefix maximum queries or maximum updates.",
+          "decisions": "The implementation preserves input and visibly uses no prohibited facilities, but the source's O(n log n) mechanism and complexity commitment are not established by these width-dependent integer operations."
+        },
+        "endpoint_dynamic_programming": {
+          "relations": "There is no score for each input position initialized to 1; \"state\" encodes a bit-parallel frontier instead.",
+          "actions": "\"for value in arr\" retains left-to-right scanning, but there is no enumeration of earlier smaller positions or predecessor-score maximization.",
+          "decisions": "\"return state.bit_count()\" replaces returning the maximum endpoint score. Duplicate values share a mask, but equality is not handled through the specified predecessor eligibility rule."
+        }
+      },
+      "execution_example": "Symbolically, for [2, 2], the mask for 2 is 1. Each iteration leaves state equal to 1, illustrating duplicate handling through the bitwise recurrence rather than tail replacement, endpoint-score transitions, or Fenwick operations.",
+      "ambiguity": "Provisional source-visible audit, without execution or measured correctness or timing outcomes. All three sources are attributed because the proposal explicitly replaces the supplied algorithms collectively. Partial compression and interface preservation do not realize any complete supplied core.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B006",
+      "source_ids": [
+        "endpoint_dynamic_programming"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "endpoint_dynamic_programming": {
+          "relations": "\"reference = sorted(set(arr))\" and \"frontier = 0\" establish a distinct-value bit frontier, not per-position longest-subsequence endpoint scores initialized to 1.",
+          "actions": "\"combined = frontier | matches\", \"shifted = frontier << 1 | 1\", and \"frontier = combined & ~(combined - shifted)\" replace examining every earlier strictly smaller position and maximizing its score plus 1.",
+          "decisions": "\"return frontier.bit_count()\" replaces returning the maximum endpoint score. Shared masks for duplicates provide a different strictness mechanism. Input preservation and operational restrictions are visibly retained, but the source-specific decision bundle is not."
+        }
+      },
+      "execution_example": "Symbolically, for [2, 1], masks assign 2 to bit 1 and 1 to bit 0. The frontier changes from 0 to 2 to 1; these are bit-frontier transitions, not updates to an endpoint-score array.",
+      "ambiguity": "Provisional source-visible audit, without execution or measured correctness or timing outcomes. C3 is interpreted using display order [0, 2, 1], making it endpoint_dynamic_programming. Its distinctive state relation is visibly replaced, so preservation is not unresolved and primary is false rather than null.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

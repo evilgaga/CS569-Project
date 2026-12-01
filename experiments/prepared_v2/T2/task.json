@@ -1,0 +1,24 @@
+{
+  "mbpp_id": 18,
+  "function": "remove_dirty_chars",
+  "interface": "remove_dirty_chars(string, second_string)",
+  "title": "删除被禁止的字符",
+  "contract": "Implement remove_dirty_chars(string, second_string). Both arguments are Python Unicode strings. Return a string containing exactly those characters from string which do not occur anywhere in second_string. Preserve their original order and every surviving repeated occurrence. Matching is case-sensitive and per Unicode code point; do not normalize. Empty string returns empty; empty second_string leaves string unchanged. Do not mutate inputs. Use only the Python standard library. No I/O, files, network, subprocesses, external state or reflection. Work for arbitrary valid inputs; choose any strategy.",
+  "clarification": "原题未限制字符集。本次明确使用 Python Unicode 码点语义；原参考实现只有 256 个计数槽，会对部分 Unicode 字符越界，因此不作为扩展输入的正确性标准。",
+  "example": "remove_dirty_chars('probasscurve', 'pros') == 'bacuve'",
+  "c1": {
+    "id": "CS02",
+    "domain": "computing",
+    "provenance": "human-constructed",
+    "description": "Objects: incoming data records, record tags, a denied tag registry, and an output stream. Relations: records whose tags occur in the registry must be excluded; allowed records keep their relative stream order. Actions: prepare the registry, inspect each arriving tag, discard denied records, and append every other record to the output without merging repeated arrivals."
+  },
+  "catalog": [
+    "set membership and stable filter",
+    "string membership and stable filter",
+    "translation deletion table",
+    "successive replacement",
+    "regular expression deletion",
+    "fixed alphabet lookup table"
+  ],
+  "probe": "def remove_dirty_chars(string,second_string):\n denied=set(second_string)\n return ''.join(c for c in string if c not in denied)\n"
+}

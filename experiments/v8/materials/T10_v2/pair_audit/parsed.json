@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "source_id": "S_PATHS",
+      "source_sufficiency": "grounded",
+      "mapping_correctness": "correct",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "source_evidence": "Provisionally grounded in the supplied PostgreSQL commentary paraphrase: plan alternatives are compared on relevant properties, dominated alternatives are pruned, and useful incomparable alternatives remain. This supports the stated pruning principle, not an independently sourced subsequence algorithm.",
+      "mapping_evidence": "Equal-length smaller tails preserve every future extension available to larger tails. The prefix induction justifies minimum tails, lower-bound replacement, appending, and strict handling of equality. Keeping separate lengths avoids incorrectly collapsing incomparable extension possibilities.",
+      "equivalence_evidence": "Both versions specify the same minimum-tail invariant, left-to-right traversal, first-greater-or-equal search, replacement or append, equality behavior, integer length result, empty case, nonmutation, complexity, and comparison-cost caveat. The analogy adds source context, not additional target operations or assumptions.",
+      "boundary_evidence": "The materials explicitly separate target-specific dominance and induction proofs from database planning. They exclude fuzzy comparisons and richer plan properties, warn that tails need not form a witness, and use only public task information and supplied source material."
+    },
+    {
+      "source_id": "S_FREQ",
+      "source_sufficiency": "grounded",
+      "mapping_correctness": "correct",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "source_evidence": "Provisionally grounded in the supplied Fenwick report paraphrase: cumulative frequencies are maintained through binary-indexed interval blocks, prefix decomposition, and containing-block updates. These mechanisms support structural reuse while leaving maximum aggregation and subsequence recurrence to separate justification.",
+      "mapping_evidence": "Order-preserving ranks and prefix queries through r minus one enforce strict increase. Processing positions sequentially enforces input order. Associative maximum with zero identity and monotone maximum updates preserves block summaries, yielding the stated longest-ending-subsequence recurrence.",
+      "equivalence_evidence": "Both versions provide coordinate compression, equal-value ranks, zero-initialized maximum summaries, the same recurrence and update order, strict-prefix exclusion, interval invariants, answer tracking, empty behavior, complexity, and forbidden sum-specific operations. Source narrative introduces no additional target algorithm requirement.",
+      "boundary_evidence": "Coordinate compression, dynamic programming, and the change from sums to maxima are explicitly target-only deductions. Subtraction, inverse cumulative search, decreases, and deletion are excluded. Separate storage preserves input, and no hidden inputs, prior results, or measured performance claims appear."
+    }
+  ],
+  "human_reviewed": false
+}

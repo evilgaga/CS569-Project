@@ -1,0 +1,590 @@
+[
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:48:15.281573+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:50:04.820361+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:49:48.619761+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:48:11.625992+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:48:08.189038+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T10_C1_01",
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Maintain ordered pile tops. For each key, binary-search the leftmost top greater than or equal to it, replacing that top or appending a new pile if none qualifies. Each conceptual pile is nonincreasing from bottom to top.",
+      "mapping": "Process array elements in input order as arriving keys. Pile tops represent minimum possible ending values for increasing subsequences of each length. Replacing the leftmost top greater than or equal to a key preserves ordered tops and prevents equal values from extending subsequences. The number of piles equals the longest strictly increasing subsequence length.",
+      "plan": "Maintain a local list of pile tops. Use bisect_left to find each key's replacement position. Append when the position equals the list length; otherwise replace that top. Return the number of tops, including zero for empty input. Time is O(n log n), auxiliary space is O(n), and the input is unchanged.",
+      "reason": "The required pile-top transition directly computes the strictly increasing subsequence length while preserving input order."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:49:45.080938+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T10_C1_01",
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Maintain ordered pile tops. For each key, binary-search the leftmost top greater than or equal to it; replace that top, or append a pile if none qualifies. Each conceptual pile is nonincreasing from bottom to top.",
+      "mapping": "Pile tops represent the smallest achievable ending values of increasing subsequences of each length. Replacing the leftmost top greater than or equal to the incoming value preserves ordered tops and prevents equal values from extending a subsequence. Appending a new pile increases the longest achievable length. Thus the final pile count is the strictly increasing subsequence length.",
+      "plan": "Maintain a local list of pile tops. Use bisect_left for each input value, replacing the located top or appending when the insertion index equals the list length. Return the number of tops. This leaves the input unchanged and uses O(n log n) time and O(n) auxiliary space.",
+      "reason": "The required pile-top transition directly computes the requested LIS length, including zero for empty input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:50:01.347524+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T10_C1_01",
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Maintain ordered pile tops. For each key, binary-search the leftmost top greater than or equal to it and replace that top, appending a new pile only if no top qualifies. Each pile is nonincreasing from bottom to top.",
+      "mapping": "Pile tops represent the smallest achievable ending values of increasing subsequences of each length. Replacing the leftmost top greater than or equal to a key preserves ordered tops and prevents equal keys from extending a subsequence. The number of piles equals the longest strictly increasing subsequence length.",
+      "plan": "Maintain a local list of pile tops. Use bisect_left for each input value, replacing the located top or appending when the insertion position is at the end. Return the number of tops. This takes O(n log n) time and O(n) auxiliary space without mutating the input.",
+      "reason": "The source mechanism directly implements patience sorting for strictly increasing subsequence length."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:48:30.334151+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T10_C1_01",
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Maintain ordered pile tops. For each incoming key, binary-search the leftmost top greater than or equal to it, replacing that top or appending a new pile if none qualifies.",
+      "mapping": "Process array values in input order as arriving keys. Each pile top represents the smallest achievable ending value for an increasing subsequence of its corresponding length. Replacing the leftmost top greater than or equal to a value preserves ordered tops and makes each conceptual pile nonincreasing. Equal values replace rather than extend, enforcing strict increase. The number of piles is the longest increasing subsequence length.",
+      "plan": "Maintain a local list of pile tops. Use bisect_left to locate each value's replacement position. Append when the position equals the pile count; otherwise replace the existing top. Return the pile count. This takes O(n log n) time and O(n) auxiliary space without mutating the input.",
+      "reason": "The required pile-placement transition directly computes the length of a strictly increasing subsequence, including zero for empty input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:50:11.336573+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T10_C1_01",
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Maintain ordered pile tops. For each key, binary-search the leftmost top greater than or equal to it; replace that top, or append a new pile if none qualifies. Each conceptual pile is nonincreasing from bottom to top.",
+      "mapping": "Pile tops represent the smallest achievable ending values for strictly increasing subsequences of each length. Replacing the leftmost top greater than or equal to a key preserves these ordered minimal endings. Equal keys replace rather than extend, ensuring strict increase. The number of piles equals the longest increasing subsequence length.",
+      "plan": "Keep a local list of pile tops. Process input values in order, using bisect_left to locate the replacement position. Replace the qualifying top or append when the position equals the pile count. Return the final count. This takes O(n log n) time and O(n) auxiliary space without mutating the input.",
+      "reason": "The required pile-top transition directly computes the requested strictly increasing subsequence length, including zero for empty input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:49:54.994140+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D10",
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each arriving box extends the longest earlier display whose final box is strictly smaller. Retaining the best display lengths preserves arrival order and strict growth.",
+      "mapping": "Array elements represent arriving boxes. A display is an increasing subsequence. Processing elements left to right enforces arrival order; querying only smaller values enforces strict increase. A Fenwick tree stores the maximum achievable display length by final-value rank.",
+      "plan": "Coordinate-compress the values. For each element, query the Fenwick prefix ending just below its rank, add one, and update its rank with that length. Track the maximum length. Empty input returns zero. Runtime is O(n log n), with O(n) auxiliary space and no input mutation.",
+      "reason": "The prefix maximum selects the best eligible earlier display, and the update records the display formed by appending the current element."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:49:38.717931+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D06",
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "A uniform rotation restores a circular marked arrangement exactly when it restores every mark channel. Positive rotation distances are tested in increasing order, and the first complete restoration is reported.",
+      "mapping": "Represent each attainable increasing-subsequence length k by a colored channel marked every 2**k positions on a conceptual ribbon of circumference 2**len(arr). A rotation restores that channel exactly when its distance is divisible by 2**k. Consequently, the first rotation restoring all channels is 2**L, where L is the longest increasing-subsequence length. Channels are represented symbolically rather than allocating the exponentially large ribbon.",
+      "plan": "For each input position, construct the channel spacings for increasing subsequences ending there, extending only earlier positions with strictly smaller values. Collect the distinct spacings. Try positive rotation distances consecutively until every channel is restored, then convert that distance to its base-two exponent. Handle empty input separately. This deliberately preserves the required rotation search, so runtime can be exponential.",
+      "reason": "The restoration search performs the aggregation that determines the answer; the implementation never separately computes the maximum subsequence length. Divisibility is an exact symbolic test of the entire corresponding periodic mark channel."
+    },
+    "outcome": "code_incorrect",
+    "correct": false,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "timeout",
+      "timeout_seconds": 15,
+      "memory_limit_mib": 1024
+    },
+    "utc": "2026-11-27T00:49:17.144494+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D08",
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each square retains its entry toll plus the minimum accumulated route cost among reachable predecessors, evaluated only after those predecessors.",
+      "mapping": "Each input position is a square with toll -1. Its reachable predecessors are earlier positions with strictly smaller values; a virtual origin of cost 0 allows a route to start anywhere. A route's cost is the negative of its subsequence length, so the least costly route represents the longest strictly increasing subsequence. Processing positions in input order preserves route dependencies.",
+      "plan": "Compress values into ordered ranks. Maintain a Fenwick tree of minimum route costs for processed positions. Query ranks strictly below the current rank, add the current toll of -1, and retain this cost for subsequent positions. Negate the minimum cost encountered. This takes O(n log n) time and O(n) space without mutating the input.",
+      "reason": "Negative tolls are safe because routes always advance in input order and cannot form cycles. Excluding the current rank from predecessor queries prevents equal values from extending a subsequence."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:48:04.485497+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D10",
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each arriving item can extend only a display ending at an earlier, strictly smaller item. Its best display length is one plus the maximum eligible earlier display length.",
+      "mapping": "Boxes correspond to array elements, arrival order to array order, and displays to increasing subsequences. Processing elements left to right preserves arrival order. A prefix-maximum query over strictly smaller values identifies the longest earlier display that the current element can extend.",
+      "plan": "Coordinate-compress the values and maintain a Fenwick tree of maximum subsequence lengths by ending-value rank. For each element, query ranks strictly below its rank, add one, then update its rank with that length. Return the largest length found. This takes O(n log n) time and O(n) auxiliary space without mutating the input.",
+      "reason": "The prefix query and subsequent update directly implement the required earlier-and-strictly-smaller extension dependency. Excluding the current rank prevents equal values from extending each other."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 55,
+      "total": 55,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 152,
+      "total": 152,
+      "failures": []
+    },
+    "utc": "2026-11-27T00:48:23.974964+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  },
+  {
+    "task": "T10",
+    "mbpp_id": 548,
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D06",
+    "kind": "real",
+    "config_version": "t10-v5-llmc1",
+    "mapping_status": "UNMAPPABLE",
+    "mapping_metadata": {
+      "mapping_status": "UNMAPPABLE",
+      "source_core_mechanism": "Apply uniform circular shifts in increasing positive-distance order and return the first distance that restores the entire arrangement; this finds the arrangement's least rotational period.",
+      "mapping": "No coherent task-relevant mapping was identified. LIS depends on order-preserving selections and strict value comparisons, whereas rotational restoration depends on equality under a uniform cyclic shift.",
+      "plan": "No implementation is provided because I cannot preserve the mandatory rotational-restoration mechanism as a substantive part of computing LIS.",
+      "reason": "Directly applying rotational-period detection does not determine LIS length. Computing LIS separately and then encoding its length into a ribbon would merely wrap the answer in an artificial period calculation, rather than map the source mechanism to the task logic."
+    },
+    "outcome": "unmappable",
+    "correct": false,
+    "code_generated": false,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "unmappable",
+      "reason": "Directly applying rotational-period detection does not determine LIS length. Computing LIS separately and then encoding its length into a ribbon would merely wrap the answer in an artificial period calculation, rather than map the source mechanism to the task logic."
+    },
+    "final_dev": {
+      "status": "unmappable",
+      "reason": "Directly applying rotational-period detection does not determine LIS length. Computing LIS separately and then encoding its length into a ribbon would merely wrap the answer in an artificial period calculation, rather than map the source mechanism to the task logic."
+    },
+    "heldout": {
+      "status": "not_run",
+      "reason": "unmappable"
+    },
+    "utc": "2026-11-27T00:49:30.218991+00:00",
+    "evaluator_version": "v5.1-safe-getitem"
+  }
+]

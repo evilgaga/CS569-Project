@@ -1,0 +1,40 @@
+{
+  "task": "T2",
+  "mbpp_id": 18,
+  "condition": "C2",
+  "trial": 2,
+  "source_id": "D06",
+  "kind": "real",
+  "config_version": "t2-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Rotate a circular arrangement by positive distances in increasing order; the first rotation that restores every mark determines its rotational period.",
+    "mapping": "For each distinct input character, form a circular binary ribbon: an initial zero followed by one mark per character of second_string, indicating equality. The initial zero ensures that this ribbon is constant exactly when the character is absent. A constant ribbon has first restoring distance one; any ribbon containing a matching mark has a larger first restoring distance. Thus the rotational period directly decides survival.",
+    "plan": "Construct each character's ribbon and test rotations in increasing order until the entire arrangement matches its original state. Keep the character exactly when the first restoring distance is one. Cache this decision for repeated characters and collect surviving occurrences in their original order.",
+    "reason": "The filtering decision depends directly on the first restoring rotation, while the zero anchor makes period one equivalent to absence from second_string."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:12:47.619417+00:00"
+}

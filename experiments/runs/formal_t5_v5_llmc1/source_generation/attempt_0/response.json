@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EodlqfzECKJqT4ndXYrenGvjVoZBr",
+  "object": "chat.completion",
+  "created": 1795737986,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"source_domain\": \"computing\",\n  \"source_title\": \"Exact-key lookup in an ordered storage-engine index\",\n  \"description\": \"Objects: A storage engine holds immutable index entries ordered by integer key, a requested key, and a cursor. Relations: Equal keys identify matches; every entry after the cursor has a key at least as large. Actions: Advance the cursor while keys are smaller than requested; report success on equality, otherwise report failure at a larger key or index exhaustion.\",\n  \"core_mechanism\": \"An ordered index supports exact-key lookup through a forward cursor. Entries below the requested key are discarded from consideration. Equality establishes presence immediately. Encountering a greater key establishes absence because all remaining entries are at least as large. Exhaustion also establishes absence, including when the index starts empty. Reading the index does not alter its contents.\",\n  \"mapping_rationale\": \"Index entries correspond to list elements, the requested key corresponds to the sought integer, and cursor movement corresponds to examining successive positions. The ordering relation justifies terminating once an element exceeds the sought value. Repeated keys do not affect equality detection, and signed keys use the same ordering. Success and failure correspond directly to Boolean presence and absence.\"\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 434,
+    "completion_tokens": 257,
+    "total_tokens": 691,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

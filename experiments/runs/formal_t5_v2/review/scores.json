@@ -1,0 +1,557 @@
+[
+  {
+    "blind_id": "B001",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while low <= high:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "代码或被调用 bisect 的有序边界查找路径，反复缩小可能包含目标的区间。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while low <= high:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS05",
+    "source_description": "Objects: an ordered table of integer keys, a requested key, and lower and upper position markers. Relations: keys before an inspected entry are no larger and keys after it are no smaller. Actions: inspect a middle entry, retain only positions that could still contain the requested key, and repeat until a match appears or no positions remain.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B002",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“固定禁止名单排除并保持准入顺序”；当前代码策略“iterative binary search”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D02",
+    "source_description": "Objects: visitors, badges, a prohibited badge register, and an exit line. Relations: a visitor is barred when their badge appears in the register; admitted visitors retain their arrival order. Actions: inspect each badge against the register, turn away barred visitors, and direct all other visitors into the exit line without rearranging them.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B003",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B004",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“最近打开的嵌套容器优先关闭并检查配对类型”；当前代码策略“iterative binary search”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D04",
+    "source_description": "Objects: nested containers, their distinct lids, and an inspector. Relations: the most recently opened container must be closed before an enclosing container can be closed; each lid fits only its own container type. Actions: remember newly opened containers, compare each offered lid with the latest open container, and reject any mismatch or unfinished enclosure.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B005",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B006",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B007",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“从可达邻接前驱延伸累计路径成本”；当前代码策略“iterative binary search”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D08",
+    "source_description": "Objects: terrain squares, entry tolls, and a traveler moving toward a destination. Relations: a square may be reached from specified neighboring squares, and its route cost includes the tolls already paid. Actions: examine reachable predecessors, extend the least costly route by paying the current toll, and retain that total for comparison at subsequent squares.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B008",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B009",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while low <= high:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "代码或被调用 bisect 的有序边界查找路径，反复缩小可能包含目标的区间。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while low <= high:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS05",
+    "source_description": "Objects: an ordered table of integer keys, a requested key, and lower and upper position markers. Relations: keys before an inspected entry are no larger and keys after it are no smaller. Actions: inspect a middle entry, retain only positions that could still contain the requested key, and repeat until a match appears or no positions remain.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B010",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while low <= high:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“寻找最小正转动距离使完整图案恢复”；当前代码策略“iterative binary search”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while low <= high:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D06",
+    "source_description": "Objects: a circular ribbon carrying repeated colored marks and a fixed viewing window. Relations: turning the ribbon shifts every mark by the same number of positions; some turns restore all marks to their initial appearance. Actions: try positive turning distances in increasing order and report the first distance at which the entire visible arrangement matches its starting arrangement.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B011",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while low <= high:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "代码或被调用 bisect 的有序边界查找路径，反复缩小可能包含目标的区间。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while low <= high:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS05",
+    "source_description": "Objects: an ordered table of integer keys, a requested key, and lower and upper position markers. Relations: keys before an inspected entry are no larger and keys after it are no smaller. Actions: inspect a middle entry, retain only positions that could still contain the requested key, and repeat until a match appears or no positions remain.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B012",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“保持到达顺序的严格递增序列选择”；当前代码策略“iterative binary search”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D10",
+    "source_description": "Objects: boxes arriving on a conveyor and a selection of boxes for a display. Relations: selected boxes keep their arrival order, and each selected box must be strictly larger than the preceding selected box. Actions: examine each arriving box, consider which earlier display it could extend, and retain the largest number of boxes achievable under these restrictions.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B013",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while low <= high:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "代码或被调用 bisect 的有序边界查找路径，反复缩小可能包含目标的区间。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while low <= high:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS05",
+    "source_description": "Objects: an ordered table of integer keys, a requested key, and lower and upper position markers. Relations: keys before an inspected entry are no larger and keys after it are no smaller. Actions: inspect a middle entry, retain only positions that could still contain the requested key, and repeat until a match appears or no positions remain.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B014",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while low <= high:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "代码或被调用 bisect 的有序边界查找路径，反复缩小可能包含目标的区间。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while low <= high:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS05",
+    "source_description": "Objects: an ordered table of integer keys, a requested key, and lower and upper position markers. Relations: keys before an inspected entry are no larger and keys after it are no smaller. Actions: inspect a middle entry, retain only positions that could still contain the requested key, and repeat until a match appears or no positions remain.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B015",
+    "strategy": "iterative binary search",
+    "strategy_family": "binary search over sorted interval",
+    "novelty": 1,
+    "novelty_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "binary_search",
+    "reliability_key_code": "    while left <= right:\n        if value == item:\n            return True\n        if value < item:\n    return False",
+    "execution_example": {
+      "args": [
+        [
+          -5,
+          -1,
+          -1,
+          4
+        ],
+        4
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  }
+]

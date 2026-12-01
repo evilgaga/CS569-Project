@@ -1,0 +1,26 @@
+{
+  "plans": [
+    {
+      "id": "tails_bisect",
+      "strategy": "Maintain minimum tails for increasing subsequences; use bisect_left to replace the first tail greater than or equal to each value, or append. Return the tails count.",
+      "fit": "Strong default for duplicate-rich random lists at both lengths 100 and 3000. Equal values replace rather than extend tails. Input remains unchanged; empty input returns zero.",
+      "cost_prediction": "O(n log(L+1)) time and O(L) auxiliary storage, where L is the LIS length. Standard-library binary search limits Python-level work. No measured performance claim.",
+      "mechanism_choice": "Prefer standard-library bisect_left on a separate tails list; its left-boundary semantics enforce strict increase."
+    },
+    {
+      "id": "quadratic_dp",
+      "strategy": "For each position, compute one plus the largest subsequence length at an earlier position having a strictly smaller value. Return the maximum, defaulting to zero.",
+      "fit": "Straightforward at length 100, including duplicates. At length 3000, repeated pair comparisons make it less attractive than tails-based binary search.",
+      "cost_prediction": "O(n²) time and O(n) auxiliary storage. Processes n(n−1)/2 earlier-position pairs regardless of duplicate frequency.",
+      "mechanism_choice": "Use an integer DP list and strict comparisons. Retain as a simple reference approach, not the preferred shared implementation."
+    },
+    {
+      "id": "compressed_fenwick",
+      "strategy": "Coordinate-compress values. Process input order, querying a Fenwick tree for the best length at strictly smaller ranks, then update the current rank.",
+      "fit": "Correct for both sizes and duplicates; repeated values share ranks. More bookkeeping than tails, especially at length 100, without an evident advantage for length-only results.",
+      "cost_prediction": "O(n log(m+1) + m log(m+1)) time and O(m) auxiliary storage, where m is the distinct-value count. Compression and Python-level tree operations add overhead.",
+      "mechanism_choice": "Query through rank minus one to exclude equal values. Consider when rank-based state is otherwise needed; unnecessary here."
+    }
+  ],
+  "selection_criteria": "Choose tails_bisect for both equally weighted sizes: efficient asymptotic cost, compact storage, and direct duplicate handling. Avoid size-based switching without evidence. All candidates preserve the input and can return an integer zero for empty input."
+}

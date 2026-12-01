@@ -1,0 +1,77 @@
+{
+  "task": "T6",
+  "condition": "M3",
+  "trial": 1,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "T6_B1_A2",
+  "source_id": "T6_B1_A2",
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "T6_B1_A2",
+    "evaluations": [
+      {
+        "id": "T6_B1_A1",
+        "mechanism": "Construct a prefix-function table using failure links; derive the candidate period from the final border and check divisibility.",
+        "fit_reason": "The smallest tiling period is the smallest restoring rotation. Divisibility correctly excludes borders that do not define a complete repetition. Empty input needs an explicit zero return.",
+        "time_complexity": "O(n) worst-case.",
+        "space_complexity": "O(n) auxiliary prefix entries.",
+        "python_cost": "Python-level iteration, Unicode indexing, integer table operations, and mismatch loops introduce overhead despite the linear bound.",
+        "applicable_regimes": "Handles lengths 100 and 10000, repeated blocks and strings without short periods, with exact Unicode equality.",
+        "rejection_or_advantage": "Strong predictable complexity, but computes all prefix borders when only one rotation distance is required."
+      },
+      {
+        "id": "T6_B1_A3",
+        "mechanism": "Enumerate divisors in ascending order and validate that each candidate prefix tiles the string exactly.",
+        "fit_reason": "A restoring rotation implies a minimal period dividing the length, so the first valid divisor is the answer. Empty input is handled separately.",
+        "time_complexity": "With divisor generation, O(sqrt(n) + n*tau(n)) upper bound, where tau(n) counts divisors; early mismatches often reduce validation work.",
+        "space_complexity": "O(tau(n)) for an ordered divisor collection.",
+        "python_cost": "Divisor enumeration and symbol-by-symbol validation involve Python loops, indexing, modulo operations, and repeated scans.",
+        "applicable_regimes": "Correct for both lengths and workload families. Short repeated periods can terminate quickly; near-repetitive nonperiodic strings can require substantial validation.",
+        "rejection_or_advantage": "May reject candidates cheaply, but incurs avoidable candidate management and potentially repeated full-string comparisons."
+      },
+      {
+        "id": "T6_B1_A2",
+        "mechanism": "Double the string and search for its first exact occurrence starting at offset one.",
+        "fit_reason": "Each offset through n represents its corresponding left rotation. The first matching window is precisely the smallest positive restoring distance; offset n guarantees success.",
+        "time_complexity": "O(n) on modern CPython's adaptive substring-search implementation; Python's language contract does not prescribe search complexity.",
+        "space_complexity": "O(n) auxiliary storage for the doubled Unicode string.",
+        "python_cost": "One concatenation and one native substring search avoid Python-level character loops. Unicode storage width affects allocation constants but not correctness.",
+        "applicable_regimes": "Directly handles lengths 100 and 10000, short repeated blocks, and strings without short restoring periods, including arbitrary Unicode code points.",
+        "rejection_or_advantage": "Expected low interpreter overhead across both workload families. Copies the entire input twice even when the restoring period is very short."
+      }
+    ],
+    "ranking": [
+      "T6_B1_A2",
+      "T6_B1_A1",
+      "T6_B1_A3"
+    ],
+    "selection_reason": "Select doubled-string native search because its windows exactly encode the required rotations and its first positive match directly supplies the answer. For both public lengths and both periodicity families, it avoids Python-level scanning while using linear auxiliary storage. These are anticipated costs, not measured benchmarks. Failure links offer explicit worst-case linearity but more interpreter work; divisor validation adds candidate handling and potentially repeated scans.",
+    "selected_core": "For nonempty input, construct two consecutive copies and locate the original string within that doubled string, beginning the search at index one. Return the earliest match position. Return zero for empty input.",
+    "mapping": "The supplied str is the ring's linear contents. A length-n window beginning at distance d in the doubled contents equals the left rotation by d for 1 <= d <= n. Exact substring matching preserves code-point equality, case, and normalization distinctions. The guaranteed occurrence at n ensures a valid positive result.",
+    "plan": "Implement find_Rotations with an empty-input branch followed by doubled-string construction and the built-in exact substring search starting at one. Return that search result directly. Use no imports, mutation, external state, normalization, candidate-period enumeration, or fallback algorithm."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:29:00.148664+00:00"
+}

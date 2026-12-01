@@ -1,0 +1,28 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "013bde75a81b8fd14e89515a77c25ac1fae5b3eddc48c9a7dd1111b6fbbfc6c3",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": false,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": true,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "minimum_tails": "Both versions convey the same minimum-tails algorithm, binary-search boundary, strictness, complexity, and restrictions. However, 'compiler summaries' merely renames stored endings: no independent compiler mechanism explains their ordering, replacement, or append behavior.",
+    "ending_position_dp": "Both versions specify initialization to one and exhaustive earlier-smaller predecessor maximization. Dependency-graph nodes, eligible edges, and depths provide a substantive computing-domain mapping, with matching bounds and restrictions.",
+    "rank_prefix_maximum": "Both versions specify compression, equal-value ranks, an initially zero Fenwick maximum tree, strict-prefix queries, and maximum updates. Database keys provide some indexing correspondence, but the purported source largely repeats the target algorithm under key terminology."
+  },
+  "issues": [
+    "Reject the set provisionally: minimum_tails uses a computing-domain label rather than an independently described source mechanism. Semantic algorithm equivalence alone does not establish a substantive analogy mapping.",
+    "rank_prefix_maximum also has a weak source framing: database indexing contributes little beyond renaming ranks as keys; the actionable mechanism is supplied directly as the same Fenwick-tree algorithm.",
+    "The shared-core algorithms and complexity claims are symmetric, not extra information introduced by one presentation.",
+    "This is provisional LLM review, not human approval; no target outputs or measured times were used."
+  ],
+  "utc": "2026-11-27T21:21:11.185964+00:00"
+}

@@ -1,0 +1,66 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "rolling_row_dp"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "relations": [
+          "R1 is visibly retained through bounds `x < m and y < n` and comparison `X[x] == Y[y]`.",
+          "R5's rolling-row complexity commitment is not realized: storage is `frontier` and `next_frontier`, indexed by edit diagonals, rather than a row bounded by the shorter prefix."
+        ],
+        "actions": [
+          "R2 is replaced by `frontier = {1: 0}` and `for edits in range(m + n + 1)`; there is no shorter-prefix row initialization.",
+          "R4's empty result is implemented by `if m == 0 or n == 0: return 0`. The endpoint result is computed as `return (m + n - edits) // 2`. State is local and inputs are not assigned into."
+        ],
+        "decisions": [
+          "R3's equal-cell diagonal-plus-one and unequal-cell maximum are absent. The code instead chooses between neighboring diagonal frontiers using `frontier[diagonal - 1] < frontier[diagonal + 1]`, then advances through an equal-character run."
+        ]
+      },
+      "execution_example": "Illustrative trace, not an execution result: for X='ab', Y='ac', m=n=2, the initial equal run advances over 'a'; subsequent edit layers can reach the endpoint with two edits, at which point the return expression gives 1.",
+      "ambiguity": "This provisional source-visible assessment distinguishes retained task semantics from the replaced mechanism. Relations are marked false because the full source relation set, including R5, is not preserved; this is not an unresolved relations-preserved/actions-replaced case. No timing or correctness testing is asserted.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "rolling_row_dp",
+        "bit_parallel_frontier",
+        "matching_positions_lis"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "rolling_row_dp": {
+          "relations": "Prefix bounds and exact equality appear in `while x < m and y < n and (X[x] == Y[y])`. R5's shorter-row space commitment is replaced by edit-diagonal dictionaries.",
+          "actions": "`frontier = {1: 0}` and `for distance in range(m + n + 1)` replace R2's zero-initialized rolling row. The explicit empty return and local-only state retain parts of R4.",
+          "decisions": "`elif frontier[diagonal - 1] < frontier[diagonal + 1]` selects an edit-path predecessor, not R3's LCS cell recurrence."
+        },
+        "bit_parallel_frontier": {
+          "relations": "B1's prefix/equality semantics remain visible. Character-to-position-mask relations are absent; B5's mask-width cost caveat has no corresponding mask operations to assess.",
+          "actions": "There is no character-mask construction, `S` frontier, `x=M|S`, `y=(S<<1)|1`, bitwise frontier update, or population count. Instead, completion returns `(m + n - distance) // 2`.",
+          "decisions": "The source has no separately designated decision clause. Its absent-character mask behavior is not implemented."
+        },
+        "matching_positions_lis": {
+          "relations": "S1's prefix/equality semantics remain visible, but character-indexed matching-position relations and S6's matching-pair-sensitive mechanism are not realized.",
+          "actions": "The code contains neither position lists nor descending matching-position traversal, `bisect_left`, endpoint replacement, or endpoint-list length return.",
+          "decisions": "S4's descending-order reuse prevention is absent. The implemented branches select furthest-reaching edit-diagonal predecessors instead."
+        }
+      },
+      "execution_example": "Illustrative trace, not an execution result: with identical prefixes 'ab', distance zero starts at x=y=0, the equality loop advances both coordinates to 2, and the endpoint expression gives (2+2-0)//2 = 2.",
+      "ambiguity": "The flags summarize failure to realize any of the three complete committed mechanisms, not failure to retain every task requirement. Source-specific relations, actions, and decisions are separated above. The bit-parallel source supplies no separately tagged decision clause. All judgments are provisional static assessments, without measured timings or correctness outcomes.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

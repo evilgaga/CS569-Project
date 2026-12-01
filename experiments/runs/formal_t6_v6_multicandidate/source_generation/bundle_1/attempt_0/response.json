@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoezt9NQFoDMOtiPYpW8d0l3V8Ynt",
+  "object": "chat.completion",
+  "created": 1795742701,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"candidates\": [\n    {\n      \"source_domain\": \"computing: network protocol parsing\",\n      \"title\": \"Failure-Link Framing for Repeated Packet Payloads\",\n      \"description\": \"Objects: A packet payload, prefix lengths, and failure links recording reusable partial matches. Relations: Each position links to the longest proper prefix matching its suffix. Actions: Scan symbols, retreat through failure links on mismatch, and extend matches on equality. Subtract the final border length from payload length; accept that span only when it divides the length, otherwise use the full length. Empty payloads return zero.\",\n      \"core_mechanism\": \"Construct a prefix-function table using failure links. The final border gives a candidate repeat span. A divisibility check distinguishes whole-payload repetition from an incomplete trailing repetition. Processing is linear in payload length, with linear auxiliary storage.\",\n      \"mapping_rationale\": \"A restoring rotation corresponds to a repeating block whose length divides the string length. Border information identifies the shortest candidate block without testing every rotation. Treat each Python Unicode code point as an exact symbol; handle empty input separately.\"\n    },\n    {\n      \"source_domain\": \"computing: circular-buffer synchronization\",\n      \"title\": \"Recovering the Next Identical Ring Alignment\",\n      \"description\": \"Objects: A ring buffer of exact symbols, its linear contents, and a searchable view containing two consecutive copies. Relations: Every circular alignment appears as a length-sized window in that view. Actions: For nonempty contents, search for the original sequence beginning after offset zero; return the earliest matching offset. The full-length offset guarantees success. Empty contents have alignment distance zero.\",\n      \"core_mechanism\": \"Linearize circular alignments by concatenating the sequence with itself. Locate the first occurrence of the original sequence after the initial position using exact substring search. Its starting offset is the next identical alignment.\",\n      \"mapping_rationale\": \"Every positive left rotation is represented by a window beginning at the corresponding offset in the doubled string. The earliest exact occurrence therefore gives the smallest restoring distance, including the full-length fallback. Standard-library string searching preserves exact code-point equality.\"\n    },\n    {\n      \"source_domain\": \"computing: storage deduplication\",\n      \"title\": \"Exact Tiling Validation for Repeated Storage Extents\",\n      \"description\": \"Objects: A logical extent of symbols, candidate tile widths, and a reference tile at its beginning. Relations: A valid tile width divides the extent length, and every position equals the reference position indexed modulo that width. Actions: Enumerate divisor widths in increasing order, reject each on its first unequal symbol, and accept the first complete validation. Empty extents return zero.\",\n      \"core_mechanism\": \"Restrict candidates to divisors of the sequence length. For each candidate in ascending order, verify exact repetition through modular indexing, stopping on the first mismatch. The full length is always a valid candidate. This explicitly trades repeated validation work for a simple candidate space.\",\n      \"mapping_rationale\": \"The smallest restoring rotation must divide the total length and describe an exact repeated tile. Testing divisors avoids constructing every rotated string, while exact comparisons avoid probabilistic fingerprints. This mechanism differs from both border preprocessing and searching a doubled representation.\"\n    }\n  ]\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 416,
+    "completion_tokens": 741,
+    "total_tokens": 1157,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 60,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

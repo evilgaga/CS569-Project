@@ -1,0 +1,18 @@
+{
+  "id": "LLM_T5_C1_01",
+  "domain": "computing",
+  "provenance": "llm-generated-independent-context",
+  "description": "Objects: A storage engine holds immutable index entries ordered by integer key, a requested key, and a cursor. Relations: Equal keys identify matches; every entry after the cursor has a key at least as large. Actions: Advance the cursor while keys are smaller than requested; report success on equality, otherwise report failure at a larger key or index exhaustion.",
+  "title": "Exact-key lookup in an ordered storage-engine index",
+  "core_mechanism": "An ordered index supports exact-key lookup through a forward cursor. Entries below the requested key are discarded from consideration. Equality establishes presence immediately. Encountering a greater key establishes absence because all remaining entries are at least as large. Exhaustion also establishes absence, including when the index starts empty. Reading the index does not alter its contents.",
+  "mapping_rationale": "Index entries correspond to list elements, the requested key corresponds to the sought integer, and cursor movement corresponds to examining successive positions. The ordering relation justifies terminating once an element exceeds the sought value. Repeated keys do not affect equality detection, and signed keys use the same ordering. Success and failure correspond directly to Boolean presence and absence.",
+  "provider": "OpenAI",
+  "model": "gpt-6.1-sol",
+  "response_id": "chatcmpl-EodlqfzECKJqT4ndXYrenGvjVoZBr",
+  "request_path": "runs\\formal_t5_v5_llmc1\\source_generation\\attempt_0\\request.json",
+  "response_path": "runs\\formal_t5_v5_llmc1\\source_generation\\attempt_0\\response.json",
+  "source_response_sha256": "5c1dc3d3fb9f3701c49b57c6f53072cd6fad790f26468f7c244ebae5a6a7727a",
+  "generation_attempt": 0,
+  "word_count": 59,
+  "utc": "2026-11-27T00:06:32.953816+00:00"
+}

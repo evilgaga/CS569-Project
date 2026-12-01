@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxjF0VO6srMbOvNmtLpBa89vszmV",
+  "object": "chat.completion",
+  "created": 1795814705,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Compute the longest common subsequence between the input and its sorted distinct values using bit-parallel LCS. Common subsequences are exactly strictly increasing subsequences. Python integer operations process many reference positions together, although their cost grows with integer width.\",\n      \"mechanism\": \"Assign each distinct value a bit in sorted order. Maintain a bitset encoding adjacent differences of an LCS dynamic-programming row. For each input value, update that row using shifts, subtraction, and bitwise operations. The final population count is the LIS length. The distinct reference prevents equal values from extending it.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    masks = {value: 1 << index for index, value in enumerate(values)}\\n    state = 0\\n    for value in arr:\\n        matches = state | masks[value]\\n        shifted = (state << 1) | 1\\n        state = matches & ~(matches - shifted)\\n    return bin(state).count('1')\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Provided one additional family: bit-parallel longest common subsequence. It preserves the input and returns zero for empty input. Fewer than three candidates are supplied to avoid presenting variants of the frozen tails, positional-DP, or ranked-prefix-maximum families as discoveries.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1129,
+    "completion_tokens": 493,
+    "total_tokens": 1622,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1126,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 175,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

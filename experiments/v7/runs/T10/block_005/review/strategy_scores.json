@@ -1,0 +1,53 @@
+{
+  "human_reviewed": false,
+  "status": "provisional",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Lower-bound search prevents equal values from extending the subsequence",
+        "Maintains minimum tails by subsequence length"
+      ],
+      "evidence": "\"index = bisect_left(tails, value)\"; \"tails.append(value)\" or \"tails[index] = value\"; \"return len(tails)\""
+    },
+    {
+      "id": "B002",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Coordinate-compressed bit-parallel subsequence state, without a tree",
+        "Non-increasing input early return",
+        "Returns population count of final bit state"
+      ],
+      "evidence": "\"positions = {value: index for index, value in enumerate(sorted(set(arr)))}\"; \"state = union & ~(union - shifted)\"; \"return state.bit_count()\""
+    },
+    {
+      "id": "B003",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "One length per input endpoint",
+        "Strict predecessor comparison",
+        "Empty and non-increasing input early returns"
+      ],
+      "evidence": "\"lengths = [1] * n\"; \"for j in range(i)\"; \"if arr[j] < arr[i]: lengths[i] = max(lengths[i], lengths[j] + 1)\""
+    },
+    {
+      "id": "B004",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "Fenwick tree storing prefix maxima",
+        "Queries ranks strictly below the current value",
+        "Point maximum updates propagate upward"
+      ],
+      "evidence": "\"index = rank - 1\"; \"best = max(best, tree[index])\"; \"index -= index & -index\"; \"tree[index] = max(tree[index], current)\"; \"index += index & -index\""
+    }
+  ]
+}

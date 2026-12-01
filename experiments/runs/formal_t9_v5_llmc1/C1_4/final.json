@@ -1,0 +1,40 @@
+{
+  "task": "T9",
+  "mbpp_id": 187,
+  "condition": "C1",
+  "trial": 4,
+  "source_id": "LLM_T9_C1_01",
+  "kind": "real",
+  "config_version": "t9-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "A position-grid scheduler consumes either FIFO head alone for zero credit, or identical heads together for one credit, maximizing credits while preserving both traces' order.",
+    "mapping": "The bounded command traces are X[:m] and Y[:n], with Unicode code points as exact tags. Consumed positions identify a grid state. Joint consumption of equal characters adds one subsequence element; single consumption skips a character. Maximum coalescing credits therefore equal the longest common subsequence length.",
+    "plan": "Compute suffix-grid values backward using one rolling row, placing the shorter prefix on the column axis. At each state, maximize the two single-head transitions and, when heads match, the joint-head transition plus one. Initialize exhausted-trace boundaries to zero. Return the initial state's credit total in O(m*n) time and O(min(m,n)) auxiliary space.",
+    "reason": "The required subsequence ordering and exact equality are precisely the scheduler's FIFO and identical-tag constraints."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:39:02.808436+00:00"
+}

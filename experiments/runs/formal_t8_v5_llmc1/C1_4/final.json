@@ -1,0 +1,40 @@
+{
+  "task": "T8",
+  "mbpp_id": 1,
+  "condition": "C1",
+  "trial": 4,
+  "source_id": "LLM_T8_C1_01",
+  "kind": "real",
+  "config_version": "t8-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Trim states irrelevant to acceptance, then process the acyclic transition graph topologically, assigning each state its own signed charge plus the cheapest accumulated charge among its predecessors.",
+    "mapping": "Each matrix cell is an automaton state charged with its cell cost. Right, down, and down-right moves are transitions; (0,0) is initial and (m,n) is accepting. Restricting computation to rows 0 through m and columns 0 through n trims exactly the states that cannot reach acceptance. Every retained cell lies on an accepting run. Row-major traversal is topological, so predecessor costs are finalized before computing a cell.",
+    "plan": "Use a rolling row of minimum accumulated charges. Initialize the first row by cumulative addition. For each later row, initialize its first cell from above, then compute each remaining cell as its charge plus the minimum from above, left, and upper-left. Preserve the previous upper-left value before overwriting the rolling row. Return the accepting state's accumulated charge. Time is O((m+1)(n+1)); auxiliary space is O(n+1).",
+    "reason": "The grid transitions form a DAG, so topological minimum-charge propagation remains correct even with negative cell costs and includes both endpoint charges without mutating the matrix."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 51,
+    "total": 51,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 51,
+    "total": 51,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 149,
+    "total": 149,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:32:05.532162+00:00"
+}

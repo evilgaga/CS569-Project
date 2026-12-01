@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofG51dxRxu3JL3WEpRuoc5FrkQhy",
+  "object": "chat.completion",
+  "created": 1795743705,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Use the shorter prefix as bit columns and build a character-to-position mask dictionary. Scan the other prefix, updating packed LCS frontier differences through union, shifting, subtraction, and Boolean filtering. The final frontier’s population count is the LCS length. All state is local, and bounded indexing avoids prefix copies.\n\n```python\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        columns, width = X, m\n        rows, height = Y, n\n    else:\n        columns, width = Y, n\n        rows, height = X, m\n\n    masks = {}\n    bit = 1\n    for j in range(width):\n        char = columns[j]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    frontier = 0\n    for i in range(height):\n        combined = frontier | masks.get(rows[i], 0)\n        requests = (frontier << 1) | 1\n        frontier = combined & ~(combined - requests)\n\n    return frontier.bit_count()\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2148,
+    "completion_tokens": 245,
+    "total_tokens": 2393,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2145,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

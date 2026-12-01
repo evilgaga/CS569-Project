@@ -1,0 +1,40 @@
+{
+  "task": "T10",
+  "bundle": 4,
+  "candidates": [
+    {
+      "source_domain": "computing",
+      "title": "Minimum-Footprint Pipeline Frontiers",
+      "description": "Objects: Ordered jobs carry integer resource requirements; a frontier table stores the smallest terminal requirement achievable for each pipeline depth. Relations: Jobs enter pipelines in arrival order, and successive requirements must strictly increase. Actions: For each arrival, locate the first frontier requirement at least as large, replace it, or append when none exists. Report the number of occupied depths.",
+      "core_mechanism": "Maintain an ordered frontier with one minimum terminal requirement per achievable depth. Binary search finds the replacement position for each arrival. Replacement preserves future extension opportunities without retaining complete pipelines; appending establishes a new depth. Equal requirements replace rather than extend.",
+      "mapping_rationale": "Treat input values as arriving job requirements and subsequence length as pipeline depth. The frontier summarizes sufficient extension possibilities without storing subsequences. Its final size gives the requested length. Processing a separate frontier leaves the input unchanged. This mechanism uses O(n log n) time and O(n) auxiliary space.",
+      "id": "T10_B4_A1",
+      "word_count": 59,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Rank-Indexed Prefix Maximum Aggregation",
+      "description": "Objects: Incoming records contain numeric keys; a compressed key directory indexes aggregate scores in a prefix tree. Relations: Each record may inherit only from earlier records with strictly smaller keys. Actions: Query the maximum score over lower ranks, add one, and publish that score at the current rank using maximum updates. Retain the greatest published score as the result.",
+      "core_mechanism": "Sort distinct keys to assign order-preserving ranks. A Fenwick tree storing maxima supports strict-prefix queries and monotone point updates. Process records in original order, assigning each one a score one greater than its lower-rank maximum. Empty prefixes contribute zero.",
+      "mapping_rationale": "A record's score represents the longest increasing subsequence ending there. Querying ranks below its own excludes equal values, while online updates enforce input order. Coordinate compression handles negative and widely spaced integers. Sorting and tree operations take O(n log n) time, with O(n) auxiliary space and no input mutation.",
+      "id": "T10_B4_A2",
+      "word_count": 59,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Longest Dependency Depth in an Implicit Build Graph",
+      "description": "Objects: Build artifacts have arrival positions, integer compatibility levels, and cached dependency depths. Relations: An earlier artifact can precede a later artifact only when its compatibility level is strictly lower, forming an acyclic graph. Actions: Visit artifacts in arrival order, inspect eligible predecessors, and cache one plus their maximum depth. Return the greatest depth, or zero when no artifacts exist.",
+      "core_mechanism": "Use arrival order as a topological ordering of an implicit directed acyclic graph. Compute a longest-path depth for each vertex by scanning earlier vertices and taking the largest eligible cached depth plus one. Vertices without eligible predecessors receive depth one. No explicit edge storage is necessary.",
+      "mapping_rationale": "Each input position becomes a vertex, and valid increasing transitions become dependency edges. Path length counts selected elements while permitting skipped positions. Strict comparisons exclude duplicates. This direct dynamic program uses O(n²) time and O(n) auxiliary space; it is plausible but may be costly at length 10000.",
+      "id": "T10_B4_A3",
+      "word_count": 60,
+      "provenance": "independent_LLM_generated_candidate"
+    }
+  ],
+  "request_path": "runs\\formal_t10_v6_multicandidate\\source_generation\\bundle_4\\attempt_1\\request.json",
+  "response_path": "runs\\formal_t10_v6_multicandidate\\source_generation\\bundle_4\\attempt_1\\response.json",
+  "response_sha256": "948c2249a69b1fdbfdc48dfa1991476e322ba523ba43d97fe4cb0e7c4809a65d",
+  "format_repair": 1
+}

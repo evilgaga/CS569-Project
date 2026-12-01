@@ -1,0 +1,65 @@
+{
+  "status": "provisional_code_only",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "Sorted unique value ranks",
+        "Fenwick tree storing prefix maxima",
+        "Queries exclude equal values"
+      ],
+      "evidence": "“values = sorted(set(arr))”; “index = rank - 1”; “index -= index & -index”; “tree[index] = max(tree[index], current)”"
+    },
+    {
+      "id": "B002",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Bit-parallel LCS-style state over sorted unique value ranks",
+        "Population count yields length",
+        "Empty and nonincreasing input shortcuts"
+      ],
+      "evidence": "“matches = 1 << ranks[value]”; “combined = row | matches”; “row = combined & ~(combined - (row << 1 | 1))”; “return row.bit_count()”"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "Explicit stack for include/exclude search",
+        "Upper-bound pruning",
+        "Strict increase required for inclusion",
+        "Empty and nonincreasing input shortcuts"
+      ],
+      "evidence": "“stack = [(0, None, 0)]”; “if length + n - index <= best:”; “stack.append((index + 1, last, length))”; “if last is None or value > last:”"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Maintains minimum tails by subsequence length",
+        "Leftmost insertion prevents equal-value extension"
+      ],
+      "evidence": "“position = bisect_left(tails, value)”; “tails.append(value)”; “tails[position] = value”; “return len(tails)”"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "Per-index subsequence lengths",
+        "Scans all earlier endpoints",
+        "Empty and nonincreasing input shortcuts"
+      ],
+      "evidence": "“lengths = [1] * n”; “for j in range(i):”; “if arr[j] < arr[i]:”; “lengths[i] = max(lengths[i], lengths[j] + 1)”"
+    }
+  ]
+}

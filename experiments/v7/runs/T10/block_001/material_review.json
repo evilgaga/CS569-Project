@@ -1,0 +1,27 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "2602a95583f06e90cb8299b1e229d34ccd2c12b64b6330cf8a24931daf42e023",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": false,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "binary_search_tails": "Both versions convey the same tails invariant, lower-bound search, replacement/append rule, equality exclusion, output contract, and complexity. However, the compiler frontier is only a relabeling of tails slots and values; no independent compiler mechanism is described.",
+    "quadratic_dynamic_programming": "Both versions specify the same left-to-right per-position recurrence, eligible predecessors, initialization, output, and complexity. Build tasks and dependencies merely rename positions and predecessor relationships defined directly by the LIS condition.",
+    "compressed_fenwick_max": "Both versions specify identical compression, zero-initialized Fenwick prefix maxima, strict r−1 boundary, maximum updates, output, and complexity. The database index framing reuses the target's ranks and Fenwick operations rather than supplying a distinct source mechanism."
+  },
+  "issues": [
+    "Reject the set: all three analogy sources are computing-domain but merely rename the target algorithms rather than describe independently grounded source mechanisms.",
+    "The three target strategies are algorithmically distinct from one another; that does not resolve the lack of distinct source mechanisms within the analogy presentations.",
+    "This is provisional LLM review, not human approval; no model outputs or measured times were supplied or used."
+  ],
+  "utc": "2026-11-27T21:20:49.095665+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "selected_id": "C2",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for ordered Unicode matches and prefix restrictions, but the shared small alphabet produces dense matching-position lists.",
+      "cost_prediction": "With r matching position pairs, predicted time is O(m+n+r log(min(m,n))). Dense matches likely make it less competitive at both public sizes, especially 300.",
+      "tradeoff": "Attractive for sparse matches; here, repeated labels increase Python-level iteration and binary-search work."
+    },
+    {
+      "id": "C2",
+      "fit": "Directly supports exact code point matching, prefix limits, empty inputs, and an integer result. A small alphabet keeps the mask dictionary compact.",
+      "cost_prediction": "Predicted best overall at lengths 30 and 300: each frontier update uses a few Python integer operations, with bit work scaling with the encoded prefix width.",
+      "tradeoff": "The frontier formula is less transparent than scalar dynamic programming, but avoids per-cell and per-match Python loops."
+    },
+    {
+      "id": "C3",
+      "fit": "Straightforward, correct baseline for all specified inputs, independent of alphabet density.",
+      "cost_prediction": "O(mn) time and O(min(m,n)) auxiliary space. Predictable at length 30, but 90,000 cell updates at length 300 likely trail C2's wide-integer updates.",
+      "tradeoff": "Easiest recurrence to explain and maintain; pays for every prefix-position pair even when bit-parallel processing is available."
+    }
+  ],
+  "reason": "Commit to C2, weighting both public sizes equally. Its compact masks and low Python-level iteration count are predicted to suit both 30- and 300-character prefixes. C1 is disadvantaged by dense matches, while C3 incurs quadratic cell processing. This selection uses workload characteristics, not measured timings."
+}

@@ -1,0 +1,121 @@
+{
+  "task": "T10",
+  "counts": {
+    "initial": {
+      "submitted": 30,
+      "correct": 30,
+      "blocks_success": 0,
+      "blocks_pending": 0,
+      "added_near_blocks": 0
+    },
+    "A0": {
+      "submitted": 14,
+      "correct": 10,
+      "blocks_success": 0,
+      "blocks_pending": 4,
+      "added_near_blocks": 4
+    },
+    "A1": {
+      "submitted": 14,
+      "correct": 11,
+      "blocks_success": 0,
+      "blocks_pending": 3,
+      "added_near_blocks": 3
+    },
+    "A2": {
+      "submitted": 16,
+      "correct": 10,
+      "blocks_success": 0,
+      "blocks_pending": 2,
+      "added_near_blocks": 2
+    }
+  },
+  "contexts": {
+    "initial": {
+      "planned_blocks": 10,
+      "committed": 10,
+      "zero_candidate_exhaustion": 0,
+      "failures": []
+    },
+    "A0": {
+      "planned_blocks": 10,
+      "committed": 10,
+      "zero_candidate_exhaustion": 0,
+      "failures": []
+    },
+    "A1": {
+      "planned_blocks": 10,
+      "committed": 10,
+      "zero_candidate_exhaustion": 0,
+      "failures": []
+    },
+    "A2": {
+      "planned_blocks": 10,
+      "committed": 10,
+      "zero_candidate_exhaustion": 0,
+      "failures": []
+    }
+  },
+  "accepted_material_blocks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "accepted_subset_descriptive": {
+    "A0": {
+      "denominator": 10,
+      "discovery": 0,
+      "pending": 4,
+      "added_near": 4
+    },
+    "A1": {
+      "denominator": 10,
+      "discovery": 0,
+      "pending": 3,
+      "added_near": 3
+    },
+    "A2": {
+      "denominator": 10,
+      "discovery": 0,
+      "pending": 2,
+      "added_near": 2
+    }
+  },
+  "A_effects": [],
+  "B_paired_logloss_effect": {
+    "pairs": 10,
+    "mean_difference": 0.0,
+    "bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "unit": "paired block",
+    "interval": "percentile bootstrap; exploratory at n=10",
+    "exact_p": 1.0,
+    "test": "paired sign-flip randomization, exchangeability under the null"
+  },
+  "B_paired_nearfast_effect": {
+    "pairs": 10,
+    "mean_difference": 0.0,
+    "bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "unit": "paired block",
+    "interval": "percentile bootstrap; exploratory at n=10",
+    "discordant_positive": 0,
+    "discordant_negative": 0,
+    "exact_p": 1.0
+  },
+  "B_same_choice_pairs": 10,
+  "initial_near_blocks": 10,
+  "human_reviewed": false,
+  "exploratory_material_review": true
+}

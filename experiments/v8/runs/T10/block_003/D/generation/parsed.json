@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    {
+      "id": "tails_bisect",
+      "strategy": "Maintain the minimum possible ending value for each increasing subsequence length. Return the number of maintained tails.",
+      "mechanism": "Retain bisect_left and replace-or-append actions: the first tail greater than or equal to a value is replaced, so equal values never extend a subsequence. Retain separate storage to preserve the input. Reject quadratic comparisons and rank-tree bookkeeping as unnecessary.",
+      "code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n"
+    }
+  ],
+  "selected_id": "tails_bisect",
+  "comparisons": [
+    {
+      "id": "quadratic_dp",
+      "reason": "Correct with strict earlier-value comparisons, but requires O(n²) time and O(n) storage. Its simplicity is reasonable at length 100, yet repeated pair comparisons are less attractive at length 3000."
+    },
+    {
+      "id": "compressed_fenwick",
+      "reason": "Correct when querying only ranks below the current rank. Compression and Python-level tree operations introduce bookkeeping without an evident benefit for this length-only task at either public size."
+    }
+  ],
+  "selection_reason": "Commit tails_bisect before testing or timing. Predicted O(n log(L+1)) time and O(L) auxiliary storage suit both equally weighted lengths, 100 and 3000. Standard-library binary search handles duplicates directly, preserves input, and naturally returns integer zero for an empty list. No size-based switching is justified."
+}

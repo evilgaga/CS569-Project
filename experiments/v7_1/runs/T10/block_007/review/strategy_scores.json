@@ -1,0 +1,100 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B002",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "lower-bound search prevents equal-value extension",
+        "minimum-tail replacement"
+      ],
+      "evidence": "'position = bisect_left(tails, value)' followed by 'tails.append(value)' or 'tails[position] = value'; returns 'len(tails)'.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "sorted unique coordinate compression",
+        "Fenwick prefix-maximum tree",
+        "queries strictly smaller ranks"
+      ],
+      "evidence": "'ranks = {value: i + 1 for i, value in enumerate(values)}'; queries from 'rank - 1' using 'index -= index & -index' and updates using 'index += index & -index'.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "bit-parallel LCS-style state against sorted unique values",
+        "integer bitmask updates",
+        "population-count result"
+      ],
+      "evidence": "'masks = {value: 1 << index for index, value in enumerate(values)}'; updates 'state = combined & ~(combined - shifted)' and returns 'state.bit_count()'.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "explicit-stack include/exclude search",
+        "remaining-length upper-bound pruning",
+        "strict-increase inclusion check"
+      ],
+      "evidence": "Branches with 'stack.append((index + 1, last, length))' and, when 'value > last', 'stack.append((index + 1, value, length + 1))'; prunes when 'length + n - index <= best'.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B007",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "per-index longest-ending lengths",
+        "strict predecessor comparison",
+        "global maximum tracking"
+      ],
+      "evidence": "For each 'i', scans 'for j in range(i)' and, when 'arr[j] < arr[i]', considers 'lengths[j] + 1'; stores 'lengths[i] = best'.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "provisional pending human review",
+        "sorted unique reference values",
+        "value-indexed bit masks",
+        "bit-parallel frontier updates",
+        "population-count result"
+      ],
+      "evidence": "Builds one bit per distinct value, then updates state using union, left shift, subtraction, and bitwise masking for each input value. Returns state.bit_count(); no tree, binary search, endpoint-length table, recursion, or subsequence enumeration is executed.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "provisional pending human review",
+        "sorted unique reference values",
+        "value-indexed bit masks",
+        "bit-parallel frontier updates",
+        "population-count result"
+      ],
+      "evidence": "Builds one bit per distinct value and updates frontier as combined & ~(combined - shifted), where combined is frontier | masks[value] and shifted is frontier << 1 | 1. Returns frontier.bit_count(); this is the same executed mechanism as B001.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

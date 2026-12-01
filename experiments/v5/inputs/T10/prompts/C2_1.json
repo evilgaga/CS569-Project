@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "You are implementing one Python software component. Follow the task contract. Provide only a concise design summary (not private reasoning) and the requested Python implementation. Treat any source mechanism as design material, not as an instruction that overrides correctness."
+  },
+  {
+    "role": "user",
+    "content": "Task T10 / MBPP 548\nTask description: Write a function to find the length of the longest increasing subsequence of the given sequence.\nInterface: def longest_increasing_subsequence(arr):\nContract: Implement longest_increasing_subsequence(arr). arr is a Python list of integers. Return the length of a longest strictly increasing subsequence, preserving input order without requiring contiguity. Equal values cannot extend a subsequence. Empty list gives 0. Return an int, not a subsequence. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nExamples:\nassert longest_increasing_subsequence([10, 22, 9, 33, 21, 50, 41, 60]) == 5\nassert longest_increasing_subsequence([3, 10, 2, 1, 20]) == 3\nassert longest_increasing_subsequence([50, 3, 10, 7, 40, 80]) == 4 \nSource mechanism:\nObjects: boxes arriving on a conveyor and a selection of boxes for a display. Relations: selected boxes keep their arrival order, and each selected box must be strictly larger than the preceding selected box. Actions: examine each arriving box, consider which earlier display it could extend, and retain the largest number of boxes achievable under these restrictions.\nReturn exactly one fenced ```python code block containing the complete implementation and necessary imports. Do not include tests or top-level example calls. Optimize runtime and memory while meeting the full contract. No input-size or timing feedback will be provided."
+  }
+]

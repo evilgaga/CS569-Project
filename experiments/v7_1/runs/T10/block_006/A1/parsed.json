@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "bit_parallel_lcs",
+      "strategy": "Compute the longest common subsequence between the input and its sorted distinct values using bit-parallel dynamic programming. This is a different family from minimum tails, endpoint scans, and Fenwick prefix maxima. Python integer bit operations process multiple DP columns together.",
+      "mechanism": "Preserve input order, strict inequality, and nonmutation. Replace C1's rank-prefix queries and tree updates with LCS updates against sorted distinct values; each distinct value appears once, preventing equal values from extending the result. Bits encode adjacent LCS row differences. Return their population count; empty input yields zero.",
+      "code": "def longest_increasing_subsequence(arr):\n    values = sorted(set(arr))\n    masks = {value: 1 << index for index, value in enumerate(values)}\n    state = 0\n    for value in arr:\n        matches = state | masks[value]\n        shifted = (state << 1) | 1\n        state = matches & ~(matches - shifted)\n    return state.bit_count()\n"
+    }
+  ],
+  "exhaustion_reason": "Provided one additional distinct family. LCS with the sorted distinct values equals strict LIS: any common subsequence is strictly increasing, and every strictly increasing input subsequence occurs in that sorted sequence. The supplied candidates already belong to the three frozen families, so their restatements are excluded. This is not a claim that all possible strategies are exhausted."
+}

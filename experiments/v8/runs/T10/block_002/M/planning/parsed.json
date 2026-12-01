@@ -1,0 +1,26 @@
+{
+  "plans": [
+    {
+      "id": "tails_bisect",
+      "strategy": "Scan left to right, maintaining minimum tails by subsequence length. Use standard-library bisect_left to replace the first tail greater than or equal to each value, or append. Return the frontier length.",
+      "fit": "Strong default for random integers with duplicates at both lengths 100 and 3000. Equality replaces rather than extends. Separate storage preserves input; empty input returns zero.",
+      "cost_prediction": "O(n log L) time and O(L) auxiliary space, where L is the LIS length. Standard-library binary search avoids a Python-level search loop; no performance measurements assumed.",
+      "mechanism_choice": "Use S_PATHS directly. Minimum tails preserve future extension opportunities, while lower-bound placement enforces strict increase."
+    },
+    {
+      "id": "quadratic_dp",
+      "strategy": "Maintain the best increasing-subsequence length ending at each position. For each position, inspect earlier positions with strictly smaller values and extend their best lengths. Return the maximum, or zero when empty.",
+      "fit": "Simple alternative for length 100, including duplicates. Valid at length 3000, but its pairwise comparisons make it less attractive when both sizes matter equally.",
+      "cost_prediction": "O(n²) time and O(n) auxiliary space. Avoids sorting and binary search but performs n(n−1)/2 predecessor checks.",
+      "mechanism_choice": "Use conventional endpoint dynamic programming rather than either supplied mechanism. Strict comparison excludes equal-value extensions; separate scores leave the input unchanged."
+    },
+    {
+      "id": "fenwick_max",
+      "strategy": "Coordinate-compress distinct values. Scan input order, querying the maximum score below each value’s rank, then update that rank with the new score. Track the overall maximum.",
+      "fit": "Correct for both sizes and duplicate-heavy inputs. Fewer distinct values reduce tree storage, but coordinate preparation and Python-level tree operations make this a secondary option.",
+      "cost_prediction": "O(n log n) overall time and O(m) auxiliary space for m distinct values. Each input performs O(log m) tree work; compression adds sorting and mapping overhead.",
+      "mechanism_choice": "Use S_FREQ directly. Query rank minus one to exclude equal values, then apply monotone maximum updates. Return zero for empty input."
+    }
+  ],
+  "selection_criteria": "Prefer tails_bisect across both equally weighted sizes for its efficient bound, compact storage, and standard-library search. Keep quadratic_dp as a simple small-input alternative. Consider fenwick_max only if rank-based processing is otherwise useful; no such requirement is supplied."
+}

@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    {
+      "id": "tails",
+      "strategy": "Maintain the smallest ending value for every achievable subsequence length. Replace the first ending at least as large as each input value, or append if none exists. Return the number of endings without modifying the input.",
+      "mechanism": "S_PATHS retained: smaller endings dominate larger endings at equal lengths; different lengths retain separate representatives. Lower-bound replacement handles equality without extension. Changed: planning alternatives become integer endings. Rejected: database cost tolerances and richer comparison rules, which do not establish subsequence extendability.",
+      "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        i = bisect_left(tails, x)\n        if i == len(tails):\n            tails.append(x)\n        else:\n            tails[i] = x\n    return len(tails)\n"
+    }
+  ],
+  "selected_id": "tails",
+  "comparisons": [
+    {
+      "id": "tails",
+      "reason": "Predicted O(n log(L + 1)) time and O(L) auxiliary space for LIS length L. Suitable at both 100 and 3000 elements, with standard-library binary search and no coordinate preparation."
+    },
+    {
+      "id": "fenwick_not_emitted",
+      "reason": "Valid, but coordinate compression and Python-level prefix-query/update loops add machinery at both public sizes. Its O(n log n) total time and O(m) storage offer no compelling advantage for the supplied workload."
+    },
+    {
+      "id": "quadratic_dp_not_emitted",
+      "reason": "A correct baseline at length 100, but O(n²) predecessor comparisons scale poorly to length 3000 compared with the tails frontier."
+    }
+  ],
+  "selection_reason": "Commit tails before testing or timing. Predicted costs favor its compact frontier and binary search for both equally weighted sizes, particularly 3000. Lower-bound replacement enforces strict increase with duplicates; empty input naturally returns zero. No empirical performance claim is needed."
+}

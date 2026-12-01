@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobwSz87xVNYOkY2s2F4KsCL8866q",
+  "object": "chat.completion",
+  "created": 1795730956,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Mapping: Arriving boxes correspond to brackets examined in order. Retained display information corresponds to unmatched opening brackets. The source’s concrete action of examining each arriving item is preserved, but increasing-size selection is replaced by the required nesting relation: each closing bracket must match the most recent unmatched opening bracket.\n\nPlan: Maintain a stack of opening brackets. Push each opener; for each closer, reject if the stack is empty or its top has the wrong type. Accept only if the stack is empty after processing. Runtime is O(n), with O(n) worst-case auxiliary space.\n\n```python\ndef check_expression(exp):\n    matching = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n\n    for bracket in exp:\n        if bracket in \"([{\":\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n\n    return not stack\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 422,
+    "completion_tokens": 189,
+    "total_tokens": 611,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

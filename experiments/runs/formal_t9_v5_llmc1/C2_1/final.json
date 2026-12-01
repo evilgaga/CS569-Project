@@ -1,0 +1,40 @@
+{
+  "task": "T9",
+  "mbpp_id": 187,
+  "condition": "C2",
+  "trial": 1,
+  "source_id": "D06",
+  "kind": "real",
+  "config_version": "t9-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Try positive uniform rotations in increasing order and select the first that restores the entire circular arrangement.",
+    "mapping": "Treat Y[:n] as the marked circular ribbon. Its first restoring rotation gives its fundamental period. Represent matching positions using only that period: each occurrence repeats at offsets separated by the restoring distance. These periodic positions directly drive subsequence matching, including wraparound between period copies.",
+    "plan": "Find the first restoring rotation of Y[:n]. Index each character's positions within the fundamental period. Scan X[:m], maintaining the minimum consumed Y-prefix length for each attainable subsequence length. Use binary search and periodic offsets to find the next matching character, updating lengths in descending order. Return the largest attainable length.",
+    "reason": "The restoring rotation supplies the compressed occurrence representation used by every subsequence transition. Matching remains case-sensitive and respects both prefix boundaries."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:39:20.237815+00:00"
+}

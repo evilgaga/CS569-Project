@@ -1,0 +1,16 @@
+{
+  "mbpp_id": 9,
+  "function": "find_Rotations",
+  "interface": "find_Rotations(str)",
+  "title": "字符串首次恢复的旋转距离",
+  "contract": "Implement find_Rotations(str). str is a Python Unicode string. Return the smallest positive left rotation distance in 1..len(str) that restores the identical string; rotating the full length is permitted. Return 0 for empty input. Matching is exact per code point, case-sensitive, without normalization. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.",
+  "clarification": "原题问恢复原字符串的最小旋转次数；每次旋转一个码点，不是最小字典序旋转。空串按原参考实现返回0。",
+  "catalog": [
+    "rotation enumeration",
+    "divisor periodicity test",
+    "prefix function periodicity",
+    "Z function periodicity",
+    "doubled string search"
+  ],
+  "probe": "def find_Rotations(str):\n n=len(str)\n return next((p for p in range(1,n+1) if n%p==0 and str==str[:p]*(n//p)),0)\n"
+}

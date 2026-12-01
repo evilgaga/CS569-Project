@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofIjFp1roTjTJEZUcKTb2oE1DTBI",
+  "object": "chat.completion",
+  "created": 1795743869,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Pack the shorter prefix into per-character bit masks. Scan the other prefix, updating an integer-encoded LCS frontier using the committed shift-and-subtract recurrence. Skip characters absent from the masks, then return the frontier’s population count.\n\n```python\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        packed, packed_len = X, m\n        scanned, scanned_len = Y, n\n    else:\n        packed, packed_len = Y, n\n        scanned, scanned_len = X, m\n\n    masks = {}\n    bit = 1\n    for i in range(packed_len):\n        char = packed[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    frontier = 0\n    for i in range(scanned_len):\n        mask = masks.get(scanned[i], 0)\n        if mask:\n            combined = frontier | mask\n            shifted = (frontier << 1) | 1\n            frontier = combined & ~(combined - shifted)\n\n    return frontier.bit_count()\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2092,
+    "completion_tokens": 248,
+    "total_tokens": 2340,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2089,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

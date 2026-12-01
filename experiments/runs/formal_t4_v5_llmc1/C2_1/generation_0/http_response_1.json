@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EodPo8ES447sRCkcyhYqUAOztl83N",
+  "object": "chat.completion",
+  "created": 1795736620,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Longest common subsequence: equal current steps extend the shared sequence; unequal steps compare skipping one step from either sequence, preserving relative order.\",\n  \"mapping\": \"For each consecutive run of closing brackets, the two recipes are the actual closing run and the closing brackets required by the corresponding top portion of the opening stack, in reverse stack order. Their longest common subsequence must span both entire sequences. This enforces exact type and nesting order; omitted steps cannot pass validation.\",\n  \"plan\": \"Store opening brackets on a stack. For each closing run, reject if there are too few openings. Construct its required closing sequence and compute its longest common subsequence with the actual run using rolling-row dynamic programming. Reject unless the subsequence covers the entire run; otherwise remove the matched openings. Finally require an empty stack.\",\n  \"reason\": \"The subsequence recurrence directly determines whether each closing run matches the pending openings in properly nested order. Runtime is O(n + sum of squared closing-run lengths), with O(n) auxiliary space.\"\n}\n```\n\n```python\ndef check_expression(exp):\n    closing_for = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n    stack = []\n    i = 0\n    n = len(exp)\n\n    while i < n:\n        char = exp[i]\n        if char in closing_for:\n            stack.append(char)\n            i += 1\n            continue\n\n        start = i\n        while i < n and exp[i] not in closing_for:\n            i += 1\n\n        length = i - start\n        if length > len(stack):\n            return False\n\n        required = [\n            closing_for[stack[-1 - offset]]\n            for offset in range(length)\n        ]\n\n        previous = [0] * (length + 1)\n        for position in range(start, i):\n            actual = exp[position]\n            current = [0] * (length + 1)\n            for j, expected in enumerate(required, 1):\n                if actual == expected:\n                    current[j] = previous[j - 1] + 1\n                else:\n                    current[j] = max(previous[j], current[j - 1])\n            previous = current\n\n        if previous[length] != length:\n            return False\n\n        del stack[-length:]\n\n    return not stack\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 706,
+    "completion_tokens": 759,
+    "total_tokens": 1465,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 258,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

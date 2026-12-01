@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes dependency-lifetime transfer: reads above before overwrite, carries it as diagonal, and retains current-left state. Input-role exchange selects the shorter retained row.",
+      "execution_example": "Within each inner iteration, above receives row[i]; row[i] is overwritten; diagonal then receives above.",
+      "ambiguity": "Source supports storage lifetime, not the independently supplied LCS recurrence. No execution results are asserted."
+    },
+    {
+      "id": "B002",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally implements one-row dependency retention, saved upper-to-diagonal handoff, left-to-right updates, strict-left replacement, and shorter-prefix row allocation.",
+      "execution_example": "On a mismatch, row[i - 1] replaces upper only when strictly greater; upper is subsequently carried into diagonal.",
+      "ambiguity": "Input roles are exchanged relative to the mapping, an explicitly permitted orientation change. Assessment is source-visible only."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Provisionally realizes exact key-to-position membership through character masks and dictionary probes. This is partial postings transfer; descending occurrence traversal and minimal-endpoint searches are absent.",
+      "execution_example": "For indexed prefix 'aba', successive bit insertions associate 'a' with positions zero and two; scanned characters probe that mask.",
+      "ambiguity": "Masks substitute for position lists. The supplied sources do not establish the shift/subtract ordering mechanism or its relationship to mapped decision rules."
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Provisionally preserves positional membership indexing: each character maps to occurrence bits, and each scanned character probes that index. Scalar dependency updates and per-match searches are not implemented.",
+      "execution_example": "While indexing Y, each occurrence ORs its bit into masks[c]; the X scan retrieves masks.get(X[i], 0).",
+      "ambiguity": "Declared rejection of posting searches does not erase implemented membership indexing. Bit-parallel ordering is a separate, unresolved substitution."
+    },
+    {
+      "id": "B005",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes retained-row lifetime management with upper, updated-left, and saved-diagonal dependencies. Strict-left replacement and orientation selection are explicit in code.",
+      "execution_example": "Each row begins with diagonal zero; each cell saves upper before replacement and transfers upper to the next diagonal.",
+      "ambiguity": "No positional index is implemented. Source attribution concerns storage-lifetime reasoning, not image arithmetic or independent recurrence derivation."
+    },
+    {
+      "id": "B006",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Provisionally implements character-to-position membership using masks and indexed probes, despite rejecting explicit match-position traversal. The shift/subtract update replaces the mapped increasing-chain implementation.",
+      "execution_example": "An absent scanned character retrieves zero through masks.get; existing characters retrieve accumulated occurrence bits before the combined-state update.",
+      "ambiguity": "Partial attribution covers membership indexing only. Neither supplied source establishes the bit-parallel update, and density-based deployment selection is not implemented."
+    }
+  ]
+}

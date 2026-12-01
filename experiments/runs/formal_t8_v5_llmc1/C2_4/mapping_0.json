@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Each arriving ballot adds one mark to its named candidate. Candidates rank by descending tally, with first appearance breaking ties; a fixed number of leaders and their totals are selected.",
+  "mapping": "At each destination cell, reachable predecessor cells are candidates. Let B be the largest predecessor path cost. A predecessor with cost c receives B - c + 1 unit ballots, so larger tallies correspond exactly to cheaper paths. Ballots arrive in contiguous candidate batches, represented by run lengths rather than individually materialized. Insertion order records first appearance, and selecting one highest-tally candidate preserves the source tie rule. The winning total reconstructs the minimum predecessor cost.",
+  "plan": "Process the destination rectangle in row order using rolling dynamic programming. For each noninitial cell, collect valid predecessor costs, generate positive ballot-batch lengths, and accumulate their marks into insertion-ordered tally sheets. Select one leader, recover its predecessor cost from its tally, and add the current cell cost. Return the destination value. Batched counting avoids runtime dependence on integer magnitudes; there are at most three candidates per cell. Time is O((m+1)(n+1)) and auxiliary space is O(n+1).",
+  "reason": "The tally winner directly determines each minimum-cost transition. Negative costs are supported, both endpoints are included, and inputs are not mutated."
+}

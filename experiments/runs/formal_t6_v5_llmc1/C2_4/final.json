@@ -1,0 +1,39 @@
+{
+  "task": "T6",
+  "mbpp_id": 9,
+  "condition": "C2",
+  "trial": 4,
+  "source_id": "D10",
+  "kind": "real",
+  "config_version": "t6-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Maintain the maximum-length arrival-ordered subsequence with strictly increasing values: each arriving value extends an earlier subsequence whose last value is smaller.",
+    "mapping": "For each candidate rotation, stream matching positions in the original string, processing rotated characters in order and each character's matching positions in descending order. A strictly increasing subsequence selects order-preserving character matches. Descending positions prevent selecting multiple matches for one rotated character. Thus its maximum length is the longest common subsequence length, which equals the string length exactly when the rotation restores the string.",
+    "plan": "Index original character positions. Test positive rotation distances in ascending order. Compute the matching-position stream's strictly increasing subsequence length using minimum-tail states and binary search. Reject a candidate early if even matching every remaining character cannot reach the original length. Return the first successful distance, or the full length. Handle empty input separately.",
+    "reason": "The increasing-subsequence mechanism directly decides whether each candidate rotation is identical, preserving both arrival order and strict increase."
+  },
+  "outcome": "code_incorrect",
+  "correct": false,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "heldout": {
+    "status": "timeout",
+    "timeout_seconds": 15,
+    "memory_limit_mib": 1024
+  },
+  "utc": "2026-11-27T00:21:48.221933+00:00"
+}

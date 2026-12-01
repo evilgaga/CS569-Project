@@ -1,0 +1,92 @@
+[
+  {
+    "blind_id": "B001",
+    "strategy": "rotation enumeration",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    for displacement in range(1, n + 1):\n        probe = displacement % n\n        for original in range(n):\n            if str[original] != str[probe]:\n                break\n            probe += 1\n            if probe == n:\n                probe = 0\n        else:\n            return displacement\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B002",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B003",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B004",
+    "strategy": "divisor periodicity test",
+    "code_evidence": "from math import isqrt\n\ndef find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    smaller = []\n    larger = []\n    for divisor in range(1, isqrt(n) + 1):\n        if n % divisor == 0:\n            smaller.append(divisor)\n            partner = n // divisor\n            if partner != divisor:\n                larger.append(partner)\n    candidates = smaller + larger[::-1]\n    for distance in candidates:\n        stack = list(str)\n        for index in range(n - 1, -1, -1):\n            lid = str[(index + distance) % n]\n            if stack[-1] != lid:\n                break\n            stack.pop()\n        else:\n            if not stack:\n                return distance\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B005",
+    "strategy": "rotation enumeration",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    for displacement in range(1, n + 1):\n        probe = displacement % n\n        for original in range(n):\n            if str[original] != str[probe]:\n                break\n            probe += 1\n            if probe == n:\n                probe = 0\n        else:\n            return displacement\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B006",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B007",
+    "strategy": "rotation enumeration",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    for displacement in range(1, n + 1):\n        probe = displacement % n\n        for original in range(n):\n            if str[original] != str[probe]:\n                break\n            probe += 1\n            if probe == n:\n                probe = 0\n        else:\n            return displacement\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B008",
+    "strategy": "rotation validation via sparse LCS/LIS",
+    "code_evidence": "from bisect import bisect_left\n\ndef find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    positions = {}\n    for index, char in enumerate(str):\n        positions.setdefault(char, []).append(index)\n    for distance in range(1, n):\n        tails = []\n        for offset in range(n):\n            char = str[(distance + offset) % n]\n            for position in reversed(positions[char]):\n                length_index = bisect_left(tails, position)\n                if length_index == len(tails):\n                    tails.append(position)\n                else:\n                    tails[length_index] = position\n            remaining = n - offset - 1\n            if len(tails) + remaining < n:\n                break\n        else:\n            if len(tails) == n:\n                return distance\n    return n\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B009",
+    "strategy": "blacklist-filtered rotation candidates",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    doubled = str + str\n    prohibited = {distance for distance in range(1, n + 1) if not doubled.startswith(str, distance)}\n    exit_line = (distance for distance in range(1, n + 1) if distance not in prohibited)\n    return next(exit_line)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B010",
+    "strategy": "rotation enumeration",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    for distance in range(1, n + 1):\n        if str[distance:] + str[:distance] == str:\n            return distance\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B011",
+    "strategy": "rotation enumeration",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    for displacement in range(1, n + 1):\n        probe = displacement % n\n        for original in range(n):\n            if str[original] != str[probe]:\n                break\n            probe += 1\n            if probe == n:\n                probe = 0\n        else:\n            return displacement\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B012",
+    "strategy": "rotation enumeration",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    for distance in range(1, n + 1):\n        probe = distance % n\n        for original in range(n):\n            if str[original] != str[probe]:\n                break\n            probe += 1\n            if probe == n:\n                probe = 0\n        else:\n            return distance\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B013",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B014",
+    "strategy": "doubled string search",
+    "code_evidence": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B015",
+    "strategy": "divisor testing with nonadjacent mismatch dynamic programming",
+    "code_evidence": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n    for distance in range(1, n):\n        if n % distance:\n            continue\n        best_two_back = 0\n        best_one_back = 0\n        for i in range(n):\n            mismatch = int(str[i] != str[(i + distance) % n])\n            best_current = max(best_one_back, best_two_back + mismatch)\n            best_two_back, best_one_back = (best_one_back, best_current)\n        if best_one_back == 0:\n            return distance\n    return n\n",
+    "status": "provisional_blind_static_pending_human"
+  }
+]

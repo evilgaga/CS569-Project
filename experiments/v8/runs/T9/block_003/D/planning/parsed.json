@@ -1,0 +1,26 @@
+{
+  "plans": [
+    {
+      "id": "bitset",
+      "strategy": "Build character-position integer masks for the shorter prefix. Scan the other prefix using the standard bit-parallel LCS recurrence; return the final state’s population count.",
+      "fit": "Shared small alphabets favor compact mask dictionaries. Suitable at length 30 and especially attractive at length 300.",
+      "cost_prediction": "Linear mask construction plus one scan with a constant number of arbitrary-precision integer operations per character. These operations scale with mask width; avoids quadratic Python-level cell updates.",
+      "mechanism_choice": "Use exact Unicode characters as dictionary keys and Python integers as bit vectors. Restrict processing to the specified prefixes; return zero immediately for an empty prefix."
+    },
+    {
+      "id": "rolling_dp",
+      "strategy": "Compute the standard LCS dynamic program using one row, preserving the previous diagonal value during each update.",
+      "fit": "Reliable baseline for both sizes. Length 30 keeps quadratic work small; length 300 requires substantially more Python-level updates than bit-parallel processing.",
+      "cost_prediction": "O(mn) time and O(min(m,n)) auxiliary space. Predictable work independent of alphabet size or match density.",
+      "mechanism_choice": "Place the shorter prefix along the stored row. Use exact character equality, integer lengths, and no sequence reconstruction."
+    },
+    {
+      "id": "hunt_szymanski",
+      "strategy": "Index positions by character in one prefix, then process matching positions in descending order while maintaining increasing-subsequence tails with bisect.",
+      "fit": "Useful when matches are sparse, but the shared small alphabet makes dense matches likely at both sizes. Less compelling than bitsets for this profile.",
+      "cost_prediction": "O(m+n+r log(min(m,n)+1)) time, where r is the number of matching position pairs. Small alphabets can make r approach mn; length 30 also exposes indexing overhead.",
+      "mechanism_choice": "Use Unicode-keyed position lists and standard-library bisect. Descending position processing prevents reusing a character within one scan step."
+    }
+  ],
+  "selection_criteria": "Prefer bitsets for the stated small-alphabet workload across both sizes. Retain rolling DP as the straightforward baseline. Choose Hunt–Szymanski only when supplied workload information indicates sparse matching pairs; no measured performance claims are assumed."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoe5O100XpvE6mBgrxeWPM1iiaRnH",
+  "object": "chat.completion",
+  "created": 1795739198,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Advance a maximum-score trellis whose states track the previous pulse and whether any pulse has occurred. Permit a pulse only after silence, and accept only pulse-bearing paths for nonempty frames.\",\n  \"mapping\": \"Each array position is a clocked symbol. Selecting its value is a pulse with signed evidence A[i]; skipping it is silence with zero evidence. Forbidding consecutive pulses enforces nonadjacent selections. Tracking whether a pulse occurred ensures a nonempty selection even when all values are negative.\",\n  \"plan\": \"Maintain the best score for each reachable (previous_selected, any_selected) state. At each value, allow skipping from every state and selection only from states whose previous position was skipped. Merge equivalent destination states by maximum score. Return the best pulse-bearing score, or zero for empty input. Runtime is O(n), with O(1) auxiliary space.\",\n  \"reason\": \"The trellis transitions directly enforce adjacency and nonempty-selection constraints while maximizing the required sum without mutating the input.\"\n}\n```\n\n```python\ndef max_sum_subseq(A):\n    if not A:\n        return 0\n\n    states = {(False, False): 0}\n\n    for value in A:\n        next_states = {}\n        for (previous_selected, any_selected), score in states.items():\n            skip_state = (False, any_selected)\n            if skip_state not in next_states or score > next_states[skip_state]:\n                next_states[skip_state] = score\n\n            if not previous_selected:\n                select_state = (True, True)\n                selected_score = score + value\n                if (\n                    select_state not in next_states\n                    or selected_score > next_states[select_state]\n                ):\n                    next_states[select_state] = selected_score\n\n        states = next_states\n\n    return max(\n        score\n        for (_, any_selected), score in states.items()\n        if any_selected\n    )\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 779,
+    "completion_tokens": 414,
+    "total_tokens": 1193,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

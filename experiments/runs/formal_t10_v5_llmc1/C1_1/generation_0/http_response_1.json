@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeRePlroqX3ya7LUlKY9Enl4gBb8",
+  "object": "chat.completion",
+  "created": 1795740578,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Maintain ordered pile tops. For each key, binary-search the leftmost top greater than or equal to it, replacing that top or appending a new pile if none qualifies. Each conceptual pile is nonincreasing from bottom to top.\",\n  \"mapping\": \"Process array elements in input order as arriving keys. Pile tops represent minimum possible ending values for increasing subsequences of each length. Replacing the leftmost top greater than or equal to a key preserves ordered tops and prevents equal values from extending subsequences. The number of piles equals the longest strictly increasing subsequence length.\",\n  \"plan\": \"Maintain a local list of pile tops. Use bisect_left to find each key's replacement position. Append when the position equals the list length; otherwise replace that top. Return the number of tops, including zero for empty input. Time is O(n log n), auxiliary space is O(n), and the input is unchanged.\",\n  \"reason\": \"The required pile-top transition directly computes the strictly increasing subsequence length while preserving input order.\"\n}\n```\n\n```python\nfrom bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tops = []\n    for key in arr:\n        position = bisect_left(tops, key)\n        if position == len(tops):\n            tops.append(key)\n        else:\n            tops[position] = key\n    return len(tops)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 752,
+    "completion_tokens": 307,
+    "total_tokens": 1059,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

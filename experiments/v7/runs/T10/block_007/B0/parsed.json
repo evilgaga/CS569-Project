@@ -1,0 +1,24 @@
+{
+  "selected_id": "C1",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Directly satisfies strict increase, input order, duplicates, and empty input without mutating the input.",
+      "cost_prediction": "O(n log L) time and O(L) auxiliary space, where L is the LIS length. Predicted best overall at both 100 and 3000 elements using standard-library binary search.",
+      "tradeoff": "Maintains only terminal-value summaries rather than full subsequences, which is sufficient because only the length is required."
+    },
+    {
+      "id": "C2",
+      "fit": "Correctly computes strictly increasing ending depths and handles duplicates and empty input without mutation.",
+      "cost_prediction": "O(n²) time and O(n) space. Inspects 4,950 predecessor pairs at length 100 and 4,498,500 at length 3000; predicted substantially more expensive than C1, especially at 3000.",
+      "tradeoff": "Straightforward recurrence, but inspecting every earlier position adds unnecessary work for this length-only task."
+    },
+    {
+      "id": "C3",
+      "fit": "Correctly enforces strict increase through queries below the current rank and preserves input order without mutation.",
+      "cost_prediction": "O(n log n) total time and O(n) auxiliary space including coordinate compression. Predicted slower than C1 at both sizes because of sorting, rank mapping, and Fenwick query/update overhead.",
+      "tradeoff": "Useful for richer prefix-score problems, but its extra indexing machinery offers no needed capability here."
+    }
+  ],
+  "reason": "Commit to C1 with both public sizes weighted equally. Its compact summaries and binary searches avoid C2’s quadratic work and C3’s compression and tree-maintenance overhead. Equal values replace rather than extend, and an empty summary naturally yields zero."
+}

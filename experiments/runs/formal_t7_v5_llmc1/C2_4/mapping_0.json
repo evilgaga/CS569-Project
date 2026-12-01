@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Binary search maintains two markers around an ordered section, inspects its midpoint, and discards the half that cannot contain the sought boundary.",
+  "mapping": "The ordered directory consists of candidate sum thresholds. A threshold is feasible when some nonadjacent subsequence reaches it. Feasibility is monotone: every threshold below a feasible threshold is also feasible. The sought boundary is the largest feasible threshold, which equals the required maximum sum. Midpoint feasibility determines which half of the marked interval remains.",
+  "plan": "Return 0 for empty input and the largest element when all elements are nonpositive. Otherwise, binary-search between the largest element and the sum of positive elements. Evaluate each midpoint using rolling nonadjacent-subsequence dynamic programming, stopping as soon as that threshold is reached. Positive thresholds ensure that any successful selection is nonempty. Use constant auxiliary space without modifying the input.",
+  "reason": "The midpoint decisions and ordered interval elimination directly determine the returned optimum while preserving the nonempty-selection contract."
+}

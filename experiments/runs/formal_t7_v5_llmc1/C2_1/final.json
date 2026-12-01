@@ -1,0 +1,40 @@
+{
+  "task": "T7",
+  "mbpp_id": 895,
+  "condition": "C2",
+  "trial": 1,
+  "source_id": "D05",
+  "kind": "real",
+  "config_version": "t7-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Binary search maintains two bounds in an ordered domain, inspects a midpoint, and discards the half that cannot contain the sought boundary.",
+    "mapping": "Directory entries become integer candidate sums. The sought boundary is the largest achievable sum. Feasibility is monotone: if a nonadjacent subsequence reaches a threshold, it reaches every smaller threshold. A midpoint feasibility decision therefore determines which half of the candidate interval can be discarded.",
+    "plan": "Handle empty and all-nonpositive inputs directly. Otherwise, bound the answer between the largest element and the sum of positive elements. Binary-search this interval using a dynamic-programming threshold oracle with constant auxiliary space. Positive thresholds ensure that any successful selection is nonempty. Runtime is O(n log(R + 1)), where R is the initial interval width; auxiliary space is O(1).",
+    "reason": "The ordered midpoint inspection and half-interval elimination directly determine the returned optimum while preserving nonadjacency and nonempty-selection requirements."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 56,
+    "total": 56,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 56,
+    "total": 56,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 149,
+    "total": 149,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:28:37.740333+00:00"
+}

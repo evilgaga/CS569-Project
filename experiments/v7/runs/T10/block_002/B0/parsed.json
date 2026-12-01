@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for strict LIS, including empty input, using separate rank and score storage.",
+      "cost_prediction": "Predicted O(n log n) time and O(n) space at both sizes. Decreasing inputs still require compression and Fenwick operations.",
+      "tradeoff": "General-purpose prefix scoring adds overhead without exploiting the single attainable length in this workload."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct, but decreasing inputs do not eliminate the required inspection of every earlier position.",
+      "cost_prediction": "Predicts 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000, with O(n) auxiliary space.",
+      "tradeoff": "Simple recurrence, but quadratic scanning spends work rejecting every predecessor. Particularly unfavorable at 3000."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct for strict LIS; equal values replace rather than extend. Separate summary storage preserves the input.",
+      "cost_prediction": "Predicted O(n) time and O(1) auxiliary space on strictly decreasing inputs: the summary stays length one at both sizes.",
+      "tradeoff": "Requires the terminal-value dominance invariant, but avoids both rank-index overhead and exhaustive predecessor scans."
+    }
+  ],
+  "reason": "Commit to C3 with both public sizes weighted equally. Its summary remains length one throughout decreasing inputs, predicting the least work at both 100 and 3000. It also supports the full contract, returning zero for empty input and an integer length otherwise."
+}

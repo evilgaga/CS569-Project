@@ -1,0 +1,39 @@
+{
+  "task": "T1",
+  "mbpp_id": 10,
+  "condition": "C2",
+  "trial": 2,
+  "source_id": "D08",
+  "kind": "real",
+  "config_version": "t1-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Each reachable state retains the least route cost obtained by extending a reachable predecessor and paying the next entry toll. Predecessor states must be computed before their dependent states.",
+    "mapping": "A route processes input occurrences in order, either bypassing an occurrence with zero toll or entering its selection square and paying its integer value. State (i, j) represents processing i occurrences and selecting j. The cheapest route to (len(list1), k) selects a minimum-sum k-element subset, which necessarily contains the k smallest values, including repeated occurrences. Negative tolls are safe because the route graph is acyclic.",
+    "plan": "Maintain minimum route costs and linked selection histories for each selection count. Process counts downward for each occurrence so transitions use only predecessors from the previous input prefix. Extend a predecessor by adding the current value, retaining the cheaper route. Reconstruct the final selection and sort it. Time is O(len(list1) * k + k log k); live history storage is O(k²), where k = min(n, len(list1)).",
+    "reason": "The minimum-cost predecessor transition directly determines which occurrences are returned, preserving the mandatory mechanism without modifying the input."
+  },
+  "outcome": "code_incorrect",
+  "correct": false,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 72,
+    "total": 72,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 72,
+    "total": 72,
+    "failures": []
+  },
+  "heldout": {
+    "status": "timeout",
+    "timeout_seconds": 15,
+    "memory_limit_mib": 1024
+  },
+  "utc": "2026-11-26T23:08:31.450094+00:00"
+}

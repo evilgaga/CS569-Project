@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EocyGukDQkpXNHSOgYyRiiUmSWUMN",
+  "object": "chat.completion",
+  "created": 1795734912,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"source_domain\": \"computing\",\n  \"source_title\": \"Network telemetry flow-accounting leaderboard\",\n  \"description\": \"Objects: An immutable packet trace contains opaque flow labels; an accounting table holds counters and first arrival ordinals. Relations: Labels match exactly, including case and empty labels; each arrival belongs to one flow. Actions: Scan the trace, incrementing counters and recording ordinals only upon discovery. Report at most four flows by descending traffic count, resolving ties by earliest discovery; an empty trace yields no entries.\",\n  \"core_mechanism\": \"A telemetry collector aggregates repeated flow identifiers into per-flow accounting records. Each record retains both accumulated traffic and its discovery ordinal. A reporting stage orders records using traffic as the primary priority and discovery order as the secondary priority, then limits the report to four records. Collection reads but does not alter the trace.\",\n  \"mapping_rationale\": \"Packet arrivals correspond to input list entries, and opaque flow labels correspond to exact string tokens. Per-flow counters become word frequencies, while discovery ordinals preserve first-occurrence precedence. The bounded leaderboard corresponds to the returned list of up to four word-count pairs. Exact label identity preserves case distinctions and empty strings; an empty trace naturally produces an empty report.\"\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 563,
+    "completion_tokens": 374,
+    "total_tokens": 937,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 106,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,40 @@
+{
+  "task": "T1",
+  "mbpp_id": 10,
+  "condition": "C2",
+  "trial": 5,
+  "source_id": "D02",
+  "kind": "real",
+  "config_version": "t1-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Reject each visitor whose badge belongs to the prohibited register; append every other visitor to the exit line in arrival order.",
+    "mapping": "Each integer occurrence is a visitor. Sorting a copy establishes ascending arrival order, and each occurrence receives its position as a unique badge. The prohibited register contains positions n and above. Stable admission filtering therefore retains precisely the smallest requested occurrences, including duplicates.",
+    "plan": "Return an empty list immediately when n is zero. Otherwise sort a copy of the input, represent prohibited positions with a range, and inspect each position for register membership. Append only unbarred values in their existing order.",
+    "reason": "Register membership directly determines which occurrences enter the result. Stable filtering preserves ascending order, unique positional badges preserve duplicates, and sorting a copy leaves the input unchanged."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 72,
+    "total": 72,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 72,
+    "total": 72,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 327,
+    "total": 327,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:07:01.566503+00:00"
+}

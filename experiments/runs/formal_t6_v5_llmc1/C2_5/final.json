@@ -1,0 +1,40 @@
+{
+  "task": "T6",
+  "mbpp_id": 9,
+  "condition": "C2",
+  "trial": 5,
+  "source_id": "D07",
+  "kind": "real",
+  "config_version": "t6-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "For a weighted row, maintain the maximum total from nonadjacent plots: the optimum through the current plot is the maximum of skipping it and taking its value plus the optimum ending two plots earlier.",
+    "mapping": "For each candidate rotation, positions become plots with value 1 when the original and rotated code points differ, otherwise 0. The recurrence computes the maximum number of nonadjacent mismatch witnesses. This optimum is zero exactly when there are no mismatches, so it directly determines whether the rotation restores the string.",
+    "plan": "Return 0 for empty input. Check proper divisors of the string length in ascending order, since the smallest restoring rotation must divide the length. For each candidate, run the nonadjacent-plot recurrence over its mismatch values using constant auxiliary space. Return the first candidate with optimum zero; otherwise return the full length.",
+    "reason": "The required skip-versus-take-with-neighbor-excluded recurrence supplies the equality decision for each candidate rotation. Comparisons use exact Unicode code points."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:23:10.662750+00:00"
+}

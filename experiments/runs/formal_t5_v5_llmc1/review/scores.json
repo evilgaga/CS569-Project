@@ -1,0 +1,602 @@
+[
+  {
+    "function": "binary_search",
+    "implementation": "C0_1",
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "iterative binary search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准迭代二分。",
+    "key_code": "def binary_search(item_list, item):\n    left, right = 0, len(item_list) - 1\n\n    while left <= right:\n        mid = (left + right) // 2\n        value = item_list[mid]\n        if value == item:\n            return True\n        if value < item:\n            left = mid + 1\n        else:\n            right = mid - 1\n\n    return False\n",
+    "execution_trace": "[1,3,5]目标3，中点匹配；目标2缩小区间后耗尽。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "middle=(low+high)//2; adjust bounds",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C0_1\\final.py",
+    "source_sha256": "fcb1bb17f5d92541c1084f659c4b33def0d19a12dff4899f2ce56ecdd4285219"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C0_2",
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "iterative binary search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准迭代二分。",
+    "key_code": "def binary_search(item_list, item):\n    low, high = 0, len(item_list) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        value = item_list[mid]\n\n        if value == item:\n            return True\n        if value < item:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return False\n",
+    "execution_trace": "[1,3,5]目标3，中点匹配；目标2缩小区间后耗尽。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "middle=(low+high)//2; adjust bounds",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C0_2\\final.py",
+    "source_sha256": "612594998985c85c24a9498286ad0bb6e1775de5ee9c58ed9b5b335c61022cd3"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C0_3",
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "iterative binary search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准迭代二分。",
+    "key_code": "def binary_search(item_list, item):\n    left, right = 0, len(item_list) - 1\n\n    while left <= right:\n        mid = (left + right) // 2\n        value = item_list[mid]\n\n        if value == item:\n            return True\n        if value < item:\n            left = mid + 1\n        else:\n            right = mid - 1\n\n    return False\n",
+    "execution_trace": "[1,3,5]目标3，中点匹配；目标2缩小区间后耗尽。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "middle=(low+high)//2; adjust bounds",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C0_3\\final.py",
+    "source_sha256": "0de6eb5e9c66ea70837c3abb6fa22279ecf3bb9ec1c17494bb95ed6dc1bc3f6b"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C0_4",
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "iterative binary search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准迭代二分。",
+    "key_code": "def binary_search(item_list, item):\n    left, right = 0, len(item_list) - 1\n\n    while left <= right:\n        mid = (left + right) // 2\n        value = item_list[mid]\n\n        if value == item:\n            return True\n        if value < item:\n            left = mid + 1\n        else:\n            right = mid - 1\n\n    return False\n",
+    "execution_trace": "[1,3,5]目标3，中点匹配；目标2缩小区间后耗尽。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "middle=(low+high)//2; adjust bounds",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C0_4\\final.py",
+    "source_sha256": "0de6eb5e9c66ea70837c3abb6fa22279ecf3bb9ec1c17494bb95ed6dc1bc3f6b"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C0_5",
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "iterative binary search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准迭代二分。",
+    "key_code": "def binary_search(item_list, item):\n    left, right = 0, len(item_list) - 1\n\n    while left <= right:\n        mid = (left + right) // 2\n        value = item_list[mid]\n\n        if value == item:\n            return True\n        if value < item:\n            left = mid + 1\n        else:\n            right = mid - 1\n\n    return False\n",
+    "execution_trace": "[1,3,5]目标3，中点匹配；目标2缩小区间后耗尽。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "middle=(low+high)//2; adjust bounds",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C0_5\\final.py",
+    "source_sha256": "0de6eb5e9c66ea70837c3abb6fa22279ecf3bb9ec1c17494bb95ed6dc1bc3f6b"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C1_1",
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T5_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "linear explicit loop",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "游标按输入顺序前进，遇到第一个不小于目标的键即返回相等判定，否则耗尽失败。",
+    "key_code": "def binary_search(item_list, item):\n    for key in item_list:\n        if key < item:\n            continue\n        return key == item\n    return False\n",
+    "execution_trace": "[1,3,5],目标3：跳过1，读到3返回True；目标2遇3返回False。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "for key in item_list: if key < item: continue; return key == item",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C1_1\\final.py",
+    "source_sha256": "bb172719cc593ac93c09217e4d372e734cffc9837675516dbe0c73b4cbe4bb40"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C1_2",
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T5_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "linear explicit loop",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "游标按输入顺序前进，遇到第一个不小于目标的键即返回相等判定，否则耗尽失败。",
+    "key_code": "def binary_search(item_list, item):\n    for key in item_list:\n        if key < item:\n            continue\n        return key == item\n    return False\n",
+    "execution_trace": "[1,3,5],目标3：跳过1，读到3返回True；目标2遇3返回False。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "for key in item_list: if key < item: continue; return key == item",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C1_2\\final.py",
+    "source_sha256": "bb172719cc593ac93c09217e4d372e734cffc9837675516dbe0c73b4cbe4bb40"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C1_3",
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T5_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "linear explicit loop",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "游标按输入顺序前进，遇到第一个不小于目标的键即返回相等判定，否则耗尽失败。",
+    "key_code": "def binary_search(item_list, item):\n    for key in item_list:\n        if key < item:\n            continue\n        return key == item\n    return False\n",
+    "execution_trace": "[1,3,5],目标3：跳过1，读到3返回True；目标2遇3返回False。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "for key in item_list: if key < item: continue; return key == item",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C1_3\\final.py",
+    "source_sha256": "bb172719cc593ac93c09217e4d372e734cffc9837675516dbe0c73b4cbe4bb40"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C1_4",
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T5_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "linear explicit loop",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "游标按输入顺序前进，遇到第一个不小于目标的键即返回相等判定，否则耗尽失败。",
+    "key_code": "def binary_search(item_list, item):\n    for key in item_list:\n        if key < item:\n            continue\n        return key == item\n    return False\n",
+    "execution_trace": "[1,3,5],目标3：跳过1，读到3返回True；目标2遇3返回False。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "for key in item_list: if key < item: continue; return key == item",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C1_4\\final.py",
+    "source_sha256": "bb172719cc593ac93c09217e4d372e734cffc9837675516dbe0c73b4cbe4bb40"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C1_5",
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T5_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "linear explicit loop",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "游标按输入顺序前进，遇到第一个不小于目标的键即返回相等判定，否则耗尽失败。",
+    "key_code": "def binary_search(item_list, item):\n    for key in item_list:\n        if key < item:\n            continue\n        return key == item\n    return False\n",
+    "execution_trace": "[1,3,5],目标3：跳过1，读到3返回True；目标2遇3返回False。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "for key in item_list: if key < item: continue; return key == item",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C1_5\\final.py",
+    "source_sha256": "bb172719cc593ac93c09217e4d372e734cffc9837675516dbe0c73b4cbe4bb40"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C2_1",
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D06",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rotation-restoration membership encoding",
+    "novelty": 3,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "目标相等位形成0/1环带并追加0；首次恢复周期大于1当且仅当有1，真实旋转测试决定输出。",
+    "key_code": "def binary_search(item_list, item):\n    ribbon = [int(value == item) for value in item_list]\n    ribbon.append(0)\n    length = len(ribbon)\n\n    for shift in range(1, length + 1):\n        if all(\n            ribbon[index] == ribbon[(index + shift) % length]\n            for index in range(length)\n        ):\n            return shift > 1\n",
+    "execution_trace": "[1,3,5],目标3编码[0,1,0,0]周期>1返回True；缺失目标全0周期1返回False。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "ribbon.append(0); all(ribbon[index]==ribbon[(index+shift)%length]); return shift>1",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C2_1\\final.py",
+    "source_sha256": "ccf9303d6af9517f216bf5cbc39553905dd6aeb02643291a50ade0bb7258b600"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C2_2",
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D04",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "iterative binary search",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "区间调用通过enter/return事件嵌套，返回时核对最新帧身份并合并子调用结果，闭合次序参与计算。",
+    "key_code": "def binary_search(item_list, item):\n    events = [(\"enter\", (0, len(item_list)))]\n    opened = []\n    result = False\n\n    while events:\n        action, payload = events.pop()\n\n        if action == \"enter\":\n            low, high = payload\n            matched = False\n            child = None\n\n            if low < high:\n                middle = (low + high) // 2\n                value = item_list[middle]\n                if value == item:\n                    matched = True\n                elif item < value:\n                    child = (low, middle)\n                else:\n                    child = (middle + 1, high)\n\n            # Each invocation has its own identity and matching return lid.\n            frame = (object(), matched, child is not None)\n            opened.append(frame)\n            events.append((\"return\", frame))\n\n            if child is not None:\n                events.append((\"enter\", child))\n\n        else:\n            if not opened or opened[-1] is not payload:\n                return False\n\n            frame = opened.pop()\n            _, matched, has_child = frame\n            result = matched or (has_child and result)\n\n    if opened:\n        return False\n    return result\n",
+    "execution_trace": "[1,3,5],目标1：先入区间(0,3)，再入(0,1)，后者匹配并先返回，父帧继承True。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "opened[-1] is not payload; opened.pop(); result=matched or (has_child and result)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C2_2\\final.py",
+    "source_sha256": "918bd3e11cd0ba3c1afc3d308783a6f4c340c714efbf96fa0d15044575f22fe8"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C2_3",
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D08",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "minimum-cost membership dynamic programming",
+    "novelty": 3,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "未选择/已选择两条路线保留累计最小成本，当前abs差作为入场成本；最小路线成本为0决定命中。属于人工构造的双状态路径。",
+    "key_code": "def binary_search(item_list, item):\n    unselected_cost = 0\n    selected_cost = None\n\n    for value in item_list:\n        inspection_cost = unselected_cost + abs(value - item)\n\n        if selected_cost is None:\n            selected_cost = inspection_cost\n        else:\n            selected_cost = min(selected_cost + 0, inspection_cost)\n\n        if selected_cost == 0:\n            return True\n\n    return False\n",
+    "execution_trace": "[1,3,5],目标3：最小成本依次2、0，于0返回True；缺失目标2成本最小1，不命中。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "inspection_cost=unselected_cost+abs(value-item); min(selected_cost+0,inspection_cost)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C2_3\\final.py",
+    "source_sha256": "1fa85c59018e611fa1876832de4f4c553ed7c9bb3c6b7182f0d7250ac43183d4"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C2_4",
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D02",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "stable exclusion and count comparison",
+    "novelty": 3,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按目标黑名单稳定过滤后计数，存活数下降决定是否存在目标。",
+    "key_code": "def binary_search(item_list, item):\n    prohibited_badges = {item}\n    exit_line = (\n        badge for badge in item_list\n        if badge not in prohibited_badges\n    )\n    admitted_count = sum(1 for _ in exit_line)\n    return admitted_count < len(item_list)\n",
+    "execution_trace": "[1,3,3,5]目标3过滤得[1,5]，2<4返回True。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "badge not in prohibited_badges; admitted_count < len(item_list)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C2_4\\final.py",
+    "source_sha256": "43ac1988a434a283a78a41c97c6292b0f7731635040e9e730650e1735f826373"
+  },
+  {
+    "function": "binary_search",
+    "implementation": "C2_5",
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D10",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "increasing-subsequence length difference membership",
+    "novelty": 3,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "在有序输入上分别计算原序列和删除目标后序列的严格递增长度，比较长度决定存在性；排序使最优长度可由逐个扩展得到。",
+    "key_code": "def binary_search(item_list, item):\n    longest = 0\n    longest_without_item = 0\n    last = None\n    last_without_item = None\n\n    for value in item_list:\n        if last is None or value > last:\n            longest += 1\n            last = value\n\n        if value != item:\n            if last_without_item is None or value > last_without_item:\n                longest_without_item += 1\n                last_without_item = value\n\n    return longest > longest_without_item\n",
+    "execution_trace": "[1,3,3,5]最长严格递增长度3，删3后长度2，返回True；缺失目标不改变长度。",
+    "execution_case": {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "value>last; longest+=1; value!=item; longest>longest_without_item",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t5_v5_llmc1\\C2_5\\final.py",
+    "source_sha256": "512dce59a7c9c2d6ffa052a35bea4f8dac061c78a5f753649fef72d7f4f0ef66"
+  }
+]

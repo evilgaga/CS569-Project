@@ -1,0 +1,92 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B003",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Myers-style insertion/deletion edit-distance frontier",
+        "Tracks furthest reachable position per diagonal",
+        "Greedily extends equal-character runs",
+        "Converts minimum edit distance to LCS length"
+      ],
+      "evidence": "\"for distance in range(m + n + 1)\"; \"next_frontier[diagonal] = x\"; \"while x < m and y < n and (X[x] == Y[y])\"; \"return (m + n - distance) // 2\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place row with saved diagonal value",
+        "Swaps inputs to minimize row width",
+        "Retains the above value when no improvement is available"
+      ],
+      "evidence": "\"row = [0] * (n + 1)\"; \"above = row[j]\"; \"row[j] = diagonal + 1\"; \"row[j] = row[j - 1]\"; \"diagonal = above\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Swaps inputs to use the shorter prefix as the bitset dimension",
+        "Builds per-character position masks",
+        "Returns population count of the final state"
+      ],
+      "evidence": "\"masks[c] = masks.get(c, 0) | 1 << j\"; \"state = combined & ~(combined - shifted)\"; \"return state.bit_count()\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Indexes matching positions by character",
+        "Processes matching positions in descending order for each input character",
+        "Maintains increasing-subsequence tails using binary search",
+        "Swaps inputs to index the shorter prefix"
+      ],
+      "evidence": "\"positions.setdefault(Y[j], []).append(j)\"; \"for j in reversed(positions.get(X[i], ()))\"; \"k = bisect_left(tails, j)\"; \"tails[k] = j\"; \"return len(tails)\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "furthest-reaching edit-distance frontier indexed by diagonal",
+        "retains only the previous and current distance frontiers",
+        "extends each frontier position through consecutive equal code points",
+        "derives LCS length from insertion/deletion distance",
+        "empty-prefix early return",
+        "provisional pending human review"
+      ],
+      "evidence": "For each distance, current[diagonal] records the furthest x reached from neighboring previous-frontier diagonals, followed by a matching run. Upon reaching both prefix ends, returns (m + n - distance) // 2.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B002",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "furthest-reaching edit-distance frontier indexed by diagonal",
+        "retains only the previous and current distance frontiers",
+        "extends each frontier position through consecutive equal code points",
+        "derives LCS length from insertion/deletion distance",
+        "empty-prefix early return",
+        "provisional pending human review"
+      ],
+      "evidence": "For each distance, next_frontier[diagonal] records the furthest x reached from neighboring frontier diagonals, followed by a matching run. Upon reaching both prefix ends, returns (m + n - distance) // 2.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

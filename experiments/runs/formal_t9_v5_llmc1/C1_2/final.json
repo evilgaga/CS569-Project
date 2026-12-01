@@ -1,0 +1,40 @@
+{
+  "task": "T9",
+  "mbpp_id": 187,
+  "condition": "C1",
+  "trial": 2,
+  "source_id": "LLM_T9_C1_01",
+  "kind": "real",
+  "config_version": "t9-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "A position-grid scheduler consumes either FIFO head alone for zero credit or identical heads together for one credit, preserving trace order and maximizing accumulated credits. Exhausted traces yield zero additional credit.",
+    "mapping": "The bounded traces are X[:m] and Y[:n], and command tags are Unicode code points. Consumed positions identify suffixes still available. Jointly consuming equal heads selects one common-subsequence character; consuming either head alone skips it. Thus maximum coalescing credits equal the LCS length.",
+    "plan": "Evaluate the suffix-position grid backwards using one rolling row. At each cell, maximize skipping either head and, when heads match, jointly consuming them for one plus the diagonal value. Initialize exhausted-trace boundaries to zero. Place the shorter prefix along the row for O(min(m,n)) auxiliary space and O(m*n) time.",
+    "reason": "The scheduler transitions directly compute the required order-preserving, case-sensitive common-subsequence length without mutating either input."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:37:53.554637+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozOtpXpd8lZeM41qmXvHGGuhJ4Mg",
+  "object": "chat.completion",
+  "created": 1795821131,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"alphabet_guard_dp\",\n      \"strategy\": \"Return zero for empty prefixes or disjoint prefix-character sets. Otherwise use one-row dynamic programming, storing the shorter dimension and preserving each overwritten diagonal.\",\n      \"fit\": \"Strong fit for both length 30 and length 300 disjoint workloads: the alphabet guard avoids all pairwise recurrence work. Provides a simple general-purpose fallback.\",\n      \"cost_prediction\": \"Disjoint inputs: O(m+n) time and O(u+v) character-set space. Otherwise O(mn) time, with O(min(m,n)) row storage plus sets; u and v count distinct prefix characters.\",\n      \"mechanism_choice\": \"Use S_LINE only for fallback dependency retention. The disjoint-alphabet guard independently proves that no nonempty common subsequence exists.\"\n    },\n    {\n      \"id\": \"postings\",\n      \"strategy\": \"Index positions in the shorter prefix by character. Scan the other prefix forward, processing matching positions backward and maintaining minimal increasing-chain endpoints using bisect_left.\",\n      \"fit\": \"Excellent for disjoint alphabets at both sizes: every character probe misses, so endpoint processing disappears. Also handles sparse overlap efficiently without a separate dynamic-programming fallback.\",\n      \"cost_prediction\": \"O(m+n+r log(min(m,n)+1)) time and O(min(m,n)) auxiliary space. Disjoint inputs have r=0, giving linear work at both sizes. Dense repetition can be less attractive than rolling-row dynamic programming.\",\n      \"mechanism_choice\": \"Use S_POSTINGS with descending posting traversal and strict increasing endpoints. These ordering rules are essential for matching subsequences rather than merely counting character membership.\"\n    },\n    {\n      \"id\": \"rolling_row\",\n      \"strategy\": \"Apply the standard LCS recurrence using one mutable row over the shorter prefix, retaining the old upper entry as the next diagonal.\",\n      \"fit\": \"Reliable baseline for both sizes and arbitrary Unicode prefixes, but wastes pairwise work on the stated disjoint workloads unless paired with an alphabet guard.\",\n      \"cost_prediction\": \"O(mn) time and O(min(m,n)) auxiliary space. Equal lengths 30 and 300 require 900 and 90,000 recurrence cells respectively; these are operation counts, not measured timings.\",\n      \"mechanism_choice\": \"Use S_LINE's storage-lifetime invariant. Preserve upper, left, and diagonal dependencies; select left only when strictly greater than upper.\"\n    }\n  ],\n  \"selection_criteria\": \"Prefer alphabet_guard_dp for the stated disjoint workloads at both sizes. Choose postings when sparse-overlap workloads also matter. Retain rolling-row dynamic programming as the straightforward dense-match fallback; no measured timing advantage is assumed.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 829,
+    "completion_tokens": 563,
+    "total_tokens": 1392,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxrjVNDM8j6SdPncN3QNuMxeXjdH",
+  "object": "chat.completion",
+  "created": 1795815231,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\"Append fast path for a new largest tail\", \"Leftmost replacement prevents equal values from extending the subsequence\"],\n      \"evidence\": \"\\\"tails.append(value)\\\" or \\\"tails[bisect_left(tails, value)] = value\\\"; returns \\\"len(tails)\\\"\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"Bit-parallel LCS state against sorted distinct input values\", \"Distinct-value bit-position encoding\", \"Early return for strictly increasing input\"],\n      \"evidence\": \"\\\"reference = sorted(set(arr))\\\"; \\\"state = matches & ~(matches - shifted)\\\"; returns \\\"state.bit_count()\\\"\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"quadratic endpoint dynamic programming\"],\n      \"features\": [\"Stores the best subsequence length ending at each index\", \"Strict comparison excludes equal-value extensions\"],\n      \"evidence\": \"\\\"for j in range(i)\\\"; \\\"if arr[j] < arr[i]: best = max(best, lengths[j] + 1)\\\"; \\\"lengths[i] = best\\\"\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"coordinate compressed tree\"],\n      \"features\": [\"One-based distinct-value ranks\", \"Fenwick tree storing prefix maxima\", \"Queries ranks strictly below the current rank\"],\n      \"evidence\": \"\\\"index = rank - 1\\\"; \\\"index -= index & -index\\\"; \\\"tree[index] = max(tree[index], length)\\\"; \\\"index += index & -index\\\"\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 790,
+    "completion_tokens": 375,
+    "total_tokens": 1165,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

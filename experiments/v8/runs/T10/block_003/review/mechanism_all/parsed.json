@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, per-length tails and bisect_left replacement realize equal-length dominance pruning. Append preserves additional length representatives; exact comparisons replace database-specific comparison rules.",
+      "execution_example": "For [3, 1, 2], frontier updates are [3], [1], [1, 2], illustrating replacement followed by append.",
+      "ambiguity": "The database connection is conceptual; code realizes the supplied target mechanism, not PostgreSQL's richer alternative comparisons."
+    },
+    {
+      "id": "B002",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, separate tails entries encode length-specific representatives. bisect_left selects replacement or append, implementing the supplied dominance frontier despite no explicit source attribution in the declaration.",
+      "execution_example": "For [2, 2], both searches select index zero; the second value replaces the existing entry rather than appending.",
+      "ambiguity": "Source attribution is inferred from mechanism correspondence, not declared provenance. No Fenwick interval aggregation appears."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally, left-to-right traversal, per-length tails, lower-bound replacement, and append realize the committed S_PATHS transfer. No coordinate ranks, block queries, or propagation implement S_FREQ.",
+      "execution_example": "For [1, 4, 2], frontier updates are [1], [1, 4], [1, 2], retaining the smaller ending at the same length.",
+      "ambiguity": "S_FREQ is explicitly rejected, not an unresolved substitution. S_PATHS correspondence remains limited to its transferred dominance-pruning principle."
+    }
+  ]
+}

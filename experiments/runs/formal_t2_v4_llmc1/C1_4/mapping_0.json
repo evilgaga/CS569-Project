@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Build an exact denylist membership index, then traverse the ordered input, rejecting precisely the indexed identifiers and retaining every other item unchanged and in order.",
+  "mapping": "Characters in string are packets whose identifiers are their Unicode code points. Characters in second_string form the denylist. Exact set membership determines rejection without normalization or case conversion; surviving repeated characters remain in their original order.",
+  "plan": "Build a set from second_string. Scan string once and join characters absent from that set. Return string directly when either input is empty.",
+  "reason": "The filtering decision directly preserves the source mechanism and the complete Unicode string contract."
+}

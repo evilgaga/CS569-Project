@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozM9yOvbufuKoc4cqMViFfKbIRpL",
+  "object": "chat.completion",
+  "created": 1795820961,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Index the shorter prefix with character bitmasks. Apply the established bit-parallel LCS recurrence while scanning the other prefix, then count set bits.\",\n      \"mechanism\": \"Reject S_LINE's scalar cell updates in favor of a bit-vector encoding of adjacent DP length increments. Retain exact equality, prefix boundaries, and local state. Reject S_POSTINGS's backward match visits and endpoint searches because small alphabets can produce dense matches.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m < n:\\n        X, Y = Y, X\\n        m, n = n, m\\n\\n    masks = {}\\n    bit = 1\\n    for j in range(n):\\n        ch = Y[j]\\n        masks[ch] = masks.get(ch, 0) | bit\\n        bit <<= 1\\n\\n    state = 0\\n    for i in range(m):\\n        matches = masks.get(X[i], 0)\\n        union = state | matches\\n        state = union & ~(union - ((state << 1) | 1))\\n    return state.bit_count()\\n\"\n    },\n    {\n      \"id\": \"rolling_row\",\n      \"strategy\": \"Use one-row dynamic programming, placing the shorter prefix along the row to minimize auxiliary storage.\",\n      \"mechanism\": \"Retain S_LINE's equality/diagonal-plus-one relation, mismatch maximum, saved upper predecessor, and strict left-greater comparison. Change only orientation by swapping prefix roles when needed. Reject S_POSTINGS's match enumeration because dense shared-alphabet matches offer no reliable advantage.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m < n:\\n        X, Y = Y, X\\n        m, n = n, m\\n\\n    row = [0] * (n + 1)\\n    for i in range(m):\\n        diagonal = 0\\n        left = 0\\n        ch = X[i]\\n        for j in range(1, n + 1):\\n            upper = row[j]\\n            if ch == Y[j - 1]:\\n                value = diagonal + 1\\n            elif left > upper:\\n                value = left\\n            else:\\n                value = upper\\n            row[j] = value\\n            diagonal = upper\\n            left = value\\n    return row[n]\\n\"\n    }\n  ],\n  \"selected_id\": \"bitset\",\n  \"comparisons\": [\n    {\n      \"id\": \"bitset\",\n      \"reason\": \"For equal prefix lengths 30 and 300, construction and scanning each require 30 and 300 iterations respectively, with multiword integer work per iteration. Small alphabets limit distinct masks. Predicted to avoid substantial Python-level cell-update overhead at both sizes; no measured speed claim.\"\n    },\n    {\n      \"id\": \"rolling_row\",\n      \"reason\": \"Uses O(min(m,n)) auxiliary space and O(mn) time. Equal lengths 30 and 300 require 900 and 90,000 Python-level cell updates respectively. A straightforward baseline, but predicted to incur more interpreter overhead than bit-parallel processing.\"\n    }\n  ],\n  \"selection_reason\": \"Commit bitset before testing or timing. At both public sizes, it replaces quadratic Python-level cell updates with linear counts of integer operations over the shorter prefix. Small shared alphabets suit mask storage, while exact character keys preserve Unicode equality. Rolling-row DP remains a simple alternative.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1417,
+    "completion_tokens": 804,
+    "total_tokens": 2221,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1414,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

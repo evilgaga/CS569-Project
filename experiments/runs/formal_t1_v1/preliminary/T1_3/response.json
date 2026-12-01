@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobTNThsJhPtxrBx1UzrE09eMfnCR",
+  "object": "chat.completion",
+  "created": 1795729153,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**Source mechanism: selecting numbered tiles from a tray**\n\nImagine a tray containing tiles, each labeled with an integer. Different tiles may carry the same number. An attendant must display up to **n** tiles, smallest number first, without disturbing the original tray.\n\n**Objects and relations:** Each tile represents one occurrence of an integer. Tiles are ordered by their labels: negative numbers come before zero and positive numbers. Tiles with identical labels remain separate objects.\n\n**Actions:** The attendant makes a duplicate of every tile and places the duplicates on a separate workbench. They arrange these copies in ascending numerical order, then move the first **n** copies into a display row. If fewer than **n** copies exist, they display them all. If **n** is zero, the display stays empty.\n\n**Source-to-target mapping:**\n- Original tray → `list1`.\n- Individual tile → one list element, including repeated occurrences.\n- Duplicate tiles → a separate working list, protecting the input from mutation.\n- Ascending arrangement → sorting by integer value.\n- Display row → the returned Python list.\n- Display limit → `n`.\n\n**Checkable decision:** After sorting the copies, retain exactly `min(n, len(list1))` entries from the beginning. For example, tiles labeled `3, -2, 3, -2` with a limit of three produce `[-2, -2, 3]`, while the original tray remains unchanged.",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 197,
+    "completion_tokens": 297,
+    "total_tokens": 494,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

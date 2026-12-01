@@ -1,0 +1,44 @@
+{
+  "task": "T9",
+  "mbpp_id": 187,
+  "condition": "C2",
+  "trial": 4,
+  "source_id": "D03",
+  "kind": "real",
+  "config_version": "t9-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Each arriving ballot adds one mark to its named candidate. Candidates rank by descending tally, with earlier first appearances breaking ties; a fixed number of leaders is selected.",
+    "mapping": "Each prefix-pair election has two or three named candidates: subsequences inherited by skipping either final character, and, when the characters match, a subsequence extended by that character. Each character in a candidate subsequence supplies one ballot naming that candidate. Tallies therefore measure subsequence lengths. Candidates arrive in a fixed order, and the single leading candidate becomes the prefix pair's retained subsequence. Stable tally ranking resolves ties by first appearance.",
+    "plan": "Use rolling dynamic-programming rows containing subsequence witnesses. At every cell, construct the valid candidate witnesses and tally their character ballots using Counter. Register candidates in arrival order, including zero-ballot candidates. Select the highest tally, retaining the earlier candidate on ties. Return the length of the final witness. Runtime is O(m*n*(L+1)) and auxiliary space is O((min(m,n)+1)*(L+1)), where L is the LCS length.",
+    "reason": "Every candidate is a valid common subsequence, and the standard prefix decomposition includes an optimal candidate. Ballot tallies and stable leader selection directly determine which witness survives each recurrence."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:43:16.652442+00:00",
+  "evaluator_version": "v5.1-safe-getitem",
+  "generation_reused_from": "runs\\formal_t9_v5_llmc1\\C2_4",
+  "prior_selected_generation": 1,
+  "paid_repair_attempts_preserved": 1
+}

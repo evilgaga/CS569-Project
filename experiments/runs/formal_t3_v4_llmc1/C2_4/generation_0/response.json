@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eod0tS9G6MrghaSCZKZZSsjOOo71I",
+  "object": "chat.completion",
+  "created": 1795735075,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Longest common subsequence: matching current steps extend a shared ordered sequence; mismatching steps select the better result from skipping one step in either sequence.\",\n  \"mapping\": \"For each distinct word, treat the input as one recipe and a sequence containing that word repeated len(words) times as the other. Their longest common subsequence length is exactly the word's frequency: every occurrence can match, and no other token can match. Thus the source mechanism directly computes the counts used for ranking.\",\n  \"plan\": \"Record distinct words in first-occurrence order. Compute each frequency with rolling-row longest-common-subsequence dynamic programming against its repeated-word recipe. Sort by decreasing frequency using a stable sort, which preserves first-occurrence order for ties, and return the first four pairs. The input is never modified.\",\n  \"reason\": \"The ordered-subsequence recurrence computes the required frequencies directly, preserving both the source mechanism and the complete output contract.\"\n}\n```\n\n```python\ndef count_common(words):\n    n = len(words)\n    if n == 0:\n        return []\n\n    distinct = dict.fromkeys(words)\n    frequencies = []\n\n    for target in distinct:\n        # The second sequence is implicitly [target] * n.\n        previous = [0] * (n + 1)\n\n        for token in words:\n            current = [0] * (n + 1)\n            for j in range(1, n + 1):\n                if token == target:\n                    current[j] = previous[j - 1] + 1\n                else:\n                    current[j] = max(previous[j], current[j - 1])\n            previous = current\n\n        frequencies.append((target, previous[n]))\n\n    frequencies.sort(key=lambda pair: -pair[1])\n    return frequencies[:4]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 875,
+    "completion_tokens": 760,
+    "total_tokens": 1635,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 367,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

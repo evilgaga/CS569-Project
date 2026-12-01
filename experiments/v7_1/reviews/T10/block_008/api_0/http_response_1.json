@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyOyMkQ3EcVe40O7tgxk7Fipug97",
+  "object": "chat.completion",
+  "created": 1795817292,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"candidates\":[{\"id\":\"binary_search_tails\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Ordered slots correspond to tails by subsequence length; arrivals correspond to input values. First-greater-or-equal replacement, appending, equality handling, and slot count preserve the target mechanism.\",\"source_evidence\":\"The routing label supplies no independently specified routing goal or real-system grounding. Its coherent slot-update process is weak source framing, not a contradiction.\",\"equivalence_evidence\":\"Shared core and both presentations provide the same invariant, binary search, updates, return behavior, restrictions, and complexity. Routing terminology adds no substantive operations or assumptions.\",\"public_information_evidence\":\"The decreasing-input one-tail observation follows from the supplied algorithm and publicly stated workload family. No hidden outputs, timings, or prior decisions appear.\"},{\"id\":\"quadratic_endpoint_dp\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Jobs map to positions, eligible earlier dependencies to smaller preceding values, and depths to endpoint LIS lengths. Initialization and maximum eligible depth plus one match the dynamic-programming recurrence.\",\"source_evidence\":\"The dependency interpretation is coherent, but no independent scheduling objective or grounded scheduler behavior is specified. This is an abstract mechanism rather than a substantiated real-system source.\",\"equivalence_evidence\":\"Both total inputs specify identical exhaustive earlier-position comparisons, strict eligibility, recurrence, output, restrictions, and costs. Scheduler language introduces no required graph construction or optimization.\",\"public_information_evidence\":\"Inspecting every earlier position on decreasing inputs follows directly from the stated procedure. The workload family and lengths are public; no measurements or hidden evaluation information are supplied.\"},{\"id\":\"compressed_prefix_max\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Ordered telemetry keys map to compressed value ranks, events to input occurrences, and prefix aggregates to subsequence-length maxima. Strictly lower-rank queries and maximum updates implement the stated LIS recurrence.\",\"source_evidence\":\"Telemetry indexing is a coherent abstract interpretation, but lacks an independently specified telemetry objective or real-system grounding. Naming an application and Fenwick structure does not establish source richness.\",\"equivalence_evidence\":\"Both total inputs explicitly supply ranking, the Fenwick structure, strict query boundaries, maximum updates, return behavior, restrictions, and ranking-inclusive complexity. Telemetry wording adds no substantive computation or external-state assumption.\",\"public_information_evidence\":\"The material contains algorithm descriptions and general complexity only. It introduces no hidden workload details, target outputs, timings, or previous decisions.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2448,
+    "completion_tokens": 558,
+    "total_tokens": 3006,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2445,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,43 @@
+{
+  "version": "t2-v3-mandatory",
+  "provider": "OpenAI",
+  "base_url": "https://api.openai.com/v1",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "low",
+  "budget_usd": 10.0,
+  "price_input_per_million": 2.0,
+  "price_output_per_million": 10.0,
+  "price_basis": "Conservative Standard short-context list rates, no cache discount; https://developers.openai.com/api/docs/pricing checked 2026-11-26",
+  "credential_file": "D:\\Study\\files\\560-api.txt",
+  "temperature": 1.0,
+  "max_tokens": 4096,
+  "api_timeout_seconds": 120,
+  "api_attempts": 3,
+  "task": "T2",
+  "mbpp_id": 18,
+  "conditions": [
+    "C0",
+    "C1",
+    "C2"
+  ],
+  "trials": 5,
+  "repairs": 1,
+  "source_seed": 20261126,
+  "order_seed": 561128,
+  "dev_seed": 10018,
+  "heldout_seed": 20018,
+  "benchmark_seed": 30018,
+  "correctness_timeout_seconds": 15,
+  "benchmark_timeout_seconds": 60,
+  "memory_limit_mib": 1024,
+  "warmups": 1,
+  "repeats": 5,
+  "source_description_words": [
+    45,
+    65
+  ],
+  "plan_word_limit": 120,
+  "mapping_word_limit": 120,
+  "preliminary_per_task": 5,
+  "protocol_amendment": "mandatory_core_or_unmappable"
+}

@@ -1,0 +1,140 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\title{Analogy-Guided Planning for LLM-Generated Software Components}
+\author{\IEEEauthorblockN{Changqing Li}\IEEEauthorblockA{Computer Science, College of Engineering\\Oregon State University\\Corvallis, Oregon, USA}}
+\maketitle
+\pagestyle{plain}
+\thispagestyle{plain}
+\begin{abstract}
+We test whether analogy helps an LLM generate faster software components. The study uses ten tasks from MBPP and three conditions: direct generation, in-domain analogy, and a random distant concept. Each condition has five independent generations per task, giving 150 implementations. We check correctness and measure runtime, memory, strategy novelty, and whether the supplied analogy appears in the code. A preliminary study checks the quality of LLM-generated cross-domain analogies. We complete the full experiment for one task before starting the next.
+\end{abstract}
+\section{Introduction}
+\label{sec:introduction}
+\subsection{Problem statement}
+Correct code can use different strategies with different costs. To select ten scores, a component can sort the entire input or keep only the current ten best values. We study whether giving an LLM an analogy during planning improves the performance of its generated implementation.
+\subsection{Motivation}
+Planning helps a model choose an algorithm before writing code~\cite{selfplan,plansearch}. Analogy has supported engineering design and scientific problem solving~\cite{mba,shen2026analogy}. We test its value for small software components using tasks with checkable outputs.
+\subsection{Relation with software engineering research}
+Existing workflows use planning, examples, and test feedback to improve generated code~\cite{selfplan,alphacodium,mapcoder}. We compare analogy inputs under the same generation and testing procedure.
+\subsection{Key Insight or Idea}
+An analogy connects a familiar source mechanism to a target task. A structural mapping identifies the corresponding objects, relationships, and actions. We inspect whether the generated code uses those actions.
+\subsection{Assumptions}
+Each task has a clear input/output contract and independently checkable results. We use one model and Python environment across all conditions.
+\subsection{Research questions}
+\textbf{RQ1:} Do in-domain and random distant analogies improve runtime over direct generation?
+
+\textbf{RQ2:} Does the supplied analogy appear in correct code?
+
+The preliminary study asks whether the LLM can generate cross-domain analogies whose relationships fit each task.
+\subsection{Evaluation Dataset}
+We select ten MBPP tasks~\cite{mbpp}. Table~\ref{tab:tasks} lists their IDs and performance measures.
+\subsection{Evaluation metrics}
+Correctness is required for performance comparisons. We report runtime, speedup over direct generation, peak memory, novelty, and successful use of the supplied analogy.
+\section{Background and Motivation}
+\label{sec:background-and-motivation}
+\subsection{Background}
+A software component exposes an operation with defined inputs and outputs. An in-domain analogy comes from computing. A distant analogy comes from another field. A baseline is the reference used for comparison.
+\subsection{Motivation}
+Developers need components that return correct results within acceptable time and memory limits. An analogy may suggest a useful strategy during planning. We test the resulting code to see whether it improves those costs.
+\section{Related Work}
+
+\label{sec:relatedwork}
+\subsection{Planning in LLM code generation}
+LLM coding workflows guide different stages of development through explicit plans, execution feedback, or coordination among agents and edits~\cite{selfplan,plansearch,alphacodium,ldb,mapcoder,codeplan}.
+These approaches all break coding into smaller decisions, but differ in what they guide: which solution to implement, which behavior to repair, or which step to take next.
+Before coding, a model can outline one solution or explore several plans built from different observations~\cite{selfplan,plansearch}, while test failures or intermediate variable values can guide later repairs~\cite{alphacodium,ldb}, and coordinated workflows can build plans from recalled examples or update edit plans as repository dependencies change~\cite{mapcoder,codeplan}.
+Planning matters because it determines which strategies the workflow explores: PlanSearch found that searching over plans increased solution diversity on coding benchmarks~\cite{plansearch}, motivating our test of whether a supplied analogy also changes the strategy implemented in code and its measured cost.
+
+\subsection{Cross-domain analogy in discovery and design}
+Analogy has been used to guide the design of physical products and software systems and to help solve mathematical and programming problems~\cite{mba,rebuild,analogical}.
+One line of work studies whether LLMs can recover the relationships that make two systems analogous. SCAR tests this skill on scientific examples across 13 fields and finds that it remains challenging for LLMs~\cite{scar}.
+Another line uses analogy to suggest a solution strategy in programming, product design, and scientific discovery. In open-ended scientific tasks, generating analogies from shared relational structures increased solution diversity and novelty, with four biomedical case studies testing the resulting solutions~\cite{analogical,serendipity,shen2026analogy}.
+Benchmarks such as AnaloBench and AnalogyKB evaluate whether models recognize corresponding stories or relations between concepts~\cite{analobench,analogykb}.
+On several reasoning tasks, randomly generated examples performed comparably to or better than relevant ones~\cite{qin2025relevant}. We therefore include a random distant concept condition and inspect which supplied relationships appear in correct code. Our experiment compares these inputs on executable software components.
+
+Code-generation creativity benchmarks evaluate whether models devise strategies that satisfy increasingly restrictive constraints~\cite{lu2025creativity}. Our evaluation measures a different property: whether correct implementations use mechanisms that differ from a predefined catalog of policies.
+
+
+\section{Approach}
+\label{sec:approach}
+The preliminary study generates five cross-domain analogies for each task. Reviewers record whether each source is outside computing and whether its relationships fit the task. The main experiment compares three types of input and checks their generated implementations (Figure~\ref{fig:flow}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/analogy_workflow.png}
+\caption{Analogy-guided code generation overview from the presentation. The experiment compares direct, in-domain, and random distant inputs.}\label{fig:flow}
+\end{figure*}
+
+For example, a race admits only the current best $k$ qualifiers. Its cutoff corresponds to the worst retained value in a selection component. This mapping suggests keeping $k$ candidates and replacing the cutoff when a better candidate arrives.
+
+\section{Evaluation}
+\label{sec:evaluation}
+\subsection{Dataset}
+\label{sec:dataset}
+We retain the MBPP interfaces and expected outputs. For T5, we remove the instruction to use binary search so the model can choose its strategy. We add larger inputs for timing and independently verify their expected outputs. The added timing inputs are prepared for this study.
+
+\begin{table}[t]
+\caption{Selected tasks and performance measures. IDs refer to MBPP.}\label{tab:tasks}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.055\columnwidth}p{0.50\columnwidth}p{0.075\columnwidth}p{0.23\columnwidth}}
+\hline
+\textbf{Task} & \textbf{Operation} & \textbf{ID} & \textbf{Measures}\\\hline
+T1 & Select the smallest k values & 10 & Time, memory\\
+T2 & Remove blocked characters & 18 & Time, memory\\
+T3 & Find the four most frequent words & 13 & Time, memory\\
+T4 & Check balanced brackets & 771 & Time, memory\\
+T5 & Find a value in a sorted list & 492 & Time, memory\\
+T6 & Find the shortest repeating period & 9 & Time, memory\\
+T7 & Maximize a sum without adjacent items & 895 & Time, memory\\
+T8 & Find a minimum-cost grid path & 1 & Time, memory\\
+T9 & Find a common subsequence length & 187 & Time, memory\\
+T10 & Find an increasing subsequence length & 548 & Time, memory\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Metrics}
+\label{sec:metrics}
+\textbf{Correctness.} Each implementation must pass the benchmark tests and our additional tests. Report passing implementations out of five for every task and condition.
+
+\textbf{Performance.} Measure runtime and peak memory on identical inputs. Use the median runtime of passing direct-generation implementations as the baseline. Speedup equals baseline runtime divided by candidate runtime; a value above 1 means faster. Report individual results and the median for each condition~\cite{effibenchx}.
+
+\textbf{Novelty.} Reviewers score the strategy as 1 for the same strategy as Direct, 2 for a different known strategy, or 3 for a strategy absent from the task's predefined catalog. Use passing Direct outputs as references and record the relevant code.
+
+\textbf{Reliability.} Record true when a correct implementation uses the relationship or action supplied by the analogy, and false otherwise. Report the count out of five for each analogy condition.
+
+\subsection{Experiment Procedure}
+\label{sec:experiment-procedure}
+The main experiment uses \textbf{C0 Direct Generation}, \textbf{C1 In-domain Analogy}, and \textbf{C2 Random Distant Concept}. C0 receives the task. C1 also receives a computing analogy prepared before generation. C2 receives a human-prepared non-computing source randomly sampled from a fixed bank. Both analogy conditions request a source-to-task mapping before coding. Fix source descriptions before inspecting generated results.
+
+Each task has five fresh generations per condition: $3\times5=15$ implementations. Ten tasks give 150 implementations. Hold the model, output budget, task instructions, development examples, and repair rules constant. Allow at most one repair using development-test feedback. Save prompts, sources, code, feedback, and outcomes. The preliminary study adds 50 analogy-generation calls, giving at most 350 calls including repairs.
+
+Use the same CPU host and Python version. Run one warm-up and five timing repeats per input. Exclude input creation and correctness checks from timing. Measure peak memory in a separate run. Use held-out input seeds for measurement. Record failures alongside passing counts. Compute speedup only when Direct has a passing implementation.
+
+Start with T1 and complete source review, all 15 implementations, correctness checks, timing, and scoring. Then complete T2 through T10 one at a time. Days 1--2 cover T1, days 3--12 cover the remaining tasks, and days 13--14 cover analysis and writing. A third week is reserved for repeated measurements, review, and final revisions.
+
+\subsection{Results}
+\label{sec:results}
+We inspected the SCAR release, selected ten MBPP tasks, and updated the study protocol.
+
+\section{Discussion and Threats to Validity}
+\label{sec:discussion}
+This is a preliminary exploration of analogy-guided code generation. If analogy provides no clear benefit, examine whether the source fits the task, whether its mechanism appears in code, and whether added work increases runtime or memory. Use those observations to choose a focused follow-up. Five generations per condition and ten selected tasks provide an initial view of variability.
+
+\section{Contributions}
+\label{sec:contributions}
+The project will provide a ten-task comparison of analogy inputs, with generated code, correctness results, performance measurements, and review scores.
+
+\textbf{Assistance.} OpenAI Codex assisted with literature discovery, resource inspection, drafting, translation, and artifact preparation.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

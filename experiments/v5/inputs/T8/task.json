@@ -1,0 +1,17 @@
+{
+  "mbpp_id": 1,
+  "function": "min_cost",
+  "interface": "min_cost(cost, m, n)",
+  "title": "网格最小成本路径",
+  "contract": "Implement min_cost(cost, m, n). cost is a nonempty rectangular list of lists of integers (negative entries allowed). m,n are valid zero-based destination indices. Start at (0,0), reach (m,n), moving one cell right, down, or diagonally down-right. Return the minimum sum of all visited cell costs, including both endpoints. Cells outside the destination rectangle cannot be visited on a valid path. Return an int, not the path. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.",
+  "clarification": "保留原测试和参考实现的右、下、右下对角三种移动；非方阵和非末尾目的地有效。原参考固定3×3数组是实现限制，不是输入契约。负成本下依赖仍无环。",
+  "catalog": [
+    "full table dynamic programming",
+    "rolling row dynamic programming",
+    "memoized recursion",
+    "DAG relaxation",
+    "priority queue shortest path",
+    "exhaustive path recursion"
+  ],
+  "probe": "def min_cost(cost,m,n):\n row=[float('inf')]*(n+1)\n for i in range(m+1):\n  diag=float('inf')\n  for j in range(n+1):\n   old=row[j]\n   row[j]=cost[i][j]+(0 if i==j==0 else min(old,row[j-1] if j else float('inf'),diag))\n   diag=old\n return row[n]\n"
+}

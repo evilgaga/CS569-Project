@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyPrcDu0qDurxMVnYtQIorG7zB1j",
+  "object": "chat.completion",
+  "created": 1795817347,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"myers_edit_frontier\",\n      \"strategy\": \"Find the minimum insertion/deletion distance using furthest-reaching edit frontiers, then convert that distance to an LCS length.\",\n      \"mechanism\": \"Preserve valid prefixes, exact Unicode equality, and side-effect restrictions. Replace supplied masks, row cells, and matching-position tails with edit diagonals. At each edit budget, retain the furthest reachable position per diagonal and greedily extend equal-symbol runs. If the minimum insertion/deletion distance is D, return (m+n-D)//2. Worst-case time is O((m+n)^2), auxiliary space O(m+n).\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n\\n    previous = {1: 0}\\n    for distance in range(m + n + 1):\\n        current = {}\\n        for diagonal in range(-distance, distance + 1, 2):\\n            if diagonal == -distance:\\n                x = previous[diagonal + 1]\\n            elif diagonal == distance:\\n                x = previous[diagonal - 1] + 1\\n            elif previous[diagonal - 1] < previous[diagonal + 1]:\\n                x = previous[diagonal + 1]\\n            else:\\n                x = previous[diagonal - 1] + 1\\n\\n            y = x - diagonal\\n            while x < m and y < n and X[x] == Y[y]:\\n                x += 1\\n                y += 1\\n\\n            if x >= m and y >= n:\\n                return (m + n - distance) // 2\\n            current[diagonal] = x\\n        previous = current\\n\\n    return 0\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Proposed one additional algorithmic family: insertion/deletion edit frontiers. The three supplied mechanisms already belong to the frozen families, so they are not repeated as discoveries. This is not a claim that all possible strategies are exhausted.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2437,
+    "completion_tokens": 709,
+    "total_tokens": 3146,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2434,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 233,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

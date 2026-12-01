@@ -1,0 +1,77 @@
+{
+  "task": "T6",
+  "condition": "D3",
+  "trial": 3,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "P1",
+  "source_id": null,
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "P1",
+    "evaluations": [
+      {
+        "id": "P1",
+        "mechanism": "For nonempty input, find its first occurrence starting at offset 1 in its doubled string.",
+        "fit_reason": "An occurrence at offset d is exactly an identical left rotation by d. Offset n always exists, so the first occurrence gives the smallest positive restoring distance. Empty input returns 0. Python string matching preserves exact Unicode code-point equality.",
+        "time_complexity": "O(n) on current CPython's adaptive fast string search for this proportional pattern/text regime; Python's language specification does not guarantee search complexity.",
+        "space_complexity": "O(n) auxiliary space for the doubled Unicode string.",
+        "python_cost": "One concatenation and one built-in search, mostly executed in C. Avoids Python-level character loops and integer tables. Unicode representation affects allocation size but not correctness.",
+        "applicable_regimes": "Suitable for lengths 100 and 10000. Repeated blocks can match early; strings without short periods search through to offset n. Both use the same exact algorithm.",
+        "rejection_or_advantage": "Selected for low interpreter overhead and direct contract correspondence. Doubling copies the entire string even when the answer is 1; search may inspect more characters than a specialized periodicity detector."
+      },
+      {
+        "id": "P2",
+        "mechanism": "Build a KMP prefix-function table. Let p equal n minus the final prefix value; return p when it divides n, otherwise return n.",
+        "fit_reason": "The prefix-function identifies the shortest candidate repeating block. The divisibility check ensures it tiles the complete string, exactly characterizing restoring rotations. Handle empty input separately.",
+        "time_complexity": "O(n) worst-case time, independent of built-in search implementation.",
+        "space_complexity": "O(n) auxiliary space for the prefix table.",
+        "python_cost": "Python-level loops, indexed Unicode access, integer operations, and a list of prefix lengths add overhead. Memory constants generally exceed a doubled compact string.",
+        "applicable_regimes": "Predictable linear work for both lengths and both repeated-block and no-short-period families. Especially appropriate when implementation-independent asymptotic guarantees outweigh interpreter costs.",
+        "rejection_or_advantage": "Strong deterministic complexity, but computes every prefix value even when a tiny restoring distance exists. Predicted higher Python overhead than P1 for the stated sizes."
+      },
+      {
+        "id": "P3",
+        "mechanism": "Enumerate divisors d of n in ascending order and test whether repeating the first d characters reconstructs the input. Return the first successful divisor.",
+        "fit_reason": "Every smallest restoring distance divides n. Exact reconstruction equality therefore finds precisely the minimum period. Include n as the guaranteed fallback and return 0 for empty input.",
+        "time_complexity": "O(sqrt(n) + n times tau(n)) worst-case upper bound, where tau(n) is the number of divisors.",
+        "space_complexity": "O(n + tau(n)) auxiliary space for reconstruction and sorted divisors.",
+        "python_cost": "Divisor enumeration uses Python arithmetic; reconstruction and equality run mainly in C. Each attempted divisor can allocate a full-length Unicode candidate.",
+        "applicable_regimes": "At either length, small-period repeated blocks may succeed after few checks. No-short-period strings can require all proper divisors, with cost depending strongly on length factorization.",
+        "rejection_or_advantage": "Can avoid most candidate distances and exploit C-level comparison, but repeated allocations and divisor-sensitive work are unnecessary compared with P1's single search."
+      }
+    ],
+    "ranking": [
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "selection_reason": "Commit to P1. It maps the requested rotation directly to a standard-library string search, preserves exact Unicode semantics, and is predicted to minimize CPython interpreter overhead at both public lengths. Its single doubled-string allocation is reasonable at length 10000. P2 offers stronger implementation-independent linear guarantees but more Python-level work; P3 introduces divisor-sensitive repeated reconstruction. These are cost predictions, not measurements.",
+    "selected_core": "Return 0 for an empty string. Otherwise concatenate the string with itself and search for the original string beginning at offset 1. Return the resulting index. The identical second copy guarantees a match no later than the original length.",
+    "mapping": "P1 maps positive rotation distances to occurrence offsets in the doubled string. P2 maps restoring distance to a divisible KMP period. P3 maps it to the smallest divisor whose prefix tiles the string. All preserve code-point equality, require no normalization or mutation, and use only permitted local computation.",
+    "plan": "Implement find_Rotations with the required parameter name str, an empty-input branch, and P1's concatenation and bounded-start search. Return the search index directly. Use no imports, I/O, external state, reflection, or input mutation. The committed strategy remains P1."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:30:53.195211+00:00"
+}

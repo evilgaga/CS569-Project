@@ -1,0 +1,41 @@
+{
+  "task": "T2",
+  "mbpp_id": 18,
+  "condition": "C1",
+  "trial": 5,
+  "source_id": "CS02",
+  "kind": "real",
+  "config_version": "t2-v3-mandatory",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "A prepared denied-tag registry determines exclusion for each incoming record; every non-denied record is appended in arrival order without deduplicating repeated arrivals.",
+    "mapping": "Each character in string is a record whose tag is its Unicode code point. The characters of second_string form the denied-tag registry. Registry membership excludes a character; nonmembership preserves that occurrence and its original position relative to other survivors.",
+    "plan": "Build a set from second_string, then traverse string in order and join exactly the characters absent from that set. This preserves repeated survivors and performs case-sensitive code-point matching without normalization or input mutation.",
+    "reason": "The registry directly controls character survival, preserving the source mechanism and the complete string-filtering contract."
+  },
+  "outcome": "code_correct_pending_mechanism_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "mechanism_adherence": null,
+  "utc": "2026-11-26T22:37:10.574971+00:00"
+}

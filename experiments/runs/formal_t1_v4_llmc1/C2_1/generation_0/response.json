@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EocqeccvzwDkJtw0FgxG1J0DV8xRA",
+  "object": "chat.completion",
+  "created": 1795734440,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"A square's retained route cost is the minimum over reachable predecessors of the predecessor's retained cost plus the entry toll. Predecessors must be resolved before their dependent square.\",\n  \"mapping\": \"Square (i, j) represents having examined i input occurrences and selected j. Its predecessors either skip occurrence i with toll zero or select it with toll list1[i-1]. Thus the cheapest route to (len(list1), k) selects k occurrences with minimum total value, which are precisely k smallest values, allowing interchangeable ties. Negative tolls are safe because the grid is acyclic.\",\n  \"plan\": \"Compute minimum route costs using a rolling array, updating selection counts downward so each transition uses the preceding layer. Record whether each square's cheapest route selected the current occurrence. Trace back from the destination to recover the selected occurrences, then sort them. Preserve the input. Time and traceback storage are O(len(list1) * k), where k = min(n, len(list1)).\",\n  \"reason\": \"The predecessor-cost-plus-toll recurrence directly determines which occurrences enter the result; it is not auxiliary preprocessing.\"\n}\n```\n\n```python\ndef small_nnum(list1, n):\n    k = min(n, len(list1))\n    if k == 0:\n        return []\n\n    costs = [None] * (k + 1)\n    costs[0] = 0\n    choices = []\n\n    for i, value in enumerate(list1):\n        selected = bytearray(k + 1)\n        for j in range(min(i + 1, k), 0, -1):\n            predecessor = costs[j - 1]\n            if predecessor is not None:\n                candidate = predecessor + value\n                if costs[j] is None or candidate < costs[j]:\n                    costs[j] = candidate\n                    selected[j] = 1\n        choices.append(selected)\n\n    result = []\n    remaining = k\n    for i in range(len(list1) - 1, -1, -1):\n        if choices[i][remaining]:\n            result.append(list1[i])\n            remaining -= 1\n            if remaining == 0:\n                break\n\n    result.sort()\n    return result\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 827,
+    "completion_tokens": 771,
+    "total_tokens": 1598,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 292,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

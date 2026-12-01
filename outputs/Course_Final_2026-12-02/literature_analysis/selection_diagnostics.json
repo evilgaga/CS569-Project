@@ -1,0 +1,194 @@
+{
+  "kind": "posthoc_diagnostic_not_primary_endpoint",
+  "no_model_calls": true,
+  "no_retiming": true,
+  "definition": "equal-weight geometric runtime across BOTH sizes, same candidate for both; oracle never fed to generator or deployed instead of committed choice",
+  "multiple_candidate_runs": 20,
+  "multiple_candidate_selected_measured_best": 19,
+  "single_candidate_runs": 10,
+  "results": {
+    "T9": {
+      "D": {
+        "selected_families": {
+          "bitset LCS": 3,
+          "rolling row dynamic programming": 2
+        },
+        "regrets": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "geometric_regret": 1.0,
+        "selected_within_5_percent": 5,
+        "oracle_geometric_times_ns": {
+          "1": 27714.54491778643,
+          "2": 25156.94735058286,
+          "3": 26984.773484318914,
+          "4": 3999.9999999999995,
+          "5": 3641.4282912066233
+        },
+        "selected_geometric_times_ns": {
+          "1": 27714.54491778643,
+          "2": 25156.94735058286,
+          "3": 26984.773484318914,
+          "4": 3999.9999999999995,
+          "5": 3641.4282912066233
+        }
+      },
+      "A": {
+        "selected_families": {
+          "bitset LCS": 3,
+          "rolling row dynamic programming": 2
+        },
+        "regrets": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "geometric_regret": 1.0,
+        "selected_within_5_percent": 5,
+        "oracle_geometric_times_ns": {
+          "1": 25289.128098849127,
+          "2": 26533.978216618747,
+          "3": 25992.999057438512,
+          "4": 4654.030511288039,
+          "5": 5154.415582779488
+        },
+        "selected_geometric_times_ns": {
+          "1": 25289.128098849127,
+          "2": 26533.978216618747,
+          "3": 25992.999057438512,
+          "4": 4654.030511288039,
+          "5": 5154.415582779488
+        },
+        "posthoc_oracle_pool_speedup_vs_D": 0.9188465519691197
+      },
+      "M": {
+        "selected_families": {
+          "bitset LCS": 3,
+          "rolling row dynamic programming": 2
+        },
+        "regrets": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "geometric_regret": 1.0,
+        "selected_within_5_percent": 5,
+        "oracle_geometric_times_ns": {
+          "1": 27424.33226169784,
+          "2": 29402.857004039604,
+          "3": 26769.198717929525,
+          "4": 6448.255578061401,
+          "5": 6223.6645153799855
+        },
+        "selected_geometric_times_ns": {
+          "1": 27424.33226169784,
+          "2": 29402.857004039604,
+          "3": 26769.198717929525,
+          "4": 6448.255578061401,
+          "5": 6223.6645153799855
+        },
+        "posthoc_oracle_pool_speedup_vs_D": 0.7943892676913769
+      }
+    },
+    "T10": {
+      "D": {
+        "selected_families": {
+          "patience tails and binary search": 5
+        },
+        "regrets": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.4464697294142
+        ],
+        "geometric_regret": 1.0766185785539562,
+        "selected_within_5_percent": 4,
+        "oracle_geometric_times_ns": {
+          "1": 19946.929588285013,
+          "2": 50987.56711199302,
+          "3": 50223.30136500381,
+          "4": 19288.545823882105,
+          "5": 21282.669005554744
+        },
+        "selected_geometric_times_ns": {
+          "1": 19946.929588285013,
+          "2": 50987.56711199302,
+          "3": 50223.30136500381,
+          "4": 19288.545823882105,
+          "5": 30784.73647767675
+        }
+      },
+      "A": {
+        "selected_families": {
+          "patience tails and binary search": 5
+        },
+        "regrets": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "geometric_regret": 1.0,
+        "selected_within_5_percent": 5,
+        "oracle_geometric_times_ns": {
+          "1": 31906.018241077953,
+          "2": 52746.033026190744,
+          "3": 51235.14418834016,
+          "4": 24297.160327906626,
+          "5": 18389.018462114815
+        },
+        "selected_geometric_times_ns": {
+          "1": 31906.018241077953,
+          "2": 52746.033026190744,
+          "3": 51235.14418834016,
+          "4": 24297.160327906626,
+          "5": 18389.018462114815
+        },
+        "posthoc_oracle_pool_speedup_vs_D": 0.8854526609666381
+      },
+      "M": {
+        "selected_families": {
+          "patience tails and binary search": 5
+        },
+        "regrets": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "geometric_regret": 1.0,
+        "selected_within_5_percent": 5,
+        "oracle_geometric_times_ns": {
+          "1": 29644.56105257755,
+          "2": 50965.713965370924,
+          "3": 48226.13399392492,
+          "4": 26199.236630100524,
+          "5": 22535.971245988043
+        },
+        "selected_geometric_times_ns": {
+          "1": 29644.56105257755,
+          "2": 50965.713965370924,
+          "3": 48226.13399392492,
+          "4": 26199.236630100524,
+          "5": 22535.971245988043
+        },
+        "posthoc_oracle_pool_speedup_vs_D": 0.8661241247130774
+      }
+    }
+  },
+  "input_hashes": {
+    "experiments\\v8\\runs\\T9\\candidate_results.json": "c8041aac9b0631e1627f86bfc12c65d80e34ba63b8bdf0bf35d0bc739d2bd670",
+    "experiments\\v8\\runs\\T10\\candidate_results.json": "e9fa145776f275e45f47c207d48fc84b2a7fedbe3db0d8ac3cee18a49fe996bb"
+  }
+}

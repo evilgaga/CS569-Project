@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eobz3n716wsm8O01PxweStrihiaQR",
+  "object": "chat.completion",
+  "created": 1795731117,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**Source-to-target mapping:** The ordered table maps to `item_list`, the requested key to `item`, and position markers to inclusive indices `low` and `high`. Sorted order lets the search discard positions that cannot contain the target. The concrete source action implemented is inspecting the middle entry and retaining only the relevant half.\n\n**Implementation plan:** Use iterative binary search. Return `True` upon finding a match; otherwise adjust the bounds according to the comparison. Return `False` when the bounds cross, including for empty input. This preserves the input and uses O(log n) time and O(1) auxiliary space.\n\n```python\ndef binary_search(item_list, item):\n    low, high = 0, len(item_list) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        value = item_list[mid]\n\n        if value == item:\n            return True\n        if value < item:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return False\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 463,
+    "completion_tokens": 220,
+    "total_tokens": 683,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

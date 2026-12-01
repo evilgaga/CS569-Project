@@ -1,0 +1,71 @@
+{
+  "status": "provisional_code_only",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Exhaustive subsequence enumeration in descending length",
+        "Greedy subsequence membership scan",
+        "Enumerates the shorter prefix",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"for length in range(len(a), 0, -1)\"; \"combinations(range(len(a)), length)\"; \"while position < len(b) and b[position] != char\""
+    },
+    {
+      "id": "B002",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Character-to-position bit masks",
+        "Integer bitset frontier",
+        "Uses shorter prefix as bitset width",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"masks[char] = masks.get(char, 0) | 1 << j\"; \"state = combined & ~(combined - (state << 1 | 1))\"; \"return bin(state).count('1')\""
+    },
+    {
+      "id": "B003",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Myers-style insertion/deletion edit-distance frontier",
+        "Furthest-reaching position per diagonal",
+        "Greedy extension along equal-character runs",
+        "Converts edit distance to LCS length",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"for distance in range(m + n + 1)\"; \"frontier[diagonal] = x\"; \"while x < m and y < n and (a[x] == b[y])\"; \"return (m + n - distance) // 2\""
+    },
+    {
+      "id": "B004",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Indexes matching positions in Y",
+        "Processes each character's matching positions in reverse",
+        "Binary-search tails updates",
+        "Empty-prefix early return"
+      ],
+      "evidence": "\"positions.setdefault(char, []).append(j)\"; \"for j in reversed(positions.get(X[i], ()))\"; \"k = bisect_left(tails, j)\"; \"tails[k] = j\""
+    },
+    {
+      "id": "B005",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place DP row",
+        "Saved diagonal and above values",
+        "Uses shorter prefix for row width",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"row = [0] * (len(b) + 1)\"; \"above = row[j]\"; \"row[j] = diagonal + 1\"; \"row[j] = row[j - 1]\"; \"diagonal = above\""
+    }
+  ]
+}

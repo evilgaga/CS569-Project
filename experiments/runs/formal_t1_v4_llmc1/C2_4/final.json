@@ -1,0 +1,40 @@
+{
+  "task": "T1",
+  "mbpp_id": 10,
+  "condition": "C2",
+  "trial": 4,
+  "source_id": "D10",
+  "kind": "real",
+  "config_version": "t1-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Maintain the smallest possible ending value for each achievable length of an arrival-order, strictly increasing subsequence. An arriving value extends the longest earlier subsequence whose ending is strictly smaller, preserving the maximum achievable length.",
+    "mapping": "Treat input integers as arriving boxes. Binary search over subsequence tails finds the longest display each value can extend. Store each value in the pile corresponding to its resulting display length. Each pile is nonincreasing because a tail is replaced only by an equal or smaller value. Reversing these piles therefore creates sorted streams containing every input occurrence; merging those streams produces the requested smallest values.",
+    "plan": "Use bisect_left to update minimal subsequence tails and append each value to its associated pile. Reverse each pile and lazily merge the resulting ascending streams with heapq.merge. Take at most n merged values with itertools.islice. Return immediately for n equal to zero. The input remains unchanged.",
+    "reason": "The increasing-subsequence state transition directly constructs the sorted streams used to compute the result, rather than serving as unrelated preprocessing. Equal values remain separate occurrences."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 72,
+    "total": 72,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 72,
+    "total": 72,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 327,
+    "total": 327,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:06:45.552545+00:00"
+}

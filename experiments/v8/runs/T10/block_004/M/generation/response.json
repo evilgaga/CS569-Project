@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eozaw3xhZGTMZaIJvGVtPqyoUG1XA",
+  "object": "chat.completion",
+  "created": 1795821878,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"tails_fast_append\",\n      \"strategy\": \"Maintain minimum tails with an append fast path when the current value exceeds the largest tail. Otherwise replace the lower-bound entry. This avoids binary searches on strictly increasing inputs while remaining correct for arbitrary integer lists.\",\n      \"mechanism\": \"Retain S_PATHS minimum-tail representatives, left-to-right processing, and lower-bound replacement, including equality replacement. Change lookup by checking for an append first: a value exceeding the final tail necessarily extends the frontier. Reject S_FREQ because coordinate compression and tree operations add unnecessary work.\",\n      \"code\": \"from bisect import bisect_left\\n\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for x in arr:\\n        if not tails or x > tails[-1]:\\n            tails.append(x)\\n        else:\\n            tails[bisect_left(tails, x)] = x\\n    return len(tails)\\n\"\n    }\n  ],\n  \"selected_id\": \"tails_fast_append\",\n  \"comparisons\": [\n    {\n      \"id\": \"tails_fast_append\",\n      \"reason\": \"Predicts O(n) time for both increasing workloads, lengths 100 and 3000, since every element takes the append path. Uses O(n) auxiliary space and retains O(n log n) worst-case time. Direct binary search would perform unnecessary searches; Fenwick maximum would additionally require coordinate preparation and tree traversals.\"\n    }\n  ],\n  \"selection_reason\": \"Commit tails_fast_append before tests or timing. Both equally weighted public sizes benefit from linear traversal without binary searches. Minimum-tail replacement preserves general correctness, equality never extends the frontier, empty input returns 0, and only separate storage is modified.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1316,
+    "completion_tokens": 371,
+    "total_tokens": 1687,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1313,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

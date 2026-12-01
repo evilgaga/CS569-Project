@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozNDNmefHs1MHYCYPQQmrsm4Pbno",
+  "object": "chat.completion",
+  "created": 1795821027,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"alphabet_guard_dp\",\n      \"strategy\": \"Return zero for empty prefixes. Build character sets for the requested prefixes; return zero if disjoint. Otherwise use one-row LCS dynamic programming, retaining the shorter prefix as the row dimension.\",\n      \"fit\": \"Strong fit for disjoint alphabets at both lengths 30 and 300: the guard avoids all pairwise comparisons. Rolling-row DP supplies a simple, robust fallback for arbitrary Unicode strings.\",\n      \"cost_prediction\": \"Disjoint prefixes: O(m+n) time and O(m+n) auxiliary space for sets. Otherwise O(mn) time; rolling-row storage is O(min(m,n)), in addition to guard storage.\",\n      \"mechanism_choice\": \"Use S_LINE for the fallback's dependency-lifetime invariant. The alphabet-disjointness guard is independently sufficient to prove an LCS length of zero.\"\n    },\n    {\n      \"id\": \"postings_chains\",\n      \"strategy\": \"Index positions in the shorter prefix by character. Scan the other prefix forward, visit matching positions backward, and update minimal chain endpoints using bisect_left.\",\n      \"fit\": \"Strong fit at both sizes: disjoint alphabets produce no matching-position updates. Also useful for sparse matches, though dense repetition can make it less attractive than rolling-row DP.\",\n      \"cost_prediction\": \"O(m+n+r log(min(m,n)+1)) time and O(min(m,n)) auxiliary space, where r counts matching position pairs. For disjoint alphabets, time is O(m+n).\",\n      \"mechanism_choice\": \"Use S_POSTINGS with Hunt–Szymanski ordering. Descending position visits prevent reuse of one scanned character; lower-bound replacement enforces strictly increasing indexed positions.\"\n    },\n    {\n      \"id\": \"rolling_row\",\n      \"strategy\": \"Compute prefix-pair LCS lengths using one mutable row and a saved diagonal, placing the shorter prefix along the row. Return zero immediately for an empty prefix.\",\n      \"fit\": \"Reliable general baseline for both sizes, but unnecessarily examines every pair on the stated disjoint-alphabet workload. Its simplicity may matter at length 30; length 300 increases the avoidable quadratic work.\",\n      \"cost_prediction\": \"O(mn) time and O(min(m,n)) auxiliary space. Equal lengths require 900 and 90,000 cell updates respectively, excluding initialization.\",\n      \"mechanism_choice\": \"Use S_LINE directly: preserve upper, left, and diagonal dependencies before overwriting entries. No image-processing arithmetic or throughput assumptions transfer.\"\n    }\n  ],\n  \"selection_criteria\": \"Prefer alphabet_guard_dp for the stated disjoint workloads at both sizes. Choose postings_chains when sparse matching is also important. Retain rolling_row as the simplest general baseline; no supplied measurements establish constant-factor rankings.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 829,
+    "completion_tokens": 586,
+    "total_tokens": 1415,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

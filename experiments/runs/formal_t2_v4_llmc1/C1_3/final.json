@@ -1,0 +1,40 @@
+{
+  "task": "T2",
+  "mbpp_id": 18,
+  "condition": "C1",
+  "trial": 3,
+  "source_id": "LLM_T2_C1_01",
+  "kind": "real",
+  "config_version": "t2-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Build an exact denylist membership index, then traverse the ordered trace, rejecting solely on membership and retaining every nonmatching item unchanged and in order.",
+    "mapping": "Characters in string are packets whose identifiers are their Unicode code points. Characters in second_string form the denylist. Exact set membership decides rejection without normalization or case conversion, preserving the order and multiplicity of surviving characters.",
+    "plan": "Build a set from second_string, then join characters from string that are absent from that set. Return string directly when either input is empty.",
+    "reason": "The indexed membership filter directly implements the required source mechanism and Unicode string contract."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:12:16.691545+00:00"
+}

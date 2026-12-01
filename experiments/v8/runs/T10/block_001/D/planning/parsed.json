@@ -1,0 +1,26 @@
+{
+  "plans": [
+    {
+      "id": "monotonic_fast_path",
+      "strategy": "Scan for strict increase; return the list length if confirmed. Otherwise compute LIS using binary-search tails.",
+      "fit": "Both public sizes are strictly increasing, so lengths 100 and 3000 require only the scan. Arbitrary inputs remain supported without mutation.",
+      "cost_prediction": "Strictly increasing inputs: O(n) time and O(1) auxiliary space. Other inputs: O(n log n) time and O(n) auxiliary space, including the preliminary scan.",
+      "mechanism_choice": "Require every adjacent pair to increase strictly. For fallback, use bisect_left so equal values replace tails rather than extend them."
+    },
+    {
+      "id": "adaptive_tails",
+      "strategy": "Maintain minimum tails. Append directly when a value exceeds the last tail; otherwise find its replacement position with bisect_left.",
+      "fit": "Both public sizes take the append path throughout. Handles arbitrary integer lists in one pass and leaves input unchanged.",
+      "cost_prediction": "Strictly increasing inputs: O(n) amortized time and O(n) auxiliary space. General inputs: O(n log n) time and O(n) auxiliary space.",
+      "mechanism_choice": "Use an empty-tail guard and strict greater-than append condition. Binary search handles all non-extending values, including duplicates."
+    },
+    {
+      "id": "standard_tails",
+      "strategy": "For each value, use bisect_left to locate its position in minimum tails, then replace or append.",
+      "fit": "A compact, established general-purpose solution for both lengths, although increasing inputs still perform binary searches.",
+      "cost_prediction": "O(n log n) time and O(n) auxiliary space for both public sizes. Avoids a preliminary scan and special-case append comparison.",
+      "mechanism_choice": "Use standard-library bisect_left. The tails length is the answer; no subsequence reconstruction or input modification is needed."
+    }
+  ],
+  "selection_criteria": "Prefer monotonic_fast_path for the stated strictly increasing workload: linear processing with constant auxiliary space. Weight lengths 100 and 3000 equally. Choose adaptive_tails for single-pass generality, or standard_tails for minimal branching and implementation simplicity."
+}

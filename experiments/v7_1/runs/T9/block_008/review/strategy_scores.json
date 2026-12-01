@@ -1,0 +1,86 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Myers-style edit-distance diagonal frontier",
+        "greedy extension along equal code points",
+        "converts insertion/deletion distance to LCS length"
+      ],
+      "evidence": "\"frontier = {1: 0}\"; \"x = frontier[diagonal - 1] + 1\"; \"return (m + n - distance) // 2\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B002",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "shorter prefix used as bitset width",
+        "per-character position masks",
+        "population count returns length"
+      ],
+      "evidence": "\"masks[char] = masks.get(char, 0) | 1 << j\"; \"state = combined & ~(combined - (state << 1 | 1))\"; \"return bin(state).count('1')\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Myers-style edit-distance diagonal frontier",
+        "initial common-prefix extension",
+        "boundary-filtered frontier transitions",
+        "converts insertion/deletion distance to LCS length"
+      ],
+      "evidence": "\"frontier = {0: x}\"; \"previous_x = frontier.get(diagonal - 1)\"; \"best = previous_x + 1\"; \"return (m + n - distance) // 2\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "indexes matching positions by character",
+        "processes matching positions in reverse order",
+        "binary-search updates of increasing-subsequence tails",
+        "shorter prefix indexed"
+      ],
+      "evidence": "\"positions.setdefault(Y[j], []).append(j)\"; \"for position in reversed(positions.get(X[i], ()))\"; \"index = bisect_left(tails, position)\"; \"tails[index] = position\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "single in-place DP row",
+        "saved diagonal value",
+        "shorter prefix determines row width"
+      ],
+      "evidence": "\"row = [0] * (n + 1)\"; \"above = row[j]\"; \"row[j] = diagonal + 1\"; \"row[j] = row[j - 1]\"; \"diagonal = above\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Myers-style edit-distance diagonal frontier",
+        "greedy extension along equal code points",
+        "converts insertion/deletion distance to LCS length"
+      ],
+      "evidence": "\"frontier = {1: 0}\"; \"x = frontier[diagonal - 1] + 1\"; \"return (m + n - edits) // 2\"",
+      "score_origin": "v7_reused_unchanged_code"
+    }
+  ]
+}

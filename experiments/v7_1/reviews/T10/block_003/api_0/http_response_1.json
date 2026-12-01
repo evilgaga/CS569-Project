@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyOWdKeNE1oGAdhqXw7OGEYUAjo0",
+  "object": "chat.completion",
+  "created": 1795817264,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"candidates\":[{\"id\":\"binary_search_tails\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Frontier levels correspond to subsequence lengths and minimum costs to ending values. Replacement at the first entry greater than or equal to the input preserves the tails mechanism, including strictness and the returned length.\",\"source_evidence\":\"Compiler terminology supplies labels but no independently specified compiler optimization goal or grounded compiler process. This is weak source framing, not a contradictory assertion.\",\"equivalence_evidence\":\"Shared core and both presentations supply identical invariants, binary-search boundary, updates, equality handling, return conventions, restrictions, and complexity. Compiler wording adds no substantive operation or assumption.\",\"public_information_evidence\":\"Uses only the supplied task and openly stated algorithmic material. No hidden cases, target outputs, timings, or previous decisions are introduced.\"},{\"id\":\"quadratic_dynamic_programming\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Nodes map to positions, edges to earlier strictly smaller values, and scores to ending-subsequence lengths. Processing positions in order and maximizing predecessor scores plus one matches the stated recurrence.\",\"source_evidence\":\"The dependency graph is a coherent abstract mechanism, but no independent real-system dependency task or source goal is grounded. Under the supplied criteria this is weak, not invalid.\",\"equivalence_evidence\":\"Both total inputs specify the same predecessor eligibility, initialization, exhaustive earlier-position scan, maximization, output, restrictions, and quadratic complexity. Graph vocabulary does not require separate graph construction.\",\"public_information_evidence\":\"The graph interpretation and recurrence derive from the public task and supplied shared core. No hidden workload information, measured performance, outputs, or prior judgments appear.\"},{\"id\":\"compressed_fenwick_maximum\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Keys correspond to increasing value ranks and indexed scores to subsequence lengths. Querying through r−1 and maximum-updating r preserves input-order subsequences while excluding equal-value extension.\",\"source_evidence\":\"Database keys and indexed scores are framing labels without an independently specified database task or grounded operational setting. The abstract indexing process is coherent; no contradiction establishes invalidity.\",\"equivalence_evidence\":\"The shared core supplies compression explicitly to both arms. Both presentations otherwise match on Fenwick prefix maxima, query boundary, default, increment, update, output, restrictions, and complexity; database language adds no substantive requirement.\",\"public_information_evidence\":\"All algorithmic details are openly supplied within the pair. No hidden test information, target outputs, timing observations, or previous decisions are used.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2547,
+    "completion_tokens": 571,
+    "total_tokens": 3118,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2544,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

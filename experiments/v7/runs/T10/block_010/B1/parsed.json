@@ -1,0 +1,24 @@
+{
+  "selected_id": "C2",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct: querying ranks strictly below the current rank excludes equal values, while processing in input order preserves subsequence order.",
+      "cost_prediction": "Predicted O(n log n) time and O(n) space, including coordinate compression. Sorting, rank mapping, and Fenwick traversal likely add overhead at both public sizes.",
+      "tradeoff": "Scalable, but more machinery than needed when only the final length is required."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct: minimum terminal values summarize attainable lengths; replacing the first value greater than or equal to each arrival prevents duplicates from extending a subsequence.",
+      "cost_prediction": "Predicted O(n log(L+1)) time and O(L) space, where L is the LIS length. Standard-library binary search and no preprocessing make it the predicted best fit at both 100 and 3000 elements.",
+      "tradeoff": "Returns the required length without reconstructing a subsequence. Uses a separate tails list, leaving the input unchanged."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct: each cached depth uses only strictly smaller earlier values, with zero returned for empty input.",
+      "cost_prediction": "Predicted O(n²) time and O(n) space: 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000, regardless of duplicate frequency.",
+      "tradeoff": "Simple recurrence, but quadratic scanning is predicted to be substantially less competitive at 3000 elements."
+    }
+  ],
+  "reason": "Commit to C2. Giving both public sizes equal importance, its low setup overhead and logarithmic search offer the strongest predicted performance balance. It handles strictness, duplicates, empty input, and nonmutation directly, using only the standard library."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozY4Rg7pHrhmiWrHU52zkuN4dFTB",
+  "object": "chat.completion",
+  "created": 1795821700,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"tails_fast_append\",\n      \"strategy\": \"Maintain the smallest possible tail for each subsequence length. Append immediately when the current value exceeds the largest tail; otherwise use lower-bound replacement. This preserves the input and returns an integer.\",\n      \"mechanism\": \"Retain S_PATHS equal-length dominance and separate representatives for different lengths. Retain lower-bound replacement so equality cannot extend. Change the update by checking for append first, avoiding searches on increasing inputs. Reject database-specific tolerances because they do not preserve the exact integer ordering required here.\",\n      \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for x in arr:\\n        if not tails or x > tails[-1]:\\n            tails.append(x)\\n        else:\\n            tails[bisect_left(tails, x)] = x\\n    return len(tails)\\n\"\n    }\n  ],\n  \"selected_id\": \"tails_fast_append\",\n  \"comparisons\": [\n    {\n      \"id\": \"tails_standard\",\n      \"reason\": \"Correct, but searches for every value. On strictly increasing inputs at both lengths 100 and 3000, append-first avoids those searches and has O(n) rather than O(n log n) predicted work under ordinary comparison costs.\"\n    },\n    {\n      \"id\": \"fenwick_max\",\n      \"reason\": \"S_FREQ retains prefix interval decomposition and monotone maximum updates, changes totals to best lengths, and excludes equal ranks from queries. Correct, but compression and tree operations add unnecessary machinery for both supplied increasing sizes; predicted time remains O(n log n).\"\n    }\n  ],\n  \"selection_reason\": \"Commit to tails_fast_append before testing or timing. For both equally weighted increasing sizes, 100 and 3000, every value takes the append path, giving O(n) amortized time. Arbitrary inputs retain O(n log n) worst-case time and O(n) auxiliary space. Empty input returns 0; duplicates replace rather than extend.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1422,
+    "completion_tokens": 438,
+    "total_tokens": 1860,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1419,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

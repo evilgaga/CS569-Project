@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "P1",
+  "evaluations": [
+    {
+      "id": "P1",
+      "mechanism": "Maintain minimum possible ending values for increasing subsequences of each length. Use bisect_left to replace the first tail greater than or equal to each value, or append if none exists.",
+      "fit_reason": "Processing left to right preserves subsequence order. Lower-bound replacement prevents equal values from extending a subsequence. The number of tails is the required integer length; empty input naturally returns zero. Uses a separate list without mutating input.",
+      "time_complexity": "O(n log(L+1)) time, where L is the LIS length; O(n log n) worst case.",
+      "space_complexity": "O(L) auxiliary space.",
+      "python_cost": "Standard-library bisect_left performs searching in C on ordinary CPython builds. Each element requires one search and a replacement or amortized constant-time append. No sorting, hashing, or Python-level nested traversal.",
+      "applicable_regimes": "Suitable for lengths 100 and 10000. Random duplicate-rich inputs use lower-bound replacement; decreasing inputs retain one tail and take linear time; increasing inputs grow tails to n and take O(n log n).",
+      "rejection_or_advantage": "Selected: strong worst-case scaling, compact state, and low anticipated interpreter overhead. Increasing inputs still incur binary searches despite always extending the result."
+    },
+    {
+      "id": "P2",
+      "mechanism": "Dynamic programming by ending position: initialize each position's length to one, scan all earlier positions, and extend only from strictly smaller values.",
+      "fit_reason": "Directly implements the strictly increasing, order-preserving recurrence. Taking the maximum gives an integer length; explicitly handle empty input as zero. Separate DP storage leaves input unchanged.",
+      "time_complexity": "O(n²) time for all input families with the straightforward full predecessor scan.",
+      "space_complexity": "O(n) auxiliary space.",
+      "python_cost": "Nested Python loops perform n(n-1)/2 predecessor comparisons, plus indexing and conditional DP updates. No library setup is needed, but interpreter overhead grows quadratically.",
+      "applicable_regimes": "Plausible at length 100 for random duplicates, decreasing, and increasing inputs. At length 10000, all families require 49,995,000 predecessor comparisons; decreasing inputs avoid updates but not scans.",
+      "rejection_or_advantage": "Rejected: simple and structurally transparent, but repeatedly examines predecessors that cannot improve the answer. Its quadratic scan is unnecessary for a length-only query."
+    },
+    {
+      "id": "P3",
+      "mechanism": "Coordinate-compress distinct values, then process input left to right using a Fenwick tree of prefix maximum LIS lengths. Query ranks strictly below the current rank and update its rank.",
+      "fit_reason": "Strict-prefix queries exclude equal values, and left-to-right updates enforce input order. The maximum stored length is the requested integer. Empty input returns zero; sorting a separate set of values does not mutate input.",
+      "time_complexity": "O(n + u log u + n log(u+1)) expected time with dictionary-based compression, where u is the number of distinct values.",
+      "space_complexity": "O(u) auxiliary space for compression and the Fenwick tree.",
+      "python_cost": "Requires set construction, sorting, rank dictionary construction, dictionary lookups, and Python-level Fenwick query/update loops. These add anticipated overhead relative to library binary search.",
+      "applicable_regimes": "Works at both lengths for all families. Random inputs with few distinct values reduce tree height. Increasing and decreasing inputs with distinct values require O(n log n), including compression, unlike P1's linear decreasing-input behavior.",
+      "rejection_or_advantage": "Rejected: offers scalable prefix aggregation, but sorting and tree maintenance are unnecessary for this unweighted, length-only LIS problem. Could suit richer value-indexed DP variants."
+    }
+  ],
+  "ranking": [
+    "P1",
+    "P3",
+    "P2"
+  ],
+  "selection_reason": "Commit to P1 using only the contract and public workload profile. It satisfies strictness, input-order preservation, empty-input handling, and nonmutation while providing scalable worst-case performance. It avoids P2's quadratic predecessor scans and P3's compression and Python-level tree loops. Its decreasing-input behavior is linear, and duplicate handling is intrinsic to lower-bound search. These cost comparisons are predictions, not measurements.",
+  "selected_core": "Maintain an initially empty tails list. For each input value in order, locate its lower-bound position with standard-library bisect_left. Replace the tail at that position, or append when the position equals the current length. Return the number of tails.",
+  "mapping": "Interface maps directly to longest_increasing_subsequence(arr). Read arr without modifying it. Each tails index represents a subsequence length minus one, storing its smallest attainable ending value. Searching for the first tail greater than or equal to the current value makes equality a replacement rather than an extension. Return len(tails), including zero for empty input. Only standard-library bisect and local storage are needed.",
+  "plan": "Implement the committed tails-and-lower-bound core with a local standard-library import and local tails list. Iterate once over arr, replace or append according to the search result, and return the list length. Do not reconstruct a subsequence, sort the input, add I/O, or introduce external state. No implementation or tests are included at this selection stage."
+}

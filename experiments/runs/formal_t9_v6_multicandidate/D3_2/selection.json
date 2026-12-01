@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "P3",
+  "evaluations": [
+    {
+      "id": "P1",
+      "mechanism": "Rolling-row dynamic programming using the standard matching-diagonal or maximum-of-neighbors recurrence.",
+      "fit_reason": "Directly computes the exact LCS length for arbitrary Unicode prefixes, including empty and unequal-length prefixes, without modifying either string.",
+      "time_complexity": "O(m*n).",
+      "space_complexity": "O(min(m,n)) auxiliary words.",
+      "python_cost": "Executes a Python-level inner loop for every prefix pair, with list accesses, comparisons, and integer assignments. Low setup cost but substantial interpreter overhead at length 300.",
+      "applicable_regimes": "Correct for lengths 30 and 300 with either shared small alphabets or disjoint alphabets.",
+      "rejection_or_advantage": "Simple and predictable, but processes every grid cell even when alphabets are disjoint; likely slower than packed integer operations."
+    },
+    {
+      "id": "P2",
+      "mechanism": "Hunt–Szymanski: index positions by character, process matching positions in descending order, and maintain increasing-subsequence tails using bisect_left.",
+      "fit_reason": "Matching-position chains correspond exactly to common subsequences. Descending positions prevent reusing one character occurrence from the other prefix.",
+      "time_complexity": "O(m+n+r*log(min(m,n)+1)), where r is the number of matching position pairs.",
+      "space_complexity": "O(min(m,n)) auxiliary words when indexing the shorter prefix.",
+      "python_cost": "Dictionary lookup and C-library bisection are inexpensive, but each matching pair still requires Python-level processing. Repeated characters can generate nearly m*n updates.",
+      "applicable_regimes": "Excellent predicted behavior for disjoint alphabets at both lengths; correct but potentially costly for shared small alphabets, especially at length 300.",
+      "rejection_or_advantage": "Avoids nonmatching pairs entirely, but dense matches cause unnecessary repeated tail updates compared with bit-parallel processing."
+    },
+    {
+      "id": "P3",
+      "mechanism": "Bit-parallel LCS: build character-position masks for the shorter prefix and encode DP-row increments in one Python integer.",
+      "fit_reason": "Uses exact Unicode character keys and an exact bitset recurrence for LCS length. Prefix bounds, empty prefixes, and unequal lengths are directly supported; the final population count is an int.",
+      "time_complexity": "O((m+n)*ceil((min(m,n)+1)/w)) conservative word-operation bound, including mask construction; w is the integer digit width.",
+      "space_complexity": "O(k*ceil((min(m,n)+1)/w)) integer digits for k distinct indexed characters, plus dictionary entries and working integers.",
+      "python_cost": "Per-character work comprises dictionary access and a few arbitrary-precision integer operations executed in C. Integer allocation and mask setup remain costs, but no Python-level pairwise loop is needed.",
+      "applicable_regimes": "Applies to both lengths and both alphabet families. Shared small alphabets keep mask storage small; absent-character lookups allow disjoint inputs to skip state updates.",
+      "rejection_or_advantage": "Selected for predicted low interpreter overhead and packed processing. Mask setup may be noticeable at length 30, but remains bounded and useful across both workload families."
+    }
+  ],
+  "ranking": [
+    "P3",
+    "P2",
+    "P1"
+  ],
+  "selection_reason": "Select P3 based solely on the contract and predicted costs. Python integers compactly represent rows of width 30 or 300, moving the main recurrence into C-level arithmetic. Unlike P2, shared small alphabets do not cause one update per matching pair; unlike P1, no full Python grid traversal is required. Disjoint inputs need only mask construction and failed lookups. These are predictions, not measured results.",
+  "selected_core": "Index the shorter prefix with per-character bit masks. Start state S at zero. For each character of the longer prefix, obtain mask M; skip absent masks. Otherwise set U = S OR M, V = (S shifted left once) OR 1, and S = U AND NOT(U - V). Return the population count of S.",
+  "mapping": "P1 maps to rolling-row grid DP; P2 maps to matching-position chains with binary-search tails; P3 maps to integer bit-parallel DP. The committed implementation uses only P3. Orient prefixes by their supplied lengths, index only characters within those bounds, and iterate only the other supplied prefix. Dictionary keys retain exact case-sensitive Unicode equality.",
+  "plan": "Return zero immediately for an empty prefix. Choose the shorter bounded prefix as the bit axis without copying either prefix. Build masks using bounded index iteration, then scan the other bounded prefix using the committed recurrence. Count set bits in the resulting state and return an integer. Use only local state and standard Python operations; perform no I/O, mutation of inputs, reflection, or external-state access."
+}

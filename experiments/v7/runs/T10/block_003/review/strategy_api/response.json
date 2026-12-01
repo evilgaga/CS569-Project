@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxrgKhcWrq46xFKLM2AOMVB5xtpw",
+  "object": "chat.completion",
+  "created": 1795815228,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\"Lower-bound search prevents equal values from extending the subsequence.\", \"Maintains minimum tails by subsequence length.\"],\n      \"evidence\": \"“index = bisect_left(tails, value)”; “tails.append(value)” or “tails[index] = value”; “return len(tails)”\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"quadratic endpoint dynamic programming\"],\n      \"features\": [\"Stores the best subsequence length ending at each index.\", \"Scans earlier indices using a strict comparison.\"],\n      \"evidence\": \"“for j in range(i)”; “if arr[j] < value”; “candidate = lengths[j] + 1”; “lengths[i] = best”\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"coordinate compressed tree\"],\n      \"features\": [\"Compresses distinct values to ordered ranks.\", \"Uses a Fenwick tree for prefix maxima.\", \"Queries ranks strictly below the current value.\"],\n      \"evidence\": \"“enumerate(sorted(set(arr)), 1)”; “index = rank - 1”; “index -= index & -index”; “tree[index] = length”; “index += index & -index”\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"Bit-parallel longest-common-subsequence-style state against sorted distinct values.\", \"Encodes value ranks as bits and updates a packed dynamic-programming row.\", \"Returns the population count of the final row.\"],\n      \"evidence\": \"“1 << index for index, value in enumerate(sorted(set(arr)))”; “matches = row | masks[value]”; “row = matches & ~(matches - shifted)”; “return row.bit_count()”\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 749,
+    "completion_tokens": 415,
+    "total_tokens": 1164,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

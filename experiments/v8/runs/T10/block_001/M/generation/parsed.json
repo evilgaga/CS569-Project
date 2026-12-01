@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    {
+      "id": "tails_fast_append",
+      "strategy": "Maintain minimum tails for each subsequence length. Append values exceeding the last tail immediately; otherwise replace the lower-bound entry. This avoids binary searches on strictly increasing inputs while remaining correct for arbitrary integer lists.",
+      "mechanism": "Retain S_PATHS left-to-right processing, minimum-tail representatives, and lower-bound replacement, including replacement on equality. Change the search action by checking for append first. Reject S_FREQ coordinate compression and tree updates because they add unnecessary machinery for this length-only workload.",
+      "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        if not tails or x > tails[-1]:\n            tails.append(x)\n        else:\n            tails[bisect_left(tails, x)] = x\n    return len(tails)\n"
+    }
+  ],
+  "selected_id": "tails_fast_append",
+  "comparisons": [
+    {
+      "id": "tails_standard",
+      "reason": "Correct and compact, but searching for every element incurs O(n log n) work on the specified increasing inputs. The selected append shortcut instead takes O(n) time at both lengths 100 and 3000."
+    },
+    {
+      "id": "fenwick_max",
+      "reason": "Correct, but coordinate preparation and logarithmic prefix queries and updates add unnecessary work and storage structures at both public sizes. It offers no predicted advantage for this workload."
+    }
+  ],
+  "selection_reason": "Commit tails_fast_append before testing or timing. For both equally weighted increasing sizes, 100 and 3000, it predicts O(n) time and O(n) auxiliary space. It preserves O(n log n) worst-case time, handles duplicates through lower-bound replacement, returns zero for empty input, and never mutates arr."
+}

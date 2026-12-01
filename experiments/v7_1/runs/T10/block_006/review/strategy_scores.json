@@ -1,0 +1,89 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "Stores the best subsequence length ending at each index",
+        "Scans earlier indices with strictly smaller values",
+        "Tracks the maximum endpoint length"
+      ],
+      "evidence": "“for j in range(i)”; “if arr[j] < value”; “candidate = lengths[j] + 1”; “lengths[i] = current”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Bit-parallel LCS-style state against sorted distinct values",
+        "Integer bitmask encodes a dynamic-programming row",
+        "Returns the population count of the final row"
+      ],
+      "evidence": "“enumerate(sorted(set(arr)))”; “row = matches & ~(matches - shifted)”; “return bin(row).count('1')”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "Compresses distinct values to one-based ranks",
+        "Fenwick tree stores prefix maxima",
+        "Queries ranks strictly below the current rank",
+        "Updates the current rank with the new subsequence length"
+      ],
+      "evidence": "“ranks = {value: i + 1 for i, value in enumerate(values)}”; “index = rank - 1”; “index -= index & -index”; “tree[index] = current”; “index += index & -index”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Maintains minimum tails by subsequence length",
+        "Leftmost insertion prevents equal values from extending a subsequence",
+        "Replaces a tail or appends a new longest tail"
+      ],
+      "evidence": "“position = bisect_left(tails, value)”; “tails.append(value)”; “tails[position] = value”; “return len(tails)”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B002",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "sorted unique value ranks",
+        "one-hot value masks",
+        "bit-parallel longest-common-subsequence recurrence",
+        "population-count result",
+        "provisional pending human review"
+      ],
+      "evidence": "Builds masks over sorted distinct values and updates an integer state using matches = state | masks[value], shifted = (state << 1) | 1, and state = matches & ~(matches - shifted). This encodes a longest-common-subsequence row against the sorted unique values; bit_count returns its length.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "sorted unique value ranks",
+        "one-hot value masks",
+        "bit-parallel longest-common-subsequence recurrence",
+        "population-count result",
+        "provisional pending human review"
+      ],
+      "evidence": "Builds masks over sorted distinct values and updates an integer row using matches = row | masks[value], shifted = (row << 1) | 1, and row = matches & ~(matches - shifted). This encodes a longest-common-subsequence row against the sorted unique values; bit_count returns its length.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

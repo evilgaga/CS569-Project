@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozSfvWYBXeRSNeelgFj0x7Go2K7H",
+  "object": "chat.completion",
+  "created": 1795821365,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B002\",\n      \"source_ids\": [\"S_LINE\", \"S_POSTINGS\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": null,\n      \"primary\": true,\n      \"evidence\": \"Provisionally realizes S_POSTINGS membership indexing: character masks encode prefix positions and are probed per X character. Scalar rolling-row updates, descending posting visits, and endpoint searches are absent.\",\n      \"execution_example\": \"Building a mask for Y='aba' records 'a' at bits 0 and 2; an X character probes that mask.\",\n      \"ambiguity\": \"Partial transfer concerns S_POSTINGS only. Bit-vector frontier substitution does not establish S_LINE's mapped lifetime mechanism; density-based selection is not visible.\"\n    },\n    {\n      \"id\": \"B003\",\n      \"source_ids\": [\"S_LINE\", \"S_POSTINGS\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": null,\n      \"primary\": true,\n      \"evidence\": \"Provisionally realizes S_POSTINGS's key-to-position membership through integer masks and character probes. Ordering uses frontier arithmetic rather than descending occurrence traversal or minimal-endpoint searches; S_LINE's scalar update mechanism is absent.\",\n      \"execution_example\": \"For Y='aba', masks['a'] contains bits 0 and 2; each scanned 'a' retrieves those indexed positions together.\",\n      \"ambiguity\": \"Membership indexing is a partial transfer, not the supplied increasing-chain implementation. No runtime selectivity decision is visible.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"source_ids\": [\"S_LINE\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally realizes S_LINE's live-dependency mechanism: one row, saved upper value, carried diagonal, and current left value. Traversal is left-to-right; prefix roles swap to limit row width.\",\n      \"execution_example\": \"At each column, upper reads row[j] before replacement; diagonal receives that saved value for the following column.\",\n      \"ambiguity\": \"Transfer is limited to dependency lifetime and storage reuse; image arithmetic and hardware properties are not represented.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"source_ids\": [\"S_LINE\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally realizes S_LINE's retained-dependency mechanism through one mutable row and explicit upper, left, and diagonal scalars. It saves upper before overwrite and optionally exchanges prefix roles.\",\n      \"execution_example\": \"Each iteration saves row[j] as upper, writes value, then carries upper into diagonal and value into left.\",\n      \"ambiguity\": \"S_POSTINGS rejection adds no implemented transfer. The visible S_LINE correspondence concerns storage lifetime, not image-filter computation.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4218,
+    "completion_tokens": 650,
+    "total_tokens": 4868,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 4215,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,56 @@
+{
+  "task": "T2",
+  "condition": "C1",
+  "trial": 5,
+  "workload": {
+    "id": "n100000_many_blocked",
+    "size": 100000,
+    "distribution": "many_blocked",
+    "batch": 1
+  },
+  "timing": {
+    "status": "pass",
+    "samples": [
+      {
+        "elapsed_ns": 3089000,
+        "batch": 1,
+        "per_call_ns": 3089000.0
+      },
+      {
+        "elapsed_ns": 3543700,
+        "batch": 1,
+        "per_call_ns": 3543700.0
+      },
+      {
+        "elapsed_ns": 3338200,
+        "batch": 1,
+        "per_call_ns": 3338200.0
+      },
+      {
+        "elapsed_ns": 4427300,
+        "batch": 1,
+        "per_call_ns": 4427300.0
+      },
+      {
+        "elapsed_ns": 4669300,
+        "batch": 1,
+        "per_call_ns": 4669300.0
+      }
+    ],
+    "median_ns": 3543700.0,
+    "clock": "perf_counter_ns",
+    "warmups": 1
+  },
+  "memory": {
+    "status": "pass",
+    "peak_working_set_bytes": 23269376,
+    "peak_mib": 22.19140625,
+    "before_call_rss_bytes": 23056384,
+    "method": "Windows process peak working set including interpreter, input, expected and result",
+    "unit": "bytes"
+  },
+  "source_sha256": "9ac14f11b032084b9eab7f6bf85bcfc06a3f41c8de91272741a42b89593f317b",
+  "evaluator_version": "unchanged-t2-v2",
+  "prompt_version": "t2-v3-mandatory",
+  "utc": "2026-11-26T22:38:14.966369+00:00"
+}

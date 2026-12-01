@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozJh6is3s0mYC49poj6LZf2brUbb",
+  "object": "chat.completion",
+  "created": 1795820809,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Build character-position masks over the shorter prefix and process the longer prefix using integer bit-parallel LCS.\",\n      \"mechanism\": \"Retain character-keyed masks, the standard bit-parallel recurrence, and final population count. Retain shorter-prefix orientation to limit integer width. Reject sparse-match enumeration because the supplied small alphabet implies many matching pairs.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m > n:\\n        X, Y = Y, X\\n        m, n = n, m\\n\\n    masks = {}\\n    bit = 1\\n    for i in range(m):\\n        ch = X[i]\\n        masks[ch] = masks.get(ch, 0) | bit\\n        bit <<= 1\\n\\n    state = 0\\n    for j in range(n):\\n        matches = masks.get(Y[j], 0)\\n        combined = state | matches\\n        state = combined & ~(combined - ((state << 1) | 1))\\n    return state.bit_count()\\n\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Compute the standard LCS recurrence using one row over the shorter prefix and a saved diagonal value.\",\n      \"mechanism\": \"Retain equal-character diagonal extension and unequal-character maximum relations. Retain one-row storage and early empty-prefix handling. Reject bit packing in this baseline to keep each DP transition directly explicit.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m > n:\\n        X, Y = Y, X\\n        m, n = n, m\\n\\n    row = [0] * (m + 1)\\n    for j in range(n):\\n        ch = Y[j]\\n        diagonal = 0\\n        left = 0\\n        for i in range(1, m + 1):\\n            above = row[i]\\n            if X[i - 1] == ch:\\n                value = diagonal + 1\\n            else:\\n                value = above if above >= left else left\\n            row[i] = value\\n            diagonal = above\\n            left = value\\n    return row[m]\\n\"\n    }\n  ],\n  \"selected_id\": \"bitset\",\n  \"comparisons\": [\n    {\n      \"id\": \"bitset\",\n      \"reason\": \"At equal lengths 30 and 300, processes 30 and 300 characters respectively after mask construction, with a fixed sequence of integer operations per character. Integer width grows with the shorter prefix; the small alphabet limits mask storage.\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"reason\": \"Uses compact linear storage but performs 900 DP cell updates at length 30 and 90,000 at length 300. It is an auditable baseline, but its Python-level nested loops have higher predicted cost for both supplied sizes.\"\n    }\n  ],\n  \"selection_reason\": \"Commit bitset before testing or timing. Its word-parallel recurrence avoids quadratic Python-level updates at both equally weighted sizes, especially 300. Character-keyed masks preserve Unicode equality, and shorter-prefix orientation bounds mask width. This selection is based on predicted operations, not measured performance.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 946,
+    "completion_tokens": 747,
+    "total_tokens": 1693,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

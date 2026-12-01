@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeGk7j9r1lykQG63k6NTAVo5L70o",
+  "object": "chat.completion",
+  "created": 1795739902,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Each arriving ballot adds one mark to its named candidate. Candidates rank by descending tally, with earlier first appearances breaking ties; a fixed number of leaders is selected.\",\n  \"mapping\": \"Each prefix-pair election has two or three named candidates: subsequences inherited by skipping either final character, and, when the characters match, a subsequence extended by that character. Each character in a candidate subsequence supplies one ballot naming that candidate. Tallies therefore measure subsequence lengths. Candidates arrive in a fixed order, and the single leading candidate becomes the prefix pair's retained subsequence. Stable tally ranking resolves ties by first appearance.\",\n  \"plan\": \"Use rolling dynamic-programming rows containing subsequence witnesses. At every cell, construct the valid candidate witnesses and tally their character ballots using Counter. Register candidates in arrival order, including zero-ballot candidates. Select the highest tally, retaining the earlier candidate on ties. Return the length of the final witness. Runtime is O(m*n*(L+1)) and auxiliary space is O((min(m,n)+1)*(L+1)), where L is the LCS length.\",\n  \"reason\": \"Every candidate is a valid common subsequence, and the standard prefix decomposition includes an optimal candidate. Ballot tallies and stable leader selection directly determine which witness survives each recurrence.\"\n}\n```\n\n```python\nfrom collections import Counter\n\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    # Keep the rolling dimension as small as possible.\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    previous = [\"\"] * (n + 1)\n\n    for i in range(1, m + 1):\n        current = [\"\"]\n        for j in range(1, n + 1):\n            candidates = [previous[j], current[j - 1]]\n            if X[i - 1] == Y[j - 1]:\n                candidates.append(previous[j - 1] + X[i - 1])\n\n            # Candidate IDs are registered in first-arrival order.\n            tallies = Counter(dict.fromkeys(range(len(candidates)), 0))\n            tallies.update(\n                candidate_id\n                for candidate_id, witness in enumerate(candidates)\n                for _ in witness\n            )\n\n            # max retains the first encountered candidate on equal tallies.\n            leader = max(tallies, key=tallies.__getitem__)\n            current.append(candidates[leader])\n\n        previous = current\n\n    return len(previous[n])\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 766,
+    "completion_tokens": 978,
+    "total_tokens": 1744,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 415,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

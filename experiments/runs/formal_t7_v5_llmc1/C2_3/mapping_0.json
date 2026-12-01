@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Try positive uniform circular shifts in increasing order and select the first shift restoring the entire arrangement.",
+  "mapping": "The array is the ribbon, and integer values are its marks. Its first restoring circular shift identifies the shortest repeating block. That block's nonadjacent-selection transition is composed once and raised to the number of repetitions, so the detected rotational symmetry directly determines the computation of the answer.",
+  "plan": "Find the first restoring shift by comparing all positions under each positive rotation. Build a two-state max-plus transition for the resulting block, then apply it repeatedly using matrix exponentiation. The states track optimal sums for consecutive prefix lengths, preserving adjacency constraints across block boundaries. Allow an empty selection internally; if its optimum is zero, return the largest array element to enforce nonempty selection.",
+  "reason": "The rotational restoration search supplies the repeating unit and repetition count used to compute the required optimum. Empty input is handled separately."
+}

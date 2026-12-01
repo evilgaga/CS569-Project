@@ -1,0 +1,173 @@
+Slide 1
+
+
+
+Software components: the same job at different scales
+A software component is a unit with defined inputs and outputs, such as search(query, data).
+1  Python list
+8 numbers in memory
+nums = [8,1,6,3,9,2,5,4]
+nums.index(3)  # returns 3
+2  Flight records in MySQL
+10 million rows on one server
+SELECT id FROM flights
+WHERE origin='PDX' ...
+ORDER BY price, id LIMIT 10;
+3  Distributed search
+100 million records on 8 shards
+Query meaning + metadata filters
+Search shards in parallel
+Merge candidates into top 10
+High performance matters when data volume, concurrent users, or response-time limits make delays costly.
+Changqing Li · CS 569     All data volumes are illustrative scenarios.
+Slide 2
+A search component can be one line or a whole module
+1  One library call
+2  A database class
+3  Functions + a class
+
+position = nums.index(3)
+
+class FlightSearch:
+  def __init__(self, db):
+    self.db = db
+  def search(self, params):
+    sql = """
+    SELECT id, price
+    FROM flights
+    WHERE origin = %s
+      AND dest = %s
+      AND depart_date = %s
+    ORDER BY price, id
+    LIMIT 10
+    """
+    cur = self.db.cursor()
+    cur.execute(sql, params)
+    return cur.fetchall()
+
+def search_shard(s, q):
+  return s.knn(q, k=10)
+
+def merge(parts):
+  return nlargest(10,
+    chain(*parts),
+    key=lambda x: x.score)
+
+class TravelSearch:
+  def __init__(self, shards):
+    self.shards = shards
+  def search(self, q):
+    parts = []
+    for s in self.shards:
+      p = search_shard(s, q)
+      parts.append(p)
+    return merge(parts)
+A component can expose one search operation while containing many methods and helper functions.
+02
+Slide 3
+Correct code can still use an inefficient strategy
+Planning shapes the strategy before coding begins [1].
+Planning [1]
+Choose a strategy
+“Sort all scores”
+Coding
+Implement the
+chosen strategy
+Testing [2]
+Check output
+correctness
+Feedback: revise the plan or code, then test again
+Example: top 10 of 100,000 scores
+There can be 2 strategies:
+1) Full sort: order all scores.
+2) Bounded heap: retain only 10.
+Both can be correct, with different costs [3].
+Why validate the plan?
+A visible plan provides no performance guarantee.
+CoT(Chain of Thought) explanations can be unfaithful [4].
+The strategy still needs execution-based evidence.
+[1] Jiang et al., TOSEM 2024   [2] Ridnik et al., AlphaCodium 2024   [3] Qing et al., EffiBench-X, NeurIPS 2025
+[4] Turpin et al., NeurIPS 2023 (CoT faithfulness)
+03
+
+
+
+Slide 4
+How can an LLM choose an efficient strategy?
+Generating and testing many strategies takes time.
+Our proposal: test analogy-guided planning for software components.
+[5] Yasunaga et al., ICLR 2024
+Slide 5
+Analogy
+Example: library catalogs inspire indexed flight search 
+A librarian uses a catalog to locate a shelf instead of checking every book.
+Likewise, flight search can use an index to locate matching records.
+SOURCE: finding a library book
+TARGET: finding flight records
+
+Map the
+relationship
+Structural mapping
+LLM planning idea: build an index, narrow the search, then read matching records.
+04
+Slide 6
+Analogy have implementation on many areas
+Slide 7
+
+Slide 8
+Research questions
+08
+Preliminary study
+Can the LLM generate a useful cross-domain analogy for each task?
+Main experiment
+RQ1  Do in-domain and random distant analogies improve runtime over direct generation?
+RQ2  Does the supplied analogy appear in correct code?
+Also record strategy novelty and peak memory for each implementation.
+Slide 9
+Experiments
+Preliminary study: generate and review five cross-domain analogies per task.
+LLM
+Task
+Source mechanism
+Target mapping
+1
+2
+Human review
+Does the relationship fit?
+Is the source outside computing?
+2. Main experiment: compare generated code on ten tasks.
+
+C0 Direct  |  C1 In-domain Analogy  |  C2 Random Distant Concept
+
+5 generations per condition = 15 implementations per task = 150 total
+
+Check correctness, then measure runtime, memory, novelty, and analogy use.
+Slide 10
+Ten benchmark tasks — T1 to T5
+10
+MBPP task IDs keep each task traceable to its original specification.
+For every task: runtime, speedup over Direct, and peak memory.
+T5 uses the same sorted-list input/output contract with the strategy left open.
+Slide 11
+Ten benchmark tasks — T6 to T10
+11
+MBPP task IDs keep each task traceable to its original specification.
+For every task: runtime, speedup over Direct, and peak memory.
+Analogy examples help prepare the source bank; random sources are sampled independently.
+Slide 12
+Complete one task before starting the next
+12
+T1 first — select the smallest k values (MBPP/10)
+Days 1–2
+Finish T1: tests → analogy review → 15 implementations → timing → scoring
+Days 3–12
+Complete T2 through T10 in order, using the same full workflow for each task.
+Days 13–14
+Compare all completed tasks and finish the report and slides.
+Optional week 3
+Repeat unstable measurements, resolve scoring disagreements, and finalize files.
+Per task: 3 conditions × 5 generations = 15 implementations. Total: 150.
+Slide 13
+Metrics
+13
+Use the median of passing Direct implementations as the task baseline.

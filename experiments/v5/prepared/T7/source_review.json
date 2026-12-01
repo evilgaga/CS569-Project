@@ -1,0 +1,6 @@
+{
+  "description_preserved_exactly": true,
+  "status": "provisional_pending_human",
+  "evidence": "来源为受脉冲间隔协议约束的Viterbi帧解码：不连续发脉冲、非空帧至少一次脉冲，按上一步状态和是否已发脉冲合并最高累计证据。能够对应非相邻选取、signed权重及全负数必须选取的契约。",
+  "caveats": "协议被构造得与目标约束高度同构，脉冲存在标志可能增加状态开销；只保留这份独立生成来源，不断言其优于普通DP。计算过程属于解码状态机，但领域距离和自然性需人工复核。"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofPbjIz0QLF3G3pBaLkLAJKRoy75",
+  "object": "chat.completion",
+  "created": 1795744295,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Maintain minimum ending values for increasing subsequences of each length. For each value, use `bisect_left` to replace the first tail greater than or equal to it, or append if it extends the longest subsequence. Equal values never extend the length. Return the number of tails without modifying the input.\n\n```python\ndef longest_increasing_subsequence(arr):\n    from bisect import bisect_left\n\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n\n    return len(tails)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1779,
+    "completion_tokens": 135,
+    "total_tokens": 1914,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1776,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

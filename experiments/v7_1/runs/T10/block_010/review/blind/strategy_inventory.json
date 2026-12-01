@@ -1,0 +1,86 @@
+{
+  "status": "provisional_code_only",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Maintains minimum tail values by subsequence length",
+        "Uses leftmost insertion position so equal values replace rather than extend"
+      ],
+      "evidence": "\"position = bisect_left(tails, value)\"; \"tails.append(value)\"; \"tails[position] = value\"; \"return len(tails)\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "Sorted unique values mapped to 1-based ranks",
+        "Fenwick tree stores prefix maximum subsequence lengths",
+        "Queries ranks strictly below the current rank to exclude equal values"
+      ],
+      "evidence": "\"values = sorted(set(arr))\"; \"index = rank - 1\"; \"index -= index & -index\"; \"tree[index] = current\"; \"index += index & -index\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "Stores the best subsequence length ending at each input index",
+        "Scans earlier indices and extends only strictly smaller values",
+        "Tracks the maximum endpoint length"
+      ],
+      "evidence": "\"lengths = [1] * n\"; \"for j in range(i)\"; \"if arr[j] < arr[i]\"; \"candidate = lengths[j] + 1\"; \"lengths[i] = best\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Maps sorted unique values to bit positions",
+        "Uses a bit-parallel longest-common-subsequence-style state update against sorted distinct values",
+        "Returns the population count of the final bit state"
+      ],
+      "evidence": "\"masks = {value: 1 << index for index, value in enumerate(values)}\"; \"matches = state | masks[value]\"; \"shifted = state << 1 | 1\"; \"state = matches & ~(matches - shifted)\"; \"return bin(state).count('1')\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B002",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "coordinate compression of distinct values",
+        "bit-parallel state updates",
+        "shift, subtraction, and bitwise masking",
+        "population count returns length",
+        "provisional pending human review"
+      ],
+      "evidence": "Maps each value to a bit position in sorted unique values. For each input value, updates an integer bitset using combined = state | matches, shifted = state << 1 | 1, and state = combined & ~(combined - shifted), then returns state.bit_count().",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "coordinate compression of distinct values",
+        "bit-parallel state updates",
+        "shift, subtraction, and bitwise masking",
+        "population count returns length",
+        "provisional pending human review"
+      ],
+      "evidence": "Maps each value to a bit position in sorted unique values. For each input value, updates an integer bitset using combined = state | matches, shifted = state << 1 | 1, and state = combined & ~(combined - shifted), then returns state.bit_count().",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

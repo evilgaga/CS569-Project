@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoynywoS501omd9pGEZqei9JUmPVM",
+  "object": "chat.completion",
+  "created": 1795818842,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"items\":[{\"id\":\"B001\",\"families\":[\"other_pending\"],\"features\":[\"sorted distinct value ranks\",\"bit-parallel LCS row updates\",\"integer bitmask state\",\"population-count result\",\"provisional pending human review\"],\"evidence\":\"Maps each distinct value to a bit position, then updates row using matches & ~(matches - ((row << 1) | 1)). The final bit count represents the LCS length against sorted unique values; no tree or binary-search tails are maintained.\"},{\"id\":\"B002\",\"families\":[\"other_pending\"],\"features\":[\"sorted distinct value ranks\",\"bit-parallel LCS row updates\",\"integer bitmask state\",\"population-count result\",\"provisional pending human review\"],\"evidence\":\"Combines the current value mask with row and applies the same subtraction-based bit-parallel row update. Returns row.bit_count(); reversing the operands of bitwise OR does not change the mechanism.\"},{\"id\":\"B004\",\"families\":[\"exhaustive subsequences\"],\"features\":[\"explicit stack traversal\",\"take-or-skip branching\",\"strict-increase inclusion check\",\"remaining-length upper-bound pruning\",\"provisional pending human review\"],\"evidence\":\"Stack states track the next index, last selected value, and selected length. Each unpruned state branches into skipping the value and, when strictly increasing, taking it; branches unable to exceed best are discarded.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 577,
+    "completion_tokens": 283,
+    "total_tokens": 860,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

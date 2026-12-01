@@ -1,0 +1,15 @@
+{
+  "task": "T5",
+  "trial": 3,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "Physical numbered beads inspected against a card.",
+  "relations_evidence": "Bead sequence maps to list elements, equality to presence, exhausted sequence to absence; duplicates and negative labels are supported.",
+  "action_evidence": "For [-5,-1,-1,4] and requested -1, equality at the second bead triggers immediate True.",
+  "raw_evidence_excerpt": "**Source mechanism: inspecting numbered beads on a string**\n\nImagine a string of beads, each marked with an integer. The numbers run from smallest to largest; repeated and negative numbers are permitted. An inspector holds a card bearing the number to find.\n\n**Objects and relations:** The beads form an ordered sequence. Each bead has a number that can be compared with the card’s number. An empty string has no beads to inspect.\n\n**Actions:** Starting at one end, the inspector examines each bead. If its number matches the card, the inspector immediately reports “present.” If the inspector reaches the end without a match, they report “absent.” No beads are moved, removed, or altered.\n\n**Source-to-target mapping:**\n- String of beads → `item_list`\n- Number on each bead → a list element\n- Number on the card → `item`\n- Report “present” → return Python bool `True`\n- Reach the end without a match → return Python bool `False`\n\nThis sequential inspection works regardless of duplicates, negative values, or list length. For an empty list, there is nothing to inspect, so the result is `False`. The list’s sorted order is not needed for this strategy.\n\n**Concrete checkable decision:** For `item_list = [-5, -1, -1, 4]` and `item = -1`, inspecting the second bead reveals equality, so return `True` immediately without changing the list.",
+  "caveats": "A direct physical restatement of sequential membership; sortedness is not exploited.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

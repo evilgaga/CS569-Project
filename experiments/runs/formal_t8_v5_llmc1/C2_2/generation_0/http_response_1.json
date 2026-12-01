@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeAI5yjB1LOwkbcZBdAAKVNmF7zU",
+  "object": "chat.completion",
+  "created": 1795739502,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Binary search maintains two markers in an ordered domain, inspects the midpoint, and discards the half that cannot contain the sought boundary.\",\n  \"mapping\": \"The ordered directory becomes the integer range of possible path costs. The sought entry is the first feasible cost limit. Feasibility is monotone: if a path costs at most a limit, it also satisfies every larger limit. A midpoint feasibility check therefore determines which half can contain the minimum.\",\n  \"plan\": \"Bound the answer by the sums of negative and positive costs in the destination rectangle. Binary-search this interval. For each midpoint, propagate the greatest remaining budget to each cell from its allowed predecessors using one rolling row. Allow negative intermediate budgets because later negative costs may restore them. The destination is feasible exactly when its remaining budget is nonnegative.\",\n  \"reason\": \"The midpoint decision and ordered-interval elimination directly determine the returned minimum. Budget propagation handles negative costs without mutating the input.\"\n}\n```\n\n```python\ndef min_cost(cost, m, n):\n    lower = 0\n    upper = 0\n    for i in range(m + 1):\n        for j in range(n + 1):\n            value = cost[i][j]\n            if value < 0:\n                lower += value\n            else:\n                upper += value\n\n    def feasible(limit):\n        remaining = [0] * (n + 1)\n\n        for i in range(m + 1):\n            diagonal = 0\n            for j in range(n + 1):\n                above = remaining[j]\n\n                if i == 0 and j == 0:\n                    budget = limit\n                elif i == 0:\n                    budget = remaining[j - 1]\n                elif j == 0:\n                    budget = above\n                else:\n                    budget = max(above, remaining[j - 1], diagonal)\n\n                remaining[j] = budget - cost[i][j]\n                diagonal = above\n\n        return remaining[n] >= 0\n\n    while lower < upper:\n        middle = (lower + upper) // 2\n        if feasible(middle):\n            upper = middle\n        else:\n            lower = middle + 1\n\n    return lower\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 838,
+    "completion_tokens": 716,
+    "total_tokens": 1554,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 234,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "P2",
+  "evaluations": [
+    {
+      "id": "P1",
+      "mechanism": "Build the KMP prefix-function array. Let p = n - prefix[n-1]; return p if n is divisible by p, otherwise n. Return 0 when empty.",
+      "fit_reason": "The prefix-function determines the shortest repeating block, which equals the smallest positive restoring rotation. Exact Unicode code-point comparisons preserve the contract.",
+      "time_complexity": "O(n) worst-case time.",
+      "space_complexity": "O(n) auxiliary space for prefix lengths.",
+      "python_cost": "Python-level iteration, indexing, integer storage, and fallback branches incur overhead, especially at length 10000.",
+      "applicable_regimes": "Linear for both lengths 100 and 10000, for repeated blocks and strings without short periods.",
+      "rejection_or_advantage": "Strong explicit worst-case guarantee, but computes all prefix lengths unnecessarily when a native substring search can identify the same answer."
+    },
+    {
+      "id": "P2",
+      "mechanism": "For nonempty input, concatenate the string with itself and search for the original starting at index 1. Return the first match position.",
+      "fit_reason": "A match at distance d corresponds exactly to a restoring left rotation. Starting at 1 excludes zero; the guaranteed match at n permits the full-length rotation.",
+      "time_complexity": "O(n) on modern CPython, including its adaptive linear-worst-case substring search; other Python implementations depend on their search algorithm.",
+      "space_complexity": "O(n) auxiliary space for the doubled Unicode string.",
+      "python_cost": "One concatenation and one native substring search avoid Python-level character loops. Unicode matching remains exact. Allocation and copying may dominate at length 100.",
+      "applicable_regimes": "Applicable to both lengths and both families. Short repeated blocks yield early matches; strings without short periods require searching toward the guaranteed match at n.",
+      "rejection_or_advantage": "Selected for concise contract mapping and anticipated native-library efficiency. Doubling copies the entire input even when the answer is 1."
+    },
+    {
+      "id": "P3",
+      "mechanism": "Enumerate divisors d of n in ascending order and compare the input with its first d code points repeated n/d times. Return the first match; handle empty input separately.",
+      "fit_reason": "The minimum restoring distance divides n. Testing divisor-sized repeated blocks in ascending order therefore returns exactly the required minimum.",
+      "time_complexity": "O(sqrt(n) + n*tau(n)) worst-case upper bound, where tau(n) counts divisors; early matches reduce work.",
+      "space_complexity": "O(n + tau(n)) auxiliary space for candidate strings and ordered divisors.",
+      "python_cost": "Divisor enumeration uses Python arithmetic; repetition and equality run natively. Failed candidates allocate and compare full-length strings repeatedly.",
+      "applicable_regimes": "Correct for both lengths and families. Attractive for very short repeating blocks; no-short-period strings can require testing every proper divisor.",
+      "rejection_or_advantage": "Can stop quickly for simple repetition, but repeated allocations and candidate checks are unnecessary compared with one native search."
+    }
+  ],
+  "ranking": [
+    "P2",
+    "P1",
+    "P3"
+  ],
+  "selection_reason": "Commit to P2. Its first-positive-match interpretation directly implements the rotation contract, including empty input and the full-length fallback. For the stated lengths and both workload families, native Unicode concatenation and search are predicted to have lower interpreter overhead than KMP and less repeated work than divisor testing. These are cost predictions, not measurements; search complexity is implementation-dependent outside modern CPython.",
+  "selected_core": "Handle empty input with 0. Otherwise search for the original string within its doubled form, beginning at offset 1, and return the first matching offset. Keep this doubled-string search as the committed core.",
+  "mapping": "For every d in 1..n, the length-n window beginning at d in the doubled string is precisely the left rotation by d. Exact substring equality therefore identifies restoring rotations. The first match is minimal, and the window at n always matches. Python Unicode operations require neither normalization nor encoding.",
+  "plan": "Implement only the empty-input guard, doubled-string construction, and first-match search starting at 1. Return the resulting index directly. Use standard string operations without mutation, I/O, external state, reflection, or dependencies. No implementation or tests are included at this selection stage."
+}

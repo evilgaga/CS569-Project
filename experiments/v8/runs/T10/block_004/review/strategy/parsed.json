@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Early return for strictly increasing input, including empty input",
+        "bisect_left prevents equal values from extending the subsequence",
+        "Separate tails list leaves input unchanged"
+      ],
+      "evidence": "Checks `arr[i - 1] >= arr[i]`; otherwise returns `n`. Uses `pos = bisect_left(tails, value)`, then `tails.append(value)` or `tails[pos] = value`; returns `len(tails)`."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Direct append when value exceeds the final tail",
+        "bisect_left prevents equal values from extending the subsequence",
+        "Separate tails list leaves input unchanged",
+        "Empty input returns 0"
+      ],
+      "evidence": "Uses `if not tails or x > tails[-1]` to append; otherwise executes `tails[bisect_left(tails, x)] = x`. Returns `len(tails)`."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Direct append when value exceeds the final tail",
+        "bisect_left prevents equal values from extending the subsequence",
+        "Separate tails list leaves input unchanged",
+        "Empty input returns 0"
+      ],
+      "evidence": "Uses `if not tails or x > tails[-1]` to append; otherwise executes `tails[bisect_left(tails, x)] = x`. Returns `len(tails)`."
+    },
+    {
+      "id": "B004",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Direct append when value exceeds the final tail",
+        "bisect_left prevents equal values from extending the subsequence",
+        "Separate tails list leaves input unchanged",
+        "Empty input returns 0"
+      ],
+      "evidence": "Uses `if not tails or value > tails[-1]` to append; otherwise executes `tails[bisect_left(tails, value)] = value`. Returns `len(tails)`."
+    }
+  ]
+}

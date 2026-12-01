@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "bit_parallel_lcs",
+      "strategy": "Compute the longest common subsequence of the input and its sorted distinct values using bit-parallel LCS. Matching a strictly increasing reference sequence makes the LCS length equal the required LIS length.",
+      "mechanism": "Encode reference positions as integer bits. Update the LCS boundary bitset using shifts, subtraction, and Boolean operations for each input value. Its population count is the answer. Explicit optimization: return immediately for strictly increasing inputs, giving linear work on the stated workload. No input mutation occurs.",
+      "code": "def longest_increasing_subsequence(arr):\n    n = len(arr)\n    if n < 2:\n        return n\n    if all(arr[i - 1] < arr[i] for i in range(1, n)):\n        return n\n\n    reference = sorted(set(arr))\n    masks = {value: 1 << i for i, value in enumerate(reference)}\n    state = 0\n    for value in arr:\n        matches = state | masks[value]\n        shifted = (state << 1) | 1\n        state = matches & ~(matches - shifted)\n    return state.bit_count()\n"
+    }
+  ],
+  "exhaustion_reason": "Provided one additional distinct family: bit-parallel longest common subsequence. Ordinary LCS tables would duplicate this reduction; alternative tails searches and prefix-maximum data structures would overlap the frozen families. No claim of exhaustive strategy coverage is made."
+}

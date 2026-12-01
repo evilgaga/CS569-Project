@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobtJskymKC5FdXNg82nm9hsex8U6",
+  "object": "chat.completion",
+  "created": 1795730761,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Mapping: Ballots correspond to input tokens, candidates to distinct strings, and tally sheets to frequency counts. Each token adds one mark to its count. Higher counts rank first; earlier first appearances resolve ties. The code implements the source’s action of announcing only the four leading candidates.\n\nPlan: Count tokens using an insertion-ordered dictionary. Select up to four entries with `heapq.nsmallest`, ranking by negative count and first-appearance order. This preserves exact, case-sensitive tokens without modifying the input and uses O(n) time and O(d) memory for d distinct tokens.\n\n```python\nfrom heapq import nsmallest\n\n\ndef count_common(words):\n    counts = {}\n    for word in words:\n        counts[word] = counts.get(word, 0) + 1\n\n    leaders = nsmallest(\n        4,\n        enumerate(counts.items()),\n        key=lambda entry: (-entry[1][1], entry[0]),\n    )\n    return [item for _, item in leaders]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 592,
+    "completion_tokens": 208,
+    "total_tokens": 800,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

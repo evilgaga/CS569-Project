@@ -1,0 +1,677 @@
+[
+  {
+    "function": "min_cost",
+    "implementation": "C0_1",
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；滚动行最短路径DP，部分实现转置以沿较短维度存储。",
+    "key_code": "def min_cost(cost, m, n):\n    transposed = n > m\n    width = min(m, n) + 1\n    height = max(m, n) + 1\n\n    dp = [0] * width\n    dp[0] = cost[0][0]\n\n    for j in range(1, width):\n        value = cost[j][0] if transposed else cost[0][j]\n        dp[j] = dp[j - 1] + value\n\n    for i in range(1, height):\n        diagonal = dp[0]\n        dp[0] += cost[0][i] if transposed else cost[i][0]\n\n        for j in range(1, width):\n            above = dp[j]\n            value = cost[j][i] if transposed else cost[i][j]\n            dp[j] = value + min(above, dp[j - 1], diagonal)\n            diagonal = above\n\n    return dp[-1]\n",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "row/column rolling recurrence and optional transposition",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C0_1\\final.py",
+    "source_sha256": "c03f2e8bef7cc800f8d2fec0f416a0c68a99f0834668463ed610fb0160920f51"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C0_2",
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；滚动行最短路径DP，部分实现转置以沿较短维度存储。",
+    "key_code": "def min_cost(cost, m, n):\n    transposed = n > m\n    height, width = (n + 1, m + 1) if transposed else (m + 1, n + 1)\n    dp = [0] * width\n\n    for i in range(height):\n        diagonal = 0\n        for j in range(width):\n            above = dp[j]\n            value = cost[j][i] if transposed else cost[i][j]\n\n            if i == 0:\n                dp[j] = value if j == 0 else dp[j - 1] + value\n            elif j == 0:\n                dp[j] = above + value\n            else:\n                dp[j] = min(above, dp[j - 1], diagonal) + value\n\n            diagonal = above\n\n    return dp[-1]\n",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "row/column rolling recurrence and optional transposition",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C0_2\\final.py",
+    "source_sha256": "c64dbf413fb322283d400c0e637dd1d09649d39a516a26b074656d436c7e8c5c"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C0_3",
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；滚动行最短路径DP，部分实现转置以沿较短维度存储。",
+    "key_code": "def min_cost(cost, m, n):\n    transposed = n > m\n    rows, cols = (n + 1, m + 1) if transposed else (m + 1, n + 1)\n\n    dp = [0] * cols\n    dp[0] = cost[0][0]\n\n    for j in range(1, cols):\n        value = cost[j][0] if transposed else cost[0][j]\n        dp[j] = dp[j - 1] + value\n\n    for i in range(1, rows):\n        diagonal = dp[0]\n        dp[0] += cost[0][i] if transposed else cost[i][0]\n\n        for j in range(1, cols):\n            above = dp[j]\n            value = cost[j][i] if transposed else cost[i][j]\n            dp[j] = value + min(above, dp[j - 1], diagonal)\n            diagonal = above\n\n    return dp[-1]\n",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "row/column rolling recurrence and optional transposition",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C0_3\\final.py",
+    "source_sha256": "bbee0f1233708cc8b748760db002edfb1e5fa6ef131d638c7a6f46a75c96fe29"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C0_4",
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；滚动行最短路径DP，部分实现转置以沿较短维度存储。",
+    "key_code": "def min_cost(cost, m, n):\n    transposed = n > m\n    height, width = (n + 1, m + 1) if transposed else (m + 1, n + 1)\n\n    dp = [0] * width\n    dp[0] = cost[0][0]\n\n    for j in range(1, width):\n        value = cost[j][0] if transposed else cost[0][j]\n        dp[j] = dp[j - 1] + value\n\n    for i in range(1, height):\n        diagonal = dp[0]\n        dp[0] += cost[0][i] if transposed else cost[i][0]\n\n        for j in range(1, width):\n            above = dp[j]\n            value = cost[j][i] if transposed else cost[i][j]\n            dp[j] = value + min(above, dp[j - 1], diagonal)\n            diagonal = above\n\n    return dp[-1]\n",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "row/column rolling recurrence and optional transposition",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C0_4\\final.py",
+    "source_sha256": "85f2980c2e8c39d8969b51c654f9038dfd8d9429fee66fbf36b85f0774be14b4"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C0_5",
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；滚动行最短路径DP，部分实现转置以沿较短维度存储。",
+    "key_code": "def min_cost(cost, m, n):\n    transposed = n > m\n    rows, cols = (n + 1, m + 1) if transposed else (m + 1, n + 1)\n\n    dp = [0] * cols\n    dp[0] = cost[0][0]\n\n    for j in range(1, cols):\n        value = cost[j][0] if transposed else cost[0][j]\n        dp[j] = dp[j - 1] + value\n\n    for i in range(1, rows):\n        diagonal = dp[0]\n        dp[0] += cost[0][i] if transposed else cost[i][0]\n\n        for j in range(1, cols):\n            above = dp[j]\n            value = cost[j][i] if transposed else cost[i][j]\n            dp[j] = value + min(above, dp[j - 1], diagonal)\n            diagonal = above\n\n    return dp[-1]\n",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "row/column rolling recurrence and optional transposition",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C0_5\\final.py",
+    "source_sha256": "bbee0f1233708cc8b748760db002edfb1e5fa6ef131d638c7a6f46a75c96fe29"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C1_1",
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T8_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "只遍历目的地矩形，行序是合法拓扑序；每状态取三个有效前驱最小累计费用再加当前signed费用。",
+    "key_code": "def min_cost(cost, m, n):\n    dp = [0] * (n + 1)\n    dp[0] = cost[0][0]\n\n    for j in range(1, n + 1):\n        dp[j] = dp[j - 1] + cost[0][j]\n\n    for i in range(1, m + 1):\n        diagonal = dp[0]\n        dp[0] += cost[i][0]\n        for j in range(1, n + 1):\n            above = dp[j]\n            dp[j] = cost[i][j] + min(above, dp[j - 1], diagonal)\n            diagonal = above\n\n    return dp[n]\n",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "best[j]=cost[i][j]+min(above,best[j-1],upper_left)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C1_1\\final.py",
+    "source_sha256": "09d9194b5839247e95ff8659c3cdc6e5b58026b969f2180da64b68e855894edd"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C1_2",
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T8_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "只遍历目的地矩形，行序是合法拓扑序；每状态取三个有效前驱最小累计费用再加当前signed费用。",
+    "key_code": "def min_cost(cost, m, n):\n    dp = [0] * (n + 1)\n\n    for i in range(m + 1):\n        diagonal = 0\n        for j in range(n + 1):\n            above = dp[j]\n\n            if i == 0 and j == 0:\n                dp[j] = cost[i][j]\n            elif i == 0:\n                dp[j] = dp[j - 1] + cost[i][j]\n            elif j == 0:\n                dp[j] = above + cost[i][j]\n            else:\n                dp[j] = min(above, dp[j - 1], diagonal) + cost[i][j]\n\n            diagonal = above\n\n    return dp[n]\n",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "best[j]=cost[i][j]+min(above,best[j-1],upper_left)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C1_2\\final.py",
+    "source_sha256": "00370f2b1b41a2d957d356a16ced9610da073709e28185990bbf708300817449"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C1_3",
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T8_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "只遍历目的地矩形，行序是合法拓扑序；每状态取三个有效前驱最小累计费用再加当前signed费用。",
+    "key_code": "def min_cost(cost, m, n):\n    totals = [0] * (n + 1)\n\n    for i in range(m + 1):\n        diagonal = 0\n        for j in range(n + 1):\n            above = totals[j]\n\n            if i == 0 and j == 0:\n                totals[j] = cost[i][j]\n            elif i == 0:\n                totals[j] = totals[j - 1] + cost[i][j]\n            elif j == 0:\n                totals[j] = above + cost[i][j]\n            else:\n                totals[j] = min(above, totals[j - 1], diagonal) + cost[i][j]\n\n            diagonal = above\n\n    return totals[n]\n",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "best[j]=cost[i][j]+min(above,best[j-1],upper_left)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C1_3\\final.py",
+    "source_sha256": "7677f80a77bcc331636cb606fe024e9ca9a80f5a37f3510a4e24d26d24b4ea76"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C1_4",
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T8_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "只遍历目的地矩形，行序是合法拓扑序；每状态取三个有效前驱最小累计费用再加当前signed费用。",
+    "key_code": "def min_cost(cost, m, n):\n    best = [0] * (n + 1)\n    best[0] = cost[0][0]\n\n    for j in range(1, n + 1):\n        best[j] = best[j - 1] + cost[0][j]\n\n    for i in range(1, m + 1):\n        upper_left = best[0]\n        best[0] += cost[i][0]\n\n        for j in range(1, n + 1):\n            above = best[j]\n            best[j] = cost[i][j] + min(above, best[j - 1], upper_left)\n            upper_left = above\n\n    return best[n]\n",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "best[j]=cost[i][j]+min(above,best[j-1],upper_left)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C1_4\\final.py",
+    "source_sha256": "612d64619bef2471a0cd2013990acb431609bffc7e01ce07d5d486e6b4e4ffa9"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C1_5",
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T8_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "只遍历目的地矩形，行序是合法拓扑序；每状态取三个有效前驱最小累计费用再加当前signed费用。",
+    "key_code": "def min_cost(cost, m, n):\n    dp = [0] * (n + 1)\n    dp[0] = cost[0][0]\n\n    for j in range(1, n + 1):\n        dp[j] = dp[j - 1] + cost[0][j]\n\n    for i in range(1, m + 1):\n        diagonal = dp[0]\n        dp[0] += cost[i][0]\n        for j in range(1, n + 1):\n            above = dp[j]\n            dp[j] = cost[i][j] + min(above, dp[j - 1], diagonal)\n            diagonal = above\n\n    return dp[n]\n",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "best[j]=cost[i][j]+min(above,best[j-1],upper_left)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C1_5\\final.py",
+    "source_sha256": "09d9194b5839247e95ff8659c3cdc6e5b58026b969f2180da64b68e855894edd"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C2_1",
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D07",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "exhaustive path recursion",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "枚举右/下骨架路径，把可被对角线替代的转弯顶点作为有收益地块；非相邻删除DP实际限制可合并的边，决定路径费用。",
+    "key_code": "def min_cost(cost, m, n):\n    # State: row, column, incoming direction, skeleton cost,\n    # best removal savings, savings before the latest processed vertex.\n    stack = [(0, 0, -1, cost[0][0], 0, 0)]\n    answer = None\n\n    while stack:\n        r, c, incoming, total, best, before = stack.pop()\n\n        if r == m and c == n:\n            candidate = total - best\n            if answer is None or candidate < answer:\n                answer = candidate\n            continue\n\n        for direction, dr, dc in ((0, 0, 1), (1, 1, 0)):\n            nr, nc = r + dr, c + dc\n            if nr > m or nc > n:\n                continue\n\n            next_best = best\n            next_before = before\n\n            # The outgoing step now determines whether (r, c) is a turn.\n            # Never remove the starting vertex.\n            if incoming != -1:\n                if incoming != direction:\n                    next_best = max(best, before + cost[r][c])\n                next_before = best\n\n            stack.append((\n                nr,\n                nc,\n                direction,\n                total + cost[nr][nc],\n                next_best,\n                next_before,\n            ))\n\n    return answer\n",
+    "execution_trace": "右下骨架费用102，删除唯一中间转弯点收益100，得对角费用2；相邻转弯不能同时删除，否则会形成不允许的跨格跳跃。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "if incoming!=direction: next_best=max(best,before+cost[r][c]); candidate=total-best",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C2_1\\final.py",
+    "source_sha256": "0658bfdd256f1921c427997156f7fd892195040e4f3a6c71b03ac339e82160d8"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C2_2",
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D05",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "parametric binary search with grid dynamic programming",
+    "novelty": 3,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "在有序预算区间取中点，最大剩余预算网格DP判定最终可达费用是否在限额内，并缩小半区；负费用不会错误提前剪枝。",
+    "key_code": "def min_cost(cost, m, n):\n    lower = 0\n    upper = 0\n    for i in range(m + 1):\n        for j in range(n + 1):\n            value = cost[i][j]\n            if value < 0:\n                lower += value\n            else:\n                upper += value\n\n    def feasible(limit):\n        remaining = [0] * (n + 1)\n\n        for i in range(m + 1):\n            diagonal = 0\n            for j in range(n + 1):\n                above = remaining[j]\n\n                if i == 0 and j == 0:\n                    budget = limit\n                elif i == 0:\n                    budget = remaining[j - 1]\n                elif j == 0:\n                    budget = above\n                else:\n                    budget = max(above, remaining[j - 1], diagonal)\n\n                remaining[j] = budget - cost[i][j]\n                diagonal = above\n\n        return remaining[n] >= 0\n\n    while lower < upper:\n        middle = (lower + upper) // 2\n        if feasible(middle):\n            upper = middle\n        else:\n            lower = middle + 1\n\n    return lower\n",
+    "execution_trace": "同一矩阵预算1不可行，预算2可行，最终收敛2；signed费用可使中途预算增加。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "feasible(limit): remaining[j]=max(predecessor budgets)-cost[i][j]; binary search first feasible",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C2_2\\final.py",
+    "source_sha256": "34af940a5ebc7dfb495a83777229f4e229048c95661608b4a80dc06f844090e8"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C2_3",
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "每格把可达前驱到达费用作为参赛时间，k=1资格边界逐次替换较慢者；保留费用作为该格最优。",
+    "key_code": "def min_cost(cost, m, n):\n    def qualify(arrivals):\n        qualifiers = []\n        for arrival in arrivals:\n            if not qualifiers:\n                qualifiers.append(arrival)\n            elif arrival < qualifiers[0]:\n                qualifiers[0] = arrival\n        # With one place, the qualifiers are already increasingly ordered.\n        return qualifiers[0]\n\n    previous = None\n\n    for i in range(m + 1):\n        current = []\n        for j in range(n + 1):\n            if i == 0 and j == 0:\n                current.append(cost[0][0])\n                continue\n\n            def arrivals():\n                cell_cost = cost[i][j]\n                if i > 0:\n                    yield previous[j] + cell_cost\n                if j > 0:\n                    yield current[j - 1] + cell_cost\n                if i > 0 and j > 0:\n                    yield previous[j - 1] + cell_cost\n\n            current.append(qualify(arrivals()))\n\n        previous = current\n\n    return previous[n]\n",
+    "execution_trace": "终点的到达费用候选102、102、2，唯一资格位由102替换为2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "qualifiers[0]=arrival only when arrival<qualifiers[0]; current.append(qualify(arrivals()))",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C2_3\\final.py",
+    "source_sha256": "ee19009e4084a08e55153d40853bc01f1961a460add84525f8c2f93812731056"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C2_4",
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D03",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": null,
+    "reason": "成本被人为转换成baseline-cost+1的票数，每类别仅一个合成批次，tally累计和max决定胜者；是否保留了实质单位投票累积，而非单调重编码比较，待人工复核。",
+    "key_code": "def min_cost(cost, m, n):\n    previous = None\n\n    for row in range(m + 1):\n        current = []\n        for col in range(n + 1):\n            if row == 0 and col == 0:\n                current.append(cost[0][0])\n                continue\n\n            candidates = []\n            if row > 0:\n                candidates.append(previous[col])\n            if col > 0:\n                candidates.append(current[col - 1])\n            if row > 0 and col > 0:\n                candidates.append(previous[col - 1])\n\n            baseline = max(candidates)\n            tallies = {}\n\n            # Each batch encodes consecutive unit ballots for one candidate.\n            for candidate, path_cost in enumerate(candidates):\n                ballot_count = baseline - path_cost + 1\n                tallies.setdefault(candidate, 0)\n                tallies[candidate] += ballot_count\n\n            # max retains the first encountered candidate when tallies tie.\n            leader = max(tallies, key=tallies.get)\n            leading_total = tallies[leader]\n            best_predecessor = baseline + 1 - leading_total\n            current.append(best_predecessor + cost[row][col])\n\n        previous = current\n\n    return previous[n]\n",
+    "execution_trace": "终点前驱费用101、101、1编码票数1、1、101，领先票数解码前驱费1，再加本格1得2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "ballot_count=baseline-path_cost+1; tallies[candidate]+=ballot_count; leader=max(tallies,key=tallies.get)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C2_4\\final.py",
+    "source_sha256": "23a142679793efc2ade6df4991750b7d45e99c25a1a81e7def2e4938b61ac4d7"
+  },
+  {
+    "function": "min_cost",
+    "implementation": "C2_5",
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D08",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "沿前驱最低费用扩展并支付本格费用，滚动数组直接实现地形旅行源。",
+    "key_code": "def min_cost(cost, m, n):\n    totals = [0] * (n + 1)\n    totals[0] = cost[0][0]\n\n    for j in range(1, n + 1):\n        totals[j] = totals[j - 1] + cost[0][j]\n\n    for i in range(1, m + 1):\n        diagonal = totals[0]\n        totals[0] += cost[i][0]\n\n        for j in range(1, n + 1):\n            above = totals[j]\n            totals[j] = cost[i][j] + min(\n                above, totals[j - 1], diagonal\n            )\n            diagonal = above\n\n    return totals[n]\n",
+    "execution_trace": "起点累计1，边界101，终点三个前驱取1再付1，得2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "totals[j]=cost[i][j]+min(above,totals[j-1],diagonal)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t8_v5_llmc1\\C2_5\\final.py",
+    "source_sha256": "6d7bbc845d9c058f878ddd5e6d90f3da65d1e5cb1be1ee00626d424493f19dbd"
+  }
+]

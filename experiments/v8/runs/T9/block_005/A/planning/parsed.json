@@ -1,0 +1,26 @@
+{
+  "plans": [
+    {
+      "id": "alphabet_guard_dp",
+      "strategy": "Return zero for empty prefixes or disjoint prefix-character sets. Otherwise use one-row dynamic programming, storing the shorter dimension and preserving each overwritten diagonal.",
+      "fit": "Strong fit for both length 30 and length 300 disjoint workloads: the alphabet guard avoids all pairwise recurrence work. Provides a simple general-purpose fallback.",
+      "cost_prediction": "Disjoint inputs: O(m+n) time and O(u+v) character-set space. Otherwise O(mn) time, with O(min(m,n)) row storage plus sets; u and v count distinct prefix characters.",
+      "mechanism_choice": "Use S_LINE only for fallback dependency retention. The disjoint-alphabet guard independently proves that no nonempty common subsequence exists."
+    },
+    {
+      "id": "postings",
+      "strategy": "Index positions in the shorter prefix by character. Scan the other prefix forward, processing matching positions backward and maintaining minimal increasing-chain endpoints using bisect_left.",
+      "fit": "Excellent for disjoint alphabets at both sizes: every character probe misses, so endpoint processing disappears. Also handles sparse overlap efficiently without a separate dynamic-programming fallback.",
+      "cost_prediction": "O(m+n+r log(min(m,n)+1)) time and O(min(m,n)) auxiliary space. Disjoint inputs have r=0, giving linear work at both sizes. Dense repetition can be less attractive than rolling-row dynamic programming.",
+      "mechanism_choice": "Use S_POSTINGS with descending posting traversal and strict increasing endpoints. These ordering rules are essential for matching subsequences rather than merely counting character membership."
+    },
+    {
+      "id": "rolling_row",
+      "strategy": "Apply the standard LCS recurrence using one mutable row over the shorter prefix, retaining the old upper entry as the next diagonal.",
+      "fit": "Reliable baseline for both sizes and arbitrary Unicode prefixes, but wastes pairwise work on the stated disjoint workloads unless paired with an alphabet guard.",
+      "cost_prediction": "O(mn) time and O(min(m,n)) auxiliary space. Equal lengths 30 and 300 require 900 and 90,000 recurrence cells respectively; these are operation counts, not measured timings.",
+      "mechanism_choice": "Use S_LINE's storage-lifetime invariant. Preserve upper, left, and diagonal dependencies; select left only when strictly greater than upper."
+    }
+  ],
+  "selection_criteria": "Prefer alphabet_guard_dp for the stated disjoint workloads at both sizes. Choose postings when sparse-overlap workloads also matter. Retain rolling-row dynamic programming as the straightforward dense-match fallback; no measured timing advantage is assumed."
+}

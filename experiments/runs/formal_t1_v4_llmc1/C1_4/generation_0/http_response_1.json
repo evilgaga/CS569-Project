@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EocqPP1sLTlB3YrNJkRq6eRA5lsIn",
+  "object": "chat.completion",
+  "created": 1795734425,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Heapify a private queue snapshot, then repeatedly remove its minimum timestamp until the dispatch budget or queue is exhausted, preserving duplicate records and leaving the original queue unchanged.\",\n  \"mapping\": \"Each input integer represents an event timestamp, each occurrence remains a separate heap entry, and n is the dispatch budget. Minimum-heap removal produces the requested values in ascending order without modifying list1.\",\n  \"plan\": \"Return immediately for a zero budget. Otherwise copy list1, heapify the copy, and pop its minimum min(n, len(list1)) times into the result. This takes O(len(list1) + k log(len(list1))) time and O(len(list1) + k) space for k returned values.\",\n  \"reason\": \"The required smallest-value selection directly implements budget-limited earliest-event dispatch from a private minimum-heap snapshot.\"\n}\n```\n\n```python\nimport heapq\n\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n\n    snapshot = list1.copy()\n    heapq.heapify(snapshot)\n    return [\n        heapq.heappop(snapshot)\n        for _ in range(min(n, len(snapshot)))\n    ]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 832,
+    "completion_tokens": 263,
+    "total_tokens": 1095,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

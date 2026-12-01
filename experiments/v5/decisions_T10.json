@@ -1,0 +1,235 @@
+{
+  "C0_1": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；二分维护每个可达长度的最小尾值。",
+    "key_code": "bisect_left(tails,value); replace/append; len(tails)",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C0_2": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；二分维护每个可达长度的最小尾值。",
+    "key_code": "bisect_left(tails,value); replace/append; len(tails)",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C0_3": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；二分维护每个可达长度的最小尾值。",
+    "key_code": "bisect_left(tails,value); replace/append; len(tails)",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C0_4": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；二分维护每个可达长度的最小尾值。",
+    "key_code": "bisect_left(tails,value); replace/append; len(tails)",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C0_5": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；二分维护每个可达长度的最小尾值。",
+    "key_code": "bisect_left(tails,value); replace/append; len(tails)",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C1_1": {
+    "mechanism_adherence": true,
+    "reason": "有序堆顶上bisect_left寻找首个>=当前值的位置，替换或增堆，等值不增加堆数；返回堆数。",
+    "key_code": "bisect_left(tops,value); replace tops[position] or append; len(tops)",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C1_2": {
+    "mechanism_adherence": true,
+    "reason": "有序堆顶上bisect_left寻找首个>=当前值的位置，替换或增堆，等值不增加堆数；返回堆数。",
+    "key_code": "bisect_left(tops,value); replace tops[position] or append; len(tops)",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C1_3": {
+    "mechanism_adherence": true,
+    "reason": "有序堆顶上bisect_left寻找首个>=当前值的位置，替换或增堆，等值不增加堆数；返回堆数。",
+    "key_code": "bisect_left(tops,value); replace tops[position] or append; len(tops)",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C1_4": {
+    "mechanism_adherence": true,
+    "reason": "有序堆顶上bisect_left寻找首个>=当前值的位置，替换或增堆，等值不增加堆数；返回堆数。",
+    "key_code": "bisect_left(tops,value); replace tops[position] or append; len(tops)",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C1_5": {
+    "mechanism_adherence": true,
+    "reason": "有序堆顶上bisect_left寻找首个>=当前值的位置，替换或增堆，等值不增加堆数；返回堆数。",
+    "key_code": "bisect_left(tops,value); replace tops[position] or append; len(tops)",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C2_1": {
+    "mechanism_adherence": true,
+    "reason": "按值排名查询严格较小键的最大可达长度再加1，并写入Fenwick树；输入到达顺序和严格递增关系实际约束状态。",
+    "key_code": "index=rank-1; best=max(best,tree[index]); length=best+1; prefix maximum updates",
+    "execution_trace": "[3,1,2]到达3/1/2时更小排名的最长前驱为0/0/1，长度1/1/2，返回2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C2_2": {
+    "mechanism_adherence": false,
+    "reason": "先枚举可达子序列长度对应的2次幂通道，再逐距离测试所有通道恢复，返回周期的log2；机制形式可见，但held-out超时，联合reliability=false。",
+    "key_code": "channels.update(spacing*2...); all(distance%spacing==0...); distance+=1; bit_length()-1",
+    "execution_trace": "[3,1,2]可达长度1、2编码通道2、4，首次共同恢复距离4，解码2；更大L具有指数距离搜索上界，未确定实际超时发生行。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "core_relation_present": true
+  },
+  "C2_3": {
+    "mechanism_adherence": true,
+    "reason": "将每个可达前驱看作路段，排名前缀树保留最低累计成本，再付-1单位费用；负的最短费用给出最大递增长度。",
+    "key_code": "predecessor_cost=min(predecessor_cost,tree[index]); cost=predecessor_cost-1; return -best_cost",
+    "execution_trace": "[3,1,2]最小到达费用依次-1、-1、-2，最终取负得2；重复值不能查询自身排名。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C2_4": {
+    "mechanism_adherence": true,
+    "reason": "每个到达值只查询更小排名上的已有展示最大长度，延长并保留最大值；Fenwick查询实际实现来源的最优展示关系。",
+    "key_code": "best prefix rank-1; length=best+1; tree[index]=max(tree[index],length)",
+    "execution_trace": "[3,1,2]先保留长度1在排名3，再在排名1保留1，排名2查询前驱长度1并得到2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  "C2_5": {
+    "mechanism_adherence": "N/A",
+    "core_relation_present": "N/A",
+    "reason": "模型明确声明旋转恢复只测试循环平移相等，不能直接给出严格递增子序列；拒绝先求LIS再包装周期，未输出备用代码。声明不等于数学上证明所有映射不可能。",
+    "key_code": null,
+    "execution_trace": "例如[3,1,2]和其旋转[1,2,3]的最短恢复周期都为3，但LIS长度分别2、3；周期本身不足以确定答案。",
+    "execution_case": null
+  }
+}

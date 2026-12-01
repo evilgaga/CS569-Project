@@ -1,0 +1,119 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B002",
+      "source_ids": [
+        "alphabet_gate_rolling_dp"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": true,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "relations": [
+          "“a, b = (X[:m], Y[:n])” restricts participation to the prefixes; “b.find(a[index], position)” uses exact character matching and advancing positions.",
+          "“for indices in combinations(range(len(a)), length)” introduces exhaustive enumeration rather than preserving A4's O(mn) worst-case bound."
+        ],
+        "actions": [
+          "“for length in range(len(a), 0, -1)” and “combinations(range(len(a)), length)” replace A3's rolling DP recurrence.",
+          "“from itertools import combinations” uses the standard library; the visible operations use local state without input mutation, I/O, or reflection."
+        ],
+        "decisions": [
+          "“if m == 0 or n == 0: return 0”",
+          "“if set(a).isdisjoint(b): return 0”"
+        ]
+      },
+      "execution_example": "Illustratively, for prefixes 'ac' and 'abc', the length-two candidate is checked by advancing find positions and can return 2; no DP row is constructed.",
+      "ambiguity": "Provisional source-only assessment, not an execution result. The proposal's 'C3' is interpreted as the third displayed candidate, alphabet_gate_rolling_dp, because it identifies rolling DP and empty/disjoint decisions. Semantic subsequence relations appear retained, but the explicit worst-case complexity relation is not.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "alphabet_gate_rolling_dp"
+      ],
+      "relations_preserved": null,
+      "actions_preserved": false,
+      "decisions_preserved": true,
+      "committed_core_realized": false,
+      "primary": null,
+      "evidence": {
+        "relations": [
+          "“a, b = (X[:m], Y[:n])” and “a[x] == b[y]” retain prefix scope and exact equality.",
+          "“return (m + n - distance) // 2” expresses an integer subsequence length through insertion/deletion distance rather than directly through LCS rows."
+        ],
+        "actions": [
+          "“frontier = {1: 0}”, “for distance in range(m + n + 1)”, and “next_frontier[diagonal] = x” implement edit-diagonal exploration, not A3's rolling LCS recurrence.",
+          "The visible implementation uses local dictionaries and integer operations without external facilities or input mutation."
+        ],
+        "decisions": [
+          "“if m == 0 or n == 0: return 0”",
+          "“if set(a).isdisjoint(b): return 0”"
+        ]
+      },
+      "execution_example": "Illustratively, with 'ac' and 'abc', equal-character runs can consume 'a' and then 'c' across one insertion layer, yielding the expression (2+3-1)//2.",
+      "ambiguity": "Provisional source-only assessment. Prefix/equality and order-preserving intent are visible, but full preservation of A4, including its O(mn) bound, is not established here. Distinctive DP actions are visibly replaced, so primary remains null rather than treating semantic similarity as mechanism realization.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B006",
+      "source_ids": [
+        "alphabet_gate_rolling_dp"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": true,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": {
+        "relations": [
+          "“a, b = (X[:m], Y[:n])” retains prefix scope; “match = b.find(a[index], position)” and “position = match + 1” implement exact, ordered matching with gaps.",
+          "“combinations(range(len(a)), length)” enumerates index subsets, failing to preserve A4's O(mn) worst-case bound."
+        ],
+        "actions": [
+          "“for length in range(len(a), 0, -1)” searches candidate lengths instead of maintaining rolling DP rows.",
+          "“from itertools import combinations” is standard-library use; the visible state changes are local."
+        ],
+        "decisions": [
+          "“if m == 0 or n == 0: return 0”",
+          "“if set(a).isdisjoint(b): return 0”"
+        ]
+      },
+      "execution_example": "Illustratively, for 'ab' and 'ba', the length-two candidate fails its ordered scan; length-one candidates are then considered.",
+      "ambiguity": "Provisional source-only assessment. The code retains the gate and semantic matching structure, but replaces the distinctive recurrence and its stated worst-case bound. References to other supplied mechanisms do not demonstrate their realization.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B008",
+      "source_ids": [
+        "alphabet_gate_rolling_dp"
+      ],
+      "relations_preserved": null,
+      "actions_preserved": false,
+      "decisions_preserved": true,
+      "committed_core_realized": false,
+      "primary": null,
+      "evidence": {
+        "relations": [
+          "“a, b = (X[:m], Y[:n])” and “a[i] == b[j]” retain prefix scope and exact equality.",
+          "“return (m + n - distance) // 2” derives an integer length from edit layers; full preservation of A4's complexity relation is not established."
+        ],
+        "actions": [
+          "“for diagonal in range(-distance, distance + 1, 2)” and “next_frontier[diagonal] = i” maintain furthest-reaching edit diagonals rather than rolling LCS rows.",
+          "“while i < m and j < n and (a[i] == b[j])” greedily extends equal-character runs instead of applying diagonal-plus-one and upper/left LCS updates.",
+          "The visible implementation uses local state without input mutation, I/O, external state, or reflection."
+        ],
+        "decisions": [
+          "“if m == 0 or n == 0: return 0”",
+          "“if set(a).isdisjoint(b): return 0”"
+        ]
+      },
+      "execution_example": "Illustratively, identical nonempty prefixes can be consumed by the initial equal-character run, after which the distance-zero return expression gives their length.",
+      "ambiguity": "Provisional source-only assessment, with no execution or correctness outcome claimed. 'C3' is interpreted through display order as alphabet_gate_rolling_dp. Semantic relations appear intended to survive, but complete relation preservation is unresolved; the distinctive rolling-DP action is visibly absent.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

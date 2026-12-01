@@ -1,0 +1,52 @@
+{
+  "status": "provisional_code_only",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "Per-index subsequence lengths",
+        "Strict predecessor comparison",
+        "Running maximum"
+      ],
+      "evidence": "Scans 'for j in range(i)' and updates 'best = max(best, lengths[j] + 1)' when 'arr[j] < arr[i]'."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "Sorted unique value ranks",
+        "Fenwick tree for prefix maxima",
+        "Queries ranks strictly below the current rank"
+      ],
+      "evidence": "'values = sorted(set(arr))'; queries from 'index = rank - 1' using 'index -= index & -index', then updates maxima using 'index += index & -index'."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Minimum tail values by subsequence length",
+        "Leftmost insertion prevents equal-value extension"
+      ],
+      "evidence": "'position = bisect_left(tails, value)' followed by 'tails.append(value)' or 'tails[position] = value'; returns 'len(tails)'."
+    },
+    {
+      "id": "B004",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Sorted unique value bit positions",
+        "Bit-parallel subsequence dynamic programming",
+        "Population-count result"
+      ],
+      "evidence": "Updates packed state with 'matches = state | masks[value]', 'shifted = state << 1 | 1', and 'state = matches & ~(matches - shifted)'; returns 'state.bit_count()'."
+    }
+  ]
+}

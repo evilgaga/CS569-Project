@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozI7XiaolbP6Iek4aH607mnlCzhV",
+  "object": "chat.completion",
+  "created": 1795820711,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"cards\": [\n    {\n      \"source_id\": \"S_LINE\",\n      \"source_sufficiency\": \"grounded\",\n      \"mapping_correctness\": \"correct\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"source_evidence\": \"The supplied AMD documentation paraphrase describes streamed local filtering using retained lines and a current window. This grounds dependency-lifetime and storage-reuse reasoning, without purporting to supply an LCS algorithm.\",\n      \"mapping_evidence\": \"The mapping correctly preserves live dependencies: before each left-to-right update, the row contains the old upper value and updated left value, while a scalar retains the diagonal. The LCS recurrence is explicitly identified as a separate target derivation.\",\n      \"equivalence_evidence\": \"Analogy and direct versions provide the same recurrence, saved-diagonal update, strict comparison for selecting the left candidate, prefix restriction, empty-prefix result, and complexity. Additional direct reminders about local state, integer output, and valid bounds restate the public contract rather than add an algorithm.\",\n      \"boundary_evidence\": \"The material explicitly excludes convolution arithmetic, image padding, fixed filter dimensions, and hardware throughput transfer. It also distinguishes length computation from traceback. These provisional judgments use only supplied material and the public target specification.\"\n    },\n    {\n      \"source_id\": \"S_POSTINGS\",\n      \"source_sufficiency\": \"grounded\",\n      \"mapping_correctness\": \"correct\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"source_evidence\": \"The supplied PostgreSQL documentation paraphrase describes key-to-posting-list membership and indexed lookup. This grounds exact candidate-match indexing and missing-key exclusion, not subsequence ordering or an unconditional performance advantage.\",\n      \"mapping_evidence\": \"Replacing row identifiers with character positions preserves membership. The separately derived descending traversal prevents reuse of one X occurrence; lower-bound replacement enforces strict Y-position growth. Minimal endpoints preserve future extension opportunities, supporting the returned chain length.\",\n      \"equivalence_evidence\": \"Both versions specify positional indexing, forward X traversal, backward posting traversal, minimal endpoints, first-endpoint-greater-than-or-equal replacement, strict extension, and identical complexity and dense-match caveats. Direct instructions about empty results, local state, and output merely restate the public contract or the same mechanism.\",\n      \"boundary_evidence\": \"The material explicitly separates database membership from the increasing-chain reduction and excludes persistence, query execution, and storage mechanisms. It acknowledges r=mn under dense repetition. These provisional judgments make no claim about unseen implementation correctness or measured performance.\"\n    }\n  ],\n  \"human_reviewed\": false\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3426,
+    "completion_tokens": 619,
+    "total_tokens": 4045,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 3423,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 58,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,104 @@
+{
+  "kind": "human_constructed_B_stimuli_and_mock_only_not_LLM_sources",
+  "candidates": [
+    {
+      "id": "tails",
+      "shared_core": [
+        {
+          "id": "K1",
+          "kind": "relation",
+          "text": "One slot represents each attainable length; its value is the smallest possible terminal requirement for that length."
+        },
+        {
+          "id": "K2",
+          "kind": "action",
+          "text": "Process arrivals in original order and use binary search for the first slot not smaller than the new value."
+        },
+        {
+          "id": "K3",
+          "kind": "decision",
+          "text": "Replace that slot or append when absent; equal values replace, and occupied slots give the result."
+        }
+      ],
+      "analogy": "Objects: A minimum-resource pipeline scheduler maintains ordered records and state. Relations and Actions: One slot represents each attainable length; its value is the smallest possible terminal requirement for that length. Process arrivals in original order and use binary search for the first slot not smaller than the new value. Replace that slot or append when absent; equal values replace, and occupied slots give the result. Mapping: records, labels and final scores correspond to the task inputs and requested length.",
+      "direct": "Objects: An increasing-subsequence frontier processor maintains ordered records and state. Relations and Actions: One slot represents each attainable length; its value is the smallest possible terminal requirement for that length. Process arrivals in original order and use binary search for the first slot not smaller than the new value. Replace that slot or append when absent; equal values replace, and occupied slots give the result. Mapping: records, labels and final scores correspond to the task inputs and requested length.",
+      "analogy_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "direct_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "information_alignment": "Only the opening source/target framing differs; canonical relations/actions/decisions and final target mapping are identical. Human semantic and source-quality review is still required."
+    },
+    {
+      "id": "tree",
+      "shared_core": [
+        {
+          "id": "K1",
+          "kind": "relation",
+          "text": "Only earlier records with strictly smaller keys may contribute to a new record’s predecessor score."
+        },
+        {
+          "id": "K2",
+          "kind": "action",
+          "text": "Compress keys into ordered ranks, query a Fenwick prefix maximum below the current rank, and add one."
+        },
+        {
+          "id": "K3",
+          "kind": "decision",
+          "text": "Apply maximum updates at the current rank after querying and retain the largest score; empty input gives zero."
+        }
+      ],
+      "analogy": "Objects: An ordered database aggregate index maintains ordered records and state. Relations and Actions: Only earlier records with strictly smaller keys may contribute to a new record’s predecessor score. Compress keys into ordered ranks, query a Fenwick prefix maximum below the current rank, and add one. Apply maximum updates at the current rank after querying and retain the largest score; empty input gives zero. Mapping: records, labels and final scores correspond to the task inputs and requested length.",
+      "direct": "Objects: A value-ranked subsequence-depth index maintains ordered records and state. Relations and Actions: Only earlier records with strictly smaller keys may contribute to a new record’s predecessor score. Compress keys into ordered ranks, query a Fenwick prefix maximum below the current rank, and add one. Apply maximum updates at the current rank after querying and retain the largest score; empty input gives zero. Mapping: records, labels and final scores correspond to the task inputs and requested length.",
+      "analogy_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "direct_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "information_alignment": "Only the opening source/target framing differs; canonical relations/actions/decisions and final target mapping are identical. Human semantic and source-quality review is still required."
+    },
+    {
+      "id": "quadratic",
+      "shared_core": [
+        {
+          "id": "K1",
+          "kind": "relation",
+          "text": "An earlier position precedes the current position exactly when its label is strictly smaller."
+        },
+        {
+          "id": "K2",
+          "kind": "action",
+          "text": "Visit positions in order and individually inspect every earlier position, retaining the largest eligible cached depth."
+        },
+        {
+          "id": "K3",
+          "kind": "decision",
+          "text": "Cache that maximum plus one, using one without predecessors; return the greatest depth, or zero for empty input."
+        }
+      ],
+      "analogy": "Objects: An acyclic build-dependency evaluator maintains ordered records and state. Relations and Actions: An earlier position precedes the current position exactly when its label is strictly smaller. Visit positions in order and individually inspect every earlier position, retaining the largest eligible cached depth. Cache that maximum plus one, using one without predecessors; return the greatest depth, or zero for empty input. Mapping: records, labels and final scores correspond to the task inputs and requested length.",
+      "direct": "Objects: An ordered subsequence-depth evaluator maintains ordered records and state. Relations and Actions: An earlier position precedes the current position exactly when its label is strictly smaller. Visit positions in order and individually inspect every earlier position, retaining the largest eligible cached depth. Cache that maximum plus one, using one without predecessors; return the greatest depth, or zero for empty input. Mapping: records, labels and final scores correspond to the task inputs and requested length.",
+      "analogy_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "direct_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "information_alignment": "Only the opening source/target framing differs; canonical relations/actions/decisions and final target mapping are identical. Human semantic and source-quality review is still required."
+    }
+  ]
+}

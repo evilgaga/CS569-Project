@@ -1,0 +1,257 @@
+{
+  "C0_1": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；常数空间take/skip DP并处理非空与负数。",
+    "key_code": "current=max(previous_one,previous_two+value); largest fallback",
+    "execution_trace": "[4,1,1,4]前缀最优4、4、5、8，返回8。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C0_2": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；常数空间take/skip DP并处理非空与负数。",
+    "key_code": "current=max(previous_one,previous_two+value); largest fallback",
+    "execution_trace": "[4,1,1,4]前缀最优4、4、5、8，返回8。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C0_3": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；常数空间take/skip DP并处理非空与负数。",
+    "key_code": "current=max(previous_one,previous_two+value); largest fallback",
+    "execution_trace": "[4,1,1,4]前缀最优4、4、5、8，返回8。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C0_4": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；常数空间take/skip DP并处理非空与负数。",
+    "key_code": "current=max(previous_one,previous_two+value); largest fallback",
+    "execution_trace": "[4,1,1,4]前缀最优4、4、5、8，返回8。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C0_5": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；常数空间take/skip DP并处理非空与负数。",
+    "key_code": "current=max(previous_one,previous_two+value); largest fallback",
+    "execution_trace": "[4,1,1,4]前缀最优4、4、5、8，返回8。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C1_1": {
+    "mechanism_adherence": true,
+    "reason": "按前一拍是否发脉冲、此前是否已发脉冲区分可接受路径，合并同状态最大累计证据；字典或三个标量实现。",
+    "key_code": "states[(previous_selected,any_selected)]; next_pulse only after silence; max accepting used state",
+    "execution_trace": "[4,1,1,4]的最优脉冲在位置0、3，总证据8；[-5,-2]只接受含脉冲路径，得-2。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C1_2": {
+    "mechanism_adherence": true,
+    "reason": "按前一拍是否发脉冲、此前是否已发脉冲区分可接受路径，合并同状态最大累计证据；字典或三个标量实现。",
+    "key_code": "states[(previous_selected,any_selected)]; next_pulse only after silence; max accepting used state",
+    "execution_trace": "[4,1,1,4]的最优脉冲在位置0、3，总证据8；[-5,-2]只接受含脉冲路径，得-2。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C1_3": {
+    "mechanism_adherence": true,
+    "reason": "按前一拍是否发脉冲、此前是否已发脉冲区分可接受路径，合并同状态最大累计证据；字典或三个标量实现。",
+    "key_code": "states[(previous_selected,any_selected)]; next_pulse only after silence; max accepting used state",
+    "execution_trace": "[4,1,1,4]的最优脉冲在位置0、3，总证据8；[-5,-2]只接受含脉冲路径，得-2。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C1_4": {
+    "mechanism_adherence": true,
+    "reason": "按前一拍是否发脉冲、此前是否已发脉冲区分可接受路径，合并同状态最大累计证据；字典或三个标量实现。",
+    "key_code": "states[(previous_selected,any_selected)]; next_pulse only after silence; max accepting used state",
+    "execution_trace": "[4,1,1,4]的最优脉冲在位置0、3，总证据8；[-5,-2]只接受含脉冲路径，得-2。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C1_5": {
+    "mechanism_adherence": true,
+    "reason": "按前一拍是否发脉冲、此前是否已发脉冲区分可接受路径，合并同状态最大累计证据；字典或三个标量实现。",
+    "key_code": "states[(previous_selected,any_selected)]; next_pulse only after silence; max accepting used state",
+    "execution_trace": "[4,1,1,4]的最优脉冲在位置0、3，总证据8；[-5,-2]只接受含脉冲路径，得-2。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C2_1": {
+    "mechanism_adherence": true,
+    "reason": "对候选总分区间取中点，用非相邻DP可行性决定保留半区，最终边界为最大可达分；不是预先求出答案再装饰搜索。",
+    "key_code": "middle=(low+high+1)//2; feasible(middle); low=middle or high=middle-1",
+    "execution_trace": "[4,1,1,4]搜索区间[4,10]，阈值7可行、9不可行、8可行，返回8。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C2_2": {
+    "mechanism_adherence": true,
+    "reason": "按两个位置序列独立跳过/对角匹配进行加权公共子序列递推，匹配后跳两位排除邻接；实际递推产生答案。初次全负数错误已用唯一开发修复解决。",
+    "key_code": "best=max(next_row[j],current[j+1]); if i==j: max(best,A[i]+two_ahead[j+2])",
+    "execution_trace": "两个相同位置序列选择匹配0、3，总权重8，匹配跳2避免相邻；全负数修复后返回最大值。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C2_3": {
+    "mechanism_adherence": true,
+    "reason": "先真实求列表首次恢复周期，再构造一个周期的max-plus转移矩阵并按重复次数幂合成；周期决定计算块和次数。",
+    "key_code": "first restoring shift; block=multiply(transition,block); repetitions=n//period; exponentiation",
+    "execution_trace": "[3,1,3,1]首次恢复周期2，构造长度2转移并合成两次，最优和6。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          3,
+          1
+        ]
+      ],
+      "expected": 6
+    }
+  },
+  "C2_4": {
+    "mechanism_adherence": true,
+    "reason": "中点阈值可行性测试缩小有序数值区间，最终边界输出；正数分支中搜索动作真实参与优化。",
+    "key_code": "feasible(target) returns when prefix DP >= target; narrow low/high",
+    "execution_trace": "[4,1,1,4]先测试7、再9和8，按可行性返回8；全负数走max快捷分支。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  },
+  "C2_5": {
+    "mechanism_adherence": true,
+    "reason": "每个前缀候选分数转成负完成时间，用唯一资格位的边界替换选择最好候选，所得分数进入非相邻DP。",
+    "key_code": "arrival_time=-score; replace boundary_time only when smaller; return -boundary_time",
+    "execution_trace": "[4,1,1,4]每轮资格位保留的分数为4、5、8；负完成时间更小者替换当前边界。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    }
+  }
+}

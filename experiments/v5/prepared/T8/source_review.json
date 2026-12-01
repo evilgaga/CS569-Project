@@ -1,0 +1,6 @@
+{
+  "description_preserved_exactly": true,
+  "status": "provisional_pending_human",
+  "evidence": "加权无环自动机的最小权接受路径：状态带signed费用、包括起点费用，按拓扑顺序合并最便宜前驱并加本状态费用。与网格三种有向移动的依赖关系对应，允许负费用而无需Dijkstra假设。",
+  "caveats": "属于熟悉的DAG动态规划同构，自动机结构未必需显式构建。来源的裁剪动作应对应目的地矩形限制；不假设它能改善已有滚动数组DP。首份有效来源保留。"
+}

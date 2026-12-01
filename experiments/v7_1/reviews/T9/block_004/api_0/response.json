@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyNL3zGDPejO5W3gv3Pkim0XDs6V",
+  "object": "chat.completion",
+  "created": 1795817191,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"rolling_row_dp\",\n      \"mapping_correctness\": \"correct\",\n      \"source_sufficiency\": \"weak\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"mapping_evidence\": \"Spreadsheet cells, neighbor dependencies, and recycled row buffers correspond consistently to DP cells, the LCS recurrence, and rolling-row storage.\",\n      \"source_evidence\": \"Spreadsheet terminology supplies a coherent visualization, but no independent spreadsheet task or grounded storage-recycling scenario is specified. This is weak source grounding, not a contradiction.\",\n      \"equivalence_evidence\": \"Both total inputs specify identical prefix restrictions, early exits, shorter-column orientation, initialization, recurrence, row retention, and output. Spreadsheet framing adds no substantive operation or cost cue.\",\n      \"public_information_evidence\": \"Uses only the supplied contract and algorithmic guidance. Disjoint-set rejection is compatible with the public workload; no hidden outputs, timings, or prior decisions appear.\"\n    },\n    {\n      \"id\": \"bit_parallel_frontier\",\n      \"mapping_correctness\": \"correct\",\n      \"source_sufficiency\": \"weak\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"mapping_evidence\": \"Bit addresses correspond to prefix positions and posting bitmaps to occurrence masks. The frontier is accurately distinguished from matched characters; row-increment bits and population count preserve the stated target interpretation.\",\n      \"source_evidence\": \"Posting bitmaps invoke a recognizable indexing mechanism, but no independent bitmap-index task is specified. The frontier update is presented as target machinery rather than grounded source-system behavior; no false source assertion is required.\",\n      \"equivalence_evidence\": \"Both total inputs provide the same masks, scan order, initialization, bitwise formulas, missing-mask behavior, early exits, frontier interpretation, and population-count output. Index terminology adds no operational information.\",\n      \"public_information_evidence\": \"Contains explicit algorithmic guidance but no private evaluation facts. Empty-prefix and disjoint-set handling follow the public contract and workload; no outputs, measurements, or previous decisions are disclosed.\"\n    },\n    {\n      \"id\": \"sparse_matches_lis\",\n      \"mapping_correctness\": \"correct\",\n      \"source_sufficiency\": \"weak\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"mapping_evidence\": \"Records map to character occurrences, keys to code points, and indexed matches to position groups. Descending groups and bisect_left consistently implement strictly increasing LIS without reusing a first-prefix occurrence.\",\n      \"source_evidence\": \"The indexed-join framing coherently describes matching records, but supplies no independent database objective grounding the descending-group and smallest-tail processing. This is an abstract constructed process, not an invalid database claim.\",\n      \"equivalence_evidence\": \"Both total inputs specify the same position index, scan order, descending match groups, smallest-tail updates, early exits, and returned count. Database language introduces neither external storage requirements nor additional operations.\",\n      \"public_information_evidence\": \"All stated restrictions and workload references are public. The join metaphor does not require prohibited database access, and the material contains no hidden cases, target outputs, timings, or prior decisions.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2351,
+    "completion_tokens": 754,
+    "total_tokens": 3105,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2348,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 66,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "You participate in a controlled software-planning study. Use only this context; do not claim unseen tests or timings. Give concise design justifications, not private reasoning."
+  },
+  {
+    "role": "user",
+    "content": "Task contract: Implement longest_increasing_subsequence(arr). arr is a Python list of integers. Return the length of a longest strictly increasing subsequence, preserving input order without requiring contiguity. Equal values cannot extend a subsequence. Empty list gives 0. Return an int, not a subsequence. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nInterface: longest_increasing_subsequence(arr)\nPublic examples: [\"assert longest_increasing_subsequence([10, 22, 9, 33, 21, 50, 41, 60]) == 5\", \"assert longest_increasing_subsequence([3, 10, 2, 1, 20]) == 3\", \"assert longest_increasing_subsequence([50, 3, 10, 7, 40, 80]) == 4 \"]\nPublic workload profile: Strictly increasing values, lengths 100 and 3000 matter equally.\nReturn JSON {candidates:[{id,strategy,mechanism,code}],exhaustion_reason}. Propose up to THREE meaningfully different correct strategies, each with complete Python source in code implementing the stated interface. Each strategy/mechanism <=60 words. Do not rename one strategy three times. If fewer are coherent, provide fewer and explain; no invented duplicates. No I/O, external state or tests. No measured performance claims. Code must implement the proposed mechanism; optimized changes to supplied source actions must be explicitly declared in mechanism. No source labels in code comments."
+  }
+]

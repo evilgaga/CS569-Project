@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozS7WIH0jjjEtx5jEwVYgG5yUBub",
+  "object": "chat.completion",
+  "created": 1795821331,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"empty-prefix early return\", \"shorter prefix used for bit positions\", \"per-character bit masks\", \"population-count result\"],\n      \"evidence\": \"`masks[ch] = masks.get(ch, 0) | bit`; `state = union & ~(union - (state << 1 | 1))`; `return state.bit_count()`.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"empty-prefix early return\", \"row sized to shorter prefix\", \"in-place single row\", \"saved diagonal and left values\"],\n      \"evidence\": \"`row = [0] * (n + 1)`; `upper = row[j]`; `value = diagonal + 1`; `row[j] = value`; `return row[n]`.\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"empty-prefix early return\", \"shorter prefix used for bit positions\", \"per-character bit masks\", \"population-count result\"],\n      \"evidence\": \"`masks[ch] = masks.get(ch, 0) | bit`; `state = combined & ~(combined - (state << 1 | 1))`; `return state.bit_count()`.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"empty-prefix early return\", \"shorter prefix used for bit positions\", \"per-character bit masks\", \"population-count result\"],\n      \"evidence\": \"`combined = frontier | matches`; `shifted = frontier << 1 | 1`; `frontier = combined & ~(combined - shifted)`; `return frontier.bit_count()`.\"\n    },\n    {\n      \"id\": \"B005\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"empty-prefix early return\", \"row sized to shorter prefix\", \"in-place single row\", \"saved diagonal and left values\"],\n      \"evidence\": \"`row = [0] * (m + 1)`; `above = row[i]`; `value = above if above >= left else left`; `row[i] = value`.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"empty-prefix early return\", \"row sized to shorter prefix\", \"in-place single row\", \"saved diagonal\", \"retains upper value when left is not larger\"],\n      \"evidence\": \"`upper = row[i]`; `row[i] = diagonal + 1`; `elif row[i - 1] > upper:`; `row[i] = row[i - 1]`; `diagonal = upper`.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1381,
+    "completion_tokens": 619,
+    "total_tokens": 2000,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1378,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

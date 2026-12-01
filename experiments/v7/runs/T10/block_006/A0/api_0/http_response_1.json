@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoxhodu1HGtGMqCcwE5M2PBVHoOl9",
+  "object": "chat.completion",
+  "created": 1795814616,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Compute a longest common subsequence between the input and its sorted distinct values using bit-parallel dynamic programming. This differs from tails, endpoint scans, and prefix-max trees. Python integer operations process many DP columns together; masks can require quadratic total bits in the number of distinct values.\",\n      \"mechanism\": \"Assign each distinct value a bit position in sorted order. Encode the LCS row's increments as a bitset. For each input value, update that bitset using shifts, subtraction, and Boolean operations. Its final population count is the LCS length. Sorted distinct columns ensure the common subsequence is strictly increasing.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    masks = {value: 1 << index\\n             for index, value in enumerate(sorted(set(arr)))}\\n    row = 0\\n    for value in arr:\\n        matches = row | masks[value]\\n        shifted = (row << 1) | 1\\n        row = matches & ~(matches - shifted)\\n    return bin(row).count('1')\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"One additional distinct, workload-relevant family is proposed. Alternative prefix-query structures would duplicate the frozen value-indexed recurrence, while scalar LCS would duplicate this candidate's family. Exhaustive subsequence search is distinct but has exponential worst-case work, making it an unattractive addition for length 3000.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1122,
+    "completion_tokens": 582,
+    "total_tokens": 1704,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1119,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 252,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

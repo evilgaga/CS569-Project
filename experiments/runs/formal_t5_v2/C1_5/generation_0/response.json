@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eobzi8WF02AV7mEVgADuK7QtMFrR3",
+  "object": "chat.completion",
+  "created": 1795731158,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Mapping: The ordered table maps to `item_list`, the requested key to `item`, and position markers to inclusive indices `low` and `high`. Sorted order permits discarding the left half when the middle value is smaller than `item`, or the right half when it is larger.\n\nPlan: Use iterative binary search. Return `True` on a middle-entry match; otherwise narrow the candidate range. Return `False` when the range is empty, including for empty input. This does not mutate the list and uses O(log n) time and O(1) auxiliary space.\n\n```python\ndef binary_search(item_list, item):\n    low, high = 0, len(item_list) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        value = item_list[mid]\n\n        if value == item:\n            return True\n        if value < item:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return False\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 463,
+    "completion_tokens": 212,
+    "total_tokens": 675,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

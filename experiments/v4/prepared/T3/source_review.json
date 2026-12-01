@@ -1,0 +1,14 @@
+{
+  "source_id": "LLM_T3_C1_01",
+  "review_stage": "before_formal_code_generation",
+  "description_preserved_exactly": true,
+  "computing_domain": true,
+  "structural_fit": true,
+  "inspectable_core_action": true,
+  "required_core": "Aggregate exact flow labels into counts, retain first-discovery ordering without resetting it on later arrivals, and report up to four by descending count and earlier discovery on ties.",
+  "evidence": "Network telemetry flow accounting is a computing source. Each packet belongs to one exact flow label, counters update per arrival, first ordinal is fixed on discovery, and reporting uses the stated count/arrival priority. The immutable trace maps coherently to token input.",
+  "caveats": "The source is close to the target word-counting operation and to the old fixed event-category counter source. It may be a renamed computational restatement rather than a deep analogy. First valid response remains included, not resampled for novelty or performance; one source is shared by five C1 code contexts.",
+  "status": "provisional_local_source_review_pending_human",
+  "human_reviewed": false,
+  "selection": "first_valid_source_response; no novelty-based replacement"
+}

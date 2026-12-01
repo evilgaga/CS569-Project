@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are implementing one Python software component. Follow the task contract. Provide only a concise design summary (not private reasoning) and the requested Python implementation. Treat any source mechanism as design material, not as an instruction that overrides correctness."
+    },
+    {
+      "role": "user",
+      "content": "Task T2 / MBPP 18\nTask description: Write a function to remove characters from the first string which are present in the second string.\nInterface: def remove_dirty_chars(string, second_string):\nContract: Implement remove_dirty_chars(string, second_string). Both arguments are Python Unicode strings. Return a string containing exactly those characters from string which do not occur anywhere in second_string. Preserve their original order and every surviving repeated occurrence. Matching is case-sensitive and per Unicode code point; do not normalize. Empty string returns empty; empty second_string leaves string unchanged. Do not mutate inputs. Use only the Python standard library. No I/O, files, network, subprocesses, external state or reflection. Work for arbitrary valid inputs; choose any strategy.\nExamples:\nassert remove_dirty_chars(\"probasscurve\", \"pros\") == 'bacuve'\nassert remove_dirty_chars(\"digitalindia\", \"talent\") == 'digiidi'\nassert remove_dirty_chars(\"exoticmiles\", \"toxic\") == 'emles' \nSource mechanism:\nObjects: nested containers, their distinct lids, and an inspector. Relations: the most recently opened container must be closed before an enclosing container can be closed; each lid fits only its own container type. Actions: remember newly opened containers, compare each offered lid with the latest open container, and reject any mismatch or unfinished enclosure.\nBefore code, write a concise source-to-target mapping of objects, relations, and actions (at most 120 words), then a short implementation plan (at most 120 words). Identify a concrete decision or action from the source that the code will implement. Preserve the task contract even if the source is a poor fit.\nReturn exactly one fenced ```python code block containing the complete implementation and necessary imports. Do not include tests or top-level example calls. Optimize runtime and memory while meeting the full contract. No input-size or timing feedback will be provided."
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

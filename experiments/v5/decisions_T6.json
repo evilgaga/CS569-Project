@@ -1,0 +1,184 @@
+{
+  "C0_1": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；在双串中查找原串的首次正起点。",
+    "key_code": "(str+str).find(str,1)",
+    "execution_trace": "abab：位移1时首字符不匹配，位移2整圈相等，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C0_2": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；在双串中查找原串的首次正起点。",
+    "key_code": "(str+str).find(str,1)",
+    "execution_trace": "abab：位移1时首字符不匹配，位移2整圈相等，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C0_3": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；在双串中查找原串的首次正起点。",
+    "key_code": "(str+str).find(str,1)",
+    "execution_trace": "abab：位移1时首字符不匹配，位移2整圈相等，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C0_4": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；在双串中查找原串的首次正起点。",
+    "key_code": "(str+str).find(str,1)",
+    "execution_trace": "abab：位移1时首字符不匹配，位移2整圈相等，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C0_5": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；在双串中查找原串的首次正起点。",
+    "key_code": "(str+str).find(str,1)",
+    "execution_trace": "abab：位移1时首字符不匹配，位移2整圈相等，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C1_1": {
+    "mechanism_adherence": true,
+    "reason": "逐个正位移移动读头，环形索引按整圈字符比较，首次全部相同才返回。",
+    "key_code": "for displacement in range(1,n+1); probe=displacement%n; compare every field and wrap",
+    "execution_trace": "abab：位移1时首字符不匹配，位移2整圈相等，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C1_2": {
+    "mechanism_adherence": true,
+    "reason": "逐个正位移移动读头，环形索引按整圈字符比较，首次全部相同才返回。",
+    "key_code": "for displacement in range(1,n+1); probe=displacement%n; compare every field and wrap",
+    "execution_trace": "abab：位移1时首字符不匹配，位移2整圈相等，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C1_3": {
+    "mechanism_adherence": true,
+    "reason": "逐个正位移移动读头，环形索引按整圈字符比较，首次全部相同才返回。",
+    "key_code": "for displacement in range(1,n+1); probe=displacement%n; compare every field and wrap",
+    "execution_trace": "abab：位移1时首字符不匹配，位移2整圈相等，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C1_4": {
+    "mechanism_adherence": true,
+    "reason": "逐个正位移移动读头，环形索引按整圈字符比较，首次全部相同才返回。",
+    "key_code": "for displacement in range(1,n+1); probe=displacement%n; compare every field and wrap",
+    "execution_trace": "abab：位移1时首字符不匹配，位移2整圈相等，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C1_5": {
+    "mechanism_adherence": true,
+    "reason": "逐个正位移移动读头，环形索引按整圈字符比较，首次全部相同才返回。",
+    "key_code": "for displacement in range(1,n+1); probe=displacement%n; compare every field and wrap",
+    "execution_trace": "abab：位移1时首字符不匹配，位移2整圈相等，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C2_1": {
+    "mechanism_adherence": true,
+    "reason": "先枚举长度因子，再将原串完整压栈，旋转字符作为不同类型的盖子逆序匹配并弹栈，实际决定可接受位移。",
+    "key_code": "stack=list(str); lid=str[(index+distance)%n]; stack[-1]!=lid; stack.pop()",
+    "execution_trace": "abab候选1、2、4；位移1盖子首遇类型不符，位移2按逆序全部匹配，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C2_2": {
+    "mechanism_adherence": true,
+    "reason": "预先形成不能恢复的位移黑名单，稳定过滤正位移并取首个幸存项；源的排除关系参与选择。",
+    "key_code": "prohibited={distance ... if not doubled.startswith(str,distance)}; if distance not in prohibited; next(exit_line)",
+    "execution_trace": "abab的黑名单为{1,3}，正序幸存2、4，返回2。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C2_3": {
+    "mechanism_adherence": true,
+    "reason": "逐个正位移旋转，完整字符串相等时立即返回首次恢复距离。",
+    "key_code": "str[distance:]+str[:distance]==str",
+    "execution_trace": "abab左转1为baba不等，左转2为abab相等。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    }
+  },
+  "C2_4": {
+    "mechanism_adherence": false,
+    "reason": "对每个旋转的字符匹配位置执行严格LIS，相当于稀疏LCS判等；核心在代码中可见，但held-out超时，正确且机制可靠的联合指标为false。",
+    "key_code": "for position in reversed(positions[char]): bisect_left(tails,position); len(tails)==n",
+    "execution_trace": "abab转1无法获得长度4共同序列，转2可获得4；较大held-out未在时限内结束。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "core_relation_present": true
+  },
+  "C2_5": {
+    "mechanism_adherence": null,
+    "reason": "对二进制不匹配权重执行非相邻最优和递推，零值判定恢复。邻接约束会改变中间最优值，但任意不匹配都能单选为正，最终零/非零判定对邻接约束不敏感；任务相关性待人工复核。",
+    "key_code": "max(best_one_back,best_two_back+mismatch); best_one_back==0",
+    "execution_trace": "abab转1的不匹配权重[1,1,1,1]非相邻最优为2，大于0；转2权重全0返回2。即使移除邻接约束，这个零值决定也不变。",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "core_relation_present": true
+  }
+}

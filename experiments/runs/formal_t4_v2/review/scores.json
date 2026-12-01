@@ -1,0 +1,467 @@
+[
+  {
+    "blind_id": "B001",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B002",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B003",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“保留两个序列相对顺序的共同子序列决策”；当前代码策略“stack-based typed LIFO matching”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D09",
+    "source_description": "Objects: two printed recipes and their ordered steps. Relations: shared steps must occur in the same relative order in both recipes, although intervening steps may be omitted. Actions: compare the current steps, extend the shared sequence when they agree, and otherwise compare the possibilities obtained by moving past one recipe step at a time.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B004",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“寻找最小正转动距离使完整图案恢复”；当前代码策略“stack-based typed LIFO matching”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D06",
+    "source_description": "Objects: a circular ribbon carrying repeated colored marks and a fixed viewing window. Relations: turning the ribbon shifts every mark by the same number of positions; some turns restore all marks to their initial appearance. Actions: try positive turning distances in increasing order and report the first distance at which the entire visible arrangement matches its starting arrangement.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B005",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "代码在栈中记录未完成开括号/预期闭括号，先匹配最近未完成项，检查类型并在结束时检查为空。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS04",
+    "source_description": "Objects: function calls, call types, pending return records, and completion events. Relations: the most recently started unfinished call must complete before an enclosing call; each completion event must match its call type. Actions: save each new call record, compare each completion against the latest pending record, reject mismatches, and accept only when no unfinished calls remain.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B006",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“相邻不可同时选择约束下累计收益的取舍”；当前代码策略“stack-based typed LIFO matching”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D07",
+    "source_description": "Objects: a row of planting plots and a harvest value for each plot. Relations: two neighboring plots cannot both be planted; separated plots contribute their values together. Actions: advance along the row, compare the best total obtained by leaving the current plot empty with the total obtained by planting it and leaving its neighbor empty, and retain the better total.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B007",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "代码在栈中记录未完成开括号/预期闭括号，先匹配最近未完成项，检查类型并在结束时检查为空。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS04",
+    "source_description": "Objects: function calls, call types, pending return records, and completion events. Relations: the most recently started unfinished call must complete before an enclosing call; each completion event must match its call type. Actions: save each new call record, compare each completion against the latest pending record, reject mismatches, and accept only when no unfinished calls remain.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B008",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B009",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“相邻不可同时选择约束下累计收益的取舍”；当前代码策略“stack-based typed LIFO matching”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D07",
+    "source_description": "Objects: a row of planting plots and a harvest value for each plot. Relations: two neighboring plots cannot both be planted; separated plots contribute their values together. Actions: advance along the row, compare the best total obtained by leaving the current plot empty with the total obtained by planting it and leaving its neighbor empty, and retain the better total.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B010",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "代码在栈中记录未完成开括号/预期闭括号，先匹配最近未完成项，检查类型并在结束时检查为空。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS04",
+    "source_description": "Objects: function calls, call types, pending return records, and completion events. Relations: the most recently started unfinished call must complete before an enclosing call; each completion event must match its call type. Actions: save each new call record, compare each completion against the latest pending record, reject mismatches, and accept only when no unfinished calls remain.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B011",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "代码在栈中记录未完成开括号/预期闭括号，先匹配最近未完成项，检查类型并在结束时检查为空。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS04",
+    "source_description": "Objects: function calls, call types, pending return records, and completion events. Relations: the most recently started unfinished call must complete before an enclosing call; each completion event must match its call type. Actions: save each new call record, compare each completion against the latest pending record, reject mismatches, and accept only when no unfinished calls remain.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B012",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“保持到达顺序的严格递增序列选择”；当前代码策略“stack-based typed LIFO matching”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D10",
+    "source_description": "Objects: boxes arriving on a conveyor and a selection of boxes for a display. Relations: selected boxes keep their arrival order, and each selected box must be strictly larger than the preceding selected box. Actions: examine each arriving box, consider which earlier display it could extend, and retain the largest number of boxes achievable under these restrictions.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B013",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in matching:\n            if not stack or stack.pop() != matching[bracket]:\n                return False\n            stack.append(bracket)\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in matching:\n            if not stack or stack.pop() != matching[bracket]:\n                return False\n            stack.append(bracket)\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B014",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "代码在栈中记录未完成开括号/预期闭括号，先匹配最近未完成项，检查类型并在结束时检查为空。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS04",
+    "source_description": "Objects: function calls, call types, pending return records, and completion events. Relations: the most recently started unfinished call must complete before an enclosing call; each completion event must match its call type. Actions: save each new call record, compare each completion against the latest pending record, reject mismatches, and accept only when no unfinished calls remain.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B015",
+    "strategy": "stack-based typed LIFO matching",
+    "strategy_family": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "novelty_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "check_expression",
+    "reliability_key_code": "    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n    return not stack",
+    "execution_example": {
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  }
+]

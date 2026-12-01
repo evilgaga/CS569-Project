@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozN0fXgJ1Qwuc3BkB33gdtaCQjYE",
+  "object": "chat.completion",
+  "created": 1795821014,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"overlap_then_dp\",\n      \"strategy\": \"Detect disjoint prefix alphabets before computing an exact rolling-row LCS fallback.\",\n      \"mechanism\": \"Retain empty-prefix handling, prefix alphabet overlap detection, and the standard LCS recurrence. Change detection to build only one character set and scan the other prefix with isdisjoint, reducing set storage. Retain the shorter prefix as the DP row dimension.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m < n:\\n        X, Y, m, n = Y, X, n, m\\n    a = X[:m]\\n    b = Y[:n]\\n    if set(b).isdisjoint(a):\\n        return 0\\n    row = [0] * (n + 1)\\n    for x in a:\\n        diagonal = 0\\n        left = 0\\n        for j, y in enumerate(b, 1):\\n            above = row[j]\\n            if x == y:\\n                value = diagonal + 1\\n            else:\\n                value = above if above > left else left\\n            row[j] = value\\n            diagonal = above\\n            left = value\\n    return row[n]\\n\"\n    },\n    {\n      \"id\": \"overlap_then_bits\",\n      \"strategy\": \"Detect disjoint prefix alphabets first, then use exact integer bit-parallel LCS for overlapping alphabets.\",\n      \"mechanism\": \"Retain alphabet-overlap detection and shorter-prefix storage. Replace the rolling-row fallback with supplied position masks and bit-parallel state updates, preserving exact Unicode character equality. Reject unconditional mask construction because disjoint inputs can return before allocating position masks.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m < n:\\n        X, Y, m, n = Y, X, n, m\\n    a = X[:m]\\n    b = Y[:n]\\n    if set(b).isdisjoint(a):\\n        return 0\\n    masks = {}\\n    for j, ch in enumerate(b):\\n        masks[ch] = masks.get(ch, 0) | (1 << j)\\n    state = 0\\n    for ch in a:\\n        matches = masks.get(ch, 0)\\n        combined = state | matches\\n        state = combined & ~(combined - ((state << 1) | 1))\\n    return bin(state).count('1')\\n\"\n    }\n  ],\n  \"selected_id\": \"overlap_then_dp\",\n  \"comparisons\": [\n    {\n      \"id\": \"overlap_then_dp\",\n      \"reason\": \"For disjoint prefixes of lengths 30 and 300, expected linear alphabet construction and scanning replace respectively 900 and 90,000 DP cells. The fallback uses O(min(m,n)) row storage; prefix slices additionally require O(m+n) storage.\"\n    },\n    {\n      \"id\": \"overlap_then_bits\",\n      \"reason\": \"The disjoint path has the same predicted costs at both public sizes. For overlapping inputs, integer operations can process multiple positions together, but mask construction and wider-integer operations add complexity without improving the supplied disjoint workload.\"\n    }\n  ],\n  \"selection_reason\": \"Commit overlap_then_dp before testing or timing. Both public sizes benefit from the same expected O(m+n) disjointness path. Retain the straightforward exact DP fallback because the supplied workload provides no reason to prefer a more complex overlapping-input mechanism.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 900,
+    "completion_tokens": 803,
+    "total_tokens": 1703,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,229 @@
+{
+  "C0_1": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；短维度滚动行LCS，匹配直接取对角+1，否则比较跳过值。",
+    "key_code": "if char==Y[j-1]: dp[j]=diagonal+1; elif left>above: dp[j]=left",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    }
+  },
+  "C0_2": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；短维度滚动行LCS，匹配直接取对角+1，否则比较跳过值。",
+    "key_code": "if char==Y[j-1]: dp[j]=diagonal+1; elif left>above: dp[j]=left",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    }
+  },
+  "C0_3": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；短维度滚动行LCS，匹配直接取对角+1，否则比较跳过值。",
+    "key_code": "if char==Y[j-1]: dp[j]=diagonal+1; elif left>above: dp[j]=left",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    }
+  },
+  "C0_4": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；短维度滚动行LCS，匹配直接取对角+1，否则比较跳过值。",
+    "key_code": "if char==Y[j-1]: dp[j]=diagonal+1; elif left>above: dp[j]=left",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    }
+  },
+  "C0_5": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；整数bitset同时更新多列LCS状态，不是滚动整数列表。",
+    "key_code": "combined=state|matches; state=combined & ~(combined-((state<<1)|1)); return state.bit_count()",
+    "execution_trace": "abc与ac：字符掩码和位并行状态更新后有两个置位，返回2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    }
+  },
+  "C1_1": {
+    "mechanism_adherence": true,
+    "reason": "位置网格保存后缀可获得最大共同消费积分，单头消费比较跳过值，相同头增加对角积分；实际实现FIFO来源的顺序依赖。",
+    "key_code": "best=max(below,dp[j+1]); if X[i]==Y[j]: best=max(best,1+diagonal)",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    }
+  },
+  "C1_2": {
+    "mechanism_adherence": true,
+    "reason": "位置网格保存后缀可获得最大共同消费积分，单头消费比较跳过值，相同头增加对角积分；实际实现FIFO来源的顺序依赖。",
+    "key_code": "best=max(below,dp[j+1]); if X[i]==Y[j]: best=max(best,1+diagonal)",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    }
+  },
+  "C1_3": {
+    "mechanism_adherence": true,
+    "reason": "位置网格保存后缀可获得最大共同消费积分，单头消费比较跳过值，相同头增加对角积分；实际实现FIFO来源的顺序依赖。",
+    "key_code": "best=max(below,dp[j+1]); if X[i]==Y[j]: best=max(best,1+diagonal)",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    }
+  },
+  "C1_4": {
+    "mechanism_adherence": true,
+    "reason": "位置网格保存后缀可获得最大共同消费积分，单头消费比较跳过值，相同头增加对角积分；实际实现FIFO来源的顺序依赖。",
+    "key_code": "best=max(below,dp[j+1]); if X[i]==Y[j]: best=max(best,1+diagonal)",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    }
+  },
+  "C1_5": {
+    "mechanism_adherence": true,
+    "reason": "位置网格保存后缀可获得最大共同消费积分，单头消费比较跳过值，相同头增加对角积分；实际实现FIFO来源的顺序依赖。",
+    "key_code": "best=max(below,dp[j+1]); if X[i]==Y[j]: best=max(best,1+diagonal)",
+    "execution_trace": "abc与ac：独发b不得分，共同消费a、c得2；只处理给定m,n前缀。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    }
+  },
+  "C2_1": {
+    "mechanism_adherence": true,
+    "reason": "真实求Y前缀首次旋转恢复周期，仅存一个周期的字符位置，再用周期块偏移查询下次匹配位置，更新最小消费位置前沿。",
+    "key_code": "period first restoring rotation; block_start=consumed-consumed%period; bisect_left(occurrences,offset); ends[target]=minimum next_end",
+    "execution_trace": "abab与abab：Y周期2，用周期内a位置0、b位置1在两块间定位下一次匹配，前沿扩至长度4。",
+    "execution_case": {
+      "args": [
+        "abab",
+        "abab",
+        4,
+        4
+      ],
+      "expected": 4
+    }
+  },
+  "C2_2": {
+    "mechanism_adherence": null,
+    "reason": "先算候选DP长度，再人为生成length+1张选票逐次计数并选领先者；形式计票可见，但是否超出已知分数的扩张编码待定。",
+    "key_code": "lengths=[above,row[j-1],...]; for _ in range(length+1): tallies[candidate]+=1; row[j]=tallies[winner]-1",
+    "execution_trace": "abc与ac终点候选长度1、1、2变成票数2、2、3，选第三候选解码2；这也是待定的数值编码问题。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "core_relation_present": true
+  },
+  "C2_3": {
+    "mechanism_adherence": null,
+    "reason": "三个前驱的单调长度被编码成增量选票，行内持续维护tallies/first_arrival再排名；票数由既有DP值生成，实质计票迁移待复核。",
+    "key_code": "while tallies[candidate]<target: +=1; first_arrival; max(eligible,key=(tallies,-first_arrival))",
+    "execution_trace": "abc与ac的匹配对角候选最终票数2领先跳过候选1，返回2；累计票由前驱分数差额生成。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "core_relation_present": true
+  },
+  "C2_4": {
+    "mechanism_adherence": true,
+    "reason": "保存实际候选公共子序列，以其字符为选票由Counter按候选ID累计，最高票候选进入下一状态；修正版允许安全__getitem__方法引用，采用原始代码。",
+    "key_code": "tallies.update(candidate_id for ... witness for _ in witness); leader=max(tallies,key=tallies.__getitem__)",
+    "execution_trace": "abc与ac终点候选见证含a、a、ac，对候选投票1、1、2，Counter选ac，最终长度2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    }
+  },
+  "C2_5": {
+    "mechanism_adherence": true,
+    "reason": "每个LCS子问题开一个依赖容器，按最近未完成依赖接收带键结果，子容器关闭后父容器才能计算并返回；memo避免重复计算。",
+    "key_code": "stack[-1] dependencies[len(values)] == key; values.append(value); memo[key]=result; stack.pop()",
+    "execution_trace": "根(3,2)先等待(2,1)，它先接收(1,1)/(2,0)结果，得到1后根共同消费c加1，得2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    }
+  }
+}

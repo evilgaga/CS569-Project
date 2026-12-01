@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoxa5n46mjLX1ETTZDUSDTew0ufFF",
+  "object": "chat.completion",
+  "created": 1795814137,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"Exhaustive subsequence enumeration in descending length\", \"Greedy find-based subsequence validation\", \"Shorter-prefix orientation\", \"Early empty and disjoint checks\"],\n      \"evidence\": \"`combinations(range(len(a)), length)` enumerates candidates; `b.find(a[index], start)` checks ordered matches.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"Myers-style insertion/deletion edit-distance frontier\", \"Furthest-reaching position per diagonal\", \"Greedy extension along equal code points\", \"Converts edit distance to LCS length\", \"Early empty and disjoint checks\"],\n      \"evidence\": \"`following[diagonal] = x` stores diagonal reach; `while x < m and y < n and (a[x] == b[y])` extends matches; returns `(m + n - distance) // 2`.\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"Single in-place DP row\", \"Saved previous diagonal value\", \"Shorter-prefix row allocation\", \"Early empty and disjoint checks\"],\n      \"evidence\": \"`above = dp[j]`; matches set `dp[j] = diagonal + 1`, mismatches may copy `dp[j - 1]`; `diagonal = above`.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"Exhaustive subsequence enumeration in descending length\", \"Filters code points absent from the other prefix\", \"Greedy scan-based subsequence validation\", \"Shorter-prefix orientation\", \"Early empty and disjoint checks\"],\n      \"evidence\": \"`common = set(a) & set(b)` filters inputs; `combinations(range(len(a)), length)` generates candidates; matching scans increment `matched`.\"\n    },\n    {\n      \"id\": \"B005\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"Indexes matching positions by code point\", \"Processes matching positions in reverse order\", \"Binary-search minimal-tail updates\", \"Shorter-prefix position indexing\", \"Early empty check\"],\n      \"evidence\": \"`positions.setdefault(ch, []).append(j)` indexes matches; `for j in reversed(positions.get(ch, ()))` feeds `bisect_left(tails, j)` and tail replacement.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"Myers-style insertion/deletion edit-distance frontier\", \"Furthest-reaching position per diagonal\", \"Greedy extension along equal code points\", \"Converts edit distance to LCS length\", \"Early empty and disjoint checks\"],\n      \"evidence\": \"`current[k] = x` stores diagonal reach after matching extension; `frontier = current` advances edit depth; returns `(m + n - d) // 2`.\"\n    },\n    {\n      \"id\": \"B007\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"Myers-style insertion/deletion edit-distance frontier\", \"Furthest-reaching position per diagonal\", \"Explicit boundary branches for diagonal transitions\", \"Greedy extension along equal code points\", \"Converts edit distance to LCS length\", \"Early empty and disjoint checks\"],\n      \"evidence\": \"Chooses `frontier[diagonal + 1]` or `frontier[diagonal - 1] + 1`, extends equal characters, stores `next_frontier[diagonal] = x`, and returns `(m + n - distance) // 2`.\"\n    },\n    {\n      \"id\": \"B008\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"Exhaustive subsequence enumeration in descending length\", \"Greedy find-based subsequence validation\", \"Shorter-prefix orientation\", \"Early empty and disjoint checks\"],\n      \"evidence\": \"`combinations(range(len(a)), length)` enumerates candidates; `position = b.find(a[index], position)` followed by `position += 1` enforces order.\"\n    },\n    {\n      \"id\": \"B009\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"Per-code-point position bitmasks\", \"Integer bit-parallel state updates\", \"Population-count result\", \"Shorter-prefix bitset orientation\", \"Early empty and disjoint checks\"],\n      \"evidence\": \"`masks[ch] = masks.get(ch, 0) | 1 << j`; `state = merged & ~(merged - shifted)` updates packed state; `bin(state).count('1')` returns its population count.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2315,
+    "completion_tokens": 1012,
+    "total_tokens": 3327,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2312,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

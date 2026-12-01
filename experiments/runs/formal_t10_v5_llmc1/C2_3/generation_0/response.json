@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoePzKyr0wbzRdZDbs9EEgF8BYKHo",
+  "object": "chat.completion",
+  "created": 1795740475,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Each square retains its entry toll plus the minimum accumulated route cost among reachable predecessors, evaluated only after those predecessors.\",\n  \"mapping\": \"Each input position is a square with toll -1. Its reachable predecessors are earlier positions with strictly smaller values; a virtual origin of cost 0 allows a route to start anywhere. A route's cost is the negative of its subsequence length, so the least costly route represents the longest strictly increasing subsequence. Processing positions in input order preserves route dependencies.\",\n  \"plan\": \"Compress values into ordered ranks. Maintain a Fenwick tree of minimum route costs for processed positions. Query ranks strictly below the current rank, add the current toll of -1, and retain this cost for subsequent positions. Negate the minimum cost encountered. This takes O(n log n) time and O(n) space without mutating the input.\",\n  \"reason\": \"Negative tolls are safe because routes always advance in input order and cannot form cycles. Excluding the current rank from predecessor queries prevents equal values from extending a subsequence.\"\n}\n```\n\n```python\ndef longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n\n    values = sorted(set(arr))\n    ranks = {value: i + 1 for i, value in enumerate(values)}\n    size = len(values)\n    tree = [0] * (size + 1)\n    best_cost = 0\n\n    for value in arr:\n        rank = ranks[value]\n\n        predecessor_cost = 0\n        index = rank - 1\n        while index > 0:\n            predecessor_cost = min(predecessor_cost, tree[index])\n            index -= index & -index\n\n        cost = predecessor_cost - 1\n        best_cost = min(best_cost, cost)\n\n        index = rank\n        while index <= size:\n            tree[index] = min(tree[index], cost)\n            index += index & -index\n\n    return -best_cost\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 743,
+    "completion_tokens": 526,
+    "total_tokens": 1269,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 98,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

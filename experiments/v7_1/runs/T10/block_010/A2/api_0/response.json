@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoydDcuhbdp1SuEvfF7SYHYyFHO9j",
+  "object": "chat.completion",
+  "created": 1795818175,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Compute the longest common subsequence between the input and its sorted distinct values using bit-parallel dynamic programming. This is a different family from tails, endpoint DP, and Fenwick prefix maxima. Python integer operations process many LCS columns together; their cost grows with the number of distinct values.\",\n      \"mechanism\": \"Preserve input order, strictness, nonmutation, and empty-input behavior. Replace the supplied endpoint, tails, and Fenwick actions with LCS updates against sorted unique values. Uniqueness prevents repeated values from extending the result. Encode LCS row increments as bits, update using integer arithmetic, and return their population count. No supplied source is incrementally optimized.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    positions = {value: index for index, value in enumerate(values)}\\n    state = 0\\n    for value in arr:\\n        matches = 1 << positions[value]\\n        combined = state | matches\\n        shifted = (state << 1) | 1\\n        state = combined & ~(combined - shifted)\\n    return state.bit_count()\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"One additional distinct family is supplied. LCS against sorted distinct values exactly characterizes strictly increasing subsequences. Alternative implementations of tails, endpoint DP, or ranked prefix maxima were omitted as duplicate families; no claim of exhaustive algorithm discovery is made.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2425,
+    "completion_tokens": 596,
+    "total_tokens": 3021,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2422,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 261,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,26 @@
+{
+  "status": "provisional_accepted",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "fa444ccca60457ae4801d305060360c4b27c53b1f7322a8e1d6bdb9e4e7d3607",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": true,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "grid_dynamic_programming": "Spreadsheet dependencies map to prefix-table dependencies. Both versions give identical initialization, recurrence, evaluation order, return value, and restrictions; no spreadsheet-specific behavior is required.",
+    "bit_parallel_frontier": "Packed-register positions and frontier bits map explicitly to Y positions and row increases. Masks, zero defaults, update formulas, and population-count return are identical and shared with the canonical core. Neither version requires fixed-width hardware.",
+    "indexed_match_chains": "Inverted-index postings map to matching Y positions, and summaries map to minimum chain endings. Both versions specify descending processing, identical binary-search replacement, and prevention of X-position reuse. Strict increase is explicit in the shared core and enforced by both descriptions."
+  },
+  "issues": [
+    "Provisional LLM review only, not human approval. No target-model outputs or measured times were provided.",
+    "The computing analogies are close to the implementation representations, especially packed registers and inverted indexes, but identify recognizable source mechanisms rather than merely renaming LCS."
+  ],
+  "utc": "2026-11-27T20:59:33.606352+00:00"
+}

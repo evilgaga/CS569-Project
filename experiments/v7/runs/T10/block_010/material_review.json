@@ -1,0 +1,27 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "9a0f62ab25611ad86bea020e21836d44abb7d5ea6bd66b3fc81ed6e73c326685",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": false,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "binary_search_tails": "Both versions convey the same tails invariant, bisect_left boundary, replacement/append operations, strictness, output, complexity, and restrictions. However, the scheduler has no independently described scheduling mechanism: slots, thresholds, and jobs largely rename tails entries, endpoints, and elements.",
+    "quadratic_dynamic_programming": "Both versions specify identical initialization, earlier-smaller eligibility, recurrence, traversal, and return behavior. The dependency-DAG interpretation supplies a meaningful computing-domain correspondence between paths and subsequences without adding a required graph-construction step.",
+    "fenwick_prefix_maximum": "Both versions specify identical compression, prefix-maximum queries, strict rank boundary, updates, output, and restrictions. However, database keys and records largely relabel ranks and elements; the operative mechanism remains the target's Fenwick algorithm rather than an independently explained database mechanism."
+  },
+  "issues": [
+    "The scheduler and database analogies are predominantly renamed target algorithms, not independently articulated source mechanisms. On that basis, distinct_mechanisms fails, although the three candidate algorithms themselves are distinct.",
+    "The recurrences and algorithm names are shared information, not asymmetric additions or concealed answer encoding.",
+    "This is a provisional LLM review, not human approval; the failed check rejects the set without outcome-based replacement."
+  ],
+  "utc": "2026-11-27T21:21:32.885379+00:00"
+}

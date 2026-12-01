@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Binary search maintains two bounds in an ordered domain, inspects a midpoint, and discards the half that cannot contain the sought boundary.",
+  "mapping": "Directory entries become integer candidate sums. The sought boundary is the largest achievable sum. Feasibility is monotone: if a nonadjacent subsequence reaches a threshold, it reaches every smaller threshold. A midpoint feasibility decision therefore determines which half of the candidate interval can be discarded.",
+  "plan": "Handle empty and all-nonpositive inputs directly. Otherwise, bound the answer between the largest element and the sum of positive elements. Binary-search this interval using a dynamic-programming threshold oracle with constant auxiliary space. Positive thresholds ensure that any successful selection is nonempty. Runtime is O(n log(R + 1)), where R is the initial interval width; auxiliary space is O(1).",
+  "reason": "The ordered midpoint inspection and half-interval elimination directly determine the returned optimum while preserving nonadjacency and nonempty-selection requirements."
+}

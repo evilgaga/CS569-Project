@@ -1,0 +1,71 @@
+{
+  "task": "T7",
+  "mbpp_id": 895,
+  "condition": "C2",
+  "trial": 2,
+  "source_id": "D09",
+  "kind": "real",
+  "config_version": "t7-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Ordered common-subsequence alignment extends a shared sequence when current steps match and explores alternative alignments by advancing one recipe at a time.",
+    "mapping": "Both recipes contain input position identifiers in order. Matching identifiers selects the corresponding value. Advancing both recipes by two after a match excludes adjacent input positions. Independent one-recipe skips explore omitted elements and alternative alignments. Weighted matches are optional, preserving correctness for negative values.",
+    "plan": "Handle empty input first. If every value is nonpositive, return the largest value, enforcing a nonempty selection. Otherwise compute weighted suffix alignment scores using independent skip transitions and matching transitions that advance two positions. Keep three rows for O(n) auxiliary memory and O(n²) runtime. A positive input value guarantees that the optimal alignment is nonempty.",
+    "reason": "The explicit nonpositive case fixes empty-selection answers for all-negative inputs. The remaining computation retains ordered matching and independent recipe-skip transitions as its optimization mechanism."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 1,
+  "initial_dev": {
+    "status": "fail",
+    "passed": 53,
+    "total": 56,
+    "failures": [
+      {
+        "case": 1,
+        "args": [
+          [
+            -5
+          ]
+        ],
+        "error": "AssertionError: expected -5; got 0"
+      },
+      {
+        "case": 2,
+        "args": [
+          [
+            -5,
+            -2
+          ]
+        ],
+        "error": "AssertionError: expected -2; got 0"
+      },
+      {
+        "case": 7,
+        "args": [
+          [
+            -2,
+            -1,
+            -3
+          ]
+        ],
+        "error": "AssertionError: expected -1; got 0"
+      }
+    ]
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 56,
+    "total": 56,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 149,
+    "total": 149,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:28:08.062958+00:00"
+}

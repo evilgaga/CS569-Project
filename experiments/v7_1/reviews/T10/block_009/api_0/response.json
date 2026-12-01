@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyP1Ydi4emTs0jLJwe6JcXW5UGXq",
+  "object": "chat.completion",
+  "created": 1795817295,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"candidates\":[{\"id\":\"tails_binary_search\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Index slots correspond to minimum attainable tails by length; replacement, append, lower-bound search, and index size preserve the stated LIS mechanism, including strictness and input order.\",\"source_evidence\":\"The database index is a structural label for tails maintenance, without an independently specified database goal or grounded indexing scenario. This is weak source grounding, not a contradiction.\",\"equivalence_evidence\":\"Shared core plus either presentation supplies the same invariant, search rule, updates, equality handling, return behavior, restrictions, and complexity. Database vocabulary adds no substantive operation or assumption.\",\"public_information_evidence\":\"The material uses the supplied task contract and explicit algorithm guidance. It introduces no hidden workloads, target outputs, timings, or prior decisions.\"},{\"id\":\"fenwick_prefix_maximum\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Channels correspond to compressed ranks, readings to attainable lengths, and hierarchical summaries to prefix maxima. Strict-prefix queries and maximum updates correctly preserve the LIS recurrence and exclude equal-value extension.\",\"source_evidence\":\"Telemetry supplies organizational vocabulary but no independent monitoring objective or concrete system setting. The abstract aggregator is coherent; its limited grounding makes it weak rather than invalid.\",\"equivalence_evidence\":\"Both total inputs specify compression, strict-prefix queries, incrementing, maximum updates, scan order, return behavior, restrictions, and identical complexity. Telemetry terminology adds no data collection or communication requirement.\",\"public_information_evidence\":\"All algorithmic guidance is openly supplied in the paired material. No hidden test information, measured performance, target outputs, or previous decisions are asserted.\"},{\"id\":\"quadratic_dynamic_programming\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Positions map to nodes and eligible earlier positions to predecessors. Forward edges form an acyclic graph; vertex-count path lengths follow the same initialization and recurrence as ending-position LIS lengths.\",\"source_evidence\":\"The dependency graph is a coherent abstract mechanism, but no independently grounded source system or source objective is specified. This meets the stated weak-grounding criterion without any contradictory assertion.\",\"equivalence_evidence\":\"Both total inputs provide identical predecessor eligibility, initialization, maximization, ordering, strictness, outputs, restrictions, and complexity. Graph language does not require explicit edge storage or extra computation.\",\"public_information_evidence\":\"The quadratic cost is explicitly supplied guidance, not an inferred timing result. Nothing adds hidden workloads, target outputs, or previous decisions beyond the public task material.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2564,
+    "completion_tokens": 564,
+    "total_tokens": 3128,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2561,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

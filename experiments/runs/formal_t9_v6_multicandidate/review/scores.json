@@ -1,0 +1,587 @@
+[
+  {
+    "task": "T9",
+    "implementation": "D3_1",
+    "condition": "D3",
+    "trial": 1,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "P3",
+    "selected_source_title": null,
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无类比；按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    shorter, longer = X[:m], Y[:n]\n    if m > n:\n        shorter, longer = longer, shorter\n\n    masks = {}\n    for position, char in enumerate(shorter):\n        masks[char] = masks.get(char, 0) | (1 << position)\n\n    frontier = 0\n    for char in longer:\n        mask = masks.get(char, 0)\n        if mask:\n            combined = frontier | mask\n            shifted = (frontier << 1) | 1\n            frontier = combined & ~(combined - shifted)\n\n    return frontier.bit_count()\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\D3_1\\final.py",
+    "source_sha256": "d2698c52bd5fc95c76a1a0add189cc4596371f7651d83acf830995b48262b123",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "D3_2",
+    "condition": "D3",
+    "trial": 2,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "P3",
+    "selected_source_title": null,
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无类比；按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(m):\n        char = X[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    state = 0\n    for j in range(n):\n        mask = masks.get(Y[j], 0)\n        if mask:\n            union = state | mask\n            shifted = (state << 1) | 1\n            state = union & ~(union - shifted)\n\n    return state.bit_count()\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\D3_2\\final.py",
+    "source_sha256": "09e7c5dace328d3bbf2bd196158cfb179f1cd367a6dec62f131c08963f6cbe2e",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "D3_3",
+    "condition": "D3",
+    "trial": 3,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "P3",
+    "selected_source_title": null,
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无类比；按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(m):\n        char = X[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    state = 0\n    for j in range(n):\n        mask = masks.get(Y[j], 0)\n        if mask:\n            combined = state | mask\n            shifted = (state << 1) | 1\n            state = combined & ~(combined - shifted)\n\n    return state.bit_count()\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\D3_3\\final.py",
+    "source_sha256": "7a1494ee5f4f2b62d5041c1daa28aeae7aeafe86b6cfbbd183a837ea5ed6837b",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "D3_4",
+    "condition": "D3",
+    "trial": 4,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "P3",
+    "selected_source_title": null,
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无类比；按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(m):\n        char = X[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    state = 0\n    for j in range(n):\n        mask = masks.get(Y[j], 0)\n        if mask:\n            combined = state | mask\n            state = combined & ~(combined - ((state << 1) | 1))\n\n    return state.bit_count()\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\D3_4\\final.py",
+    "source_sha256": "f43c9f8f8e5aa4b2b0c39a5ce4c1c50eee4916fa536adfc73c688b97353c8004",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "D3_5",
+    "condition": "D3",
+    "trial": 5,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "P3",
+    "selected_source_title": null,
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无类比；按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        shorter, shorter_length = X, m\n        longer, longer_length = Y, n\n    else:\n        shorter, shorter_length = Y, n\n        longer, longer_length = X, m\n\n    masks = {}\n    bit = 1\n    for i in range(shorter_length):\n        char = shorter[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    state = 0\n    for i in range(longer_length):\n        mask = masks.get(longer[i], 0)\n        if mask:\n            union = state | mask\n            shifted = (state << 1) | 1\n            state = union & ~(union - shifted)\n\n    return state.bit_count()\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\D3_5\\final.py",
+    "source_sha256": "4245070dc31553806ab05632bb9ca4bbbeaecbd6abc9ea9e01f044a74dd69105",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "S1_1",
+    "condition": "S1",
+    "trial": 1,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T9_B1_A3",
+    "selected_source_title": "Posting-List Joins with a Minimal-Endpoint Frontier",
+    "strategy": "sparse matching subsequence algorithm",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "构造字符倒排位置表，逆序遍历每批匹配位置，以bisect_left替换/追加最小终点，落实倒排连接和有序前沿。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        indexed, indexed_length = X, m\n        scanned, scanned_length = Y, n\n    else:\n        indexed, indexed_length = Y, n\n        scanned, scanned_length = X, m\n\n    postings = {}\n    for position in range(indexed_length):\n        character = indexed[position]\n        if character not in postings:\n            postings[character] = []\n        postings[character].append(position)\n\n    frontier = []\n    for i in range(scanned_length):\n        positions = postings.get(scanned[i])\n        if positions is None:\n            continue\n        for position in reversed(positions):\n            slot = bisect_left(frontier, position)\n            if slot == len(frontier):\n                frontier.append(position)\n            else:\n                frontier[slot] = position\n\n    return len(frontier)\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\S1_1\\final.py",
+    "source_sha256": "765fadf56af7b10374b1348c555d06684084d16b331f0ea1d5294d08b5ad4d37",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "索引abc，扫描ac依次给出位置0、2；最小终点前沿[0]、[0,2]，长度2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "S1_2",
+    "condition": "S1",
+    "trial": 2,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T9_B2_A1",
+    "selected_source_title": "Rolling Boundary State in a Dependency Grid",
+    "strategy": "rolling row dynamic programming",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "以previous/current两行扫网格，相等取左上+1，不等取上/左最大，交换行缓冲，落实扫描线依赖机制。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    previous = [0] * (n + 1)\n    current = [0] * (n + 1)\n\n    for i in range(m):\n        current[0] = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            if char == Y[j - 1]:\n                current[j] = previous[j - 1] + 1\n            else:\n                upper = previous[j]\n                left = current[j - 1]\n                current[j] = upper if upper >= left else left\n        previous, current = current, previous\n\n    return previous[n]\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\S1_2\\final.py",
+    "source_sha256": "50c0104d8d611670742ca67abf240b1732027e95a36ce4e656e62ea585a7b863",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的网格最终行[0,1,2]，返回2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "S1_3",
+    "condition": "S1",
+    "trial": 3,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T9_B3_A2",
+    "selected_source_title": "Bitmap Query Engine with Arithmetic Frontier Propagation",
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        shorter, longer = X, Y\n        short_len, long_len = m, n\n    else:\n        shorter, longer = Y, X\n        short_len, long_len = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(short_len):\n        char = shorter[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    frontier = 0\n    for i in range(long_len):\n        matches = masks.get(longer[i], 0)\n        if matches:\n            candidates = frontier | matches\n            boundaries = (frontier << 1) | 1\n            frontier = candidates & ~(candidates - boundaries)\n\n    return frontier.bit_count()\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\S1_3\\final.py",
+    "source_sha256": "7db2e7f608d6e39628f1d33cfbe341f67526ed78d8e74babf1662b9b0aa9f810",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "S1_4",
+    "condition": "S1",
+    "trial": 4,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T9_B4_A3",
+    "selected_source_title": "Bit-sliced score increments updated by carry propagation",
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(m):\n        char = X[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    state = 0\n    for j in range(n):\n        mask = masks.get(Y[j], 0)\n        if mask:\n            combined = state | mask\n            shifted = (state << 1) | 1\n            state = combined & ~(combined - shifted)\n\n    return state.bit_count()\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\S1_4\\final.py",
+    "source_sha256": "7a1494ee5f4f2b62d5041c1daa28aeae7aeafe86b6cfbbd183a837ea5ed6837b",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "S1_5",
+    "condition": "S1",
+    "trial": 5,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T9_B5_A3",
+    "selected_source_title": "Inverted-index event stream with ordered tail tracking",
+    "strategy": "sparse matching subsequence algorithm",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "构造字符倒排位置表，逆序遍历每批匹配位置，以bisect_left替换/追加最小终点，落实倒排连接和有序前沿。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        indexed, indexed_length = X, m\n        scanned, scanned_length = Y, n\n    else:\n        indexed, indexed_length = Y, n\n        scanned, scanned_length = X, m\n\n    positions = {}\n    for i in range(indexed_length):\n        char = indexed[i]\n        if char not in positions:\n            positions[char] = []\n        positions[char].append(i)\n\n    endpoints = []\n    for i in range(scanned_length):\n        matches = positions.get(scanned[i])\n        if matches is None:\n            continue\n        for position in reversed(matches):\n            slot = bisect_left(endpoints, position)\n            if slot == len(endpoints):\n                endpoints.append(position)\n            else:\n                endpoints[slot] = position\n\n    return len(endpoints)\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\S1_5\\final.py",
+    "source_sha256": "e6032e6d522ca317117641220a6035fef5d6134d45b3ffc42702b619a91a9ef2",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "索引abc，扫描ac依次给出位置0、2；最小终点前沿[0]、[0,2]，长度2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "M3_1",
+    "condition": "M3",
+    "trial": 1,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T9_B1_A2",
+    "selected_source_title": "Packed Frontier Updates Through Borrow Propagation",
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        packed, packed_len = X, m\n        scanned, scanned_len = Y, n\n    else:\n        packed, packed_len = Y, n\n        scanned, scanned_len = X, m\n\n    masks = {}\n    bit = 1\n    for i in range(packed_len):\n        char = packed[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    frontier = 0\n    for i in range(scanned_len):\n        mask = masks.get(scanned[i], 0)\n        if mask:\n            combined = frontier | mask\n            shifted = (frontier << 1) | 1\n            frontier = combined & ~(combined - shifted)\n\n    return frontier.bit_count()\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\M3_1\\final.py",
+    "source_sha256": "fe6f720e9c11e6e1b540c941fb5424b50c808ac6baf816d33455ab77d1b0edae",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "M3_2",
+    "condition": "M3",
+    "trial": 2,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T9_B2_A2",
+    "selected_source_title": "Packed Frontier Updates Through Borrow Propagation",
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        columns, width = X, m\n        rows, height = Y, n\n    else:\n        columns, width = Y, n\n        rows, height = X, m\n\n    masks = {}\n    bit = 1\n    for j in range(width):\n        char = columns[j]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    frontier = 0\n    for i in range(height):\n        combined = frontier | masks.get(rows[i], 0)\n        requests = (frontier << 1) | 1\n        frontier = combined & ~(combined - requests)\n\n    return frontier.bit_count()\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\M3_2\\final.py",
+    "source_sha256": "0e5afc3d54a3dcbfbaa2fcbb90abd20818e1d0288a327c657fa277f760328e78",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "M3_3",
+    "condition": "M3",
+    "trial": 3,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T9_B3_A2",
+    "selected_source_title": "Bitmap Query Engine with Arithmetic Frontier Propagation",
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        indexed, indexed_length = X, m\n        streamed, streamed_length = Y, n\n    else:\n        indexed, indexed_length = Y, n\n        streamed, streamed_length = X, m\n\n    masks = {}\n    bit = 1\n    for i in range(indexed_length):\n        char = indexed[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    frontier = 0\n    for i in range(streamed_length):\n        mask = masks.get(streamed[i], 0)\n        if mask:\n            candidates = frontier | mask\n            frontier = candidates & ~(\n                candidates - ((frontier << 1) | 1)\n            )\n\n    return frontier.bit_count()\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\M3_3\\final.py",
+    "source_sha256": "8b6cad6179aa314a7ab01d6036a8165fc9a1e8726c9c294d3a74daaa463e0df7",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "M3_4",
+    "condition": "M3",
+    "trial": 4,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T9_B4_A3",
+    "selected_source_title": "Bit-sliced score increments updated by carry propagation",
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        indexed, scanned = X, Y\n        width, scan_length = m, n\n    else:\n        indexed, scanned = Y, X\n        width, scan_length = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(width):\n        char = indexed[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    state = 0\n    for i in range(scan_length):\n        mask = masks.get(scanned[i], 0)\n        if mask:\n            combined = state | mask\n            shifted = (state << 1) | 1\n            state = combined & ~(combined - shifted)\n\n    return state.bit_count()\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\M3_4\\final.py",
+    "source_sha256": "45a06419f9ecec8cd9bc6b2750d208ae49f62cff580ce3a0996c91fd7d401a67",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T9",
+    "implementation": "M3_5",
+    "condition": "M3",
+    "trial": 5,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T9_B5_A2",
+    "selected_source_title": "Packed Boolean frontier with arithmetic carry propagation",
+    "strategy": "bitset LCS",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "key_code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        indexed, width = X, m\n        streamed, length = Y, n\n    else:\n        indexed, width = Y, n\n        streamed, length = X, m\n\n    masks = {}\n    bit = 1\n    for i in range(width):\n        char = indexed[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    frontier = 0\n    for i in range(length):\n        matches = masks.get(streamed[i], 0)\n        if matches:\n            union = frontier | matches\n            shifted = (frontier << 1) | 1\n            frontier = union & ~(union - shifted)\n\n    return frontier.bit_count()\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t9_v6_multicandidate\\M3_5\\final.py",
+    "source_sha256": "f3a5eaeee2335e9608b95d0304371cae275e09858898d0aa7904ee04bd1a915e",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  }
+]

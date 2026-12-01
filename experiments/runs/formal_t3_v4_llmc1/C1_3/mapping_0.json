@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Each exact label has a counter and an immutable first-arrival ordinal. Every arrival increments its counter; only discovery records an ordinal. Reporting ranks by descending count, then ascending discovery ordinal.",
+  "mapping": "The input list is the trace, strings are flow labels, and a dictionary is the accounting table. Exact string keys preserve case and empty tokens. Stored first-occurrence indices resolve frequency ties without modifying the input.",
+  "plan": "Scan once to record each token's count and first index. Use heapq.nsmallest to select at most four entries with ranking key (-count, first_index), then return their word-count pairs.",
+  "reason": "The accounting state and discovery-based tie ordering directly implement the source mechanism and satisfy the task contract."
+}

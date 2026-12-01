@@ -1,0 +1,40 @@
+{
+  "task": "T3",
+  "mbpp_id": 13,
+  "condition": "C1",
+  "trial": 3,
+  "source_id": "LLM_T3_C1_01",
+  "kind": "real",
+  "config_version": "t3-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Each exact label has a counter and an immutable first-arrival ordinal. Every arrival increments its counter; only discovery records an ordinal. Reporting ranks by descending count, then ascending discovery ordinal.",
+    "mapping": "The input list is the trace, strings are flow labels, and a dictionary is the accounting table. Exact string keys preserve case and empty tokens. Stored first-occurrence indices resolve frequency ties without modifying the input.",
+    "plan": "Scan once to record each token's count and first index. Use heapq.nsmallest to select at most four entries with ranking key (-count, first_index), then return their word-count pairs.",
+    "reason": "The accounting state and discovery-based tie ordering directly implement the source mechanism and satisfy the task contract."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:16:56.035881+00:00"
+}

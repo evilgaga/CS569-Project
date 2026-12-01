@@ -1,0 +1,581 @@
+[
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:07:52.573036+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:07:14.102838+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:06:22.713157+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:07:04.630743+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "N/A",
+    "mapping_metadata": {
+      "mapping_status": "N/A"
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:06:49.019161+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T1_C1_01",
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Heapify a private queue snapshot, then repeatedly remove its minimum timestamp until the dispatch budget or queue is exhausted, preserving duplicate records and leaving the original queue unchanged.",
+      "mapping": "Input integers act as event timestamps, each occurrence is a separate pending record, and n is the dispatch budget. A minimum heap of a copied input ensures each removal produces the next smallest value, including repeated occurrences.",
+      "plan": "Return an empty list immediately for a zero budget. Otherwise copy list1, heapify the copy, and pop its minimum min(n, len(list1)) times into the result.",
+      "reason": "The heap-based dispatch transition directly produces the required ascending values without mutating the input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:07:19.754976+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T1_C1_01",
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Heapify a private queue snapshot, then repeatedly remove its minimum timestamp until the dispatch budget or queue is exhausted, preserving duplicate records and leaving the original queue unchanged.",
+      "mapping": "Input integers serve as event timestamps, list1 is the original queue, and n is the dispatch budget. A copied minimum heap retains repeated values as separate entries. Each removal dispatches the earliest remaining timestamp, producing the required ascending list.",
+      "plan": "Return an empty list when n is zero. Otherwise copy list1, heapify the copy, and pop its minimum min(n, len(list1)) times into the result. This takes O(len(list1) + min(n, len(list1)) log(len(list1) + 1)) time and O(len(list1)) space.",
+      "reason": "The heap's minimum-removal invariant directly produces the smallest values in ascending order without mutating the input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:08:37.574063+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T1_C1_01",
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Heapify a private queue snapshot, then repeatedly remove its minimum timestamp until the dispatch budget or queue is exhausted, preserving duplicate records and leaving the original queue unchanged.",
+      "mapping": "Input integers serve as event timestamps, list occurrences as distinct pending records, and n as the dispatch budget. A copied list is the private queue snapshot. Minimum-heap removal produces ascending values while retaining repeated occurrences.",
+      "plan": "Return an empty list immediately when n is zero. Otherwise, copy list1, heapify the copy, and pop its minimum min(n, len(list1)) times into the result. The original list remains unchanged. Runtime is O(m + k log m) and auxiliary space is O(m + k), where m is the input length and k = min(n, m).",
+      "reason": "The required smallest values are exactly the timestamps dispatched by the source mechanism."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:07:49.557798+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T1_C1_01",
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Heapify a private queue snapshot, then repeatedly remove its minimum timestamp until the dispatch budget or queue is exhausted, preserving duplicate records and leaving the original queue unchanged.",
+      "mapping": "Each input integer represents an event timestamp, each occurrence remains a separate heap entry, and n is the dispatch budget. Minimum-heap removal produces the requested values in ascending order without modifying list1.",
+      "plan": "Return immediately for a zero budget. Otherwise copy list1, heapify the copy, and pop its minimum min(n, len(list1)) times into the result. This takes O(len(list1) + k log(len(list1))) time and O(len(list1) + k) space for k returned values.",
+      "reason": "The required smallest-value selection directly implements budget-limited earliest-event dispatch from a private minimum-heap snapshot."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:07:11.062671+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T1_C1_01",
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Heapify a private queue snapshot, then repeatedly remove its minimum timestamp until the dispatch budget or queue is exhausted. Equal timestamps remain separate entries, and the original queue is unchanged.",
+      "mapping": "Input integers represent event timestamps, list occurrences represent separate event records, and n is the dispatch budget. A copied list is the private snapshot. Minimum-heap removals yield the smallest values in ascending order while preserving duplicate occurrences.",
+      "plan": "Return an empty list when n is zero. Otherwise, copy list1, heapify the copy with heapq.heapify, and pop its minimum min(n, len(list1)) times into the result.",
+      "reason": "The heap snapshot and budget-limited minimum removals directly produce the required result without mutating the input."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:06:28.343717+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D08",
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "A square's retained route cost is the minimum over reachable predecessors of the predecessor's retained cost plus the entry toll. Predecessors must be resolved before their dependent square.",
+      "mapping": "Square (i, j) represents having examined i input occurrences and selected j. Its predecessors either skip occurrence i with toll zero or select it with toll list1[i-1]. Thus the cheapest route to (len(list1), k) selects k occurrences with minimum total value, which are precisely k smallest values, allowing interchangeable ties. Negative tolls are safe because the grid is acyclic.",
+      "plan": "Compute minimum route costs using a rolling array, updating selection counts downward so each transition uses the preceding layer. Record whether each square's cheapest route selected the current occurrence. Trace back from the destination to recover the selected occurrences, then sort them. Preserve the input. Time and traceback storage are O(len(list1) * k), where k = min(n, len(list1)).",
+      "reason": "The predecessor-cost-plus-toll recurrence directly determines which occurrences enter the result; it is not auxiliary preprocessing."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:07:43.722637+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D08",
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Each reachable state retains the least route cost obtained by extending a reachable predecessor and paying the next entry toll. Predecessor states must be computed before their dependent states.",
+      "mapping": "A route processes input occurrences in order, either bypassing an occurrence with zero toll or entering its selection square and paying its integer value. State (i, j) represents processing i occurrences and selecting j. The cheapest route to (len(list1), k) selects a minimum-sum k-element subset, which necessarily contains the k smallest values, including repeated occurrences. Negative tolls are safe because the route graph is acyclic.",
+      "plan": "Maintain minimum route costs and linked selection histories for each selection count. Process counts downward for each occurrence so transitions use only predecessors from the previous input prefix. Extend a predecessor by adding the current value, retaining the cheaper route. Reconstruct the final selection and sort it. Time is O(len(list1) * k + k log k); live history storage is O(k²), where k = min(n, len(list1)).",
+      "reason": "The minimum-cost predecessor transition directly determines which occurrences are returned, preserving the mandatory mechanism without modifying the input."
+    },
+    "outcome": "code_incorrect",
+    "correct": false,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "timeout",
+      "timeout_seconds": 15,
+      "memory_limit_mib": 1024
+    },
+    "utc": "2026-11-26T23:08:31.450094+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D01",
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Fill a fixed-capacity qualifying group, then replace its slowest member only when a faster arrival appears. Announce the final group in increasing time order.",
+      "mapping": "Each integer is a racer's finish time. The qualifying capacity is min(n, len(list1)). A max-heap retains qualifying values, with its largest value defining the boundary. Duplicate values represent distinct arrivals and remain separate entries.",
+      "plan": "Return immediately for zero capacity. Store negated values in a min-heap to represent a max-heap. Admit values until capacity is reached; afterward, replace the root only when the incoming value is smaller than the current largest qualifier. Sort the retained values in ascending order without modifying the input.",
+      "reason": "The heap boundary and strict replacement condition directly realize the required qualifying mechanism. Runtime is O(len(list1) log(k + 1) + k log(k + 1)) and auxiliary space is O(k), where k = min(n, len(list1))."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:07:59.640056+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D10",
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Maintain the smallest possible ending value for each achievable length of an arrival-order, strictly increasing subsequence. An arriving value extends the longest earlier subsequence whose ending is strictly smaller, preserving the maximum achievable length.",
+      "mapping": "Treat input integers as arriving boxes. Binary search over subsequence tails finds the longest display each value can extend. Store each value in the pile corresponding to its resulting display length. Each pile is nonincreasing because a tail is replaced only by an equal or smaller value. Reversing these piles therefore creates sorted streams containing every input occurrence; merging those streams produces the requested smallest values.",
+      "plan": "Use bisect_left to update minimal subsequence tails and append each value to its associated pile. Reverse each pile and lazily merge the resulting ascending streams with heapq.merge. Take at most n merged values with itertools.islice. Return immediately for n equal to zero. The input remains unchanged.",
+      "reason": "The increasing-subsequence state transition directly constructs the sorted streams used to compute the result, rather than serving as unrelated preprocessing. Equal values remain separate occurrences."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:06:45.552545+00:00"
+  },
+  {
+    "task": "T1",
+    "mbpp_id": 10,
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D02",
+    "kind": "real",
+    "config_version": "t1-v4-llmc1",
+    "mapping_status": "MAPPED",
+    "mapping_metadata": {
+      "mapping_status": "MAPPED",
+      "source_core_mechanism": "Reject each visitor whose badge belongs to the prohibited register; append every other visitor to the exit line in arrival order.",
+      "mapping": "Each integer occurrence is a visitor. Sorting a copy establishes ascending arrival order, and each occurrence receives its position as a unique badge. The prohibited register contains positions n and above. Stable admission filtering therefore retains precisely the smallest requested occurrences, including duplicates.",
+      "plan": "Return an empty list immediately when n is zero. Otherwise sort a copy of the input, represent prohibited positions with a range, and inspect each position for register membership. Append only unbarred values in their existing order.",
+      "reason": "Register membership directly determines which occurrences enter the result. Stable filtering preserves ascending order, unique positional badges preserve duplicates, and sorting a copy leaves the input unchanged."
+    },
+    "outcome": "code_correct_pending_review",
+    "correct": true,
+    "code_generated": true,
+    "selected_generation": 0,
+    "initial_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "final_dev": {
+      "status": "pass",
+      "passed": 72,
+      "total": 72,
+      "failures": []
+    },
+    "heldout": {
+      "status": "pass",
+      "passed": 327,
+      "total": 327,
+      "failures": []
+    },
+    "utc": "2026-11-26T23:07:01.566503+00:00"
+  }
+]

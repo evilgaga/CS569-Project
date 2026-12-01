@@ -1,0 +1,101 @@
+{
+  "status": "provisional_code_only",
+  "items": [
+    {
+      "id": "B003",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "Sorted unique value ranks",
+        "Fenwick tree for prefix maxima",
+        "Queries ranks strictly below the current rank"
+      ],
+      "evidence": "'values = sorted(set(arr))'; queries from 'index = rank - 1' using 'index -= index & -index', then updates maxima using 'index += index & -index'.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Minimum tail values by subsequence length",
+        "Leftmost insertion prevents equal-value extension"
+      ],
+      "evidence": "'position = bisect_left(tails, value)' followed by 'tails.append(value)' or 'tails[position] = value'; returns 'len(tails)'.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "Per-index subsequence lengths",
+        "Strict predecessor comparison",
+        "Running maximum"
+      ],
+      "evidence": "Scans 'for j in range(i)' and updates 'best = max(best, lengths[j] + 1)' when 'arr[j] < arr[i]'.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B007",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Sorted unique value bit positions",
+        "Bit-parallel subsequence dynamic programming",
+        "Population-count result"
+      ],
+      "evidence": "Updates packed state with 'matches = state | masks[value]', 'shifted = state << 1 | 1', and 'state = matches & ~(matches - shifted)'; returns 'state.bit_count()'.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "sorted distinct value ranks",
+        "bit-parallel LCS row updates",
+        "integer bitmask state",
+        "population-count result",
+        "provisional pending human review"
+      ],
+      "evidence": "Maps each distinct value to a bit position, then updates row using matches & ~(matches - ((row << 1) | 1)). The final bit count represents the LCS length against sorted unique values; no tree or binary-search tails are maintained.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B002",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "sorted distinct value ranks",
+        "bit-parallel LCS row updates",
+        "integer bitmask state",
+        "population-count result",
+        "provisional pending human review"
+      ],
+      "evidence": "Combines the current value mask with row and applies the same subtraction-based bit-parallel row update. Returns row.bit_count(); reversing the operands of bitwise OR does not change the mechanism.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "explicit stack traversal",
+        "take-or-skip branching",
+        "strict-increase inclusion check",
+        "remaining-length upper-bound pruning",
+        "provisional pending human review"
+      ],
+      "evidence": "Stack states track the next index, last selected value, and selected length. Each unpruned state branches into skipping the value and, when strictly increasing, taking it; branches unable to exceed best are discarded.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

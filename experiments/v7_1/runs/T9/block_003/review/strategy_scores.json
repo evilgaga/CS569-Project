@@ -1,0 +1,138 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Exhaustive subsequence enumeration in descending length",
+        "Greedy subsequence verification using string searches",
+        "Enumerates the shorter prefix",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"for candidate in combinations(a, length)\" enumerates candidates; \"position = b.find(char, start)\" checks ordered matches; \"return length\" accepts the first successful length.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place row with saved diagonal",
+        "Row width follows the shorter prefix",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"row = [0] * (len(b) + 1)\" stores one row; \"above = row[j]\" preserves the old cell; \"row[j] = diagonal + 1\" and \"row[j] = row[j - 1]\" implement LCS transitions.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Edit-distance-layer diagonal frontier search",
+        "Tracks furthest reachable position per diagonal",
+        "Extends matching runs greedily",
+        "Converts insertion/deletion distance to LCS length",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"for d in range(m + n + 1)\" and \"for k in range(-d, d + 1, 2)\" expand distance layers; \"frontier[k] = x\" records reach after matching-run extension; \"return (m + n - d) // 2\" computes LCS length.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B007",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Indexes character occurrence positions",
+        "Processes matching positions in reverse order",
+        "Maintains increasing-subsequence tails using binary search",
+        "Indexes the shorter prefix"
+      ],
+      "evidence": "\"positions.setdefault(char, []).append(j)\" indexes matches; \"for j in reversed(positions.get(char, ()))\" visits matching positions; \"k = bisect_left(tails, j)\" followed by append or replacement maintains tails; \"return len(tails)\" gives the result.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B009",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Character-position integer masks",
+        "Bitset width follows the shorter prefix",
+        "Skips characters without matching positions",
+        "Population count gives the result"
+      ],
+      "evidence": "\"masks[char] = masks.get(char, 0) | 1 << j\" builds masks; \"state = merged & ~(merged - shifted)\" updates bitset state; \"return bin(state).count('1')\" extracts the length.",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B002",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "empty-prefix and disjoint-character early returns",
+        "shorter-prefix orientation",
+        "exhaustive index-combination enumeration in descending subsequence length",
+        "greedy subsequence verification using successive string finds",
+        "provisional pending human review"
+      ],
+      "evidence": "Enumerates combinations of indices in the shorter prefix and advances a position through the other prefix with find. Returns the first length whose selected characters all match in order.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "empty-prefix and disjoint-character early returns",
+        "insertion/deletion edit-distance diagonal frontier",
+        "furthest-reaching coordinate updates",
+        "greedy equal-character diagonal extension with explicit lower bounds",
+        "LCS length derived from terminal edit distance",
+        "provisional pending human review"
+      ],
+      "evidence": "For each distance, builds next_frontier from neighboring diagonals, extends matching characters, and stores the furthest x coordinate per diagonal. On reaching both endpoints, returns (m + n - distance) // 2.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "empty-prefix and disjoint-character early returns",
+        "shorter-prefix orientation",
+        "exhaustive index-combination enumeration in descending subsequence length",
+        "greedy subsequence verification using successive string finds",
+        "provisional pending human review"
+      ],
+      "evidence": "Enumerates combinations of shorter-prefix indices, searches each selected character starting at position, and advances position to match + 1. Returns the first fully verified candidate length.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B008",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "empty-prefix and disjoint-character early returns",
+        "insertion/deletion edit-distance diagonal frontier",
+        "furthest-reaching coordinate updates",
+        "greedy equal-character diagonal extension",
+        "LCS length derived from terminal edit distance",
+        "provisional pending human review"
+      ],
+      "evidence": "Builds a new frontier for each distance by selecting a neighboring diagonal's coordinate, then advances i and j through equal characters. Stores i per diagonal and returns (m + n - distance) // 2 when both endpoints are reached.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

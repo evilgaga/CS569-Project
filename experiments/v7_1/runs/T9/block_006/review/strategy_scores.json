@@ -1,0 +1,93 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B002",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Indexes matching positions by character",
+        "Visits each character's matching positions in reverse order",
+        "Maintains increasing-subsequence tails using binary search",
+        "Swaps inputs to index the shorter prefix"
+      ],
+      "evidence": "“positions.setdefault(Y[j], []).append(j)”; “for j in reversed(positions.get(X[i], ()))”; “k = bisect_left(tails, j)”; “tails[k] = j”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Myers-style insertion/deletion edit-distance frontier",
+        "Tracks furthest-reaching positions on edit-graph diagonals",
+        "Greedily extends equal-character runs",
+        "Converts minimum insertion/deletion distance to LCS length"
+      ],
+      "evidence": "“frontier = {1: 0}”; “for distance in range(m + n + 1)”; “frontier[diagonal] = x”; “return (m + n - distance) // 2”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place DP row with a saved previous diagonal",
+        "Swaps inputs to store the shorter prefix dimension",
+        "Returns 0 for an empty prefix"
+      ],
+      "evidence": "“row = [0] * (n + 1)”; “above = row[j]”; “row[j] = diagonal + 1”; “diagonal = above”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Encodes character match positions as integer bit masks",
+        "Updates a packed LCS frontier with bitwise operations and subtraction",
+        "Counts frontier bits for the result",
+        "Swaps inputs to use the shorter prefix as the bit dimension"
+      ],
+      "evidence": "“masks[ch] = masks.get(ch, 0) | 1 << j”; “state = combined & ~(combined - (state << 1 | 1))”; “return state.bit_count()”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "edit-distance-layer diagonal frontier",
+        "furthest-reaching position per diagonal",
+        "greedy extension across equal code points",
+        "LCS length derived from insertion/deletion distance",
+        "empty-prefix early return",
+        "provisional pending human review"
+      ],
+      "evidence": "Each edits layer builds next_frontier from neighboring diagonals, stores the furthest x reached after extending matching characters, and returns (m + n - edits) // 2 upon reaching both prefix ends.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "edit-distance-layer diagonal frontier",
+        "furthest-reaching position per diagonal",
+        "greedy extension across equal code points",
+        "LCS length derived from insertion/deletion distance",
+        "empty-prefix early return",
+        "provisional pending human review"
+      ],
+      "evidence": "Each distance layer selects x from adjacent frontier diagonals, advances x and y through equal characters, and stores the resulting x by diagonal. Reaching both prefix ends returns (m + n - distance) // 2.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

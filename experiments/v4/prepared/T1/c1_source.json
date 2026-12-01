@@ -1,0 +1,18 @@
+{
+  "id": "LLM_T1_C1_01",
+  "domain": "computing",
+  "provenance": "llm-generated-independent-context",
+  "description": "Objects: A discrete event simulator has pending event records, integer timestamps, a dispatch budget, and a private queue snapshot. Relations: A minimum heap orders the snapshot by timestamp while retaining separate records with equal timestamps. Actions: Heapify the snapshot, repeatedly remove its earliest event until the budget or queue is exhausted, and record dispatched timestamps without modifying the original queue.",
+  "title": "Budgeted Dispatch from a Simulation Event Queue",
+  "core_mechanism": "A minimum heap exposes the earliest pending timestamp at its root. Removing that event restores the heap invariant before the next dispatch. Each removal therefore yields a timestamp no smaller than the preceding one. Separate records preserve timestamp multiplicity. A zero dispatch budget performs no removals, and queue exhaustion safely terminates an oversized budget. Operating on a snapshot isolates the original queue from changes.",
+  "mapping_rationale": "Pending event records correspond to individual input occurrences, timestamps to integer values, and the dispatch budget to n. Heap extraction corresponds to selecting the next smallest occurrence. The recorded timestamps form the ascending result, including duplicates. Queue exhaustion limits the result to the available occurrences, while the private snapshot preserves the input.",
+  "provider": "OpenAI",
+  "model": "gpt-6.1-sol",
+  "response_id": "chatcmpl-EocoZmLx9Hxu6U3M1aSRUSpyCDqH7",
+  "request_path": "runs\\formal_t1_v4_llmc1\\source_generation\\attempt_0\\request.json",
+  "response_path": "runs\\formal_t1_v4_llmc1\\source_generation\\attempt_0\\response.json",
+  "source_response_sha256": "f5716ecafbce10a08d22c3ca2c24ba39cf0855efb7572d972078c73c48d21b31",
+  "generation_attempt": 0,
+  "word_count": 60,
+  "utc": "2026-11-26T23:05:20.665389+00:00"
+}

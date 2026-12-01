@@ -1,0 +1,85 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Empty tails initialization",
+        "Minimum-tail replacement fast path",
+        "Left-biased binary search prevents equal values extending length",
+        "Does not mutate input"
+      ],
+      "evidence": "`tails.append(value)` initializes; `value <= tails[0]` replaces the minimum; `bisect_left(tails, value)` locates subsequent append or replacement positions; `return len(tails)`."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Empty tails initialization",
+        "Minimum-tail replacement fast path",
+        "Maximum-tail extension fast path",
+        "Left-biased binary search for remaining values",
+        "Does not mutate input"
+      ],
+      "evidence": "`value` is not used: `tails.append(x)` initializes; `x <= tails[0]` replaces; `x > tails[-1]` extends; otherwise `tails[bisect_left(tails, x)] = x`."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Binary search for every value",
+        "Append or replace a tail",
+        "Equal values cannot extend length",
+        "Does not mutate input"
+      ],
+      "evidence": "`position = bisect_left(tails, x)`; `position == len(tails)` selects `tails.append(x)`; otherwise `tails[position] = x`; `return len(tails)`."
+    },
+    {
+      "id": "B004",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Binary search for every value",
+        "Append or replace a tail",
+        "Equal values cannot extend length",
+        "Does not mutate input"
+      ],
+      "evidence": "`i = bisect_left(tails, x)`; `i == len(tails)` selects `tails.append(x)`; otherwise `tails[i] = x`; `return len(tails)`."
+    },
+    {
+      "id": "B005",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Explicit empty-input return",
+        "Tails seeded from first input element",
+        "Minimum-tail replacement fast path",
+        "Maximum-tail extension fast path",
+        "Left-biased binary search for remaining values",
+        "Does not mutate input"
+      ],
+      "evidence": "`if not arr: return 0`; `tails = [arr[0]]`; `x <= tails[0]` replaces; `x > tails[-1]` extends; otherwise `tails[bisect_left(tails, x)] = x`."
+    },
+    {
+      "id": "B006",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Binary search for every value",
+        "Append or replace a tail",
+        "Equal values cannot extend length",
+        "Does not mutate input"
+      ],
+      "evidence": "`index = bisect_left(tails, value)`; `index == len(tails)` selects `tails.append(value)`; otherwise `tails[index] = value`; `return len(tails)`."
+    }
+  ]
+}

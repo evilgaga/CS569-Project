@@ -1,0 +1,548 @@
+[
+  {
+    "args": [
+      "",
+      ""
+    ],
+    "expected": ""
+  },
+  {
+    "args": [
+      "",
+      "abc"
+    ],
+    "expected": ""
+  },
+  {
+    "args": [
+      "abc",
+      ""
+    ],
+    "expected": "abc"
+  },
+  {
+    "args": [
+      "aaa",
+      "a"
+    ],
+    "expected": ""
+  },
+  {
+    "args": [
+      "AbBa",
+      "aB"
+    ],
+    "expected": "Ab"
+  },
+  {
+    "args": [
+      "a🙂中a🙂",
+      "🙂"
+    ],
+    "expected": "a中a"
+  },
+  {
+    "args": [
+      "é́é",
+      "é"
+    ],
+    "expected": "́"
+  },
+  {
+    "args": [
+      "\u0000xÿ",
+      "\u0000ÿ"
+    ],
+    "expected": "x"
+  },
+  {
+    "args": [
+      "中AéA🙂aAAB1\naaAB́2🙂́\u0000AÁ1́AB\n0Áé \u0000é🙂1 éAbéB中中é\ń1\n0\n a2b́00\ná221B\n",
+      "\u0000中a"
+    ],
+    "expected": "AéA🙂AAB1\nAB́2🙂́AÁ1́AB\n0Áé é🙂1 éAbéBé\ń1\n0\n 2b́00\ń221B\n"
+  },
+  {
+    "args": [
+      "2🙂\u0000\u0000é\n2́BB🙂BéAB🙂🙂2 1AéB0中2B0é\u00002́1aB bbB́\n2中中A0",
+      "中\n🙂中a🙂21中"
+    ],
+    "expected": "\u0000\u0000é́BBBéAB AéB0B0é\u0000́B bbB́A0"
+  },
+  {
+    "args": [
+      "\n0\né🙂\u0000\n 1b́2101 \u0000\n🙂B\u0000\nB1bá\u00001́ \n\u0000\n1中BéAb",
+      "Bb\u0000B2bb2B0B22́  "
+    ],
+    "expected": "\n\né🙂\n111\n🙂\n1a1\n\n1中éA"
+  },
+  {
+    "args": [
+      "é b \n中B\u0000 ́🙂bé0 \u0000ab B\n10B\n2ééA中🙂中22 a中́́1 é\u000000B10́bA\nÁéB中🙂b",
+      "AB0\u0000́中0bá0🙂\n0́bBa"
+    ],
+    "expected": "é   é  12éé22 1 é1é"
+  },
+  {
+    "args": [
+      "🙂 \n0\u00002\n🙂 中 B102中1中1",
+      "中A\u0000\n"
+    ],
+    "expected": "🙂 02🙂  B10211"
+  },
+  {
+    "args": [
+      "́ 2中 \n\u0000\u0000bé́1A中🙂 22é0中a1ééé́BB\n中\u0000b🙂中\u0000B2Aá A0b\ń\u0000中 b\u0000Baa\n\u0000\u0000🙂🙂éABb é🙂é\u0000\na a éA1B\u0000́",
+      "b中́ "
+    ],
+    "expected": "2\n\u0000\u0000é1A🙂22é0a1éééBB\n\u0000🙂\u0000B2AaA0\n\u0000\u0000Baa\n\u0000\u0000🙂🙂éABé🙂é\u0000\naaéA1B\u0000"
+  },
+  {
+    "args": [
+      "\n2A1🙂 01a0B中B🙂\u0000\u0000́00AAA\n中a110éa\u0000202 abb🙂🙂́b́\u0000B中é2é0b中AA 0bb2 b22́b BbB🙂ba12\u0000\n é",
+      "2\u0000́ ́b🙂́🙂\u0000́aA2́0aéA"
+    ],
+    "expected": "\n11B中B\n中11B中中BB1\n"
+  },
+  {
+    "args": [
+      "2中́a0AB10中a\n\nb1A012\u0000\nb\u0000🙂🙂\ń0A02\na1\néé12AA0\u00002a\nbB2a\u0000B́é\naa中🙂1a\n中\n1\u0000a\u00001A1中2中b中A\né",
+      "B\u0000 1baA\u0000中2 1a\né́中🙂"
+    ],
+    "expected": "000000"
+  },
+  {
+    "args": [
+      "2b2Ab é2🙂A🙂中́b2中B211A1 中BaA\u0000B1abéA\u0000a中",
+      "ééb中🙂B a\n\u0000🙂1"
+    ],
+    "expected": "22A2Á22AAA"
+  },
+  {
+    "args": [
+      "中b́b\n\u000000 1a中́中é",
+      "aéa\u0000"
+    ],
+    "expected": "中b́b\n00 1中́中"
+  },
+  {
+    "args": [
+      "中é́\u0000\n\u0000́B́10中\né🙂2 a中\u0000é́🙂中🙂\n\nbb1AbéA\u000022B🙂2B\n0中",
+      "🙂\u0000A0b 2中B\né"
+    ],
+    "expected": "́́́1á1"
+  },
+  {
+    "args": [
+      "🙂1\na🙂🙂2中\u0000b\u000012Ba 🙂🙂aé1Ab2AAÁ\u0000\n中01🙂a🙂A中 中1001A0\n中B\u00000中0Aa\u0000b\u0000B \u0000",
+      "\n1AA11́02é中🙂"
+    ],
+    "expected": "a\u0000b\u0000Ba ab\u0000a B\u0000a\u0000b\u0000B \u0000"
+  },
+  {
+    "args": [
+      "a🙂\n\n2é́é\n00 中é🙂🙂b́1中\u0000a中́中aé21 中áa1́éBbB21\u0000́\naé2́\néÁ2\nb1中2́1b́B ",
+      "🙂\u00002  \ńB\n\u0000B0🙂a\n0ba"
+    ],
+    "expected": "éé中é1中中中é1中1é1ééA1中1"
+  },
+  {
+    "args": [
+      "A中22 ́ 中A\u0000A中1\u0000aB0BaA02中1́\n B0aB́B\u0000bBa 中Bé2🙂\n00🙂BBéBB́00A中ABBBaa\n中aB🙂2",
+      "0a\u0000́"
+    ],
+    "expected": "A中22  中AA中1BBA2中1\n BBBbB 中Bé2🙂\n🙂BBéBBA中ABBB\n中B🙂2"
+  },
+  {
+    "args": [
+      "1B🙂A2A\n🙂 B\n  中\u000000\u0000éé\u0000\n2 0A\n  2A ́A2\u0000中1 Á2\n0á1a🙂bb20́́B\n\nabAá ́b ́é02bA\n\n",
+      "  éAa\u0000é2\u0000 ́bb"
+    ],
+    "expected": "1B🙂\n🙂B\n中00\n0\n中1\n01🙂0B\n\n0\n\n"
+  },
+  {
+    "args": [
+      "0\n ba",
+      "B1éAB0"
+    ],
+    "expected": "\n ba"
+  },
+  {
+    "args": [
+      "\u0000Á",
+      "中\nBB0"
+    ],
+    "expected": "\u0000Á"
+  },
+  {
+    "args": [
+      "🙂\n\u0000中́́12中éáé\u0000\n🙂 Ab\u0000a  A0 é🙂中2\n中́2🙂B 01BBb2🙂\u00002🙂01b́\u0000100中 B1B10é🙂0\u0000Ab",
+      "A2é́0é\n"
+    ],
+    "expected": "🙂\u0000中1中a\u0000🙂 b\u0000a   🙂中中🙂B 1BBb🙂\u0000🙂1b\u00001中 B1B1🙂\u0000b"
+  },
+  {
+    "args": [
+      "a2 \u0000🙂\n\u0000中́ ́\n0\ń\u0000\u0000🙂\na2🙂\n2\u0000🙂\n",
+      "00中12b\n220b"
+    ],
+    "expected": "a \u0000🙂\u0000́ ́́\u0000\u0000🙂a🙂\u0000🙂"
+  },
+  {
+    "args": [
+      "AábAÁ\nBba1B 中aé 🙂中中ébA éAéa\n\u0000B\n1aa\na0\n10\n🙂é 0é0́🙂🙂 BA Béb11́🙂bb\né2́\nBa\u0000\u00000中",
+      "1🙂"
+    ],
+    "expected": "AábAÁ\nBbaB 中aé 中中ébA éAéa\n\u0000B\naa\na0\n0\né 0é0́ BA Béb́bb\né2́\nBa\u0000\u00000中"
+  },
+  {
+    "args": [
+      "A🙂á\u0000 \u0000é中中\n\n2B 中B01AA2",
+      "🙂02中é\na"
+    ],
+    "expected": "Á\u0000 \u0000B B1AA"
+  },
+  {
+    "args": [
+      " 🙂́ 02中🙂́é2 0 1\u0000\n \u0000\n🙂 A中A 2🙂🙂1AB11BB1é中0A02中Aa🙂 A2Á🙂  a2 a\u0000中1中🙂Á中\u0000中a1Ba\u000011",
+      "🙂1\nbÁAé"
+    ],
+    "expected": "  02中2 0 \u0000 \u0000 中 2BBB中002中a 2  a2 a\u0000中中中\u0000中aBa\u0000"
+  },
+  {
+    "args": [
+      "0\u000021 \u00000🙂\nBb0\ń🙂🙂BB中B\u0000A\u0000b\u0000b\u0000 A0a",
+      "a中B中 aAb1🙂1a中12"
+    ],
+    "expected": "0\u0000\u00000\n0\ń\u0000\u0000\u0000\u00000"
+  },
+  {
+    "args": [
+      "22中\n\né0中b́22\n 1bAB2中  ",
+      "́\u0000é éA\ná \u0000🙂A "
+    ],
+    "expected": "22中0中b221bB2中"
+  },
+  {
+    "args": [
+      "0b\u0000aB0é́́\n\u00000\nbAAa0",
+      "0BaB0a b🙂́a中b\u0000 "
+    ],
+    "expected": "é\n\nAA"
+  },
+  {
+    "args": [
+      "01\n bé́́02AB2 é",
+      ""
+    ],
+    "expected": "01\n bé́́02AB2 é"
+  },
+  {
+    "args": [
+      "0B🙂ab🙂 🙂🙂02B中A中́abAB\n\n🙂0éBbbA🙂中2A2́aA1中\u0000 \u00001中a中é0中2🙂中b🙂\n0é0 ",
+      "10éB0中A2\n \néééaBaB"
+    ],
+    "expected": "🙂b🙂🙂🙂́b🙂bb🙂́\u0000\u0000🙂b🙂"
+  },
+  {
+    "args": [
+      "1\u0000 12B\u00000A中a中\n🙂0B",
+      "́02"
+    ],
+    "expected": "1\u0000 1B\u0000A中a中\n🙂B"
+  },
+  {
+    "args": [
+      "A\n中éÁ́\n2\n2中aa\u0000A中中Aa中中 BBA12🙂B0中A 2BA2́aA🙂BB B1B🙂é🙂é",
+      "000"
+    ],
+    "expected": "A\n中éÁ́\n2\n2中aa\u0000A中中Aa中中 BBA12🙂B中A 2BA2́aA🙂BB B1B🙂é🙂é"
+  },
+  {
+    "args": [
+      " éB🙂00Á0B中 \n\u000022中中🙂022 中\u0000AbbAAá2A\n\u0000bb\nbb\n中中abB",
+      "éa中b\na"
+    ],
+    "expected": " B🙂00Á0B \u000022🙂022 \u0000AAÁ2A\u0000B"
+  },
+  {
+    "args": [
+      "",
+      "\n2 2\nA\n a"
+    ],
+    "expected": ""
+  },
+  {
+    "args": [
+      "́",
+      "aB\u0000\u0000Abé🙂B0\n0Áé🙂"
+    ],
+    "expected": ""
+  },
+  {
+    "args": [
+      "\na1AaBaéé\u0000a\néb\u0000  Aéa21🙂\u0000A中A\u0000b1b\nBBé\u0000中22中AbB2éb中a\n11\nB\u0000\n中21\n\u0000中 中éa\u00000b0A",
+      "\u0000A\n🙂0 "
+    ],
+    "expected": "a1aBaééaébéa21中b1bBBé中22中bB2éb中a11B中21中中éab"
+  },
+  {
+    "args": [
+      "\u0000\u0000é\nAA2",
+      "bAB🙂中A\nbAB🙂22中A"
+    ],
+    "expected": "\u0000\u0000é"
+  },
+  {
+    "args": [
+      "é0 🙂01é \u00001 \né 2020\u00000BB2\nb0\u0000́B0 \n2 🙂中 0A🙂🙂0中中A0A1 0\u0000",
+      "\u0000é1\u0000\n\u0000a 0 1"
+    ],
+    "expected": "🙂22BB2b́B2🙂中A🙂🙂中中AA"
+  },
+  {
+    "args": [
+      "B\u0000B́béBbbaé中 \u0000bBAba2",
+      "́BB2\n2"
+    ],
+    "expected": "\u0000bébbaé中 \u0000bAba"
+  },
+  {
+    "args": [
+      "ab́1中ba B \u0000022bé中A\u0000ÁB中é́0🙂1a\n🙂 0B\u00000\n bb",
+      "\n中bé "
+    ],
+    "expected": "á1aB\u0000022A\u0000ÁB́0🙂1a🙂0B\u00000"
+  },
+  {
+    "args": [
+      "Áa\nB🙂b0B\u00000ba0🙂1b éaé1🙂🙂B 01A\u00001🙂🙂210 a中中\u0000B\n🙂Bb🙂a\nB2a0 \n🙂a\u0000中12AB21 ",
+      "🙂 🙂2\n10́1BbB"
+    ],
+    "expected": "Aa\u0000aéaéA\u0000a中中\u0000aaa\u0000中A"
+  },
+  {
+    "args": [
+      " B0\u0000中2aba🙂\u000012  é中B1中́Aé\na\n中é2a2中中",
+      "1éa"
+    ],
+    "expected": " B0\u0000中2b🙂\u00002  中B中́A\n\n中22中中"
+  },
+  {
+    "args": [
+      "101B ́B0B0中́aAé中é\n\nb2A\n🙂́中21\u0000é2 a0á\n中2中2",
+      "á2́b 中B"
+    ],
+    "expected": "10100Aéé\n\nA\n🙂1\u0000é0\n"
+  },
+  {
+    "args": [
+      "🙂́\n🙂\u0000é́🙂\n🙂Aé\u0000\u0000中2ba\u0000 \nB🙂110́Á中1é",
+      "Bb\u0000中"
+    ],
+    "expected": "🙂́\n🙂é́🙂\n🙂Aé2a \n🙂110́Á1é"
+  },
+  {
+    "args": [
+      "b\u0000中aA  ",
+      ""
+    ],
+    "expected": "b\u0000中aA  "
+  },
+  {
+    "args": [
+      "\u0000\u0000b🙂0é1Ab中中 é\u0000éAB🙂b\nB\u00000aaéé🙂🙂",
+      "1中 ́éB1a🙂éB1"
+    ],
+    "expected": "\u0000\u0000b0Ab\u0000Ab\n\u00000"
+  },
+  {
+    "args": [
+      "2中10B2a中2\nB11\n🙂\u0000BAb aA2́B🙂́中́A2\u0000a02  中\n\u0000é🙂béaé",
+      "́1́\u0000á中 "
+    ],
+    "expected": "20B22\nB\n🙂BAbA2B🙂A202\né🙂béé"
+  },
+  {
+    "args": [
+      "",
+      "🙂中éaa中é́2a🙂🙂11B"
+    ],
+    "expected": ""
+  },
+  {
+    "args": [
+      "中b001Á\u0000A aaaBéB🙂 0a\u0000 a",
+      "\né  ́"
+    ],
+    "expected": "中b001A\u0000AaaaBB🙂0a\u0000a"
+  },
+  {
+    "args": [
+      "éÁ\u0000\u0000A🙂02b  00\u0000\n\u0000B\u0000́\nb é0中1a🙂é2\n\u00000\u0000\ń́A0 bbAé中A🙂🙂21́🙂中a\u0000\nA🙂 ́́bB2\u00002\u0000",
+      "2́"
+    ],
+    "expected": "éA\u0000\u0000A🙂0b  00\u0000\n\u0000B\u0000\nb é0中1a🙂é\n\u00000\u0000\nA0 bbAé中A🙂🙂1🙂中a\u0000\nA🙂 bB\u0000\u0000"
+  },
+  {
+    "args": [
+      "\n0A bé2bé \n\u0000A0\n🙂2A 2A0B00́b\né0中é🙂1b",
+      "b\né🙂1中110é́🙂é\u0000"
+    ],
+    "expected": "A 2 A2A 2AB"
+  },
+  {
+    "args": [
+      "éB🙂B\u0000B\n10 éA1🙂🙂2A中a1Bé́1中",
+      "\u0000ába1🙂B0 é0áA\n1 b"
+    ],
+    "expected": "2中中"
+  },
+  {
+    "args": [
+      "é1A\u0000\n\n00́\u0000Béé\u00001 b\n中\u0000中0bB\u00001🙂\u00001b\u00000 0aa🙂\na2BAéBÁb🙂🙂́ ́é2\u0000",
+      "bb\n0 aB1Á🙂中éa🙂🙂é "
+    ],
+    "expected": "\u0000\u0000\u0000\u0000\u0000\u0000\u000022\u0000"
+  },
+  {
+    "args": [
+      "0 a🙂2́\n中b\n1éa2b2é2中\u0000 \u0000\u0000\n\ń🙂🙂02中🙂00 AA \n\ńab",
+      "0🙂bé🙂\nAa1é́12\n\n"
+    ],
+    "expected": " 中中\u0000 \u0000\u0000中  "
+  },
+  {
+    "args": [
+      " \naé0bé21́2a中a bA12\u00002🙂0🙂aBabÁb\u0000é́🙂",
+      "0b01b b́中\u0000\u0000"
+    ],
+    "expected": "\naéé22aaA22🙂🙂aBaAé🙂"
+  },
+  {
+    "args": [
+      "🙂",
+      "0Bé0éé1\n2"
+    ],
+    "expected": "🙂"
+  },
+  {
+    "args": [
+      "é\u00002 \u00002́1中🙂\u0000\n2211 中1",
+      "b́́é é\u0000B\n"
+    ],
+    "expected": "221中🙂2211中1"
+  },
+  {
+    "args": [
+      " \n ́2A🙂🙂b\nBá中0\u00002a中🙂\u0000́2́b\nBA\n B 中a\u0000 A\n2AA2éaBB2bA🙂10áaB a2a",
+      " 1Aé1B0\u0000é"
+    ],
+    "expected": "\ń2🙂🙂b\ná中2a中🙂́2́b\n\n中a\n22a2b🙂áaa2a"
+  },
+  {
+    "args": [
+      "0",
+      ""
+    ],
+    "expected": "0"
+  },
+  {
+    "args": [
+      "baéB中a021ABb0é中é🙂1b0中b ́aab \néB2 ",
+      "2a1中́\u0000B中A12B́a中́B"
+    ],
+    "expected": "bé0b0éé🙂b0b b \né "
+  },
+  {
+    "args": [
+      "Aé́1b́AB02🙂AAa中\nb",
+      "02\u00002🙂中́BB"
+    ],
+    "expected": "Aé1bAAAa\nb"
+  },
+  {
+    "args": [
+      "中 \naAA中AAB12́🙂́́ b́́\nb\n\u0000B\u0000🙂 b\u0000A",
+      "🙂a"
+    ],
+    "expected": "中 \nAA中AAB12́́́ b́́\nb\n\u0000B\u0000 b\u0000A"
+  },
+  {
+    "args": [
+      "aa\nB\n\u0000b10Bb中é 2é🙂 1中2\n \u0000\nB",
+      "\n1AB́1b2́22A\u0000aAé"
+    ],
+    "expected": "0中 🙂 中 "
+  },
+  {
+    "args": [
+      "中́́aAB\u0000Áaé\n B 中2 a 12🙂0Bb1\n0 \n11中 🙂BB🙂2\n 🙂\nA22a a\u0000",
+      "é\u0000A01b\u0000\n2\u00001é"
+    ],
+    "expected": "中́́aB́a B 中 a 🙂B 中 🙂BB🙂 🙂a a"
+  },
+  {
+    "args": [
+      "2🙂aé\n\u0000🙂中1éB́ 2B\nB\u0000中bbba\u0000 1 ábA 10\ń1🙂\nBA22",
+      "🙂B 2"
+    ],
+    "expected": "aé\n\u0000中1é́\n\u0000中bbba\u00001ábA10\ń1\nA"
+  },
+  {
+    "args": [
+      "\u0000 \né́02\u0000b\nbb🙂 🙂🙂aéBa",
+      "a\u00001中Á2 AA2Aé0"
+    ],
+    "expected": "\nb\nbb🙂🙂🙂B"
+  },
+  {
+    "args": [
+      "é0中1é\u0000b é\na \naÁ🙂́🙂🙂aabb  2b2é\u0000🙂Á́ 🙂中中A10\naa AA100中 é",
+      "b "
+    ],
+    "expected": "é0中1é\u0000é\na\naÁ🙂́🙂🙂aa22é\u0000🙂Á́🙂中中A10\naaAA100中é"
+  },
+  {
+    "args": [
+      "\u0000\u0000\u0000a 🙂2b 1BB 2a1AaBé 🙂Bé中A中́2B中b\u0000🙂Béé\u0000b1BA\u0000 \nB\n Ba中\n\n1é",
+      "中1éaé2ab0"
+    ],
+    "expected": "\u0000\u0000\u0000 🙂 BB AB 🙂BÁB\u0000🙂B\u0000BA\u0000 \nB\n B\n\n"
+  },
+  {
+    "args": [
+      "1aé1中 é0\n1B0́B1b2aA2🙂02a2ABAA中\n\u0000é1\n1\néébbaA1 A10中中12AA🙂\n\ń0éb2é1Aa0\u0000中中",
+      "á́a中"
+    ],
+    "expected": "1é1 é0\n1B0B1b2A2🙂022ABAA\n\u0000é1\n1\néébbA1 A1012AA🙂\n\n0éb2é1A0\u0000"
+  },
+  {
+    "args": [
+      "2AaB \u00001A 2 22é \n中\u0000a22 Bb0\u0000Aa",
+      "é\u0000🙂中2\naA🙂1 01ab"
+    ],
+    "expected": "BB"
+  },
+  {
+    "args": [
+      "\u0000 BB中Á🙂éé\u00002中002B2A中éaá 中\ń中A AB\n🙂\u0000\n0110\ńA10é",
+      "aé中🙂0\u0000é1A "
+    ],
+    "expected": "BB́22B2́\ńB\n\n\ń"
+  },
+  {
+    "args": [
+      "a11́ \n🙂 202Bbé ÁéB 22A🙂éééAé🙂 \n\u00000Á\n\n🙂2éa0 🙂2b中́2中b🙂1A\u0000é🙂\n1a\ń🙂中2é",
+      "1AÁ🙂1🙂éA2"
+    ],
+    "expected": "a \n 0Bb B  \n\u00000\n\na0 b中中b\u0000\na\n中"
+  },
+  {
+    "args": [
+      "B A00b🙂b́b́🙂éab0\u0000é\n中á1🙂22\u0000b\ńa0éa\né́́1Bba2\u0000\na🙂B",
+      "b2é🙂B́1🙂"
+    ],
+    "expected": " A00a0\u0000\n中a\u0000\na0a\na\u0000\na"
+  }
+]

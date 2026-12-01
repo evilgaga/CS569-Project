@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Advance a maximum-score trellis whose states track the previous pulse and whether any pulse has occurred. Permit a pulse only after silence, and accept only pulse-bearing paths for nonempty frames.",
+  "mapping": "Each array position is a clocked symbol. Selecting its value is a pulse with signed evidence A[i]; skipping it is silence with zero evidence. Forbidding consecutive pulses enforces nonadjacent selections. Tracking whether a pulse occurred ensures a nonempty selection even when all values are negative.",
+  "plan": "Maintain the best score for each reachable (previous_selected, any_selected) state. At each value, allow skipping from every state and selection only from states whose previous position was skipped. Merge equivalent destination states by maximum score. Return the best pulse-bearing score, or zero for empty input. Runtime is O(n), with O(1) auxiliary space.",
+  "reason": "The trellis transitions directly enforce adjacency and nonempty-selection constraints while maximizing the required sum without mutating the input."
+}

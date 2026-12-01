@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofQ0eAfKl1vJwTr46TNdTM0vz6qu",
+  "object": "chat.completion",
+  "created": 1795744320,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Maintain a local list of minimum ending values for increasing subsequences of each length. For each input value, use `bisect_left` to replace the first ending greater than or equal to it, or append if none exists. This prevents duplicates from extending a subsequence and leaves the input unchanged. Return the list length; empty input naturally returns zero. Time is O(n log(L + 1)) and auxiliary space is O(L), where L is the LIS length.\n\n```python\nfrom bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    \"\"\"Return the length of a longest strictly increasing subsequence.\"\"\"\n    endings = []\n\n    for value in arr:\n        position = bisect_left(endings, value)\n        if position == len(endings):\n            endings.append(value)\n        else:\n            endings[position] = value\n\n    return len(endings)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1776,
+    "completion_tokens": 180,
+    "total_tokens": 1956,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1773,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

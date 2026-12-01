@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eod1RDyNh1VWSkP6XCR32ITPkb9nl",
+  "object": "chat.completion",
+  "created": 1795735109,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Each arriving ballot increments exactly one candidate's tally. Candidates rank by descending tally, with first arrival breaking ties; only the four leaders are announced.\",\n  \"mapping\": \"Each string is a candidate name and each list occurrence is a ballot. A dictionary holds each token's tally and first occurrence position, preserving exact, case-sensitive identity, including empty strings.\",\n  \"plan\": \"Scan the input once, incrementing the appropriate tally and recording the index only on first occurrence. Use heapq.nsmallest to select up to four tokens by negative tally and first occurrence index, then return their tokens and counts.\",\n  \"reason\": \"The tally updates directly determine frequencies, and recorded arrival order directly resolves ties without modifying the input.\"\n}\n```\n\n```python\nfrom heapq import nsmallest\n\n\ndef count_common(words):\n    tallies = {}\n    for index, word in enumerate(words):\n        if word in tallies:\n            tallies[word][0] += 1\n        else:\n            tallies[word] = [1, index]\n\n    leaders = nsmallest(\n        4,\n        tallies,\n        key=lambda word: (-tallies[word][0], tallies[word][1]),\n    )\n    return [(word, tallies[word][0]) for word in leaders]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 878,
+    "completion_tokens": 289,
+    "total_tokens": 1167,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

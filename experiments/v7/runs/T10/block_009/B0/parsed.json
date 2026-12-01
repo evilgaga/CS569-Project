@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correctly handles strict increases, duplicates, and empty input without mutating the input.",
+      "cost_prediction": "O(n log n) time and O(n) space. Compression and Fenwick operations are predicted to add overhead relative to C3 at both 100 and 3000 increasing values.",
+      "tradeoff": "General prefix-maximum machinery is useful for richer scoring problems but unnecessary for length-only LIS."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct positional dynamic programming; strictly smaller predecessors enforce the contract.",
+      "cost_prediction": "O(n²) time and O(n) space. Predicts 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000, regardless of increasing order.",
+      "tradeoff": "Straightforward recurrence, but exhaustive predecessor inspection scales poorly compared with either logarithmic candidate."
+    },
+    {
+      "id": "C3",
+      "fit": "Directly computes LIS length; lower-bound replacement prevents equal values from extending subsequences. Empty input yields zero, and separate storage preserves input.",
+      "cost_prediction": "O(n log n) time and O(n) space. On increasing inputs, each value appends after binary search. Standard-library bisect is predicted to offer low overhead at both public sizes.",
+      "tradeoff": "Stores terminal summaries rather than actual subsequences, which exactly suits the requested length-only result."
+    }
+  ],
+  "reason": "Commit to C3, weighting lengths 100 and 3000 equally. Its compact summaries and standard-library binary search predict lower overhead than C1 at both sizes, while avoiding C2’s quadratic predecessor scans. No timing measurements are claimed."
+}

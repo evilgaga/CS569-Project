@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    {
+      "id": "monotonic_fast_path",
+      "strategy": "Check strict increase first and return the input length when confirmed. Otherwise compute the LIS length using binary-search tails.",
+      "mechanism": "Retain adjacent strict comparisons and the early length return for constant-space increasing inputs. Retain bisect_left replacement in fallback so equals never extend a subsequence. Reject input modification.",
+      "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    n = len(arr)\n    if n < 2:\n        return n\n    previous = arr[0]\n    for i in range(1, n):\n        value = arr[i]\n        if value <= previous:\n            break\n        previous = value\n    else:\n        return n\n\n    tails = []\n    for value in arr:\n        position = bisect_left(tails, value)\n        if position == len(tails):\n            tails.append(value)\n        else:\n            tails[position] = value\n    return len(tails)\n"
+    },
+    {
+      "id": "adaptive_tails",
+      "strategy": "Maintain minimum tails in one pass, appending directly on strict extension and binary-searching other values.",
+      "mechanism": "Retain the strict greater-than append relation and bisect_left replacement for equal or smaller values. Reject the preliminary monotonic scan to avoid rereading arbitrary inputs, at the cost of storing tails even for increasing inputs.",
+      "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        if not tails or value > tails[-1]:\n            tails.append(value)\n        else:\n            tails[bisect_left(tails, value)] = value\n    return len(tails)\n"
+    }
+  ],
+  "selected_id": "monotonic_fast_path",
+  "comparisons": [
+    {
+      "id": "monotonic_fast_path",
+      "reason": "For strictly increasing lengths 100 and 3000, performs respectively 99 and 2999 adjacent comparisons with O(1) auxiliary space. General inputs remain O(n log n) time and O(n) auxiliary space, including the preliminary scan."
+    },
+    {
+      "id": "adaptive_tails",
+      "reason": "For both increasing sizes, uses O(n) amortized time but stores respectively 100 and 3000 tails. General inputs use O(n log n) time and O(n) space without a preliminary scan. No empirical speed advantage is assumed."
+    }
+  ],
+  "selection_reason": "Commit monotonic_fast_path before testing or timing. Both equally weighted public sizes are strictly increasing, so it predicts linear processing without tail allocation. Adaptive tails also predicts linear processing there, but requires linear storage. The selected fallback preserves correctness for arbitrary lists without mutation."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeBIFyw5iPLjO5MzGu4i15jcharr",
+  "object": "chat.completion",
+  "created": 1795739564,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Each arriving ballot adds one mark to its named candidate. Candidates rank by descending tally, with first appearance breaking ties; a fixed number of leaders and their totals are selected.\",\n  \"mapping\": \"At each destination cell, reachable predecessor cells are candidates. Let B be the largest predecessor path cost. A predecessor with cost c receives B - c + 1 unit ballots, so larger tallies correspond exactly to cheaper paths. Ballots arrive in contiguous candidate batches, represented by run lengths rather than individually materialized. Insertion order records first appearance, and selecting one highest-tally candidate preserves the source tie rule. The winning total reconstructs the minimum predecessor cost.\",\n  \"plan\": \"Process the destination rectangle in row order using rolling dynamic programming. For each noninitial cell, collect valid predecessor costs, generate positive ballot-batch lengths, and accumulate their marks into insertion-ordered tally sheets. Select one leader, recover its predecessor cost from its tally, and add the current cell cost. Return the destination value. Batched counting avoids runtime dependence on integer magnitudes; there are at most three candidates per cell. Time is O((m+1)(n+1)) and auxiliary space is O(n+1).\",\n  \"reason\": \"The tally winner directly determines each minimum-cost transition. Negative costs are supported, both endpoints are included, and inputs are not mutated.\"\n}\n```\n\n```python\ndef min_cost(cost, m, n):\n    previous = None\n\n    for row in range(m + 1):\n        current = []\n        for col in range(n + 1):\n            if row == 0 and col == 0:\n                current.append(cost[0][0])\n                continue\n\n            candidates = []\n            if row > 0:\n                candidates.append(previous[col])\n            if col > 0:\n                candidates.append(current[col - 1])\n            if row > 0 and col > 0:\n                candidates.append(previous[col - 1])\n\n            baseline = max(candidates)\n            tallies = {}\n\n            # Each batch encodes consecutive unit ballots for one candidate.\n            for candidate, path_cost in enumerate(candidates):\n                ballot_count = baseline - path_cost + 1\n                tallies.setdefault(candidate, 0)\n                tallies[candidate] += ballot_count\n\n            # max retains the first encountered candidate when tallies tie.\n            leader = max(tallies, key=tallies.get)\n            leading_total = tallies[leader]\n            best_predecessor = baseline + 1 - leading_total\n            current.append(best_predecessor + cost[row][col])\n\n        previous = current\n\n    return previous[n]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 836,
+    "completion_tokens": 874,
+    "total_tokens": 1710,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 305,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

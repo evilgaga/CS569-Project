@@ -1,0 +1,28 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "b72020978c6791dd1fb340215c1af4919c8dacf404ebfe29c4aff2cad39597b6",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": true,
+    "source_is_computing": false,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "tails": "Both versions convey the same minimum-tail slots, lower-bound binary search, replacement/append rule, and equality handling. The purported pipeline scheduler has no independently specified scheduling semantics; it is a renamed LIS frontier.",
+    "tree": "Both versions specify ordered rank compression, Fenwick prefix maxima strictly below the current rank, and maximum updates. The database framing is computing-related but supplies no independent aggregate-index problem beyond the target recurrence.",
+    "quadratic": "Both versions specify scanning earlier smaller values and caching one plus the maximum eligible depth, with matching base cases. The build-dependency framing supplies no independent build semantics; dependencies are defined directly by the target's index/value relation."
+  },
+  "issues": [
+    "Reject the set: the purported analogy sources are nominal computing-domain wrappers around the target algorithms, rather than independently articulated source mechanisms. Thus source_is_computing fails the substantive source-quality requirement, despite computing-related vocabulary.",
+    "The three candidates do use distinct implementation mechanisms: binary-searched tails, Fenwick prefix maxima, and exhaustive predecessor dynamic programming.",
+    "Algorithmic information in the identical shared cores is symmetric and is not an extra-information violation.",
+    "This is provisional LLM review, not human approval; no model outputs or measured times were used."
+  ],
+  "utc": "2026-11-27T21:21:40.094292+00:00"
+}

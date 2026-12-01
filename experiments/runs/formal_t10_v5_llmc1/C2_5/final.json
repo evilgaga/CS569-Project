@@ -1,0 +1,35 @@
+{
+  "task": "T10",
+  "mbpp_id": 548,
+  "condition": "C2",
+  "trial": 5,
+  "source_id": "D06",
+  "kind": "real",
+  "config_version": "t10-v5-llmc1",
+  "mapping_status": "UNMAPPABLE",
+  "mapping_metadata": {
+    "mapping_status": "UNMAPPABLE",
+    "source_core_mechanism": "Apply uniform circular shifts in increasing positive-distance order and return the first distance that restores the entire arrangement; this finds the arrangement's least rotational period.",
+    "mapping": "No coherent task-relevant mapping was identified. LIS depends on order-preserving selections and strict value comparisons, whereas rotational restoration depends on equality under a uniform cyclic shift.",
+    "plan": "No implementation is provided because I cannot preserve the mandatory rotational-restoration mechanism as a substantive part of computing LIS.",
+    "reason": "Directly applying rotational-period detection does not determine LIS length. Computing LIS separately and then encoding its length into a ribbon would merely wrap the answer in an artificial period calculation, rather than map the source mechanism to the task logic."
+  },
+  "outcome": "unmappable",
+  "correct": false,
+  "code_generated": false,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "unmappable",
+    "reason": "Directly applying rotational-period detection does not determine LIS length. Computing LIS separately and then encoding its length into a ribbon would merely wrap the answer in an artificial period calculation, rather than map the source mechanism to the task logic."
+  },
+  "final_dev": {
+    "status": "unmappable",
+    "reason": "Directly applying rotational-period detection does not determine LIS length. Computing LIS separately and then encoding its length into a ribbon would merely wrap the answer in an artificial period calculation, rather than map the source mechanism to the task logic."
+  },
+  "heldout": {
+    "status": "not_run",
+    "reason": "unmappable"
+  },
+  "utc": "2026-11-27T00:49:30.218991+00:00",
+  "evaluator_version": "v5.1-safe-getitem"
+}

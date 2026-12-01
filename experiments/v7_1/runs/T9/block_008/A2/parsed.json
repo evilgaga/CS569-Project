@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "myers_edit_wavefront",
+      "strategy": "Myers insertion/deletion edit-distance wavefront, converted to LCS length.",
+      "mechanism": "Preserve the supplied Unicode matching and prefix semantics. Replace C3’s full-grid recurrence and traversal with furthest-reaching edit diagonals; extend each through equal-character runs. Unlike C1 and C2, use neither masks nor matching-position tails. The minimum insertion/deletion distance D gives (m+n-D)//2. Time O((m+n)(D+1)); auxiliary space O(D+1).",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    frontier = {1: 0}\n    for distance in range(m + n + 1):\n        next_frontier = {}\n        for diagonal in range(-distance, distance + 1, 2):\n            if diagonal == -distance:\n                x = frontier[diagonal + 1]\n            elif diagonal == distance:\n                x = frontier[diagonal - 1] + 1\n            elif frontier[diagonal - 1] < frontier[diagonal + 1]:\n                x = frontier[diagonal + 1]\n            else:\n                x = frontier[diagonal - 1] + 1\n            y = x - diagonal\n            while x < m and y < n and X[x] == Y[y]:\n                x += 1\n                y += 1\n            if x >= m and y >= n:\n                return (m + n - distance) // 2\n            next_frontier[diagonal] = x\n        frontier = next_frontier\n    return 0\n"
+    }
+  ],
+  "exhaustion_reason": "One additional distinct family is proposed. C1 and C2 duplicate frozen families; C3’s full-grid storage is not a new family relative to rolling dynamic programming. The wavefront method instead minimizes insertion/deletion edits. No claim of exhaustive algorithm discovery or measured performance is made."
+}

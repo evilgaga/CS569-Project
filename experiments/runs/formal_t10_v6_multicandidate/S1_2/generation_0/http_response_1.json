@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofQj6hCxnWajHuV0L11w9IGIHqOB",
+  "object": "chat.completion",
+  "created": 1795744365,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Use coordinate compression and a prefix-maximum Fenwick tree to compute forward dependency depths. For each value, query only smaller ranks, add one, then update its rank. This enforces strict increase without modifying the input. Time is O(n log n), with O(m) auxiliary space for m distinct values.\n\n```python\ndef longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n\n    labels = sorted(set(arr))\n    ranks = {value: i for i, value in enumerate(labels, 1)}\n    size = len(labels)\n    tree = [0] * (size + 1)\n    answer = 0\n\n    for value in arr:\n        rank = ranks[value]\n\n        # Maximum depth among earlier vertices with smaller labels.\n        index = rank - 1\n        predecessor_depth = 0\n        while index > 0:\n            if tree[index] > predecessor_depth:\n                predecessor_depth = tree[index]\n            index -= index & -index\n\n        depth = predecessor_depth + 1\n        if depth > answer:\n            answer = depth\n\n        # Make this vertex's depth available to subsequent vertices.\n        index = rank\n        while index <= size:\n            if depth > tree[index]:\n                tree[index] = depth\n            index += index & -index\n\n    return answer\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1468,
+    "completion_tokens": 275,
+    "total_tokens": 1743,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1465,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

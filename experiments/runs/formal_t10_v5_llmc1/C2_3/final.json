@@ -1,0 +1,41 @@
+{
+  "task": "T10",
+  "mbpp_id": 548,
+  "condition": "C2",
+  "trial": 3,
+  "source_id": "D08",
+  "kind": "real",
+  "config_version": "t10-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Each square retains its entry toll plus the minimum accumulated route cost among reachable predecessors, evaluated only after those predecessors.",
+    "mapping": "Each input position is a square with toll -1. Its reachable predecessors are earlier positions with strictly smaller values; a virtual origin of cost 0 allows a route to start anywhere. A route's cost is the negative of its subsequence length, so the least costly route represents the longest strictly increasing subsequence. Processing positions in input order preserves route dependencies.",
+    "plan": "Compress values into ordered ranks. Maintain a Fenwick tree of minimum route costs for processed positions. Query ranks strictly below the current rank, add the current toll of -1, and retain this cost for subsequent positions. Negate the minimum cost encountered. This takes O(n log n) time and O(n) space without mutating the input.",
+    "reason": "Negative tolls are safe because routes always advance in input order and cannot form cycles. Excluding the current rank from predecessor queries prevents equal values from extending a subsequence."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:48:04.485497+00:00",
+  "evaluator_version": "v5.1-safe-getitem"
+}

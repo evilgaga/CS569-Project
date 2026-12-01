@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Classify actual code in a blinded experiment. Conditions, supplied sources and performance are hidden. All judgments are provisional pending human review."
+    },
+    {
+      "role": "user",
+      "content": "Task T10 contract: Implement longest_increasing_subsequence(arr). arr is a Python list of integers. Return the length of a longest strictly increasing subsequence, preserving input order without requiring contiguity. Equal values cannot extend a subsequence. Empty list gives 0. Return an int, not a subsequence. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nCatalog: [\"quadratic endpoint dynamic programming\", \"patience tails and binary search\", \"coordinate compressed tree\", \"memoized recursion\", \"exhaustive subsequences\"]\nReturn JSON {items:[{id,families:[exact catalog labels or other_pending],features:[strings],evidence:short quoted operations}]}. Base families on executed state and updates. Minor implementation changes, orientation, empty checks, early disjoint/monotone checks are features, not new families. Multiple true base mechanisms may have multiple labels. Do not classify code from its comments or function names alone. Code:\n[{\"id\": \"B001\", \"code\": \"def longest_increasing_subsequence(arr):\\n    masks = {value: 1 << index for index, value in enumerate(sorted(set(arr)))}\\n    row = 0\\n    for value in arr:\\n        matches = row | masks[value]\\n        shifted = row << 1 | 1\\n        row = matches & ~(matches - shifted)\\n    return bin(row).count('1')\\n\"}, {\"id\": \"B002\", \"code\": \"def longest_increasing_subsequence(arr):\\n    lengths = [1] * len(arr)\\n    best = 0\\n    for i, value in enumerate(arr):\\n        current = 1\\n        for j in range(i):\\n            if arr[j] < value:\\n                candidate = lengths[j] + 1\\n                if candidate > current:\\n                    current = candidate\\n        lengths[i] = current\\n        if current > best:\\n            best = current\\n    return best\\n\"}, {\"id\": \"B003\", \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    ranks = {value: i + 1 for i, value in enumerate(values)}\\n    size = len(values)\\n    tree = [0] * (size + 1)\\n    answer = 0\\n    for value in arr:\\n        rank = ranks[value]\\n        index = rank - 1\\n        best = 0\\n        while index > 0:\\n            if tree[index] > best:\\n                best = tree[index]\\n            index -= index & -index\\n        current = best + 1\\n        if current > answer:\\n            answer = current\\n        index = rank\\n        while index <= size:\\n            if current > tree[index]:\\n                tree[index] = current\\n            index += index & -index\\n    return answer\\n\"}, {\"id\": \"B004\", \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for value in arr:\\n        position = bisect_left(tails, value)\\n        if position == len(tails):\\n            tails.append(value)\\n        else:\\n            tails[position] = value\\n    return len(tails)\\n\"}]"
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

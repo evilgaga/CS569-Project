@@ -1,0 +1,23 @@
+{
+  "status": "provisional_accepted",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "6b7561e64ae6b116cef623dc5c1a08b2e041ff25a5ec078db290e90ca12522ad",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": true,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "rolling_row_dp": "Both versions specify identical prefix scope, zero cases, shorter-prefix columns, zero boundaries, recurrence, two-row retention, and final-cell output. Spreadsheet dependencies and storage recycling map to the same actionable DP mechanism.",
+    "bit_parallel_frontier": "Both versions give identical masks, initialization, ordered scan, update formulas, missing-mask behavior, row-increment interpretation, and population-count output. Bitmap-index terminology adds no algorithm beyond the shared core.",
+    "sparse_matches_lis": "Both versions specify the same second-prefix index, first-prefix scan, descending match groups, strictly increasing LIS, bisect_left updates, reuse prevention, and tail-count output. Database records and join keys map to occurrences and code points without requiring a database."
+  },
+  "issues": [],
+  "utc": "2026-11-27T20:58:35.424521+00:00"
+}

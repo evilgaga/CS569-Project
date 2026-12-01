@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobR7HpCRcfXt8to5B4iL7orYbcF5",
+  "object": "chat.completion",
+  "created": 1795729013,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**Source-to-target mapping:** Requests correspond to list values, costs to their integer values, and the fixed-capacity buffer to a heap retaining up to `n` values. Smaller values have higher priority. The concrete admission decision is to replace the largest retained value only when a smaller value arrives. Repeated occurrences remain separate entries.\n\n**Implementation plan:** Return immediately for zero capacity or empty input. When `n` covers the entire input, return a sorted copy. Otherwise, maintain a size-`n` max-heap using negated integers, replace its boundary as appropriate, and sort the retained values. This uses O(n) auxiliary memory and O(len(list1) log n) time for `1 < n < len(list1)` without mutating the input.\n\n```python\nimport heapq\nfrom itertools import islice\n\n\ndef small_nnum(list1, n):\n    if n == 0 or not list1:\n        return []\n    if n >= len(list1):\n        return sorted(list1)\n    if n == 1:\n        return [min(list1)]\n\n    values = iter(list1)\n    heap = [-value for value in islice(values, n)]\n    heapq.heapify(heap)\n\n    for value in values:\n        if value < -heap[0]:\n            heapq.heapreplace(heap, -value)\n\n    return sorted(-value for value in heap)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 543,
+    "completion_tokens": 286,
+    "total_tokens": 829,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

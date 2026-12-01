@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoboYIGuCVFzx6v7jLIose7eoXmq0",
+  "object": "chat.completion",
+  "created": 1795730466,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Imagine a bead sorter working along a necklace, with a separate tray of forbidden bead labels.\n\n**Objects and relations:** The necklace is an ordered sequence of beads. Each bead bears one exact Unicode code-point label. The tray contains labels that are forbidden; their order and how many times they appear do not matter.\n\n**Actions:** The sorter examines the necklace from left to right. If a bead’s exact label appears anywhere in the tray, the sorter leaves it out. Otherwise, the sorter places a matching bead onto a new necklace. The original necklace and tray remain untouched.\n\n**Source-to-target mapping:**\n- Original necklace → `string`\n- Forbidden-label tray → `second_string`\n- One bead → one Unicode code point\n- New necklace → returned string\n- Exact label comparison → case-sensitive membership, without Unicode normalization\n\nEvery permitted bead is copied, including repeated ones, so surviving characters retain both their order and multiplicity. An empty necklace produces an empty result; an empty tray permits every bead.\n\n**Checkable decision:** For `string` equal to `\"aAéée\"` and `second_string` equal to `\"é\"`, omit both `é` beads and retain the others, producing `\"aAe\"`. A decomposed `e` followed by a combining accent would instead be two separate beads, neither automatically equivalent to `é`.",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 180,
+    "completion_tokens": 275,
+    "total_tokens": 455,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

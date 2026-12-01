@@ -1,0 +1,26 @@
+{
+  "plans": [
+    {
+      "id": "bitset",
+      "strategy": "Build character-to-position bit masks for the shorter prefix. Scan the other prefix using the standard bit-parallel LCS recurrence; count set bits in the final state. Return zero for an empty prefix.",
+      "fit": "Preferred for shared small alphabets at both lengths 30 and 300. Python integer operations process multiple DP positions together, avoiding a Python-level inner loop.",
+      "cost_prediction": "Linear prefix scans plus integer operations over the shorter prefix per scanned character. Mask storage scales with distinct characters times bit-vector width. No measured crossover is assumed.",
+      "mechanism_choice": "Use established bit-parallel LCS, independently of the supplied mappings. Position masks encode exact Unicode character matches; the state encodes adjacent DP-length differences."
+    },
+    {
+      "id": "rolling_dp",
+      "strategy": "Maintain one DP row over the shorter prefix, saving the old diagonal before overwriting each entry. Equal characters extend the diagonal; otherwise retain the larger upper or left value.",
+      "fit": "Simple, predictable baseline for both 30 and 300. Small alphabets do not degrade its complexity, though Python-level cell updates make it less attractive than bitsets here.",
+      "cost_prediction": "O(mn) time and O(min(m,n)) auxiliary space. Equal-length prefixes require 900 or 90,000 cell updates, respectively, excluding initialization.",
+      "mechanism_choice": "Use S_LINE's storage-lifetime mapping directly: only upper, left, and diagonal predecessors remain necessary. Preserve the stated exact-equality recurrence and empty-prefix boundary."
+    },
+    {
+      "id": "postings",
+      "strategy": "Index positions by character in one prefix. Scan the other prefix forward, visiting matching positions backward and maintaining minimal increasing-chain endpoints with bisect_left.",
+      "fit": "A known alternative for sparse matches, but generally unfavorable for shared small alphabets at both sizes because repeated characters generate many matching pairs.",
+      "cost_prediction": "O(m+n+r log(min(m,n)+1)) time and O(min(m,n)) auxiliary space when indexing the shorter prefix. Dense repetition permits r=mn, adding binary-search overhead.",
+      "mechanism_choice": "Use S_POSTINGS with Hunt–Szymanski ordering. Descending posting visits prevent reusing one scanned occurrence; lower-bound replacement enforces strictly increasing indexed positions."
+    }
+  ],
+  "selection_criteria": "Choose standard bit-parallel LCS for both supplied sizes and the shared-small-alphabet profile. Retain rolling DP for implementation simplicity. Consider postings only for genuinely sparse matches; the supplied workload does not favor it. All approaches use only requested prefixes and exact code-point equality."
+}

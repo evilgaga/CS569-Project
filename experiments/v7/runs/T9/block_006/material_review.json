@@ -1,0 +1,27 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "53895beb546aee54fe7dfd2d33a7afad8d777ad8267c07a5795d279fb584910f",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": false,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "rolling_row_dp": "Both versions give the same rolling-row orientation, recurrence, boundaries, contract and complexity. However, the dependency scheduler consists of the target DP cells and dependencies relabeled; no independent scheduler mechanism is developed.",
+    "bit_parallel_frontier": "Both versions give identical masks, initialization, updates, population-count output and width-dependent cost caveat. Bitmap postings provide a computing-domain representation analogy, but the frontier update is explicitly the target LCS mechanism rather than a separately described source mechanism.",
+    "matching_positions_lis": "Both versions specify descending matching positions, reuse prevention, bisect_left endpoint updates and identical complexity. Inverted-index postings correspond to actual position lists, but the operational account remains the target matching-position/LIS procedure."
+  },
+  "issues": [
+    "The three target algorithms are distinct, but the analogy treatments do not establish distinct source mechanisms: they largely rename target objects using computing-domain vocabulary. This is clearest in the dependency-scheduler candidate.",
+    "The shared bitwise formulas and bisect_left name are symmetric canonical information, not asymmetric hints or hidden answer encoding.",
+    "Provisional LLM review only; not human approval."
+  ],
+  "utc": "2026-11-27T20:58:56.926341+00:00"
+}

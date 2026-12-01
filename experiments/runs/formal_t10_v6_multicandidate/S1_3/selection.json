@@ -1,0 +1,23 @@
+{
+  "status": "SELECTED",
+  "selected_id": "T10_B3_A1",
+  "evaluations": [
+    {
+      "id": "T10_B3_A1",
+      "mechanism": "Maintain minimum achievable ending values for increasing subsequences of each length. Replace the first ending value greater than or equal to each incoming value, or append when none exists.",
+      "fit_reason": "Processing in input order preserves subsequence order. Lower-bound replacement prevents equal integers from extending a subsequence. The frontier length is exactly the required integer result; an empty frontier yields zero. A separate frontier leaves the input unchanged.",
+      "time_complexity": "O(n log(L + 1)) time, where L is the LIS length; O(n log n) worst case.",
+      "space_complexity": "O(L) auxiliary space, at most O(n).",
+      "python_cost": "Standard-library bisect_left performs binary search without a Python-level search loop. Each value requires one search and one replacement or amortized append. A Python list stores frontier references. These are predicted costs, not measurements.",
+      "applicable_regimes": "Applicable to lengths 100 and 10000. Duplicate-rich random inputs use lower-bound replacement correctly. Strictly decreasing inputs keep one frontier entry and take O(n) time. Strictly increasing inputs grow the frontier to n, taking O(n log n) time and O(n) space.",
+      "rejection_or_advantage": "Exact structural fit with no reconstruction, sorting, input copying, or quadratic pair comparisons. Increasing inputs still incur binary searches even though each value appends; this unnecessary work remains within the efficient worst-case bound."
+    }
+  ],
+  "ranking": [
+    "T10_B3_A1"
+  ],
+  "selection_reason": "The sole supplied candidate directly implements the minimum-tail frontier invariant needed for strict LIS length. Its replacement rule handles duplicates, and its sequential processing respects input order. Predicted costs are appropriate for both public lengths and all three workload families, without reconstructing an unrequested subsequence.",
+  "selected_core": "Maintain a sorted frontier whose entry at index k is the smallest known final value of an increasing subsequence of length k + 1. For each input integer, find the first frontier entry greater than or equal to it and replace that entry; append if no such entry exists. Return the frontier length.",
+  "mapping": "Incoming jobs map to array elements, arrival order to input order, resource thresholds to integer values, and pipeline depths to subsequence lengths. A frontier slot records the minimum possible tail for its length. Strict extension corresponds to a larger integer; replacing at the first greater-or-equal position ensures equal values never increase length.",
+  "plan": "Implement longest_increasing_subsequence(arr) with a local empty frontier and standard-library bisect_left. Iterate over arr without modifying it. Search each value's lower-bound position, replacing the corresponding frontier entry or appending at the end. Return len(frontier), naturally yielding zero for empty input. Use no I/O, external state, or subsequence reconstruction."
+}

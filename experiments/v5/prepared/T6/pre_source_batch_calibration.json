@@ -1,0 +1,153 @@
+{
+  "kind": "handwritten_not_model",
+  "rows": [
+    {
+      "workload": "n100_periodic",
+      "batch": 100,
+      "timing": {
+        "status": "pass",
+        "samples": [
+          {
+            "elapsed_ns": 236400,
+            "batch": 100,
+            "per_call_ns": 2364.0
+          },
+          {
+            "elapsed_ns": 84500,
+            "batch": 100,
+            "per_call_ns": 845.0
+          },
+          {
+            "elapsed_ns": 85100,
+            "batch": 100,
+            "per_call_ns": 851.0
+          },
+          {
+            "elapsed_ns": 78800,
+            "batch": 100,
+            "per_call_ns": 788.0
+          },
+          {
+            "elapsed_ns": 80100,
+            "batch": 100,
+            "per_call_ns": 801.0
+          }
+        ],
+        "median_ns": 845.0,
+        "clock": "perf_counter_ns",
+        "warmups": 1
+      }
+    },
+    {
+      "workload": "n100_near_periodic",
+      "batch": 100,
+      "timing": {
+        "status": "pass",
+        "samples": [
+          {
+            "elapsed_ns": 357600,
+            "batch": 100,
+            "per_call_ns": 3576.0
+          },
+          {
+            "elapsed_ns": 344300,
+            "batch": 100,
+            "per_call_ns": 3443.0
+          },
+          {
+            "elapsed_ns": 341600,
+            "batch": 100,
+            "per_call_ns": 3416.0
+          },
+          {
+            "elapsed_ns": 346700,
+            "batch": 100,
+            "per_call_ns": 3467.0
+          },
+          {
+            "elapsed_ns": 347400,
+            "batch": 100,
+            "per_call_ns": 3474.0
+          }
+        ],
+        "median_ns": 3467.0,
+        "clock": "perf_counter_ns",
+        "warmups": 1
+      }
+    },
+    {
+      "workload": "n10000_periodic",
+      "batch": 1,
+      "timing": {
+        "status": "pass",
+        "samples": [
+          {
+            "elapsed_ns": 20000,
+            "batch": 1,
+            "per_call_ns": 20000.0
+          },
+          {
+            "elapsed_ns": 9300,
+            "batch": 1,
+            "per_call_ns": 9300.0
+          },
+          {
+            "elapsed_ns": 9000,
+            "batch": 1,
+            "per_call_ns": 9000.0
+          },
+          {
+            "elapsed_ns": 6300,
+            "batch": 1,
+            "per_call_ns": 6300.0
+          },
+          {
+            "elapsed_ns": 7600,
+            "batch": 1,
+            "per_call_ns": 7600.0
+          }
+        ],
+        "median_ns": 9000.0,
+        "clock": "perf_counter_ns",
+        "warmups": 1
+      }
+    },
+    {
+      "workload": "n10000_near_periodic",
+      "batch": 1,
+      "timing": {
+        "status": "pass",
+        "samples": [
+          {
+            "elapsed_ns": 331000,
+            "batch": 1,
+            "per_call_ns": 331000.0
+          },
+          {
+            "elapsed_ns": 323700,
+            "batch": 1,
+            "per_call_ns": 323700.0
+          },
+          {
+            "elapsed_ns": 284400,
+            "batch": 1,
+            "per_call_ns": 284400.0
+          },
+          {
+            "elapsed_ns": 281100,
+            "batch": 1,
+            "per_call_ns": 281100.0
+          },
+          {
+            "elapsed_ns": 271800,
+            "batch": 1,
+            "per_call_ns": 271800.0
+          }
+        ],
+        "median_ns": 284400.0,
+        "clock": "perf_counter_ns",
+        "warmups": 1
+      }
+    }
+  ]
+}

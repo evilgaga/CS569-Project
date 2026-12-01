@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    {
+      "id": "tails_bisect",
+      "strategy": "Maintain minimum ending values for increasing subsequences of each length. Locate each value with bisect_left and replace or append. This provides O(n log(L + 1)) time and O(L) auxiliary space, where L is the LIS length.",
+      "mechanism": "Retain S_PATHS: process input order, preserve minimum tails by length, and replace the first tail >= x. Equality replaces rather than extends. No mechanism changes are needed; separate frontier storage preserves the input.",
+      "code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        i = bisect_left(tails, x)\n        if i == len(tails):\n            tails.append(x)\n        else:\n            tails[i] = x\n    return len(tails)\n"
+    }
+  ],
+  "selected_id": "tails_bisect",
+  "comparisons": [
+    {
+      "id": "quadratic_dp",
+      "reason": "Correct but not included: O(n²) predecessor checks are less attractive at length 3000, even if acceptable at length 100."
+    },
+    {
+      "id": "fenwick_max",
+      "reason": "Correct but not included: S_FREQ retains input-order processing and strict-value predecessor queries, but requires coordinate preparation and Python-level tree operations. Neither public size supplies a reason to prefer that additional machinery."
+    }
+  ],
+  "selection_reason": "Commit tails_bisect before testing or timing. For both lengths 100 and 3000, its compact frontier and standard-library binary search offer favorable predicted costs without coordinate preparation or quadratic scans. Duplicate values replace existing tails, empty input returns 0, and the input remains unchanged."
+}

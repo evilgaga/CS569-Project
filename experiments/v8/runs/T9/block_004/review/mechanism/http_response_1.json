@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozSkNvYR9hJCNwyrBVEWuHRLyUAd",
+  "object": "chat.completion",
+  "created": 1795821370,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"source_ids\": [\"S_POSTINGS\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, character postings preserve positional membership; reversed visits and bisect_left implement the mapped ordering decisions. Code probes only matching positions and replaces or appends endpoints.\",\n      \"execution_example\": \"For X='aa', Y='aa', each scanned character visits positions 1 then 0, applying lower-bound endpoint updates.\",\n      \"ambiguity\": \"Prefix roles may swap; this retains the positional-index mechanism rather than literal indexing of the original Y.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"source_ids\": [\"S_LINE\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, one mutable row retains live predecessors. Each update saves upper before overwrite, consumes the saved diagonal, and selects left only when strictly greater.\",\n      \"execution_example\": \"At each column, upper captures row[j]; after the update, diagonal receives upper for the next column.\",\n      \"ambiguity\": \"The alphabet guard overlaps membership reasoning but does not establish transfer of the distinctive positional-postings mechanism.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"source_ids\": [\"S_LINE\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, row, left, and diagonal realize retained dependency storage. Code reads upper before replacement and advances both scalar dependencies after writing the current entry.\",\n      \"execution_example\": \"Within each inner iteration, upper saves the old entry; value replaces it, then diagonal and left advance.\",\n      \"ambiguity\": \"Substring copies add storage beyond the retained DP row; the alphabet guard alone does not demonstrate positional-postings transfer.\"\n    },\n    {\n      \"id\": \"B005\",\n      \"source_ids\": [\"S_POSTINGS\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, increasing occurrence lists preserve membership. Forward input scans, reversed postings, and bisect_left endpoint replacement implement the supplied candidate-selection and strict-order mechanisms.\",\n      \"execution_example\": \"For X='ab', Y='ba', probes visit position 1 then position 0, replacing the existing endpoint through bisect_left.\",\n      \"ambiguity\": \"Orientation may swap to index the shorter prefix. S_LINE's retained-row mechanism is not implemented.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4315,
+    "completion_tokens": 595,
+    "total_tokens": 4910,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 4312,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

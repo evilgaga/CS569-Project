@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "id": "rolling_row_dp",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Scheduler cells correspond to prefix-pair scores, dependency edges to recurrence predecessors, and evaluation completion to the final score. Rolling storage preserves the stated dependencies.",
+      "source_evidence": "The scheduler is a coherent abstract dependency process, but no independent scheduling goal or concrete source-system setting is specified. This limits source richness without contradicting the mapping.",
+      "equivalence_evidence": "Both total inputs specify the same recurrence, zero boundaries, shorter-row orientation, output, restrictions, and complexity. Scheduler terminology adds no substantive operation, assumption, or cost cue.",
+      "public_information_evidence": "All details concern the supplied contract and an explicitly disclosed algorithm. No target outputs, timings, previous decisions, or hidden workload information appear.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "bit_parallel_frontier",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Bitmap postings correspond to character-position masks, and the frontier corresponds to S. Initialization, scanning, bitwise updates, and population-count output preserve the target mechanism.",
+      "source_evidence": "Bitmap-index terminology identifies a recognizable data structure, but no independent indexing task or source-system objective is developed. The frontier operations are presented directly as LCS rather than grounded source behavior.",
+      "equivalence_evidence": "Both total inputs contain identical masks, absent-character handling, update formulas, output rules, and width-dependent cost caveat. Bitmap terminology supplies no additional computational information.",
+      "public_information_evidence": "The formulas and cost caveat are openly supplied candidate material. Neither presentation introduces hidden tests, measured advantages, target outputs, or private workload assumptions.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "matching_positions_lis",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Inverted-index postings correspond to per-character positions. Descending traversal prevents reuse of a scanned character, while strictly increasing endpoint maintenance and list length correspond to the LCS construction.",
+      "source_evidence": "Inverted-index postings provide recognizable structural vocabulary, but an independent retrieval or indexing goal is unspecified. The remaining process directly describes the target algorithm; this is weak grounding, not a false assertion.",
+      "equivalence_evidence": "Both total inputs specify descending matching positions, bisect_left endpoint updates, reuse prevention, output, and matching-pair-sensitive complexity. The analogy introduces no additional filtering, ranking, or sparsity assumption.",
+      "public_information_evidence": "Matching-pair complexity is explicitly supplied, not inferred from hidden data. No outputs, timings, prior decisions, or undisclosed workload characteristics are included.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ],
+  "eligible": true,
+  "task": "T9",
+  "block": 6,
+  "material": "block_006",
+  "material_path": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7\\runs\\T9\\block_006\\source\\parsed.json",
+  "material_sha256": "5e85a7c67bebc7e19f022bf19cf0ed962b192ad4337b9e0b343c825cbd9947b7",
+  "public_profile": "dense",
+  "human_reviewed": false,
+  "utc": "2026-11-27T22:06:57.518829+00:00",
+  "review_version": "v7.1-separated"
+}

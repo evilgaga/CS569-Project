@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "A visitor is barred exactly when their badge belongs to the prohibited register; all other visitors enter the exit line in arrival order.",
+  "mapping": "Each character occurrence in string is a visitor, its Unicode code point is its badge, and the distinct characters in second_string form the prohibited register. The output is the exit line, preserving the order and multiplicity of admitted occurrences.",
+  "plan": "Build a set from second_string. Traverse string in order, retaining each character exactly when it is absent from that set, and join the retained characters. Membership is case-sensitive and performs no normalization.",
+  "reason": "Register membership directly determines exclusion, while ordered traversal preserves every surviving occurrence without mutating either input."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoxh41PbEuEuCUnF6BDocBLCIlFB3",
+  "object": "chat.completion",
+  "created": 1795814570,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Compute the longest common subsequence with the sorted distinct input values using integer bitsets. This equals the strictly increasing subsequence length. Python's arbitrary-precision integers process many dynamic-programming columns together, avoiding a Python-level quadratic inner loop.\",\n      \"mechanism\": \"Assign each distinct value one bit in sorted order. Maintain a bitset encoding adjacent differences in an LCS dynamic-programming row. Update it with shifts, subtraction, and Boolean operations for each input value. Count the final set bits. The distinct sorted comparison sequence enforces strict increases.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    masks = {\\n        value: 1 << index\\n        for index, value in enumerate(sorted(set(arr)))\\n    }\\n    row = 0\\n    for value in arr:\\n        matches = row | masks[value]\\n        shifted = (row << 1) | 1\\n        row = matches & ~(matches - shifted)\\n    return row.bit_count()\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Provided one additional distinct family: bit-parallel longest common subsequence. Variants of tail maintenance, ranked prefix aggregation, and endpoint dynamic programming would overlap the frozen set; no such variants were added merely to fill the candidate limit.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1114,
+    "completion_tokens": 552,
+    "total_tokens": 1666,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1111,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 251,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

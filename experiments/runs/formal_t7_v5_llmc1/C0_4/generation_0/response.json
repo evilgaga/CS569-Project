@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoe5GwmYlRcajYtHJM0d2rB915KRa",
+  "object": "chat.completion",
+  "created": 1795739190,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Use dynamic programming with two running sums to track the best non-adjacent selection, allowing an empty selection temporarily. Track the largest element so that nonempty all-negative inputs return a selected element rather than zero. This takes O(n) time and O(1) extra space without modifying the input.\n\n```python\ndef max_sum_subseq(A):\n    if not A:\n        return 0\n\n    previous_two = 0\n    previous_one = 0\n    largest = A[0]\n\n    for value in A:\n        if value > largest:\n            largest = value\n        current = max(previous_one, previous_two + value)\n        previous_two, previous_one = previous_one, current\n\n    return largest if largest < 0 else previous_one\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 368,
+    "completion_tokens": 158,
+    "total_tokens": 526,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

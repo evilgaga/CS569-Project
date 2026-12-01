@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxJb80tAlQ5Ja4YbkcI1MF7b8iVB",
+  "object": "chat.completion",
+  "created": 1795813115,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"checks\": {\n    \"same_canonical_information\": true,\n    \"equivalent_mapping_information\": true,\n    \"no_extra_algorithm_or_formula\": true,\n    \"same_names_assumptions_exceptions\": true,\n    \"distinct_mechanisms\": false,\n    \"source_is_computing\": true,\n    \"no_hidden_input_or_timing\": true,\n    \"no_code_or_answer_encoding\": true\n  },\n  \"evidence\": {\n    \"rolling_row_dp\": \"Spreadsheet cells and dependencies map actionably to prefix-pair DP entries and recurrence dependencies. Both versions specify shorter-prefix columns, zero initialization, recycled row storage, identical recurrence, early exits, and restrictions.\",\n    \"bit_parallel_frontier\": \"Both versions share masks, initialization, scan order, absent-mask handling, update formulas, and population-count output. However, the bitmap-engine framing merely redescribes the target's existing bit representation and frontier; it supplies no independently identifiable source mechanism.\",\n    \"sparse_match_lis\": \"Indexed-join keys and row identifiers map to characters and positions. Both versions specify descending matches, the reason for that ordering, identical bisect_left tails maintenance, early exits, and restrictions.\"\n  },\n  \"issues\": [\n    \"Reject the set provisionally: bit_parallel_frontier uses a nominal bitmap-engine analogy that is effectively a renamed description of bit-parallel LCS, rather than a distinct source mechanism.\",\n    \"The identical shared-core formulas are shared algorithm information, not asymmetric leakage or hidden answer encoding.\",\n    \"This is provisional LLM review, not human approval; no target outputs or timing measurements were provided.\"\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2227,
+    "completion_tokens": 483,
+    "total_tokens": 2710,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2224,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 140,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

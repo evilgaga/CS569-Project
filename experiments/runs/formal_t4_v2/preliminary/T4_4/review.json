@@ -1,0 +1,15 @@
+{
+  "task": "T4",
+  "trial": 4,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "A dishwasher stacks three shapes of dinner plate.",
+  "relations_evidence": "An opening places a plate, a closing removes a same-shaped top plate, and leftovers mean unmatched openings.",
+  "action_evidence": "After ([, the top square plate prevents the next round-removal request; reject rather than reach underneath.",
+  "raw_evidence_excerpt": "**Source mechanism: a stack of three kinds of dinner plates**\n\nImagine a dishwasher handling round, square, and hexagonal plates. Plates are stacked vertically, and only the top plate can be removed.\n\n**Objects and relations:** Each plate has one of three shapes. Plates lower in the stack were placed there earlier; the top plate is the most recently placed plate still waiting to be removed.\n\n**Actions:** Read the expression from left to right. An opening bracket means “put a plate of this shape on top.” A closing bracket means “remove a plate of this shape.” Reject the expression immediately if the stack is empty or its top plate has the wrong shape. Otherwise, remove that top plate. After the entire expression, accept exactly when the stack is empty.\n\n**Source-to-target mapping:**\n- Round, square, and hexagonal plates correspond to `()`, `[]`, and `{}`.\n- Placing a plate corresponds to encountering an opening bracket.\n- Removing the matching top plate corresponds to encountering a closing bracket.\n- Plates remaining at the end correspond to unmatched opening brackets.\n\n**Concrete checkable decision:** In `([)]`, after reading `([`, a square plate sits above a round one. The next character, `)`, requests the round plate. Because the top plate is square, reject rather than reaching underneath it.\n\nAn empty expression leaves the stack empty and is accepted. Adjacent balanced expressions work because each can empty the stack before the next begins. The input is only read, never changed.",
+  "caveats": "Physical narrative may largely restate the target operation; passing minimal criteria does not establish novel domain knowledge or performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

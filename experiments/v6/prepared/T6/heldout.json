@@ -1,0 +1,908 @@
+[
+  {
+    "args": [
+      "🙂中中aa🙂中🙂bA中bb中b中中中中aAaa中中🙂AaAA中a🙂bAa中b中中A中🙂中b🙂A🙂b🙂AAbaA中A中A中中"
+    ],
+    "expected": 61
+  },
+  {
+    "args": [
+      "AAbAAb"
+    ],
+    "expected": 3
+  },
+  {
+    "args": [
+      "中bbba🙂A🙂中bbba🙂A🙂中bbba🙂A🙂中bbba🙂A🙂中bbba🙂A🙂中bbba🙂A🙂"
+    ],
+    "expected": 8
+  },
+  {
+    "args": [
+      "中AbaA🙂中"
+    ],
+    "expected": 7
+  },
+  {
+    "args": [
+      "AA🙂中a中AabAA🙂中a中AabAA🙂中a中AabAA🙂中a中AabAA🙂中a中Aab"
+    ],
+    "expected": 9
+  },
+  {
+    "args": [
+      "aab中baa中Ab🙂🙂🙂🙂AAabb🙂a中中AA"
+    ],
+    "expected": 25
+  },
+  {
+    "args": [
+      "中Abaaa中中A中b中ab中bbaAA中a中🙂a中A🙂abAAbb🙂b🙂🙂A中AA🙂baabbAbab中🙂bbba中a🙂🙂a🙂🙂bA🙂🙂AA中中"
+    ],
+    "expected": 73
+  },
+  {
+    "args": [
+      "中Ab🙂🙂bb中中🙂b🙂aA中Ab🙂🙂bb中中🙂b🙂aA中Ab🙂🙂bb中中🙂b🙂aA中Ab🙂🙂bb中中🙂b🙂aA中Ab🙂🙂bb中中🙂b🙂aA中Ab🙂🙂bb中中🙂b🙂aA"
+    ],
+    "expected": 14
+  },
+  {
+    "args": [
+      "A中bAAbA中bAAbA中bAAbA中bAAb"
+    ],
+    "expected": 6
+  },
+  {
+    "args": [
+      "中🙂b中🙂b中🙂b中🙂b"
+    ],
+    "expected": 3
+  },
+  {
+    "args": [
+      "中a中ab🙂中a中ab🙂"
+    ],
+    "expected": 6
+  },
+  {
+    "args": [
+      "a中aAaAa🙂中中baba中aaaaAaaA🙂AbAa🙂a🙂AAba中🙂AA中bbaaAb🙂🙂🙂"
+    ],
+    "expected": 49
+  },
+  {
+    "args": [
+      "b中中Ab中中Ab中中Ab中中Ab中中Ab中中A"
+    ],
+    "expected": 4
+  },
+  {
+    "args": [
+      "🙂abA中b中🙂中Ab🙂abA中b中🙂中Ab"
+    ],
+    "expected": 11
+  },
+  {
+    "args": [
+      "aAa"
+    ],
+    "expected": 3
+  },
+  {
+    "args": [
+      "A中中A中中A中中A中中A中中A中中"
+    ],
+    "expected": 3
+  },
+  {
+    "args": [
+      "a中aAa中A🙂AaaAbA中b中AaAa🙂中b中aaA"
+    ],
+    "expected": 28
+  },
+  {
+    "args": [
+      "a中bAA🙂Aa中🙂🙂a中bAA🙂Aa中🙂🙂a中bAA🙂Aa中🙂🙂a中bAA🙂Aa中🙂🙂a中bAA🙂Aa中🙂🙂"
+    ],
+    "expected": 11
+  },
+  {
+    "args": [
+      "中aa中中Ab🙂Ab🙂A中aa中中Ab🙂Ab🙂A"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "b中🙂🙂a🙂🙂"
+    ],
+    "expected": 7
+  },
+  {
+    "args": [
+      "🙂"
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "a中bAab🙂🙂🙂中中b🙂a中a中🙂b🙂bA中🙂中Aa🙂🙂Aaa🙂🙂🙂"
+    ],
+    "expected": 35
+  },
+  {
+    "args": [
+      "A🙂中🙂bA🙂中🙂bA🙂中🙂bA🙂中🙂b"
+    ],
+    "expected": 5
+  },
+  {
+    "args": [
+      "中A中A🙂bAa🙂中🙂aA🙂中a🙂b🙂A中b🙂baAa中A中🙂🙂b🙂🙂Aa🙂b中aaa🙂bAa"
+    ],
+    "expected": 47
+  },
+  {
+    "args": [
+      "babbabbabbabbab"
+    ],
+    "expected": 3
+  },
+  {
+    "args": [
+      "🙂b🙂中🙂bbA中🙂🙂b🙂中🙂bbA中🙂🙂b🙂中🙂bbA中🙂🙂b🙂中🙂bbA中🙂"
+    ],
+    "expected": 10
+  },
+  {
+    "args": [
+      "🙂A中Ab🙂a🙂b🙂中中中中中中🙂bAbAAa中AAAAbAA中Aaa中🙂bA中中Abab中🙂🙂bA中Aa🙂🙂bA🙂A中中中aA中b中aaa🙂🙂🙂ab🙂Ab"
+    ],
+    "expected": 78
+  },
+  {
+    "args": [
+      "baA🙂🙂🙂aabaA🙂🙂🙂aabaA🙂🙂🙂aabaA🙂🙂🙂aa"
+    ],
+    "expected": 8
+  },
+  {
+    "args": [
+      "🙂b中中b中bAaab中A🙂AaAAb🙂aaaa中b🙂a🙂中aAAA🙂aAaA中AAbA🙂中A"
+    ],
+    "expected": 47
+  },
+  {
+    "args": [
+      "中中bAbaba中中bAbaba中中bAbaba中中bAbaba中中bAbaba中中bAbaba"
+    ],
+    "expected": 8
+  },
+  {
+    "args": [
+      "中aabA中abb🙂a中a中A中b中🙂Aa中AbAAAbAAA🙂中🙂中a中a🙂aAbb中a"
+    ],
+    "expected": 45
+  },
+  {
+    "args": [
+      "中中中🙂AaA中AabbA中a🙂中bbaAAbAAb中baaa"
+    ],
+    "expected": 31
+  },
+  {
+    "args": [
+      "中bbAA🙂中ab中bAA🙂中A🙂baa🙂b🙂a中b🙂a中a中A🙂中🙂中A中Abbb🙂abAaAbb"
+    ],
+    "expected": 50
+  },
+  {
+    "args": [
+      "🙂b中中🙂中"
+    ],
+    "expected": 6
+  },
+  {
+    "args": [
+      "aAA中baaa中中a中A中bAAabbb🙂A中🙂AaA🙂🙂🙂Aa"
+    ],
+    "expected": 33
+  },
+  {
+    "args": [
+      "🙂中ab中🙂中b中a中a中🙂A中A中aaaa中AbAb🙂babbba中a🙂中🙂Aab中AaAAAbab🙂中bb中abb🙂aabAa中b中b🙂aaab中🙂Aa"
+    ],
+    "expected": 78
+  },
+  {
+    "args": [
+      "A🙂Aa🙂A🙂中中"
+    ],
+    "expected": 9
+  },
+  {
+    "args": [
+      "bbbbb"
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "AaA🙂🙂bA🙂🙂aAAaAAaA🙂🙂bA🙂🙂aAAaAAaA🙂🙂bA🙂🙂aAAaAAaA🙂🙂bA🙂🙂aAAaA"
+    ],
+    "expected": 14
+  },
+  {
+    "args": [
+      "baA🙂a中Aab中aAa中🙂中中中AabbabbbaA中AA中中中bA中A"
+    ],
+    "expected": 38
+  },
+  {
+    "args": [
+      "A🙂🙂b🙂a中中🙂b中🙂🙂Aabb中A🙂aaAAaA中🙂aa🙂abaA中A🙂AaA🙂中A"
+    ],
+    "expected": 44
+  },
+  {
+    "args": [
+      "🙂b中中🙂中aaa🙂AbA中Aa中中中🙂aA🙂ab🙂中aab🙂🙂中A中🙂A🙂a🙂b"
+    ],
+    "expected": 41
+  },
+  {
+    "args": [
+      "中bb🙂aa中bb🙂aa中bb🙂aa中bb🙂aa中bb🙂aa中bb🙂aa"
+    ],
+    "expected": 6
+  },
+  {
+    "args": [
+      "aaaaa"
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "🙂🙂a🙂bb中a🙂中ba🙂🙂a🙂bb中a🙂中ba🙂🙂a🙂bb中a🙂中ba🙂🙂a🙂bb中a🙂中ba🙂🙂a🙂bb中a🙂中ba"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "ba中bAAbA🙂ba中bAAbA🙂ba中bAAbA🙂"
+    ],
+    "expected": 9
+  },
+  {
+    "args": [
+      "aaA🙂A中🙂aabb中b中baab中a中Abbbb🙂aba🙂aaA中aAb🙂ba🙂b🙂bba中aa🙂aba🙂b🙂"
+    ],
+    "expected": 57
+  },
+  {
+    "args": [
+      "bAbbbaAb中🙂中aab中中A中🙂A🙂🙂aaAb中b中A🙂a中bbAb🙂中AAA"
+    ],
+    "expected": 42
+  },
+  {
+    "args": [
+      "AAAAAA"
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "AAAA🙂a中AAAA🙂中🙂"
+    ],
+    "expected": 14
+  },
+  {
+    "args": [
+      "bAbA中aAA🙂🙂aA中b🙂ab中a中b🙂A中🙂"
+    ],
+    "expected": 25
+  },
+  {
+    "args": [
+      "🙂abbAa🙂bAa中ba中中A🙂b中bbA🙂aAa🙂b🙂A中中b🙂A中🙂A中b中bA🙂bb中bA中Aaaa中aaAbAa中AA"
+    ],
+    "expected": 64
+  },
+  {
+    "args": [
+      "b🙂b中abAb🙂b中abAb🙂b中abAb🙂b中abAb🙂b中abA"
+    ],
+    "expected": 7
+  },
+  {
+    "args": [
+      "bA中a中bA中a中bA中a中"
+    ],
+    "expected": 5
+  },
+  {
+    "args": [
+      "中🙂A中b中🙂A中b中🙂A中b中🙂A中b中🙂A中b中🙂A中b"
+    ],
+    "expected": 5
+  },
+  {
+    "args": [
+      "aa🙂A中中中b🙂中A中中ab中🙂b中🙂中🙂abAa🙂aAb中Aa🙂中bA中🙂🙂🙂bb中bb中中中🙂中bbA🙂A🙂bbbb🙂中🙂bb中A"
+    ],
+    "expected": 68
+  },
+  {
+    "args": [
+      "A中中🙂AAA中中🙂AAA中中🙂AA"
+    ],
+    "expected": 6
+  },
+  {
+    "args": [
+      "a🙂b🙂中AA🙂Aa中a🙂aA中🙂🙂中b中aabbbb🙂AA中Ab🙂🙂a🙂中a中Ab🙂中中b中bA"
+    ],
+    "expected": 49
+  },
+  {
+    "args": [
+      "abAab🙂Aa中abAab🙂Aa中abAab🙂Aa中"
+    ],
+    "expected": 9
+  },
+  {
+    "args": [
+      "aAA中ab🙂中b中a中b中aAA中ab🙂中b中a中b中aAA中ab🙂中b中a中b中"
+    ],
+    "expected": 14
+  },
+  {
+    "args": [
+      "中🙂🙂bb中中aaabA"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "🙂a🙂A中🙂a🙂A中🙂a🙂A中🙂a🙂A中"
+    ],
+    "expected": 5
+  },
+  {
+    "args": [
+      "🙂aA🙂Aba🙂ba🙂中中Abb中aa中A中AbAabA🙂🙂Aaa中中🙂A中Aaabbba中"
+    ],
+    "expected": 46
+  },
+  {
+    "args": [
+      "Ab🙂aA🙂b中🙂A中中🙂bba🙂Abb中aba"
+    ],
+    "expected": 24
+  },
+  {
+    "args": [
+      "ba🙂AA中aAbbaaba🙂AA中aAbbaaba🙂AA中aAbbaaba🙂AA中aAbbaa"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "a中b中ab🙂中A中a中b中ab🙂中A中a中b中ab🙂中A中a中b中ab🙂中A中"
+    ],
+    "expected": 10
+  },
+  {
+    "args": [
+      "AAaA🙂中A🙂baA🙂bAb中b🙂"
+    ],
+    "expected": 18
+  },
+  {
+    "args": [
+      "aa🙂A🙂A中中A🙂a中aa🙂A🙂A中中A🙂a中aa🙂A🙂A中中A🙂a中aa🙂A🙂A中中A🙂a中"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "中A🙂AA中a中中a中中A🙂AA中a中中a中中A🙂AA中a中中a中"
+    ],
+    "expected": 11
+  },
+  {
+    "args": [
+      "中bbAAb🙂🙂AAaA中"
+    ],
+    "expected": 13
+  },
+  {
+    "args": [
+      "🙂🙂中abb🙂b🙂🙂中abb🙂b🙂🙂中abb🙂b"
+    ],
+    "expected": 8
+  },
+  {
+    "args": [
+      "中🙂b🙂🙂a中🙂b🙂🙂a中🙂b🙂🙂a中🙂b🙂🙂a中🙂b🙂🙂a中🙂b🙂🙂a"
+    ],
+    "expected": 6
+  },
+  {
+    "args": [
+      "a中aAAa中aAAa中aAAa中aAAa中aAA"
+    ],
+    "expected": 5
+  },
+  {
+    "args": [
+      "🙂中A🙂中A🙂🙂中A🙂中A🙂🙂中A🙂中A🙂🙂中A🙂中A🙂🙂中A🙂中A🙂"
+    ],
+    "expected": 7
+  },
+  {
+    "args": [
+      "a中Aa中Aa中Aa中A"
+    ],
+    "expected": 3
+  },
+  {
+    "args": [
+      "🙂🙂🙂"
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "aaba中ba🙂a"
+    ],
+    "expected": 9
+  },
+  {
+    "args": [
+      "AA中a中aAA中a中aAA中a中aAA中a中aAA中a中a"
+    ],
+    "expected": 6
+  },
+  {
+    "args": [
+      "aabAb中AAbaAb中🙂a🙂A中🙂🙂a🙂中Abb🙂a"
+    ],
+    "expected": 28
+  },
+  {
+    "args": [
+      "🙂b中A中b中中b🙂b中A中b中中b🙂b中A中b中中b🙂b中A中b中中b🙂b中A中b中中b🙂b中A中b中中b"
+    ],
+    "expected": 9
+  },
+  {
+    "args": [
+      "中🙂ab🙂AAa🙂A中A中中中a🙂aa中aba中🙂中中A中中babAb🙂ba🙂中aaabA中bA中🙂A中bAa"
+    ],
+    "expected": 55
+  },
+  {
+    "args": [
+      "ba中中🙂a中Aba🙂b"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "A中中🙂A🙂aAAab中ab中🙂aaAAb🙂bb🙂b🙂中A🙂🙂中AA🙂A中Aaa中中bba🙂中中A中中中中🙂aAaa中中中A🙂中中a🙂🙂"
+    ],
+    "expected": 68
+  },
+  {
+    "args": [
+      "AAAaaAaAAa🙂ab🙂b中aA中aa中中a中bAAAAb🙂bbaA中🙂a中中中中b中aa🙂🙂AAbb🙂AaA🙂🙂baAab🙂🙂🙂Ab🙂🙂bAA"
+    ],
+    "expected": 74
+  },
+  {
+    "args": [
+      "A"
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "🙂bbAAbaaAbbaaA"
+    ],
+    "expected": 14
+  },
+  {
+    "args": [
+      "Ab中🙂🙂aa中aAa中🙂AbaaA🙂🙂b中🙂中🙂bA🙂中b🙂Ab中中AbA🙂AAbbb🙂AA中中bAb中中🙂bAA🙂🙂中中中中"
+    ],
+    "expected": 64
+  },
+  {
+    "args": [
+      "aa"
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "b中🙂A🙂🙂A🙂abAa中A🙂🙂A🙂aa🙂中中🙂AA🙂bAa中bbaAa中中🙂中a🙂Ab🙂aA🙂A中中🙂A中"
+    ],
+    "expected": 54
+  },
+  {
+    "args": [
+      "A🙂Aa🙂中a🙂🙂中abAa中🙂b🙂Ab"
+    ],
+    "expected": 20
+  },
+  {
+    "args": [
+      "abba🙂🙂baab中ab中Aa中aaAAb中Aaaa🙂a中a🙂中bb🙂ba🙂aaAaA中a中中"
+    ],
+    "expected": 48
+  },
+  {
+    "args": [
+      "A中中bbAa🙂ba🙂🙂A中a中🙂ab🙂A🙂AA"
+    ],
+    "expected": 24
+  },
+  {
+    "args": [
+      "baA🙂A中a🙂aA🙂baA"
+    ],
+    "expected": 14
+  },
+  {
+    "args": [
+      "🙂🙂🙂🙂🙂🙂"
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "🙂bAaba"
+    ],
+    "expected": 6
+  },
+  {
+    "args": [
+      "A🙂bb中babaA🙂A中a🙂aAa中A🙂中ab中a中🙂AabaaaAaba中🙂🙂b中🙂中中AAb中baa🙂🙂中中bA中bb中aAA中b中A🙂a"
+    ],
+    "expected": 72
+  },
+  {
+    "args": [
+      "A🙂🙂中🙂🙂中AaA🙂🙂A🙂🙂中🙂🙂中AaA🙂🙂A🙂🙂中🙂🙂中AaA🙂🙂A🙂🙂中🙂🙂中AaA🙂🙂A🙂🙂中🙂🙂中AaA🙂🙂A🙂🙂中🙂🙂中AaA🙂🙂"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "abaA🙂A中中bAaabaA🙂A中中bAa"
+    ],
+    "expected": 11
+  },
+  {
+    "args": [
+      "a中中b中中🙂A🙂abbba中中b中中🙂A🙂abbba中中b中中🙂A🙂abbba中中b中中🙂A🙂abbb"
+    ],
+    "expected": 13
+  },
+  {
+    "args": [
+      "🙂🙂abA🙂ab🙂aA中🙂a中中a中bab🙂🙂abA🙂中b🙂A中Aa🙂bAAab中中abbb中中Aa中AaA🙂🙂bb🙂aaa中ab"
+    ],
+    "expected": 65
+  },
+  {
+    "args": [
+      "aaA中a🙂🙂🙂A🙂🙂🙂AA中中a🙂Ab"
+    ],
+    "expected": 20
+  },
+  {
+    "args": [
+      "中中Ab🙂🙂aAAa🙂a"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "a中中b中🙂a中bbaba中ab🙂中中🙂b中b中a🙂aAbaaaA🙂🙂aA🙂中babaabAbaa🙂🙂🙂中baab🙂🙂🙂"
+    ],
+    "expected": 60
+  },
+  {
+    "args": [
+      "🙂a"
+    ],
+    "expected": 2
+  },
+  {
+    "args": [
+      "aa🙂Abbaa🙂Abb"
+    ],
+    "expected": 6
+  },
+  {
+    "args": [
+      "ab🙂aAAb🙂ba中中b中🙂bb中abaa中中🙂🙂中abAAa🙂🙂abAabaab中🙂中aaAaAbAAa"
+    ],
+    "expected": 54
+  },
+  {
+    "args": [
+      "b中a中🙂a中🙂🙂"
+    ],
+    "expected": 9
+  },
+  {
+    "args": [
+      "aAA中b中a🙂中Aab中🙂中中中AabAbbb中AaAA中bbbA中bAA"
+    ],
+    "expected": 38
+  },
+  {
+    "args": [
+      "aaa🙂aa🙂中🙂bA中🙂🙂🙂中aabbA中中aAaa中aabAbaAbAbAA🙂b中Aa"
+    ],
+    "expected": 45
+  },
+  {
+    "args": [
+      "a🙂🙂b中中中中中a🙂🙂b中中中中中a🙂🙂b中中中中中a🙂🙂b中中中中中a🙂🙂b中中中中中"
+    ],
+    "expected": 9
+  },
+  {
+    "args": [
+      "🙂b🙂Aa🙂🙂a🙂🙂🙂A🙂中abaAabab中Abb🙂🙂A中A🙂AA中abaa🙂A中A中🙂AA中b中"
+    ],
+    "expected": 50
+  },
+  {
+    "args": [
+      "🙂中a中baa中🙂bAba中中🙂ba中b🙂baA🙂中b🙂🙂ba🙂中bAaaaba中b中A中A"
+    ],
+    "expected": 46
+  },
+  {
+    "args": [
+      "a中aba中aba中ab"
+    ],
+    "expected": 4
+  },
+  {
+    "args": [
+      "中中b🙂中ba🙂b中AAAA中中a🙂Ab"
+    ],
+    "expected": 20
+  },
+  {
+    "args": [
+      "中a🙂aA中a🙂aA中a🙂aA中a🙂aA中a🙂aA"
+    ],
+    "expected": 5
+  },
+  {
+    "args": [
+      "bb🙂baA🙂b中b中A中A🙂ab"
+    ],
+    "expected": 17
+  },
+  {
+    "args": [
+      "aaa"
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "babA🙂ba🙂a中中bbabA🙂ba🙂a中中bbabA🙂ba🙂a中中b"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "A🙂AaA中b中🙂bb中abbb中中aAa🙂"
+    ],
+    "expected": 22
+  },
+  {
+    "args": [
+      "中🙂Aabb中a中🙂Aa中bAAA中🙂🙂中baAb中bA🙂b中ababAba🙂ab中aAA"
+    ],
+    "expected": 45
+  },
+  {
+    "args": [
+      "AA🙂AAA🙂A"
+    ],
+    "expected": 4
+  },
+  {
+    "args": [
+      "A中AAa中中aAa🙂a中bb🙂b🙂a中aabb🙂aAAa🙂babA🙂aaaabb中中aAbb🙂b中中🙂babA🙂中中b中中a🙂Ab"
+    ],
+    "expected": 66
+  },
+  {
+    "args": [
+      "bb🙂中Ab中bAAaa中bA中ba🙂bA🙂Ab🙂🙂aaaa中bb🙂b中🙂a🙂中中中中中aAab🙂bAAbaa🙂aAa"
+    ],
+    "expected": 59
+  },
+  {
+    "args": [
+      "b🙂bA🙂🙂中中bb🙂bA🙂🙂中中bb🙂bA🙂🙂中中bb🙂bA🙂🙂中中bb🙂bA🙂🙂中中bb🙂bA🙂🙂中中b"
+    ],
+    "expected": 9
+  },
+  {
+    "args": [
+      "🙂🙂abA中bb🙂aaAA中🙂🙂abA中bb🙂aaAA中🙂🙂abA中bb🙂aaAA中"
+    ],
+    "expected": 14
+  },
+  {
+    "args": [
+      "ab中aabaab中aaba"
+    ],
+    "expected": 7
+  },
+  {
+    "args": [
+      "🙂a🙂中🙂a🙂中🙂a🙂中🙂a🙂中🙂a🙂中🙂a🙂中"
+    ],
+    "expected": 4
+  },
+  {
+    "args": [
+      "中中aaa🙂中中🙂中A🙂baba🙂a中🙂🙂aAba中🙂中ab中中🙂🙂b中🙂AAA🙂aba中aabAa🙂🙂b中"
+    ],
+    "expected": 54
+  },
+  {
+    "args": [
+      "bAa🙂中🙂中🙂🙂aaabAa🙂中🙂中🙂🙂aaa"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "中🙂🙂a中AaAa🙂中Ab中🙂🙂a中AaAa🙂中Ab中🙂🙂a中AaAa🙂中Ab中🙂🙂a中AaAa🙂中Ab"
+    ],
+    "expected": 13
+  },
+  {
+    "args": [
+      "中Aaa🙂b🙂Aabbb🙂b🙂a🙂bbbbaba🙂bbAA🙂a🙂a🙂A中中b中bab中a中AA中🙂中AaAb🙂a中🙂aA中A🙂aA中aaab"
+    ],
+    "expected": 70
+  },
+  {
+    "args": [
+      "abAabA"
+    ],
+    "expected": 3
+  },
+  {
+    "args": [
+      "中🙂abbaa中a🙂中a"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "中AAb中abAbba"
+    ],
+    "expected": 11
+  },
+  {
+    "args": [
+      "中🙂🙂aab中中A🙂aa"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "🙂中🙂中bA🙂bbb🙂中🙂中bA🙂bbb"
+    ],
+    "expected": 10
+  },
+  {
+    "args": [
+      "A🙂bAba中中🙂A中aAaAabA🙂🙂🙂a中🙂A"
+    ],
+    "expected": 25
+  },
+  {
+    "args": [
+      "aaaa中bA🙂🙂中🙂aaaa中bA🙂🙂中🙂"
+    ],
+    "expected": 11
+  },
+  {
+    "args": [
+      "中🙂中abA中中bAA🙂🙂🙂bAa🙂Aaa中中中aabaAaA🙂中b🙂ab🙂baaAbbbAbA🙂aAA中"
+    ],
+    "expected": 53
+  },
+  {
+    "args": [
+      "🙂A🙂a中bb🙂bab🙂abAbb中aaa中A🙂AbA中bAAAbaA🙂bbA中中Aa"
+    ],
+    "expected": 43
+  },
+  {
+    "args": [
+      "ab🙂A🙂中AabA中ab🙂A🙂中AabA中ab🙂A🙂中AabA中ab🙂A🙂中AabA中ab🙂A🙂中AabA中"
+    ],
+    "expected": 11
+  },
+  {
+    "args": [
+      "b🙂b🙂"
+    ],
+    "expected": 2
+  },
+  {
+    "args": [
+      "b🙂中a🙂🙂"
+    ],
+    "expected": 6
+  },
+  {
+    "args": [
+      "🙂🙂b🙂🙂b🙂🙂b🙂🙂b🙂🙂b🙂🙂b"
+    ],
+    "expected": 3
+  },
+  {
+    "args": [
+      "aa中abb🙂b🙂中🙂🙂ab中中中中中bAA中aa中中b🙂a中"
+    ],
+    "expected": 31
+  },
+  {
+    "args": [
+      "中aAA中中中a中中中bAa中aAA中中中a中中中bAa中aAA中中中a中中中bAa中aAA中中中a中中中bAa中aAA中中中a中中中bAa中aAA中中中a中中中bAa"
+    ],
+    "expected": 14
+  },
+  {
+    "args": [
+      "ba🙂a🙂aAAA🙂A🙂aA🙂bAaAb中bb🙂中中中a🙂中🙂aA中Aab中Aa中Ab🙂A中a🙂a🙂🙂🙂"
+    ],
+    "expected": 52
+  },
+  {
+    "args": [
+      "中A中中b🙂🙂bbAA🙂中A中中b🙂🙂bbAA🙂"
+    ],
+    "expected": 12
+  },
+  {
+    "args": [
+      "中中中中"
+    ],
+    "expected": 1
+  },
+  {
+    "args": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+    ],
+    "expected": 2000
+  },
+  {
+    "args": [
+      "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
+    ],
+    "expected": 4
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "selected_id": "C1",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Excellent for disjoint alphabets: every posting-list lookup misses, so the frontier remains empty.",
+      "cost_prediction": "Expected O(m+n) time for indexing and scanning, with O(min(m,n)) storage when indexing the shorter prefix. Predicted favorable at both 30 and 300.",
+      "tradeoff": "Dictionary and list construction add overhead, but no matching-position updates occur in this workload."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct but does not exploit disjoint alphabets.",
+      "cost_prediction": "O(mn) time and O(min(m,n)) auxiliary space: 900 cell updates at size 30 and 90,000 at size 300. Predicted less competitive than C1 at both sizes.",
+      "tradeoff": "Simple, predictable recurrence, but evaluates every prefix pair even when no characters match."
+    },
+    {
+      "id": "C3",
+      "fit": "Good: absent-symbol masks leave the frontier zero throughout the scan.",
+      "cost_prediction": "Requires mask construction and one big-integer update per scanned character. Predicted competitive at both sizes, but less favorable than C1's lookup-only scan for disjoint inputs.",
+      "tradeoff": "Bit parallelism handles dense matches well, but mask creation and arithmetic provide little benefit when every lookup misses."
+    }
+  ],
+  "reason": "Commit to C1, weighting sizes 30 and 300 equally. Disjoint alphabets eliminate all matching-position processing, leaving expected linear indexing and lookups. C2 retains quadratic work; C3 adds bitmap arithmetic without useful matches. These are predictions, not measured results."
+}

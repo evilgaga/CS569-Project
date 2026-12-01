@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozNdcTBhpFn3hFZvA5I0AjCh0wLr",
+  "object": "chat.completion",
+  "created": 1795821053,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"disjoint_guard_dp\",\n      \"strategy\": \"Check whether the two prefix character sets intersect. Return zero if disjoint; otherwise use rolling-row LCS dynamic programming with the shorter prefix as columns.\",\n      \"fit\": \"Directly fits the disjoint-alphabet workload at both lengths 30 and 300, while remaining correct for arbitrary Unicode prefixes.\",\n      \"cost_prediction\": \"Disjoint inputs: O(m+n) time and O(u+v) set space, where u,v are distinct-character counts. Fallback: O(mn) time and O(min(m,n)) row space.\",\n      \"mechanism_choice\": \"Retain S_LINE as a robust fallback; add an exact alphabet-disjointness guard. Empty prefixes return zero immediately.\"\n    },\n    {\n      \"id\": \"postings\",\n      \"strategy\": \"Build character-position lists for one prefix. Scan the other, processing matching positions backward and maintaining increasing-chain endpoints with standard-library lower-bound search.\",\n      \"fit\": \"Both disjoint sizes produce no matching pairs, so endpoint updates disappear. Also suitable when non-disjoint inputs have sparse matches.\",\n      \"cost_prediction\": \"O(m+n+r log(n+1)) time and O(n+1) auxiliary space. For the supplied disjoint workload, r=0 and time is linear at both sizes.\",\n      \"mechanism_choice\": \"Use S_POSTINGS unchanged. Backward posting traversal prevents reuse of a scanned occurrence; lower-bound updates enforce strictly increasing matched positions.\"\n    },\n    {\n      \"id\": \"rolling_row\",\n      \"strategy\": \"Run rolling-row dynamic programming, storing the shorter prefix dimension and preserving the previous diagonal during each update.\",\n      \"fit\": \"Simple general-purpose baseline, but performs unnecessary pairwise work on disjoint alphabets at both sizes.\",\n      \"cost_prediction\": \"O(mn) time and O(min(m,n)) auxiliary space. Equal-length inputs require 900 cell updates at length 30 and 90,000 at length 300.\",\n      \"mechanism_choice\": \"Use S_LINE with dimensions swapped when beneficial. Exact equality determines diagonal extensions; otherwise retain the larger neighboring length.\"\n    }\n  ],\n  \"selection_criteria\": \"Prefer the disjointness guard with rolling-row fallback for this explicitly disjoint workload at both sizes. Postings is another linear-time choice here and favors sparse overlap. No measured constant-factor ranking is claimed; rolling-row alone provides predictable general-case bounds.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 829,
+    "completion_tokens": 513,
+    "total_tokens": 1342,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

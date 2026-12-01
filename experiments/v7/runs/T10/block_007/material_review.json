@@ -1,0 +1,29 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "f6199c382e0f3356c1e7cbb5e61b564bf1efaa8961181f55949bba2aec2774de",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": false,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "minimal_tails": "Both presentations specify minimum tails, lower-bound replacement, duplicate handling, output, complexity, and restrictions. The routing table supplies vocabulary rather than an independently described routing mechanism; sorted cheapest endpoints and their updates simply restate the target algorithm.",
+    "endpoint_dynamic_programming": "Both specify endpoint scores initialized to 1, every earlier strictly smaller predecessor, the same transition, and the same return rule. Scheduling is a computing-domain source, but the jobs and dependencies are defined entirely by the target subsequence relation, making this a renamed longest-chain task rather than a distinct source mechanism.",
+    "ranked_prefix_maximum": "Both convey compression, equal-value ranks, a zero-initialized Fenwick maximum structure, strict-prefix queries, and maximum updates. The direct equality explanation follows from rules shared by both. Telemetry buckets merely rename ranks; no independent telemetry mechanism is described."
+  },
+  "issues": [
+    "Reject the set provisionally: the three target algorithms are distinct from one another, but the purported source analogies do not establish distinct source mechanisms beyond relabeling the target computations.",
+    "Routing terminology does not establish why cheapest endpoints should be sorted or updated by the stated lower-bound rule; that actionable mechanism comes directly from the LIS description.",
+    "Scheduler eligibility exactly reproduces the target's earlier-position and strictly-smaller-value relation, without an independently specified scheduling mechanism.",
+    "Telemetry adds bucket terminology to the identical Fenwick computation rather than supplying a separate source process.",
+    "This is provisional LLM review, not human approval; no target outputs or measured timings were used."
+  ],
+  "utc": "2026-11-27T21:21:17.872177+00:00"
+}

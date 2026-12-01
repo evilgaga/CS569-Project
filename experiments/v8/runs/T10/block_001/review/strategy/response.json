@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eozg5sTKCAx59bkqK0Hvw8vOwRu7M",
+  "object": "chat.completion",
+  "created": 1795822197,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\n        \"Append fast path for values exceeding the largest tail\",\n        \"Leftmost binary-search replacement prevents equal values from extending the subsequence\",\n        \"Uses a separate tails list without mutating input\"\n      ],\n      \"evidence\": \"`tails.append(value)` extends tails; `tails[bisect_left(tails, value)] = value` replaces a tail; `return len(tails)` returns the length.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\n        \"Early return for lists shorter than two elements\",\n        \"Early return after detecting an entirely strictly increasing input\",\n        \"Leftmost binary-search replacement prevents equal values from extending the subsequence\",\n        \"Uses a separate tails list without mutating input\"\n      ],\n      \"evidence\": \"`if n < 2: return n`; increasing-input scan returns `n`; otherwise `bisect_left(tails, value)` selects append or replacement; `return len(tails)`.\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\n        \"Append fast path for values exceeding the largest tail\",\n        \"Leftmost binary-search replacement prevents equal values from extending the subsequence\",\n        \"Uses a separate tails list without mutating input\"\n      ],\n      \"evidence\": \"`tails.append(x)` extends tails; `tails[bisect_left(tails, x)] = x` replaces a tail; `return len(tails)` returns the length.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\n        \"Append fast path for values exceeding the largest tail\",\n        \"Leftmost binary-search replacement prevents equal values from extending the subsequence\",\n        \"Uses a separate tails list without mutating input\"\n      ],\n      \"evidence\": \"`tails.append(x)` extends tails; `tails[bisect_left(tails, x)] = x` replaces a tail; `return len(tails)` returns the length.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 636,
+    "completion_tokens": 478,
+    "total_tokens": 1114,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

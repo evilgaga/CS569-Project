@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Give a concise analogy, not software code. This is an analogy-quality study."
+    },
+    {
+      "role": "user",
+      "content": "Implement count_common(words). words is a Python list of strings, not a mapping or raw sentence. Treat each string as an exact, case-sensitive token, including empty strings. Return a Python list of up to four (word, count) tuples, ordered by decreasing frequency. Break equal-frequency ties by the position of the first occurrence in words. Include every distinct word if fewer than four exist. Return [] for empty input. Do not mutate inputs. Use only the Python standard library. No I/O, files, network, subprocesses, external state or reflection. Work for arbitrary valid inputs; choose any strategy.\nGenerate one source mechanism from outside computing. Describe objects, relations, actions, a source-to-target mapping, and one concrete action/decision that could be checked in code. At most 250 words. Do not return Python code."
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "T9_B5_A2",
+  "evaluations": [
+    {
+      "id": "T9_B5_A2",
+      "mechanism": "Encode symbol positions as integer masks and update a packed LCS score-difference frontier using Boolean operations, shifting, and subtraction.",
+      "fit_reason": "Frontier set bits represent unit increases in prefix LCS scores. Their final count gives exactly the required length. Dictionary keys preserve case-sensitive Unicode equality, and processing only the requested prefixes respects m and n.",
+      "time_complexity": "Let a=min(m,n), b=max(m,n), d be indexed distinct symbols, and W=ceil(a/w) machine limbs. Expected O((a+b)W) time including integer-mask construction; empty prefixes take O(1).",
+      "space_complexity": "O(dW+W) machine limbs for occurrence masks and arithmetic temporaries, plus dictionary entries; no quadratic score table.",
+      "python_cost": "One Python-level iteration per indexed or streamed character; packed arithmetic runs inside CPython integer operations. Mask construction allocates integers, but widths of 30 or 300 bits remain small.",
+      "applicable_regimes": "Shared small alphabets reuse a few masks and avoid individual match processing. Disjoint alphabets yield zero masks and allow skipped updates. Both 30- and 300-character prefixes fit into few integer limbs.",
+      "rejection_or_advantage": "Selected: packs many score transitions into each arithmetic update. Avoids both quadratic Python cell loops and dense matching-event enumeration."
+    },
+    {
+      "id": "T9_B5_A3",
+      "mechanism": "Index matching positions, visit each symbol's positions in descending order, and maintain minimal increasing-chain endpoints using binary search.",
+      "fit_reason": "Increasing chains of matched positions correspond exactly to common subsequences. Descending batches prevent one streamed character from being reused. Unicode dictionary indexing and prefix boundaries fit the contract.",
+      "time_complexity": "Expected O(m+n+r log(L+1)), where r counts matching position pairs and L is the LCS length.",
+      "space_complexity": "O(a+L) indexed positions and endpoint entries when indexing the shorter prefix a=min(m,n).",
+      "python_cost": "Standard-library bisect performs searches efficiently, but every matching pair still requires Python iteration and endpoint maintenance. Disjoint inputs incur only indexing and dictionary lookups.",
+      "applicable_regimes": "Excellent for disjoint alphabets and sparse matches at either length. Shared small alphabets can generate many matching pairs, approaching quadratic event counts, particularly at length 300.",
+      "rejection_or_advantage": "Ranks second: avoids work on nonmatches, but dense matching events introduce unnecessary work compared with packed frontier updates."
+    },
+    {
+      "id": "T9_B5_A1",
+      "mechanism": "Sweep the standard LCS recurrence with rolling boundary rows, combining upper, left, and diagonal scores.",
+      "fit_reason": "Directly computes the exact prefix LCS length for arbitrary Unicode strings and unequal prefix lengths. Rolling rows preserve all necessary dependencies without mutating inputs.",
+      "time_complexity": "O(mn) time; empty-prefix handling takes O(1).",
+      "space_complexity": "O(min(m,n)) score entries with the shorter prefix as the row width.",
+      "python_cost": "Requires nested Python loops, character comparisons, list accesses, and score updates for every cell. Simple storage, but substantially more interpreter-level operations than packed integer arithmetic.",
+      "applicable_regimes": "Works uniformly for lengths 30 and 300 and all alphabet overlaps. It does not exploit disjoint alphabets or compress repeated work for shared small alphabets.",
+      "rejection_or_advantage": "Ranks third: robust and straightforward, but evaluates every prefix pair even when no matches exist."
+    }
+  ],
+  "ranking": [
+    "T9_B5_A2",
+    "T9_B5_A3",
+    "T9_B5_A1"
+  ],
+  "selection_reason": "The packed frontier has an exact structural interpretation as LCS score increments and matches every contract requirement. For the advertised lengths, its integer widths are small, so native arithmetic should avoid substantial Python-level work on shared small alphabets while remaining efficient for disjoint alphabets. The event-stream method is attractive for sparse matches but expands dense matches individually; rolling dynamic programming always visits every cell. These are cost predictions, not benchmark measurements.",
+  "selected_core": "Build occurrence bitmasks over the shorter prefix. Maintain a frontier integer whose set bits encode increases in cumulative LCS length. For each character of the other prefix, union its mask with the frontier, subtract the shifted frontier with an inserted low bit, and retain union bits absent from the subtraction result. Return the frontier population count.",
+  "mapping": "The shorter requested prefix supplies bit positions and Unicode-character mask keys. The longer requested prefix supplies incoming symbols. Starting from zero, form the union of the current frontier and matching-position mask; update the frontier by intersecting that union with the complement of its difference from the shifted frontier with low bit set. The final set-bit count is an int equal to the prefix LCS length.",
+  "plan": "Commit to packed arithmetic frontier updates only. Return zero immediately for an empty prefix. Choose the shorter prefix as the indexed dimension without copying beyond requested boundaries. Build masks by indexed character access, stream the other prefix, skip symbols with no indexed occurrence, and update the frontier with the selected Boolean/subtraction recurrence. Count the final set bits. Use no external state, I/O, mutation, or alternative algorithm."
+}

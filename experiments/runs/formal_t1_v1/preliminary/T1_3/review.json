@@ -1,0 +1,16 @@
+{
+  "kind": "real",
+  "task": "T1",
+  "trial": 3,
+  "outside_computing": true,
+  "outside_evidence": "**Source mechanism: selecting numbered tiles from a tray**",
+  "relations_fit": true,
+  "relations_evidence": "The source preserves separate physical occurrences, integer-label order, a fixed count cap, and leaving originals unchanged. The explicit mapping preserves duplicates and ascending output.",
+  "inspectable_action": true,
+  "action_evidence": "**Checkable decision:** After sorting the copies, retain exactly `min(n, len(list1))` entries from the beginning. For example, tiles labeled `3, -2, 3, -2` with a limit of three produce `[-2, -2, 3]`, while the original tray remains unchanged.",
+  "caveats": "These physical arrangements mostly restate copying, ordering and taking a prefix; passing these three checks does not establish independently useful domain knowledge, novelty, or performance benefit. Signed thickness/weight are artificial labels, not physically negative magnitudes.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "reviewer": "local assistant evidence review; no external scoring API",
+  "collection_order": "Collected after formal T1 code generation/measurement in a separate context; not used to choose or change main source bank."
+}

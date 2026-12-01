@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxNBrpQTiMbbX7su3pOQnMpDAqPa",
+  "object": "chat.completion",
+  "created": 1795813337,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"checks\": {\n    \"same_canonical_information\": true,\n    \"equivalent_mapping_information\": true,\n    \"no_extra_algorithm_or_formula\": true,\n    \"same_names_assumptions_exceptions\": true,\n    \"distinct_mechanisms\": true,\n    \"source_is_computing\": true,\n    \"no_hidden_input_or_timing\": true,\n    \"no_code_or_answer_encoding\": true\n  },\n  \"evidence\": {\n    \"grid\": \"Both renderings specify the same zero-boundary recurrence, row-order evaluation, two-row storage and terminal-cell result. Spreadsheet recalculation provides a genuine computing source with explicit dependency and storage mappings.\",\n    \"bits\": \"Both renderings map symbol occurrences to masks and score increments to frontier bits, with ordered updates and final population count. The exact formula is shared canonical information, not an asymmetric addition. Bitmap indexing is a computing-domain source.\",\n    \"sparse\": \"Both renderings convey indexed equality lookups, descending matching-position batches, lower-bound endpoint replacement and frontier-length output. The direct version fixes first/second-prefix orientation; the analogy leaves that symmetric choice open without changing the actionable mechanism. Indexed equijoin is a genuine computing source. This mechanism differs from both rolling-row and bit-parallel evaluation.\"\n  },\n  \"issues\": []\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1645,
+    "completion_tokens": 392,
+    "total_tokens": 2037,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1642,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 114,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

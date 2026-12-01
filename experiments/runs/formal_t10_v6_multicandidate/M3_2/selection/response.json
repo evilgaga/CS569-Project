@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofRXWwinoqtNXrOk70W98oSUEHcB",
+  "object": "chat.completion",
+  "created": 1795744415,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"status\": \"SELECTED\",\n  \"selected_id\": \"T10_B2_A1\",\n  \"evaluations\": [\n    {\n      \"id\": \"T10_B2_A1\",\n      \"mechanism\": \"Maintain minimum attainable endpoints for each subsequence length; binary-search the first endpoint greater than or equal to each incoming integer and replace it or append.\",\n      \"fit_reason\": \"Processing in input order preserves subsequence order. Lower-bound replacement prevents equal integers from extending a chain. Frontier length is the required integer; an empty frontier yields zero. Only private storage changes.\",\n      \"time_complexity\": \"O(n log(L + 1)) time, where L is the LIS length; decreasing inputs take O(n).\",\n      \"space_complexity\": \"O(L) auxiliary space.\",\n      \"python_cost\": \"Standard-library bisect_left performs the search in C on typical CPython. Each element needs one search and one list replacement or amortized append, with no sorting or coordinate dictionary.\",\n      \"applicable_regimes\": \"Applicable to lengths 100 and 10000. Random duplicates use lower-bound replacement; decreasing inputs keep one endpoint; increasing inputs append and grow the frontier to n.\",\n      \"rejection_or_advantage\": \"Selected: directly models the required invariant with less machinery than rank aggregation and avoids quadratic predecessor inspection. Binary search on increasing inputs is some unnecessary work, but remains efficient.\"\n    },\n    {\n      \"id\": \"T10_B2_A2\",\n      \"mechanism\": \"Coordinate-compress distinct integers, then use a Fenwick tree of maximum scores: query ranks strictly below the current rank and propagate the resulting score plus one.\",\n      \"fit_reason\": \"Original-order processing and exclusive lower-rank queries correctly enforce strictly increasing subsequences. Compression can avoid input mutation. Return the maximum score, or zero for empty input.\",\n      \"time_complexity\": \"O(n + u log u + n log(u + 1)) time for u distinct values.\",\n      \"space_complexity\": \"O(u) auxiliary space for ranks, distinct values, and aggregate nodes.\",\n      \"python_cost\": \"Predicted overhead includes sorting, set/dictionary construction, rank lookups, and Python-level Fenwick query/update loops. These costs exceed the frontier's simpler operations for this length-only task.\",\n      \"applicable_regimes\": \"Correct for both lengths and all three families. Duplicates reduce rank count; strictly increasing and decreasing inputs typically require n ranks. Decreasing inputs still incur compression and indexed aggregation.\",\n      \"rejection_or_advantage\": \"Efficient but unnecessary: ordered rank infrastructure and range aggregation solve a more general problem than needed. It offers no required capability absent from the frontier.\"\n    },\n    {\n      \"id\": \"T10_B2_A3\",\n      \"mechanism\": \"For each position, inspect earlier positions with smaller values and set its depth to one plus their maximum depth; return the greatest depth.\",\n      \"fit_reason\": \"Earlier-position edges enforce input order, and strict label comparisons exclude equals. A private depth array avoids mutation; empty input can explicitly return zero.\",\n      \"time_complexity\": \"O(n^2) time with implicit predecessor inspection.\",\n      \"space_complexity\": \"O(n) auxiliary space; explicit graph storage is unnecessary.\",\n      \"python_cost\": \"Nested Python loops perform approximately n(n-1)/2 predecessor comparisons, with depth accesses and updates for eligible predecessors. Predicted overhead is substantial at length 10000.\",\n      \"applicable_regimes\": \"Correct for random duplicates, decreasing inputs, and increasing inputs at both lengths. Reasonable at 100, but all families retain quadratic scanning at 10000.\",\n      \"rejection_or_advantage\": \"Rejected for scalability: it revisits predecessors individually instead of compressing their useful endpoint information. Decreasing inputs perform quadratic checks despite having LIS length one.\"\n    }\n  ],\n  \"ranking\": [\n    \"T10_B2_A1\",\n    \"T10_B2_A2\",\n    \"T10_B2_A3\"\n  ],\n  \"selection_reason\": \"Commit to T10_B2_A1. Its ordered minimum-endpoint frontier exactly supports strictly increasing subsequence length without reconstructing a subsequence or modifying input. Predicted CPython costs favor standard-library binary search and simple list operations over coordinate compression and Python-level aggregation loops. It scales to 10000 elements across every public family, while adapting storage and search width to the attained LIS length. These are analytical predictions, not benchmark results.\",\n  \"selected_core\": \"Maintain an ordered frontier whose slot k holds the smallest possible endpoint of an increasing subsequence of length k+1 among processed elements. For each integer, replace the first endpoint not smaller than it, or append if none exists. The frontier length is the answer.\",\n  \"mapping\": \"Stream events map to integers visited in arr order. Priorities map to integer values. Frontier slots map to minimum subsequence endpoints. A lower-bound search identifies the first endpoint greater than or equal to the current value; replacing that endpoint improves or preserves future extension opportunities without changing attainable length. Appending establishes a longer strictly increasing subsequence.\",\n  \"plan\": \"Implement longest_increasing_subsequence with a fresh endpoint list and standard-library bisect_left. Visit arr without modifying it. For each value, find its lower-bound index, replace that slot if present, otherwise append. Return the endpoint-list length as an int. Empty input naturally returns zero. Use no I/O, external state, or reconstruction storage.\"\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 856,
+    "completion_tokens": 1140,
+    "total_tokens": 1996,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,40 @@
+{
+  "task": "T4",
+  "mbpp_id": 771,
+  "condition": "C2",
+  "trial": 3,
+  "source_id": "D07",
+  "kind": "real",
+  "config_version": "t4-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "For a row of weighted plots, compute the best total using the recurrence best[i] = max(best[i-1], value[i] + best[i-2]); selecting a plot excludes its neighbor.",
+    "mapping": "Each gap between consecutive characters is a plot. A plot is plantable when its two characters form (), [], or {}, and its harvest is one removable pair. Neighboring plots share a character and therefore cannot both be selected for deletion. The maximum-harvest nonneighboring selection determines each deletion batch. Repeating these batches recognizes exactly the bracket strings reducible to empty by deleting adjacent matching pairs.",
+    "plan": "For each remaining string, use the source recurrence to maximize the number of disjoint adjacent matching pairs. Reconstruct the selected plots and delete their character pairs simultaneously. Return False if a nonempty string has no removable pair; return True when the string becomes empty. Deleting adjacent matching pairs preserves balancedness in both directions. Worst-case runtime is quadratic and auxiliary space is linear.",
+    "reason": "The nonneighboring maximum-harvest recurrence directly determines which characters are removed, so it contributes to the balance decision rather than serving as unrelated preprocessing."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 85,
+    "total": 85,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 85,
+    "total": 85,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 315,
+    "total": 315,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:45:20.693946+00:00"
+}

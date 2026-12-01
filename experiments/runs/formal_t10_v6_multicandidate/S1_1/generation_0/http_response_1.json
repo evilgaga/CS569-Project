@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofR4GbzlC4VvhEIvumfj9ZRy5cdn",
+  "object": "chat.completion",
+  "created": 1795744386,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Use coordinate compression to rank values. Process elements in input order, querying a prefix-maximum Fenwick tree for the deepest earlier subsequence ending at a strictly smaller value. Add one to obtain the current depth, update the tree, and track the maximum. This preserves the input and uses O(n log n) time and O(n) auxiliary space.\n\n```python\ndef longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n\n    values = sorted(set(arr))\n    ranks = {value: rank for rank, value in enumerate(values, 1)}\n    size = len(values)\n    tree = [0] * (size + 1)\n    longest = 0\n\n    for value in arr:\n        rank = ranks[value]\n\n        predecessor_depth = 0\n        index = rank - 1\n        while index > 0:\n            if tree[index] > predecessor_depth:\n                predecessor_depth = tree[index]\n            index -= index & -index\n\n        depth = predecessor_depth + 1\n        if depth > longest:\n            longest = depth\n\n        index = rank\n        while index <= size:\n            if depth > tree[index]:\n                tree[index] = depth\n            index += index & -index\n\n    return longest\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1428,
+    "completion_tokens": 260,
+    "total_tokens": 1688,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1425,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

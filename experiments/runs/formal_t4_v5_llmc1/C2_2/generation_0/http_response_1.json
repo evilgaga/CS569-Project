@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EodRsSvvZs06PEaBPtOL82j55lfoH",
+  "object": "chat.completion",
+  "created": 1795736748,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Maintain the maximum-length selection of arriving values whose arrival order is preserved and whose values are strictly increasing; each value extends an earlier selection with a smaller final value.\",\n  \"mapping\": \"First construct the correctly typed expression implied by the input's opening brackets and untyped nesting structure. To compare that candidate with the input, arriving boxes are matching candidate positions, emitted for each input character in descending position order. A strictly increasing selection represents a common subsequence. Descending positions within each character's block prevent selecting that input character twice. The maximum selection has input length exactly when every character matches, so the source mechanism performs the bracket-type validation.\",\n  \"plan\": \"Use a stack to reject unmatched opening or closing brackets and construct the expected expression without comparing closing types. Index its character positions. Process input characters in order, feeding their matching positions in reverse order into a strict longest-increasing-subsequence computation using binary-search tails. Accept exactly when its maximum length equals the input length. Empty input is accepted. Worst-case time is O(n² log n), with O(n) auxiliary space.\",\n  \"reason\": \"The increasing-subsequence computation is essential to checking closing-bracket types; the preliminary stack checks only nesting shape and constructs the comparison candidate.\"\n}\n```\n\n```python\nfrom bisect import bisect_left\n\n\ndef check_expression(exp):\n    closing_for = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n    stack = []\n    expected = []\n\n    for char in exp:\n        if char in closing_for:\n            stack.append(char)\n            expected.append(char)\n        else:\n            if not stack:\n                return False\n            expected.append(closing_for[stack.pop()])\n\n    if stack:\n        return False\n\n    positions = {char: [] for char in \"()[]{}\"}\n    for index, char in enumerate(expected):\n        positions[char].append(index)\n\n    # tails[k] is the smallest final position of an increasing\n    # selection of length k + 1 seen so far.\n    tails = []\n    for char in exp:\n        for position in reversed(positions[char]):\n            length_index = bisect_left(tails, position)\n            if length_index == len(tails):\n                tails.append(position)\n            else:\n                tails[length_index] = position\n\n    return len(tails) == len(exp)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 708,
+    "completion_tokens": 929,
+    "total_tokens": 1637,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 424,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

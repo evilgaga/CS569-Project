@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozZ3iUL2Wdel9AbHa50JU3hV7nKX",
+  "object": "chat.completion",
+  "created": 1795821761,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"tails_bisect\",\n      \"strategy\": \"Maintain minimum ending values for increasing subsequences of each length. Locate each value with bisect_left and replace or append. This provides O(n log(L + 1)) time and O(L) auxiliary space, where L is the LIS length.\",\n      \"mechanism\": \"Retain S_PATHS: process input order, preserve minimum tails by length, and replace the first tail >= x. Equality replaces rather than extends. No mechanism changes are needed; separate frontier storage preserves the input.\",\n      \"code\": \"from bisect import bisect_left\\n\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for x in arr:\\n        i = bisect_left(tails, x)\\n        if i == len(tails):\\n            tails.append(x)\\n        else:\\n            tails[i] = x\\n    return len(tails)\\n\"\n    }\n  ],\n  \"selected_id\": \"tails_bisect\",\n  \"comparisons\": [\n    {\n      \"id\": \"quadratic_dp\",\n      \"reason\": \"Correct but not included: O(n²) predecessor checks are less attractive at length 3000, even if acceptable at length 100.\"\n    },\n    {\n      \"id\": \"fenwick_max\",\n      \"reason\": \"Correct but not included: S_FREQ retains input-order processing and strict-value predecessor queries, but requires coordinate preparation and Python-level tree operations. Neither public size supplies a reason to prefer that additional machinery.\"\n    }\n  ],\n  \"selection_reason\": \"Commit tails_bisect before testing or timing. For both lengths 100 and 3000, its compact frontier and standard-library binary search offer favorable predicted costs without coordinate preparation or quadratic scans. Duplicate values replace existing tails, empty input returns 0, and the input remains unchanged.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1372,
+    "completion_tokens": 400,
+    "total_tokens": 1772,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1369,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

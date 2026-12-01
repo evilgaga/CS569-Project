@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeIYeoAUKMlAPjkx6DE3G9kjObWW",
+  "object": "chat.completion",
+  "created": 1795740014,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"At each pair of FIFO positions, consume either head alone for zero credit, or consume identical heads together for one credit. A position-grid optimization maximizes credits while preserving order; exhausted traces yield zero additional credits.\",\n  \"mapping\": \"The bounded traces are X[:m] and Y[:n], and their command tags are Unicode code points. A shared issue slot corresponds to a matched subsequence character. Advancing one position skips a character, while advancing both matching positions earns one unit of subsequence length. Thus maximum coalescing credits equal the LCS length.\",\n  \"plan\": \"Compute the suffix-position grid backward with rolling rows. Each cell takes the maximum of skipping either head and, when the heads match, consuming both for one credit plus the diagonal suffix value. Zero boundary values represent exhausted traces. Use the shorter prefix as the column dimension for O(min(m,n)) memory and O(m*n) time.\",\n  \"reason\": \"The FIFO scheduling transitions directly implement ordered subsequence matching without changing either input.\"\n}\n```\n\n```python\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    below = [0] * (n + 1)\n\n    for i in range(m - 1, -1, -1):\n        current = [0] * (n + 1)\n        for j in range(n - 1, -1, -1):\n            best = max(below[j], current[j + 1])\n            if X[i] == Y[j]:\n                best = max(best, 1 + below[j + 1])\n            current[j] = best\n        below = current\n\n    return below[0]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 775,
+    "completion_tokens": 405,
+    "total_tokens": 1180,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

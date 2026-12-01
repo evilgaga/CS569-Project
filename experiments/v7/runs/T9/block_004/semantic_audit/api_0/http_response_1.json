@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxJVIwzHpe30czxmntpC4eMUkKTW",
+  "object": "chat.completion",
+  "created": 1795813109,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"checks\": {\n    \"same_canonical_information\": true,\n    \"equivalent_mapping_information\": true,\n    \"no_extra_algorithm_or_formula\": true,\n    \"same_names_assumptions_exceptions\": true,\n    \"distinct_mechanisms\": true,\n    \"source_is_computing\": true,\n    \"no_hidden_input_or_timing\": true,\n    \"no_code_or_answer_encoding\": true\n  },\n  \"evidence\": {\n    \"rolling_row_dp\": \"Both versions specify identical prefix scope, zero cases, shorter-prefix columns, zero boundaries, recurrence, two-row retention, and final-cell output. Spreadsheet dependencies and storage recycling map to the same actionable DP mechanism.\",\n    \"bit_parallel_frontier\": \"Both versions give identical masks, initialization, ordered scan, update formulas, missing-mask behavior, row-increment interpretation, and population-count output. Bitmap-index terminology adds no algorithm beyond the shared core.\",\n    \"sparse_matches_lis\": \"Both versions specify the same second-prefix index, first-prefix scan, descending match groups, strictly increasing LIS, bisect_left updates, reuse prevention, and tail-count output. Database records and join keys map to occurrences and code points without requiring a database.\"\n  },\n  \"issues\": []\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2080,
+    "completion_tokens": 316,
+    "total_tokens": 2396,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2077,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 51,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

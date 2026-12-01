@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxgP66rulZ1ZXumEnbVkI00s8wSE",
+  "object": "chat.completion",
+  "created": 1795814529,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Reduce strictly increasing subsequence length to longest common subsequence length against the sorted distinct input values. Compute LCS using integer bitsets, processing multiple dynamic-programming columns per integer operation.\",\n      \"mechanism\": \"Give each distinct value one bit in sorted order. Update a bitset encoding adjacent LCS-length differences using shifts, subtraction, and masking. Its population count is the answer. The sorted reference contains each value once, so duplicates cannot extend a subsequence. Inputs remain unchanged; mask storage can require quadratic bits in the number of distinct values.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    masks = {value: 1 << index for index, value in enumerate(values)}\\n    state = 0\\n    for value in arr:\\n        matches = state | masks[value]\\n        shifted = (state << 1) | 1\\n        state = matches & ~(matches - shifted)\\n    return state.bit_count()\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"One additional distinct family is proposed: bit-parallel LCS. It is neither tails search, endpoint dynamic programming, nor a prefix-maximum tree. No additional candidates are included merely to fill the limit; this does not claim that all possible strategies are exhausted.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1093,
+    "completion_tokens": 504,
+    "total_tokens": 1597,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1090,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 197,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

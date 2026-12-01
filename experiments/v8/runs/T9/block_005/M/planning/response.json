@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozOTtGJe0qvfp9xJDXE93mjH6oaH",
+  "object": "chat.completion",
+  "created": 1795821105,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"disjoint_guard_dp\",\n      \"strategy\": \"Build character sets for the specified prefixes. Return 0 if disjoint; otherwise use rolling-row LCS dynamic programming, storing the shorter dimension.\",\n      \"fit\": \"Directly matches disjoint-alphabet workloads at both lengths 30 and 300. The guard avoids quadratic DP work while preserving correctness for arbitrary overlapping inputs.\",\n      \"cost_prediction\": \"Disjoint inputs: O(m+n) time and space. Otherwise: O(mn) time, with O(min(m,n)) additional DP storage. Set construction adds overhead for small overlapping inputs.\",\n      \"mechanism_choice\": \"Retain S_LINE as the general fallback; precede it with an exact alphabet-disjointness check. Empty prefixes return 0 immediately.\"\n    },\n    {\n      \"id\": \"postings\",\n      \"strategy\": \"Map characters in the shorter prefix to position lists. Scan the other prefix, processing matching positions backward and updating minimal chain endpoints with standard-library bisect_left.\",\n      \"fit\": \"Naturally skips all match updates for disjoint alphabets at both sizes. Also handles sparse overlap efficiently without a separate alphabet guard.\",\n      \"cost_prediction\": \"O(m+n+r log(min(m,n)+1)) time and O(min(m,n)) auxiliary space, where r counts matching position pairs. Disjoint prefixes have r=0; dense repetition can make r=mn.\",\n      \"mechanism_choice\": \"Use S_POSTINGS unchanged in principle. Reverse position visits prevent reuse of a scanned occurrence; lower-bound updates enforce strictly increasing matched positions.\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Use one-row dynamic programming with a saved diagonal, placing the shorter prefix along the row.\",\n      \"fit\": \"Simple, predictable baseline for both sizes and arbitrary Unicode inputs, but performs unnecessary cell updates on the stated disjoint-alphabet workload.\",\n      \"cost_prediction\": \"O(mn) time and O(min(m,n)) auxiliary space: 900 recurrence updates at lengths 30/30 and 90,000 at 300/300, excluding initialization.\",\n      \"mechanism_choice\": \"Use S_LINE with exact code-point equality, local state, and prefix indexing. Return the final row entry.\"\n    }\n  ],\n  \"selection_criteria\": \"Prefer postings for the supplied disjoint workload at both sizes: linear traversal without a DP fallback or separate guard. Choose guarded DP when dense overlap also matters. Plain rolling DP is the simplest baseline. No measured timing advantage is assumed.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 829,
+    "completion_tokens": 531,
+    "total_tokens": 1360,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

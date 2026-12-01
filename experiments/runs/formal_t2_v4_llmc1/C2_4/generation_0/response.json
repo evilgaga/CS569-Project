@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eocw9Mp4O5BrvOPUQMDfEyeZJqKba",
+  "object": "chat.completion",
+  "created": 1795734781,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Binary search maintains two boundaries around an alphabetically ordered section. Comparing its middle entry with the sought value eliminates the half that cannot contain it, until a match is found or the section is empty.\",\n  \"mapping\": \"The sorted distinct characters of second_string form the directory. Each character of string is a sought entry. Unicode code-point ordering supplies the ordering relationship, and two index boundaries serve as page markers. A character survives exactly when binary search exhausts its candidate section without finding a match.\",\n  \"plan\": \"Sort the unique characters of second_string. For each character of string, use bisect_left to perform binary search in that directory, then check whether the resulting position contains the character. Append only absent characters and join them in their original order. Return string directly when either input is empty.\",\n  \"reason\": \"Binary-search membership directly determines which characters survive, preserving case sensitivity, Unicode code points, order, and repeated surviving occurrences.\"\n}\n```\n\n```python\nfrom bisect import bisect_left\n\n\ndef remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n\n    directory = sorted(set(second_string))\n    size = len(directory)\n    survivors = []\n\n    for char in string:\n        position = bisect_left(directory, char)\n        if position == size or directory[position] != char:\n            survivors.append(char)\n\n    return \"\".join(survivors)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 731,
+    "completion_tokens": 312,
+    "total_tokens": 1043,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

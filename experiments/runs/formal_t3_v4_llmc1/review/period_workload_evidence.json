@@ -1,0 +1,33 @@
+{
+  "kind": "independent_posthoc_source_mechanism_analysis_not_new_performance_test",
+  "small_sequences_checked": 3279,
+  "status": "pass",
+  "oracle": "prefix-function periodicity vs brute restoring rotations; frequency scaling vs Counter",
+  "workloads": [
+    {
+      "workload": "n1000_few_words",
+      "length": 1000,
+      "first_restoring_period": 1000,
+      "repetitions": 1
+    },
+    {
+      "workload": "n1000_many_words",
+      "length": 1000,
+      "first_restoring_period": 1000,
+      "repetitions": 1
+    },
+    {
+      "workload": "n100000_few_words",
+      "length": 100000,
+      "first_restoring_period": 100000,
+      "repetitions": 1
+    },
+    {
+      "workload": "n100000_many_words",
+      "length": 100000,
+      "first_restoring_period": 100000,
+      "repetitions": 1
+    }
+  ],
+  "note": "Fixed benchmark inputs were not changed after seeing the period-based implementation."
+}

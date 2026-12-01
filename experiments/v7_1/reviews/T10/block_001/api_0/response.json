@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyOLifyIkUOifjsp01VZBuWjC6NP",
+  "object": "chat.completion",
+  "created": 1795817253,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"binary_search_tails\",\n      \"mapping_correctness\": \"correct\",\n      \"source_sufficiency\": \"weak\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"mapping_evidence\": \"Slots correspond to subsequence lengths and costs to minimum ending values. Search boundary, replacement, append behavior, equality exclusion, and returned count preserve the tails mechanism.\",\n      \"source_evidence\": \"Compiler terminology supplies no independent compiler goal or grounded compiler process. The described frontier is a coherent abstract construction, not a contradictory claim.\",\n      \"equivalence_evidence\": \"Both total inputs supply the same invariant, traversal, binary search, updates, output contract, and complexity. Compiler framing adds no substantive operations, assumptions, or cost cues.\",\n      \"public_information_evidence\": \"The material uses the supplied task contract and general algorithmic information. It introduces no hidden workload details, target outputs, timings, or previous decisions.\"\n    },\n    {\n      \"id\": \"quadratic_dynamic_programming\",\n      \"mapping_correctness\": \"correct\",\n      \"source_sufficiency\": \"weak\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"mapping_evidence\": \"Tasks map to positions, eligible dependencies to earlier strictly smaller values, and scores to longest subsequences ending there. Initialization and predecessor-score maximization preserve the recurrence.\",\n      \"source_evidence\": \"The build-system framing specifies a coherent abstract dependency process but no independent build objective or grounded reason for value-based dependencies and chain-length scores. This is weak grounding, not a false assertion.\",\n      \"equivalence_evidence\": \"Both total inputs specify identical initialization, traversal, predecessor eligibility, maximization, return behavior, and complexity. Task and dependency terminology adds no graph-construction requirement or other substantive information.\",\n      \"public_information_evidence\": \"All task-specific facts are supplied publicly. The quadratic complexity is general strategy information, not a timing observation or hidden-workload disclosure.\"\n    },\n    {\n      \"id\": \"compressed_fenwick_max\",\n      \"mapping_correctness\": \"correct\",\n      \"source_sufficiency\": \"weak\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"mapping_evidence\": \"Records correspond to input occurrences, keys to compressed ranks, and indexed maxima to subsequence scores. Querying through r−1 and maximum-updating r preserve strict-increase semantics and original-order processing.\",\n      \"source_evidence\": \"Database indexing provides a label for the constructed rank-and-score mechanism, without an independent database objective or grounded application. The specified in-memory process is coherent and asserts no necessary persistence or external operations.\",\n      \"equivalence_evidence\": \"Both total inputs provide the same compression, zero initialization, Fenwick operations, strict query boundary, updates, output contract, and complexity. Database terminology supplies no additional implementation requirements.\",\n      \"public_information_evidence\": \"The material contains only the public contract and general algorithmic guidance. It exposes no hidden cases, target outputs, timings, or prior decisions.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2312,
+    "completion_tokens": 651,
+    "total_tokens": 2963,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2309,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

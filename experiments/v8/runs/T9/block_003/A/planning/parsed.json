@@ -1,0 +1,26 @@
+{
+  "plans": [
+    {
+      "id": "bitset",
+      "strategy": "Build character-position integer masks for one prefix. Scan the other using the standard bit-parallel LCS update: u = mask[c] | S; S = u & ~(u - ((S << 1) | 1)). Return S.bit_count().",
+      "fit": "Strong candidate at both lengths 30 and 300: small alphabets keep mask storage compact, and Python integer operations replace interpreted inner loops. Exact Unicode characters serve as dictionary keys.",
+      "cost_prediction": "Each scan step uses a constant number of big-integer operations over the encoded prefix width. Mask construction adds preprocessing overhead. Expected to scale favorably from 30 to 300 without claiming measured performance.",
+      "mechanism_choice": "Use a known bit-parallel LCS algorithm, not a forced mapping to either supplied mechanism. Position masks encode character membership; the LCS frontier update supplies order constraints."
+    },
+    {
+      "id": "rolling_dp",
+      "strategy": "Use one mutable DP row indexed by the shorter prefix. Preserve the old upper entry as the next diagonal; use diagonal plus one on equality, otherwise the greater of upper and left.",
+      "fit": "Simple, dependable baseline for both sizes. At length 30 its modest setup is attractive; at 300 the quadratic interpreted loop is more significant. Handles dense repetition without changing complexity.",
+      "cost_prediction": "O(mn) time and O(min(m,n)) auxiliary space. Equal lengths require 900 cell updates at 30 and 90,000 at 300, excluding boundary setup.",
+      "mechanism_choice": "Apply S_LINE's storage-lifetime invariant exactly: retain upper, left, and diagonal dependencies until consumed. No image-processing arithmetic or hardware claims transfer."
+    },
+    {
+      "id": "postings",
+      "strategy": "Build character-to-position lists for one prefix. Scan the other prefix forward, visiting each matching list backward and maintaining minimal increasing-chain endpoints using bisect_left.",
+      "fit": "Known efficient option when matching pairs are sparse. Shared small alphabets make dense matches likely at both sizes, so it is less attractive here, particularly at 300.",
+      "cost_prediction": "O(m+n+r log(min(m,n)+1)) time and linear auxiliary storage, where r counts matching pairs. Dense repetition can make r=mn; dictionary, iteration, and binary-search overhead also matter at 30.",
+      "mechanism_choice": "Apply S_POSTINGS with the required ordering invariant: descending position visits prevent reusing a scanned occurrence, while lower-bound endpoint replacement enforces strictly increasing matched positions."
+    }
+  ],
+  "selection_criteria": "Prefer bit-parallel LCS for the stated small-alphabet workloads at both sizes; retain rolling DP as the straightforward baseline. Choose postings only with evidence of sparse matches. All approaches restrict processing to requested prefixes, return integer lengths, and return zero for empty prefixes."
+}

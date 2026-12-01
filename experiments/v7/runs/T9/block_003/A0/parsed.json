@@ -1,0 +1,17 @@
+{
+  "candidates": [
+    {
+      "id": "myers_edit_frontier",
+      "strategy": "Find a shortest insertion/deletion edit path using diagonal frontiers.",
+      "mechanism": "First return zero for disjoint prefix alphabets. Otherwise advance furthest-reaching edit-graph diagonals, extending each through equal characters. If the minimum insertion/deletion distance is d, return (m+n-d)//2. This explores edit-distance layers rather than computing LCS rows; worst-case time is O((m+n)^2), with O(m+n) auxiliary space.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if set(a).isdisjoint(b):\n        return 0\n    frontier = {1: 0}\n    for d in range(m + n + 1):\n        for k in range(-d, d + 1, 2):\n            if k == -d or (k != d and frontier[k - 1] < frontier[k + 1]):\n                x = frontier[k + 1]\n            else:\n                x = frontier[k - 1] + 1\n            y = x - k\n            while x < m and y < n and a[x] == b[y]:\n                x += 1\n                y += 1\n            frontier[k] = x\n            if x >= m and y >= n:\n                return (m + n - d) // 2\n"
+    },
+    {
+      "id": "descending_subsequence_search",
+      "strategy": "Enumerate subsequences by decreasing length and check each greedily.",
+      "mechanism": "Return zero immediately for disjoint prefix alphabets. Otherwise enumerate position combinations of the shorter prefix, longest first. Check each candidate in the other prefix using successive find calls; the first successful length is optimal. This is an exact exhaustive-search alternative with exponential worst-case work, not a general performance replacement for the frozen strategies.",
+      "code": "from itertools import combinations\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if set(a).isdisjoint(b):\n        return 0\n    if len(a) > len(b):\n        a, b = b, a\n    for length in range(len(a), 0, -1):\n        for candidate in combinations(a, length):\n            start = 0\n            for char in candidate:\n                position = b.find(char, start)\n                if position == -1:\n                    break\n                start = position + 1\n            else:\n                return length\n    return 0\n"
+    }
+  ],
+  "exhaustion_reason": "Two additional distinct families are proposed: edit-distance frontier search and exhaustive subsequence search. No third candidate is included to avoid repackaging a frozen family or inventing a duplicate. Both explicitly include a disjoint-alphabet shortcut for the stated workload."
+}

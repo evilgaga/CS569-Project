@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Typed containers close in last-opened-first-closed order. Each offered lid must match the latest open container; mismatches and unfinished enclosures are rejected.",
+  "mapping": "Each original code point represents a container type, opened in string order. A candidate rotation supplies typed lids in reverse rotated order. A stack enforces innermost-first closure, rejecting any nonmatching code point. Complete closure proves that the rotation equals the original string.",
+  "plan": "Return zero for empty input. Enumerate divisors of the length in ascending order, since the smallest restoring rotation must divide the length. For each candidate, push the original code points onto a stack, then compare and pop against the reversed candidate rotation. Return the first candidate that closes every container without mismatch.",
+  "reason": "The stack's typed LIFO closure directly determines whether each candidate rotation restores the string, preserving exact Unicode code-point matching."
+}

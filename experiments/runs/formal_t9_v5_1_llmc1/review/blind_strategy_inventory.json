@@ -1,0 +1,92 @@
+[
+  {
+    "blind_id": "B001",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    row = [0] * (n + 1)\n    for i in range(m):\n        diagonal = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            above = row[j]\n            if char == Y[j - 1]:\n                row[j] = diagonal + 1\n            elif row[j - 1] > above:\n                row[j] = row[j - 1]\n            diagonal = above\n    return row[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B002",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    below = [0] * (n + 1)\n    for i in range(m - 1, -1, -1):\n        current = [0] * (n + 1)\n        for j in range(n - 1, -1, -1):\n            best = max(below[j], current[j + 1])\n            if X[i] == Y[j]:\n                best = max(best, 1 + below[j + 1])\n            current[j] = best\n        below = current\n    return below[0]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B003",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    previous = [0] * (n + 1)\n    for i in range(1, m + 1):\n        current = [0] * (n + 1)\n        tallies = [0, 0, 0]\n        first_arrival = [float('inf')] * 3\n        arrival = 0\n        for j in range(1, n + 1):\n            targets = (previous[j], current[j - 1], previous[j - 1] + 1)\n            for candidate, target in enumerate(targets):\n                while tallies[candidate] < target:\n                    if tallies[candidate] == 0:\n                        first_arrival[candidate] = arrival\n                    tallies[candidate] += 1\n                    arrival += 1\n            eligible = (0, 1, 2) if X[i - 1] == Y[j - 1] else (0, 1)\n            leader = max(eligible, key=lambda candidate: (tallies[candidate], -first_arrival[candidate]))\n            current[j] = tallies[leader]\n        previous = current\n    return previous[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B004",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    row = [0] * (n + 1)\n    for i in range(m - 1, -1, -1):\n        diagonal = 0\n        for j in range(n - 1, -1, -1):\n            below = row[j]\n            best = max(below, row[j + 1])\n            if X[i] == Y[j]:\n                best = max(best, 1 + diagonal)\n            row[j] = best\n            diagonal = below\n    return row[0]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B005",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    dp = [0] * (n + 1)\n    for i in range(m - 1, -1, -1):\n        diagonal = 0\n        for j in range(n - 1, -1, -1):\n            below = dp[j]\n            best = max(below, dp[j + 1])\n            if X[i] == Y[j]:\n                best = max(best, 1 + diagonal)\n            dp[j] = best\n            diagonal = below\n    return dp[0]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B006",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    row = [0] * (n + 1)\n    for i in range(m):\n        diagonal = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            above = row[j]\n            if char == Y[j - 1]:\n                row[j] = diagonal + 1\n            elif row[j - 1] > above:\n                row[j] = row[j - 1]\n            diagonal = above\n    return row[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B007",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "from collections import Counter\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    previous = [''] * (n + 1)\n    for i in range(1, m + 1):\n        current = ['']\n        for j in range(1, n + 1):\n            candidates = [previous[j], current[j - 1]]\n            if X[i - 1] == Y[j - 1]:\n                candidates.append(previous[j - 1] + X[i - 1])\n            tallies = Counter(dict.fromkeys(range(len(candidates)), 0))\n            tallies.update((candidate_id for candidate_id, witness in enumerate(candidates) for _ in witness))\n            leader = max(tallies, key=tallies.__getitem__)\n            current.append(candidates[leader])\n        previous = current\n    return len(previous[n])\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B008",
+    "strategy": "bitset LCS",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    masks = {}\n    bit = 1\n    for i in range(m):\n        char = X[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n    state = 0\n    for j in range(n):\n        matches = masks.get(Y[j], 0)\n        combined = state | matches\n        state = combined & ~(combined - (state << 1 | 1))\n    return state.bit_count()\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B009",
+    "strategy": "sparse matching subsequence algorithm",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    ribbon = Y[:n]\n    for period in range(1, n + 1):\n        if ribbon[period:] + ribbon[:period] == ribbon:\n            break\n    positions = {}\n    for index in range(period):\n        positions.setdefault(ribbon[index], []).append(index)\n    ends = [0]\n    for x_index in range(m):\n        occurrences = positions.get(X[x_index])\n        if occurrences is None:\n            continue\n        for length in range(len(ends) - 1, -1, -1):\n            consumed = ends[length]\n            block_start = consumed - consumed % period\n            offset = consumed % period\n            occurrence_index = bisect_left(occurrences, offset)\n            if occurrence_index == len(occurrences):\n                next_end = block_start + period + occurrences[0] + 1\n            else:\n                next_end = block_start + occurrences[occurrence_index] + 1\n            if next_end > n:\n                continue\n            target = length + 1\n            if target == len(ends):\n                ends.append(next_end)\n            elif next_end < ends[target]:\n                ends[target] = next_end\n    return len(ends) - 1\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B010",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    dp = [0] * (n + 1)\n    for i in range(m - 1, -1, -1):\n        diagonal = 0\n        for j in range(n - 1, -1, -1):\n            below = dp[j]\n            best = max(below, dp[j + 1])\n            if X[i] == Y[j]:\n                best = max(best, diagonal + 1)\n            dp[j] = best\n            diagonal = below\n    return dp[0]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B011",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    dp = [0] * (n + 1)\n    for i in range(m):\n        diagonal = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            above = dp[j]\n            if char == Y[j - 1]:\n                dp[j] = diagonal + 1\n            elif dp[j - 1] > above:\n                dp[j] = dp[j - 1]\n            diagonal = above\n    return dp[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B012",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    dp = [0] * (n + 1)\n    for i in range(m - 1, -1, -1):\n        diagonal = 0\n        for j in range(n - 1, -1, -1):\n            below = dp[j]\n            best = max(below, dp[j + 1])\n            if X[i] == Y[j]:\n                best = max(best, 1 + diagonal)\n            dp[j] = best\n            diagonal = below\n    return dp[0]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B013",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    row = [0] * (n + 1)\n    for i in range(m):\n        diagonal = 0\n        for j in range(1, n + 1):\n            above = row[j]\n            lengths = [above, row[j - 1]]\n            if X[i] == Y[j - 1]:\n                lengths.append(diagonal + 1)\n            tallies = {}\n            for candidate, length in enumerate(lengths):\n                for _ in range(length + 1):\n                    tallies[candidate] = tallies.get(candidate, 0) + 1\n            winner = 0\n            for candidate in tallies:\n                if tallies[candidate] > tallies[winner]:\n                    winner = candidate\n            row[j] = tallies[winner] - 1\n            diagonal = above\n    return row[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B014",
+    "strategy": "memoized recursion",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    memo = {}\n\n    def make_frame(i, j):\n        if i == 0 or j == 0:\n            dependencies = ()\n        elif X[i - 1] == Y[j - 1]:\n            dependencies = ((i - 1, j - 1),)\n        else:\n            dependencies = ((i - 1, j), (i, j - 1))\n        return [(i, j), dependencies, []]\n    stack = [make_frame(m, n)]\n\n    def accept_lid(lid):\n        if not stack:\n            raise RuntimeError('No open container for result')\n        _, dependencies, values = stack[-1]\n        if len(values) >= len(dependencies):\n            raise RuntimeError('Container is not awaiting a dependency')\n        key, value = lid\n        if dependencies[len(values)] != key:\n            raise RuntimeError('Dependency lid mismatch')\n        values.append(value)\n    while stack:\n        key, dependencies, values = stack[-1]\n        if len(values) < len(dependencies):\n            dependency = dependencies[len(values)]\n            if dependency in memo:\n                accept_lid((dependency, memo[dependency]))\n            else:\n                stack.append(make_frame(*dependency))\n            continue\n        i, j = key\n        if i == 0 or j == 0:\n            result = 0\n        elif len(dependencies) == 1:\n            result = values[0] + 1\n        else:\n            result = max(values)\n        memo[key] = result\n        stack.pop()\n        if stack:\n            accept_lid((key, result))\n        else:\n            if key != (m, n):\n                raise RuntimeError('Unfinished root enclosure')\n            return result\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B015",
+    "strategy": "rolling row dynamic programming",
+    "code_evidence": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = (Y, X)\n        m, n = (n, m)\n    dp = [0] * (n + 1)\n    for i in range(m):\n        diagonal = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            above = dp[j]\n            if char == Y[j - 1]:\n                dp[j] = diagonal + 1\n            elif dp[j - 1] > above:\n                dp[j] = dp[j - 1]\n            diagonal = above\n    return dp[n]\n",
+    "status": "provisional_blind_static_pending_human"
+  }
+]

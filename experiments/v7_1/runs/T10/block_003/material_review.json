@@ -1,0 +1,47 @@
+{
+  "status": "provisional_accepted",
+  "human_reviewed": false,
+  "review_version": "v7.1-separated",
+  "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7_1\\reviews\\T10\\block_003\\review.json",
+  "dimensions": [
+    {
+      "id": "binary_search_tails",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Frontier levels correspond to subsequence lengths and minimum costs to ending values. Replacement at the first entry greater than or equal to the input preserves the tails mechanism, including strictness and the returned length.",
+      "source_evidence": "Compiler terminology supplies labels but no independently specified compiler optimization goal or grounded compiler process. This is weak source framing, not a contradictory assertion.",
+      "equivalence_evidence": "Shared core and both presentations supply identical invariants, binary-search boundary, updates, equality handling, return conventions, restrictions, and complexity. Compiler wording adds no substantive operation or assumption.",
+      "public_information_evidence": "Uses only the supplied task and openly stated algorithmic material. No hidden cases, target outputs, timings, or previous decisions are introduced.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "quadratic_dynamic_programming",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Nodes map to positions, edges to earlier strictly smaller values, and scores to ending-subsequence lengths. Processing positions in order and maximizing predecessor scores plus one matches the stated recurrence.",
+      "source_evidence": "The dependency graph is a coherent abstract mechanism, but no independent real-system dependency task or source goal is grounded. Under the supplied criteria this is weak, not invalid.",
+      "equivalence_evidence": "Both total inputs specify the same predecessor eligibility, initialization, exhaustive earlier-position scan, maximization, output, restrictions, and quadratic complexity. Graph vocabulary does not require separate graph construction.",
+      "public_information_evidence": "The graph interpretation and recurrence derive from the public task and supplied shared core. No hidden workload information, measured performance, outputs, or prior judgments appear.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "compressed_fenwick_maximum",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Keys correspond to increasing value ranks and indexed scores to subsequence lengths. Querying through r−1 and maximum-updating r preserves input-order subsequences while excluding equal-value extension.",
+      "source_evidence": "Database keys and indexed scores are framing labels without an independently specified database task or grounded operational setting. The abstract indexing process is coherent; no contradiction establishes invalidity.",
+      "equivalence_evidence": "The shared core supplies compression explicitly to both arms. Both presentations otherwise match on Fenwick prefix maxima, query boundary, default, increment, update, output, restrictions, and complexity; database language adds no substantive requirement.",
+      "public_information_evidence": "All algorithmic details are openly supplied within the pair. No hidden test information, target outputs, timing observations, or previous decisions are used.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ]
+}

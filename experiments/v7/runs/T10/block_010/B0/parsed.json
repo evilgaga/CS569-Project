@@ -1,0 +1,24 @@
+{
+  "selected_id": "C2",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for strict increases and duplicates: querying below the current rank excludes equal values. Can preserve the input and return zero when empty.",
+      "cost_prediction": "Predicted O(n log n) time including compression and O(n) auxiliary space. Sorting, rank mapping, and Fenwick operations likely add overhead at both public sizes.",
+      "tradeoff": "Scales well, but adds machinery unnecessary when only the LIS length is required."
+    },
+    {
+      "id": "C2",
+      "fit": "Directly satisfies the contract. Processing in order preserves subsequence order; first-not-smaller replacement prevents duplicates from extending length. A separate summary avoids input mutation.",
+      "cost_prediction": "Predicted O(n log(L + 1)) time and O(L) auxiliary space, where L is the LIS length. Standard-library bisect should keep search overhead low at both 100 and 3000 elements.",
+      "tradeoff": "Does not directly retain a subsequence, which is unnecessary here. Offers compact state without coordinate compression."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct and straightforward: inspect earlier strictly smaller values and cache ending lengths. Handles duplicates, empty input, and input preservation.",
+      "cost_prediction": "Predicted O(n²) time and O(n) auxiliary space. Inspects 4,950 predecessor pairs at length 100 and 4,498,500 at length 3000, regardless of duplicates.",
+      "tradeoff": "Simple recurrence, but quadratic scanning is a substantial disadvantage at the larger equally weighted size."
+    }
+  ],
+  "reason": "Commit to C2 before timings or implementations. It combines correctness with low predicted overhead at length 100 and strong scaling at length 3000. Both sizes receive equal consideration; neither requires Fenwick machinery or quadratic predecessor scanning."
+}

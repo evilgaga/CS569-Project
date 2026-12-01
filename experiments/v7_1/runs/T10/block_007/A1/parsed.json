@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "bit_parallel_lcs",
+      "strategy": "Compute the longest common subsequence length between the input and its sorted distinct values using bit-parallel dynamic programming. The distinct sorted reference makes every common subsequence strictly increasing. Python integers pack the dynamic-programming frontier into bits, avoiding explicit quadratic nested loops.",
+      "mechanism": "Preserve C3's order constraint and strictness, but replace its endpoint scores and predecessor scans with an LCS frontier against sorted unique values. Map each reference value to its bit position. Update the frontier using integer bit operations for each input value; its final population count is the answer. No supplied endpoint-update actions are retained.",
+      "code": "def longest_increasing_subsequence(arr):\n    reference = sorted(set(arr))\n    masks = {value: 1 << index for index, value in enumerate(reference)}\n    frontier = 0\n    for value in arr:\n        matches = masks[value]\n        combined = frontier | matches\n        shifted = (frontier << 1) | 1\n        frontier = combined & ~(combined - shifted)\n    return frontier.bit_count()\n"
+    }
+  ],
+  "exhaustion_reason": "One additional distinct family is provided. The supplied C1–C3 mechanisms already match the frozen families; relabeling them or substituting another prefix-maximum tree would not establish a meaningful discovery. The LCS formulation instead changes the recurrence and representation while preserving the interface, strictness, input order, and nonmutation requirements."
+}

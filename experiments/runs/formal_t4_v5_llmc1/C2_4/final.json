@@ -1,0 +1,40 @@
+{
+  "task": "T4",
+  "mbpp_id": 771,
+  "condition": "C2",
+  "trial": 4,
+  "source_id": "D07",
+  "kind": "real",
+  "config_version": "t4-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "For each plot, retain the better of skipping it or taking its harvest plus the best total through the plot two positions earlier. Neighboring plots cannot both be selected.",
+    "mapping": "Each gap between consecutive characters is a plot. Its harvest is one removable bracket pair when those characters form (), [], or {}; otherwise it cannot be planted. Neighboring gaps share a character, so they cannot both be harvested. The source recurrence chooses a maximum collection of nonoverlapping pair removals. Repeating these cancellations decides balance: cancellation preserves balance, and every nonempty balanced expression contains an adjacent matching pair.",
+    "plan": "Compute the maximum harvest over the current row of gaps using the skip-versus-take recurrence. Backtrack to identify the selected pairs and remove their characters simultaneously. Repeat until the expression is empty or no pair can be removed. Return True only for the empty result. Use O(n) auxiliary space and O(n²) worst-case time.",
+    "reason": "The nonadjacent-harvest dynamic program directly determines which characters are canceled in each round, and those cancellations determine the returned boolean."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 85,
+    "total": 85,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 85,
+    "total": 85,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 315,
+    "total": 315,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:45:44.774548+00:00"
+}

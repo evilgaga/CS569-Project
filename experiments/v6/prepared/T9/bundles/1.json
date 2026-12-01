@@ -1,0 +1,40 @@
+{
+  "task": "T9",
+  "bundle": 1,
+  "candidates": [
+    {
+      "source_domain": "computing",
+      "title": "Scanline Processing of a Dependency Grid",
+      "description": "Objects: A raster contains cells with local compatibility labels and integer scores; two scanline buffers hold neighboring rows. Relations: Each score depends on its upper, left, and upper-left neighbors. Actions: Sweep left to right, extending the diagonal score when labels agree and otherwise retaining the larger axial score; rotate buffers after each completed row.",
+      "core_mechanism": "A locally dependent grid is evaluated in scanline order. Only the preceding row and the current partial row remain live. Boundary scores are zero, and each interior update selects either a compatible diagonal extension or the better neighboring score.",
+      "mapping_rationale": "Use prefix lengths as grid coordinates and character equality as compatibility. The terminal score gives the requested length. Keeping the shorter prefix along the buffered dimension reduces auxiliary storage; unequal prefix lengths and empty boundaries fit naturally.",
+      "id": "T9_B1_A1",
+      "word_count": 54,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Packed Frontier Updates Through Borrow Propagation",
+      "description": "Objects: Wide registers encode Boolean frontier increments, while symbol masks mark compatible lane positions. Relations: A monotone score frontier is represented by differences between adjacent lanes. Actions: Combine a symbol mask with the frontier, subtract a shifted frontier carrying an injected boundary bit, then retain combined bits excluded by the subtraction result; count surviving increments.",
+      "core_mechanism": "Represent a monotone frontier using one bit per unit increase. Given frontier S and compatibility mask M, form U as their bitwise union and V as S shifted left with a low boundary bit inserted. The next frontier retains bits in U absent from U minus V. Population count recovers its score.",
+      "mapping_rationale": "Build character-position masks for one prefix and process the other prefix in order. Python integers provide wide bit operations and arithmetic borrow propagation. The frontier represents all column scores compactly rather than storing each score separately. Masks must reflect only the requested prefix, with ordinary case-sensitive Unicode equality.",
+      "id": "T9_B1_A2",
+      "word_count": 55,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Posting-List Joins with a Minimal-Endpoint Frontier",
+      "description": "Objects: An inverted index stores sorted occurrence positions for each key; a frontier records minimal ending positions for chains of each length. Relations: Events arrive in record order, but positions within one record are visited descending. Actions: Look up compatible postings and use binary search to replace or extend frontier endpoints without reusing the current record.",
+      "core_mechanism": "An indexed equality join emits only compatible position pairs. Processing first-coordinate groups in order and second coordinates in descending order converts admissible chains into a strictly increasing endpoint problem. A sorted minimal-endpoint frontier supports each event through binary search; descending group order prevents multiple events from one group extending each other.",
+      "mapping_rationale": "Characters are join keys and their prefix positions are postings. An increasing chain of matching position pairs is a common subsequence. The frontier length supplies the answer. Disjoint alphabets emit no matching events, while repeated symbols can produce many events; no measured advantage is assumed.",
+      "id": "T9_B1_A3",
+      "word_count": 56,
+      "provenance": "independent_LLM_generated_candidate"
+    }
+  ],
+  "request_path": "runs\\formal_t9_v6_multicandidate\\source_generation\\bundle_1\\attempt_1\\request.json",
+  "response_path": "runs\\formal_t9_v6_multicandidate\\source_generation\\bundle_1\\attempt_1\\response.json",
+  "response_sha256": "6cf07b6760f3e54dda1e9cad54313ef584701d1fc9f7882aac39fadc6e116475",
+  "format_repair": 1
+}

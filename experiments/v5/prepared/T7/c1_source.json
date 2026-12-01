@@ -1,0 +1,18 @@
+{
+  "id": "LLM_T7_C1_01",
+  "domain": "computing",
+  "provenance": "llm-generated-independent-context",
+  "description": "Objects: A decoder processes a frame of clocked symbols with signed pulse evidence and zero silence evidence. Relations: The protocol forbids consecutive pulses and requires a pulse in every nonempty frame. Actions: Advance a trellis tracking previous output and whether any pulse occurred, retaining maximum accumulated evidence per state. Accept only pulse-bearing paths; score an empty frame as zero.",
+  "title": "Viterbi decoding of a pulse-constrained frame",
+  "core_mechanism": "Initialize the trellis with an unstarted, silent path of score zero. At each clock, silence preserves evidence, while emitting a pulse adds that clock's signed evidence and is permitted only after silence. Track pulse occurrence separately so a never-started path cannot become an accepted nonempty frame. Merge paths reaching identical states by keeping their greatest score: their possible future extensions are identical. The final answer is the best accepting path score.",
+  "mapping_rationale": "Input positions correspond to clock slots, and selecting an element corresponds to emitting a pulse with that element's signed evidence. The protocol's pulse-spacing constraint enforces nonadjacent selections. The pulse-occurrence flag enforces a nonempty selection even when every contribution is negative, while the explicit empty-frame rule handles an empty input. Trellis merging supplies a compact optimization process without enumerating every valid selection.",
+  "provider": "OpenAI",
+  "model": "gpt-6.1-sol",
+  "response_id": "chatcmpl-Eoe4cCLarQHddUYtz8Q9BxhrABn6U",
+  "request_path": "runs\\formal_t7_v5_llmc1\\source_generation\\attempt_0\\request.json",
+  "response_path": "runs\\formal_t7_v5_llmc1\\source_generation\\attempt_0\\response.json",
+  "source_response_sha256": "d4d2350824e6a425568dd823da78cd5278b76f24829e402ea2a1d2486be8a182",
+  "generation_attempt": 0,
+  "word_count": 59,
+  "utc": "2026-11-27T00:26:05.904752+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Independent blinded code classifier. Conditions, sources, correctness and timings hidden. Provisional, not human-reviewed."
+    },
+    {
+      "role": "user",
+      "content": "Task contract Implement longest_increasing_subsequence(arr). arr is a Python list of integers. Return the length of a longest strictly increasing subsequence, preserving input order without requiring contiguity. Equal values cannot extend a subsequence. Empty list gives 0. Return an int, not a subsequence. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nCatalog [\"quadratic endpoint dynamic programming\", \"patience tails and binary search\", \"coordinate compressed tree\", \"memoized recursion\", \"exhaustive subsequences\"]\nReturn JSON {items:[{id,families:[exact catalog labels or other_pending],features:[strings],evidence:string}]}. Minor variants/early checks are features, not new algorithm families. Quote executed operations <=30 words per code; no invention claim for directory-outside methods. Codes: [{\"id\": \"B001\", \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for x in arr:\\n        i = bisect_left(tails, x)\\n        if i == len(tails):\\n            tails.append(x)\\n        else:\\n            tails[i] = x\\n    return len(tails)\"}, {\"id\": \"B002\", \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for value in arr:\\n        index = bisect_left(tails, value)\\n        if index == len(tails):\\n            tails.append(value)\\n        else:\\n            tails[index] = value\\n    return len(tails)\"}, {\"id\": \"B003\", \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for x in arr:\\n        i = bisect_left(tails, x)\\n        if i == len(tails):\\n            tails.append(x)\\n        else:\\n            tails[i] = x\\n    return len(tails)\"}]"
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

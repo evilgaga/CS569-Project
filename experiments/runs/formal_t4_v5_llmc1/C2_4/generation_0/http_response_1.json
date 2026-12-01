@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EodRRsTLlXoGb5UoKDcLnDNGn3mFA",
+  "object": "chat.completion",
+  "created": 1795736721,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"For each plot, retain the better of skipping it or taking its harvest plus the best total through the plot two positions earlier. Neighboring plots cannot both be selected.\",\n  \"mapping\": \"Each gap between consecutive characters is a plot. Its harvest is one removable bracket pair when those characters form (), [], or {}; otherwise it cannot be planted. Neighboring gaps share a character, so they cannot both be harvested. The source recurrence chooses a maximum collection of nonoverlapping pair removals. Repeating these cancellations decides balance: cancellation preserves balance, and every nonempty balanced expression contains an adjacent matching pair.\",\n  \"plan\": \"Compute the maximum harvest over the current row of gaps using the skip-versus-take recurrence. Backtrack to identify the selected pairs and remove their characters simultaneously. Repeat until the expression is empty or no pair can be removed. Return True only for the empty result. Use O(n) auxiliary space and O(n²) worst-case time.\",\n  \"reason\": \"The nonadjacent-harvest dynamic program directly determines which characters are canceled in each round, and those cancellations determine the returned boolean.\"\n}\n```\n\n```python\ndef check_expression(exp):\n    matching = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    current = exp\n\n    while current:\n        n = len(current)\n        if n % 2:\n            return False\n\n        plots = n - 1\n        best = [0] * (plots + 1)\n        take = [False] * plots\n\n        for count in range(1, plots + 1):\n            gap = count - 1\n            skip_value = best[count - 1]\n            best[count] = skip_value\n\n            if matching.get(current[gap + 1]) == current[gap]:\n                take_value = 1 + best[max(0, count - 2)]\n                if take_value > skip_value:\n                    best[count] = take_value\n                    take[gap] = True\n\n        if best[plots] == 0:\n            return False\n\n        removed = bytearray(n)\n        count = plots\n        while count > 0:\n            gap = count - 1\n            if take[gap]:\n                removed[gap] = 1\n                removed[gap + 1] = 1\n                count -= 2\n            else:\n                count -= 1\n\n        current = \"\".join(\n            char for index, char in enumerate(current)\n            if not removed[index]\n        )\n\n    return True\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 711,
+    "completion_tokens": 859,
+    "total_tokens": 1570,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 311,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

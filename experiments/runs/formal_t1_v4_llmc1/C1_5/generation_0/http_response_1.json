@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EocpiR5kpwRfcvehMlyVlBeO0yLKu",
+  "object": "chat.completion",
+  "created": 1795734382,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Heapify a private queue snapshot, then repeatedly remove its minimum timestamp until the dispatch budget or queue is exhausted. Equal timestamps remain separate entries, and the original queue is unchanged.\",\n  \"mapping\": \"Input integers represent event timestamps, list occurrences represent separate event records, and n is the dispatch budget. A copied list is the private snapshot. Minimum-heap removals yield the smallest values in ascending order while preserving duplicate occurrences.\",\n  \"plan\": \"Return an empty list when n is zero. Otherwise, copy list1, heapify the copy with heapq.heapify, and pop its minimum min(n, len(list1)) times into the result.\",\n  \"reason\": \"The heap snapshot and budget-limited minimum removals directly produce the required result without mutating the input.\"\n}\n```\n\n```python\nimport heapq\n\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n\n    snapshot = list(list1)\n    heapq.heapify(snapshot)\n    return [heapq.heappop(snapshot) for _ in range(min(n, len(snapshot)))]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 832,
+    "completion_tokens": 247,
+    "total_tokens": 1079,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

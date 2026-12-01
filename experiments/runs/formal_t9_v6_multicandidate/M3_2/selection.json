@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "T9_B2_A2",
+  "evaluations": [
+    {
+      "id": "T9_B2_A3",
+      "mechanism": "Index character occurrences in one prefix; scan the other and process matching positions backwards, maintaining minimum chain endpoints using binary search.",
+      "fit_reason": "Increasing chains of equal-character position pairs correspond exactly to common subsequences. Reverse posting traversal prevents a single scanned character from contributing more than once.",
+      "time_complexity": "O(m+n+r log(L+1)), where r is the number of matching position pairs and L is the LCS length.",
+      "space_complexity": "O(min(m,n)) when indexing the shorter prefix, including postings and frontier.",
+      "python_cost": "Dictionary and posting-list construction are modest; bisect uses standard-library native search, but every matching pair still requires Python-level iteration and a frontier update.",
+      "applicable_regimes": "Works for unequal prefixes and Unicode. Excellent for disjoint alphabets, where r=0. At lengths 30 and 300 with shared small alphabets, many matching pairs can make updates expensive.",
+      "rejection_or_advantage": "Avoids grid cells without matching labels, but dense matches create unnecessary per-pair work compared with packed frontier updates."
+    },
+    {
+      "id": "T9_B2_A1",
+      "mechanism": "Sweep the LCS recurrence across a rectangular prefix grid, retaining only the preceding and current boundaries.",
+      "fit_reason": "The standard match-diagonal and mismatch-maximum recurrence directly computes the required prefix LCS length with exact Unicode equality.",
+      "time_complexity": "O(mn).",
+      "space_complexity": "O(min(m,n)) using the shorter prefix as columns.",
+      "python_cost": "Simple list storage, but Python-level nested loops perform comparisons, indexing, and score updates for every grid cell.",
+      "applicable_regimes": "Correct for every workload, including empty and unequal prefixes. Length 30 is modest; length 300 requires 90000 cell updates. Disjoint alphabets receive no inherent computational savings.",
+      "rejection_or_advantage": "Predictable and straightforward, but evaluates many unnecessary cells and does not exploit native packed integer operations."
+    },
+    {
+      "id": "T9_B2_A2",
+      "mechanism": "Encode column characters as integer masks and frontier differences as bits; update the frontier with mask union, shift, subtraction, and Boolean filtering.",
+      "fit_reason": "Bits encode increases in prefix LCS scores across columns. Each row update preserves that representation, and the final number of set bits equals the LCS length.",
+      "time_complexity": "With k=min(m,n), h=max(m,n), and W=ceil(k/b) native integer digits: O((m+n)(W+1)), including mask construction and scanning.",
+      "space_complexity": "O((d+1)W) native digits for d distinct indexed characters and the frontier, excluding constant-size iteration state.",
+      "python_cost": "Dictionary lookups and a constant number of Python integer operations per scanned character; multi-digit arithmetic executes natively. Distinct-character masks can use more storage than rolling rows.",
+      "applicable_regimes": "Supports Unicode, unequal lengths, and empty prefixes. Shared small alphabets at lengths 30 and 300 yield compact mask dictionaries. Disjoint alphabets require only mask construction and linear scanning, not pairwise comparisons.",
+      "rejection_or_advantage": "Predicted best overall for these short, densely matching workloads; avoids both Python grid loops and individual match-pair processing. Disjoint inputs still incur a scan."
+    }
+  ],
+  "ranking": [
+    "T9_B2_A2",
+    "T9_B2_A3",
+    "T9_B2_A1"
+  ],
+  "selection_reason": "Select packed frontier updates. The exact LCS recurrence admits a bit-difference representation, so this core directly satisfies the contract rather than approximating it. At lengths 30 and 300, Python integers contain only a few native digits, making row updates attractive compared with interpreted cell or matching-pair loops. Both shared small alphabets and disjoint alphabets are handled without quadratic Python iteration. These are cost predictions, not measurements.",
+  "selected_core": "Index the shorter prefix into character-to-position bit masks. Maintain an integer whose set bits mark increases in the current LCS row. For each character of the other prefix, union its mask with the frontier, form shifted boundary requests with a low sentinel bit, and apply subtraction plus Boolean filtering. Return the final frontier population count.",
+  "mapping": "Restrict all character access to X[:m] and Y[:n], using bounded indexing to avoid prefix copies. Assign columns to the shorter prefix. Dictionary keys preserve exact case-sensitive Unicode character equality. Increasing column scores are represented by frontier bits; their population count is the terminal LCS score. An empty prefix returns integer zero. All masks and state remain local, and neither input is modified.",
+  "plan": "Return zero for an empty prefix. Orient the shorter prefix as columns and build its character masks using successive single-bit positions. Initialize the frontier to zero. For each character in the longer prefix, combine its mask with the frontier, subtract the shifted frontier with its low sentinel set, and filter to retain the updated frontier bits. Obtain the result with integer population count. Use only this packed-frontier core."
+}

@@ -1,0 +1,40 @@
+{
+  "task": "T5",
+  "mbpp_id": 492,
+  "condition": "C2",
+  "trial": 5,
+  "source_id": "D10",
+  "kind": "real",
+  "config_version": "t5-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Retain a maximum-length subsequence that preserves arrival order and is strictly increasing: each new value can extend an earlier display only when it exceeds that display's last value.",
+    "mapping": "Array entries are arriving boxes. Compute the maximum display length both with all entries and with entries equal to item excluded. Because the array is sorted, a longest strictly increasing display contains exactly one representative of each distinct value. Excluding item reduces its maximum length exactly when item occurs, so the comparison directly determines membership.",
+    "plan": "Maintain the length and final value of a longest display for each of the two streams. Sorted order means a strictly larger arrival extends the longest display, while an equal arrival cannot improve it. Update the second stream only for values unequal to item. Return whether the unrestricted maximum exceeds the restricted maximum. This uses O(n) time and O(1) auxiliary space without modifying the input.",
+    "reason": "Both display-length computations preserve the source's order and strict-increase invariant, and their difference supplies the required Boolean result."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 310,
+    "total": 310,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:08:08.313539+00:00"
+}

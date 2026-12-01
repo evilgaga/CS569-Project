@@ -1,0 +1,15 @@
+{
+  "task": "T3",
+  "trial": 5,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "Word cards on a tabletop, a clerk, and a separate ledger.",
+  "relations_evidence": "Left-to-right immutable cards induce category counts and first-position priority, with case-sensitive exact matching.",
+  "action_evidence": "The blank and pear categories tie at two and blank ranks first; capitalized Pear stays a different category.",
+  "raw_evidence_excerpt": "Imagine a clerk tallying **word cards on a tabletop**.\n\n**Objects and relations:** The cards lie in a fixed left-to-right sequence. Each bears a label exactly as written; a blank card is a valid label, and “Apple” differs from “apple.” A separate ledger has one row per distinct label, recording its tally and the position where it first appeared.\n\n**Actions:** The clerk examines the cards from left to right without moving or marking them. For a label already in the ledger, the clerk increases its tally. For a new label, the clerk creates a row with tally one and records the card’s position. Afterward, the clerk ranks ledger rows by highest tally first, placing the earlier first appearance ahead whenever tallies match. The clerk copies the first four rows—or all rows if fewer exist—onto a result slip as label–tally pairs. With no cards, the slip is empty.\n\n**Source-to-target mapping:** The card sequence represents `words`; exact labels represent case-sensitive string tokens; ledger tallies represent frequencies; recorded positions represent tie-breaking priority; the result slip represents the returned Python list of tuples.\n\n**Checkable decision:** For `[\"\", \"pear\", \"Pear\", \"pear\", \"\"]`, the blank label and `\"pear\"` each occur twice. The blank label ranks first because it first appears at position zero. The result is `[(\"\", 2), (\"pear\", 2), (\"Pear\", 1)]`.",
+  "caveats": "Physical narrative may largely restate the target operation; passing minimal criteria does not establish novel domain knowledge or performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

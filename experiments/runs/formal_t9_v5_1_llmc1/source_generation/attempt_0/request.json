@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the analogy-source generator in an experiment. Generate one computing-domain source mechanism for a separate code-writing model. You do not write target code. You will not receive generated implementations, evaluation feedback or performance results."
+    },
+    {
+      "role": "user",
+      "content": "Target task: Write a function to find the longest common subsequence for the given two sequences.\nInterface: longest_common_subsequence(X, Y, m, n)\nContract: Implement longest_common_subsequence(X,Y,m,n). X,Y are Python Unicode strings. m,n are integers with 0<=m<=len(X), 0<=n<=len(Y). Return the length of a longest common subsequence of X[:m] and Y[:n]. A subsequence preserves order but need not be contiguous. Exact case-sensitive code point equality; return an int, not a sequence. Empty prefix gives 0. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nPublic examples:\nassert longest_common_subsequence(\"AGGTAB\" , \"GXTXAYB\", 6, 7) == 4\nassert longest_common_subsequence(\"ABCDGH\" , \"AEDFHR\", 6, 6) == 3\nassert longest_common_subsequence(\"AXYT\" , \"AYZX\", 4, 4) == 2\nPropose ONE source mechanism from a computing subsystem or computational process with structurally corresponding objects, relations and actions. It should be a source description rather than target Python pseudocode or a mere renamed restatement. Do not give multiple candidates or Python code. Return exactly one fenced JSON object with string fields source_domain (must be computing), source_title, description, core_mechanism, mapping_rationale. description must be 45–65 whitespace-delimited words total and use the format Objects: ... Relations: ... Actions: ... . It must be self-contained: this exact description alone will be passed to the code model. core_mechanism may use at most 100 words and mapping_rationale at most 120. No examples of previous sources are supplied; select one source without access to target implementations or benchmarks."
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

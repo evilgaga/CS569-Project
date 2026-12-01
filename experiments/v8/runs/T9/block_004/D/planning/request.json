@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Controlled planning pilot. Use only supplied context. No hidden tests or timings. Concise design justifications, not private reasoning. You may retain known good strategies, optimize constants/storage, or change strategy. Do not invent novelty or force an invalid mapping."
+    },
+    {
+      "role": "user",
+      "content": "Task contract: Implement longest_common_subsequence(X,Y,m,n). X,Y are Python Unicode strings. m,n are integers with 0<=m<=len(X), 0<=n<=len(Y). Return the length of a longest common subsequence of X[:m] and Y[:n]. A subsequence preserves order but need not be contiguous. Exact case-sensitive code point equality; return an int, not a sequence. Empty prefix gives 0. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nInterface: longest_common_subsequence(X, Y, m, n)\nPublic examples: [\"assert longest_common_subsequence(\\\"AGGTAB\\\" , \\\"GXTXAYB\\\", 6, 7) == 4\", \"assert longest_common_subsequence(\\\"ABCDGH\\\" , \\\"AEDFHR\\\", 6, 6) == 3\", \"assert longest_common_subsequence(\\\"AXYT\\\" , \\\"AYZX\\\", 4, 4) == 2\"]\nPublic workload profile: Disjoint alphabets, both prefix lengths 30 and 300 matter equally.\nPlan up to three candidate approaches for these public workload families and BOTH sizes. Return JSON {plans:[{id,strategy,fit,cost_prediction,mechanism_choice}],selection_criteria:string}. Each field <=45 words. Discuss known efficient options and avoid unnecessary novelty. No target code, test feedback or measured claims."
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

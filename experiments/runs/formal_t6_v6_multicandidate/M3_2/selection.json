@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "T6_B2_A1",
+  "evaluations": [
+    {
+      "id": "T6_B2_A1",
+      "mechanism": "Build prefix failure links; derive a candidate repeat width from the final proper prefix-suffix overlap and accept it only if it divides the length.",
+      "fit_reason": "A restoring rotation is exactly a repeating block width dividing the string length. Failure links identify the minimum candidate width using exact Unicode code-point comparisons. Empty input is handled separately.",
+      "time_complexity": "O(n) worst-case time.",
+      "space_complexity": "O(n) auxiliary space for prefix lengths.",
+      "python_cost": "Python-level indexing, comparisons, integer storage, and failure-link traversal impose overhead, but total traversal is linear. No substring construction or external libraries are required.",
+      "applicable_regimes": "Predictably linear for lengths 100 and 10000, both repeated-block strings and strings without a short restoring period.",
+      "rejection_or_advantage": "Selected for its uniform linear bound and direct derivation of the minimum period without enumerating candidate widths."
+    },
+    {
+      "id": "T6_B2_A2",
+      "mechanism": "Enumerate divisors of the length in ascending order and verify that each candidate first block tiles the string.",
+      "fit_reason": "Divisibility and exact tiling characterize restoring rotations precisely. The first verified divisor is the smallest positive restoring distance.",
+      "time_complexity": "O(n times tau(n)) conservative verification bound, plus divisor enumeration; tau(n) is the divisor count.",
+      "space_complexity": "O(sqrt(n)) for sorted divisor storage with indexed verification; materialized repetition instead uses O(n) temporary space.",
+      "python_cost": "Indexed verification incurs Python loops for each tested width. Materializing repeated blocks moves comparison into native operations but adds allocation and copying. Many rejected widths can terminate early.",
+      "applicable_regimes": "Works for both lengths and both families. Very short periods and early mismatches can be inexpensive; late mismatches across multiple divisors add repeated work.",
+      "rejection_or_advantage": "Potentially competitive on favorable inputs, but repeatedly verifies overlapping evidence and lacks the selected core's uniform linear bound."
+    },
+    {
+      "id": "T6_B2_A3",
+      "mechanism": "Build per-symbol circular occurrence masks, rotate the appropriate mask for each position, and intersect candidate alignment masks.",
+      "fit_reason": "An alignment survives exactly when every code point matches under that circular shift. The smallest surviving positive alignment is the answer, with zero representing full length.",
+      "time_complexity": "O(n squared) worst-case bit work, or approximately O(n squared / w) big-integer digit operations, where w is the digit width.",
+      "space_complexity": "O(u times n) bits worst case for u distinct symbols, plus O(n) candidate and temporary bits.",
+      "python_cost": "Big-integer shifts and intersections execute natively but allocate temporaries. Building and retaining masks for many distinct Unicode symbols increases memory and dictionary overhead.",
+      "applicable_regimes": "Correct at both lengths. Small alphabets may benefit from native bit operations; highly repetitive inputs can retain many candidates throughout, and diverse Unicode inputs enlarge mask storage.",
+      "rejection_or_advantage": "Processes broad alignment sets unnecessarily when a prefix overlap suffices. Its worst-case work and Unicode-alphabet-dependent storage are less predictable."
+    }
+  ],
+  "ranking": [
+    "T6_B2_A1",
+    "T6_B2_A2",
+    "T6_B2_A3"
+  ],
+  "selection_reason": "Select failure links because they provide exact code-point matching and a uniform O(n) time bound for both public lengths and workload families. Divisor verification may benefit from native comparisons but can revisit substantial portions of the string. Bit masks exploit native integer operations but introduce large intermediates and alphabet-dependent storage. These are cost predictions, not measured performance claims.",
+  "selected_core": "Construct the prefix-function array using failure links. For nonempty input of length n, let p equal n minus the final prefix-function value. Return p when n is divisible by p; otherwise return n. Return zero for empty input.",
+  "mapping": "String code points form the token stream. Each prefix-function entry records the longest proper prefix matching a suffix of the consumed prefix. Failure links reuse shorter matching histories after disagreement. The final overlap proposes the shortest linear period; the divisibility check ensures this period tiles the entire string and therefore restores it under circular left rotation.",
+  "plan": "Implement only find_Rotations with the specified parameter interface. Handle empty input first. Allocate prefix lengths, scan from the second code point, follow previously computed failure links on mismatch, and extend matching prefixes. Compute the candidate width and apply the divisibility check. Preserve the input and use no normalization, I/O, external state, or additional strategy."
+}

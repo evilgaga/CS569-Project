@@ -1,0 +1,15 @@
+{
+  "task": "T2",
+  "trial": 1,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "A bead inspector, a necklace and a tray of forbidden bead types.",
+  "relations_evidence": "Exact bead markings represent code points; surviving repeated beads retain necklace order; case and non-normalization are explicit.",
+  "action_evidence": "aAéa! with forbidden a! produces Aé; both lowercase a beads and ! are omitted.",
+  "raw_evidence_excerpt": "Imagine a bead inspector sorting a necklace against a tray of forbidden bead types.\n\n**Objects and relations:** The necklace is an ordered row of beads. Each bead’s exact identifying mark determines its type. The tray displays every forbidden type; multiple examples of the same type make no difference.\n\n**Actions:** The inspector examines necklace beads from left to right. If a bead’s exact mark appears anywhere in the tray, the inspector omits it from a new necklace. Otherwise, the inspector copies it onto the end of the new necklace. The original necklace and tray remain untouched.\n\n**Source-to-target mapping:**\n- Original necklace → `string`.\n- Forbidden-type tray → `second_string`.\n- One bead → one Unicode code point, not necessarily a whole visible symbol.\n- Exact mark comparison → case-sensitive code-point equality, without normalization.\n- New necklace → the returned string.\n\nEach surviving bead keeps its relative position, and repeated surviving beads are copied every time. An empty necklace produces an empty necklace; an empty tray forbids nothing.\n\n**Checkable decision:** For `string` equal to `\"aAéa!\"` and `second_string` equal to `\"a!\"`, omit both lowercase `\"a\"` beads and the `\"!\"` bead, but retain `\"A\"` and `\"é\"`, yielding `\"Aé\"`.",
+  "caveats": "Physical narrative may largely restate the target operation; passing minimal criteria does not establish novel domain knowledge or performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

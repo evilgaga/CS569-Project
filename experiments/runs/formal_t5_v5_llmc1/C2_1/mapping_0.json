@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Try positive circular shifts in increasing order and stop at the first shift that restores every mark to its original position's appearance.",
+  "mapping": "Represent each array element by a binary mark indicating equality to the target, and append a zero mark. This forms a circular ribbon. Its first restoring shift is one exactly when every mark is zero: invariance under a one-position shift forces all marks to equal the appended zero. Therefore, the target occurs exactly when the first restoring shift exceeds one.",
+  "plan": "Build the binary ribbon without modifying the input. Try shifts from one through the ribbon length, comparing every position with its circularly shifted counterpart. At the first complete match, return whether the shift exceeds one. A full-length shift always restores the ribbon, including for empty input.",
+  "reason": "The first restoring circular shift directly determines membership, preserving the source mechanism and the required Boolean result."
+}

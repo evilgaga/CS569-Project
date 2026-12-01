@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxrZUrwYUKPHP7Vr15416DkUyg8O",
+  "object": "chat.completion",
+  "created": 1795815221,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"coordinate compressed tree\"],\n      \"features\": [\"Sorted unique value ranks\", \"Fenwick tree storing prefix maxima\", \"Queries exclude equal values\"],\n      \"evidence\": \"“values = sorted(set(arr))”; “index = rank - 1”; “index -= index & -index”; “tree[index] = max(tree[index], current)”\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"Bit-parallel LCS-style state over sorted unique value ranks\", \"Population count yields length\", \"Empty and nonincreasing input shortcuts\"],\n      \"evidence\": \"“matches = 1 << ranks[value]”; “combined = row | matches”; “row = combined & ~(combined - (row << 1 | 1))”; “return row.bit_count()”\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"exhaustive subsequences\"],\n      \"features\": [\"Explicit stack for include/exclude search\", \"Upper-bound pruning\", \"Strict increase required for inclusion\", \"Empty and nonincreasing input shortcuts\"],\n      \"evidence\": \"“stack = [(0, None, 0)]”; “if length + n - index <= best:”; “stack.append((index + 1, last, length))”; “if last is None or value > last:”\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\"Maintains minimum tails by subsequence length\", \"Leftmost insertion prevents equal-value extension\"],\n      \"evidence\": \"“position = bisect_left(tails, value)”; “tails.append(value)”; “tails[position] = value”; “return len(tails)”\"\n    },\n    {\n      \"id\": \"B005\",\n      \"families\": [\"quadratic endpoint dynamic programming\"],\n      \"features\": [\"Per-index subsequence lengths\", \"Scans all earlier endpoints\", \"Empty and nonincreasing input shortcuts\"],\n      \"evidence\": \"“lengths = [1] * n”; “for j in range(i):”; “if arr[j] < arr[i]:”; “lengths[i] = max(lengths[i], lengths[j] + 1)”\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1007,
+    "completion_tokens": 505,
+    "total_tokens": 1512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

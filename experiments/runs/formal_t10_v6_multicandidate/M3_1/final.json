@@ -1,0 +1,77 @@
+{
+  "task": "T10",
+  "condition": "M3",
+  "trial": 1,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "T10_B1_A1",
+  "source_id": "T10_B1_A1",
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "T10_B1_A1",
+    "evaluations": [
+      {
+        "id": "T10_B1_A1",
+        "mechanism": "Maintain ordered minimal terminal values for subsequences of each length; replace the first terminal greater than or equal to each incoming value, or append.",
+        "fit_reason": "Processing input order preserves subsequence order. Lower-bound replacement prevents equal values from extending a subsequence. Frontier length is the required integer result; an empty frontier gives zero without modifying arr.",
+        "time_complexity": "O(n log(L + 1)) time, where L is the LIS length; O(n log n) worst case.",
+        "space_complexity": "O(L) auxiliary space.",
+        "python_cost": "Predicted low overhead: standard-library bisect_left performs the search in C; Python performs one iteration and one list update per value. No sorting, coordinate compression, or per-position dependency scans.",
+        "applicable_regimes": "Suitable for lengths 100 and 10000. Random duplicates use lower-bound replacement; decreasing inputs maintain one slot and take linear time; increasing inputs grow the frontier, with logarithmic searches.",
+        "rejection_or_advantage": "Best predicted overall cost and simplest direct contract mapping. Stores only useful minimal endpoints rather than all predecessor scores or a ranked aggregate index."
+      },
+      {
+        "id": "T10_B1_A3",
+        "mechanism": "For each position, scan earlier positions with smaller values and assign one plus their maximum dependency depth.",
+        "fit_reason": "Earlier-position edges enforce input order, and strictly smaller labels enforce strict increase. The maximum depth equals LIS length; empty input returns zero. The graph can remain implicit.",
+        "time_complexity": "O(n^2) time with implicit predecessor scans.",
+        "space_complexity": "O(n) auxiliary space for depths; no explicit graph required.",
+        "python_cost": "Predicted substantial Python-loop overhead from pairwise comparisons, reaching approximately 50 million predecessor checks at length 10000. Avoiding explicit edges saves memory but not scanning work.",
+        "applicable_regimes": "Correct for random duplicates, decreasing inputs, and increasing inputs at both lengths. Reasonable for length 100; quadratic scans remain on all three families at length 10000.",
+        "rejection_or_advantage": "Rejected because it examines many unnecessary predecessor pairs, including all rejected comparisons on decreasing inputs, without improving the result over the compact frontier."
+      },
+      {
+        "id": "T10_B1_A2",
+        "mechanism": "Coordinate-compress integer keys, then maintain prefix-maximum scores in a Fenwick tree or equivalent ordered aggregate index.",
+        "fit_reason": "Querying ranks strictly below the current key excludes equal values. Sequential updates preserve input order. The maximum computed score is LIS length, and an empty sequence yields zero.",
+        "time_complexity": "O(n + m log m + n log(m + 1)) expected time using hash-based compression, where m is the distinct-key count.",
+        "space_complexity": "O(m) auxiliary space for distinct keys, ranks, and aggregate storage.",
+        "python_cost": "Predicted higher overhead than the frontier: distinct-key collection, sorting, rank dictionary construction, and Python-level tree query/update loops. Integer hashing adds work not needed by direct comparisons.",
+        "applicable_regimes": "Correct and scalable for lengths 100 and 10000 across all families. Duplicates reduce index size; distinct increasing or decreasing inputs still require full compression and tree operations.",
+        "rejection_or_advantage": "Rejected because rank preparation and aggregate maintenance are unnecessary for length-only LIS. Especially wasteful on decreasing inputs, where the selected frontier has only one slot."
+      }
+    ],
+    "ranking": [
+      "T10_B1_A1",
+      "T10_B1_A2",
+      "T10_B1_A3"
+    ],
+    "selection_reason": "Commit to T10_B1_A1. Its minimal-terminal frontier directly represents strictly increasing subsequences while discarding dominated endpoints. It avoids quadratic predecessor scans and coordinate-compression machinery. Standard-library binary search offers predicted low CPython overhead across both public lengths and all workload families, particularly decreasing inputs. These are analytical cost predictions, not benchmark results.",
+    "selected_core": "Maintain a sorted frontier whose slot k contains the smallest attainable final value of an increasing subsequence of length k+1. For each value, find the first slot containing a value greater than or equal to it. Replace that slot, or append if no such slot exists. Return the frontier length.",
+    "mapping": "Input integers are incoming keys; frontier positions represent subsequence lengths. Lower-bound search enforces strictness because equal keys replace rather than extend. Replacing an endpoint preserves its represented length and improves future extension opportunities. Appending establishes a longer subsequence. Input traversal preserves order, and all writes target a separate frontier.",
+    "plan": "Implement longest_increasing_subsequence(arr) using a fresh list and standard-library bisect_left. Traverse arr once, locate each value's lower-bound position, and replace or append accordingly. Return len(frontier), naturally returning integer zero for empty input. Do not mutate arr or perform I/O or external operations."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:54:22.902286+00:00"
+}

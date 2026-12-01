@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "bit_parallel_lcs",
+      "strategy": "Reduce strict LIS to longest common subsequence with the sorted distinct input values, then evaluate LCS using integer bitsets. This is a different family from tails, endpoint DP, and Fenwick trees. With m distinct values, updates require O(nm) bit operations in a conservative bound, plus sorting.",
+      "mechanism": "Preserve input order, strictness, and nonmutation. Replace the supplied endpoint, tails, and prefix-tree actions with bit-parallel LCS against sorted unique values. Each bit encodes an adjacent LCS-row difference; subtraction propagates transitions. Unique reference values prevent duplicate extension. Return the final bit count.",
+      "code": "def longest_increasing_subsequence(arr):\n    values = sorted(set(arr))\n    ranks = {value: index for index, value in enumerate(values)}\n    state = 0\n    for value in arr:\n        matches = 1 << ranks[value]\n        combined = state | matches\n        shifted = (state << 1) | 1\n        state = combined & ~(combined - shifted)\n    return state.bit_count()\n"
+    }
+  ],
+  "exhaustion_reason": "One additional, meaningfully distinct family is proposed. A common subsequence with the sorted distinct values is strictly increasing, and every strictly increasing input subsequence occurs in that reference. Variants of the three frozen families are excluded rather than presented as discoveries; this is not a claim that all possible strategies are exhausted."
+}

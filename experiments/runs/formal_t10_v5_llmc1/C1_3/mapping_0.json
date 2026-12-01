@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Maintain ordered pile tops. For each key, binary-search the leftmost top greater than or equal to it and replace that top, appending a new pile only if no top qualifies. Each pile is nonincreasing from bottom to top.",
+  "mapping": "Pile tops represent the smallest achievable ending values of increasing subsequences of each length. Replacing the leftmost top greater than or equal to a key preserves ordered tops and prevents equal keys from extending a subsequence. The number of piles equals the longest strictly increasing subsequence length.",
+  "plan": "Maintain a local list of pile tops. Use bisect_left for each input value, replacing the located top or appending when the insertion position is at the end. Return the number of tops. This takes O(n log n) time and O(n) auxiliary space without mutating the input.",
+  "reason": "The source mechanism directly implements patience sorting for strictly increasing subsequence length."
+}

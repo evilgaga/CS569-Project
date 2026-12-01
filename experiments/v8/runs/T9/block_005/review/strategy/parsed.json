@@ -1,0 +1,86 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Empty-prefix guard",
+        "Disjoint-character early return",
+        "Shorter-prefix row",
+        "In-place updates with saved diagonal"
+      ],
+      "evidence": "Uses 'row = [0] * (len(b) + 1)', 'row[j] = diagonal + 1', and 'diagonal = upper'."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Empty-prefix guard",
+        "Disjoint-character early return",
+        "Shorter-prefix row",
+        "In-place updates with saved diagonal"
+      ],
+      "evidence": "Uses 'row = [0] * (len(a) + 1)', 'row[j] = diagonal + 1', and 'diagonal = above'."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Empty-prefix guard",
+        "Indexes shorter prefix",
+        "Character-position postings",
+        "Reverse-order matching positions",
+        "Binary-search endpoint updates"
+      ],
+      "evidence": "Builds 'postings.setdefault(Y[j], []).append(j)', iterates 'reversed(postings.get(X[i], ()))', and computes 'k = bisect_left(endpoints, p)'."
+    },
+    {
+      "id": "B004",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Empty-prefix guard",
+        "Shorter-prefix bit positions",
+        "Per-character integer masks",
+        "Skips absent-character updates",
+        "Population-count result"
+      ],
+      "evidence": "Builds 'masks[char] = masks.get(char, 0) | 1 << i'; updates 'state = merged & ~(merged - (state << 1 | 1))'; returns 'state.bit_count()'."
+    },
+    {
+      "id": "B005",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Empty-prefix guard",
+        "Disjoint-character early return via membership scan",
+        "Shorter-prefix row",
+        "In-place updates with saved diagonal"
+      ],
+      "evidence": "Builds 'alphabet = {Y[j] for j in range(n)}'; uses 'row = [0] * (n + 1)' and 'row[j] = diagonal + 1'."
+    },
+    {
+      "id": "B006",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Empty-prefix guard",
+        "Indexes shorter prefix",
+        "Character-position postings",
+        "Skips characters without matches",
+        "Reverse-order matching positions",
+        "Binary-search endpoint updates"
+      ],
+      "evidence": "Builds 'positions.setdefault(Y[j], []).append(j)', iterates 'reversed(matches)', and computes 'k = bisect_left(endpoints, p)'."
+    }
+  ]
+}

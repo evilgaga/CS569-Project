@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoe6R99uK3oAzyX8JkAoGr1C6Fmjf",
+  "object": "chat.completion",
+  "created": 1795739263,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"An ordered common-subsequence recurrence matches equal current steps and extends a shared sequence; alternative alignments are explored by advancing either sequence independently.\",\n  \"mapping\": \"Use two ordered recipes containing the input position identifiers. Matching identifiers selects that input element and earns its value. After a match, advance both recipes by two positions, preventing adjacent selections. Otherwise, advance one recipe at a time and compare the resulting possibilities. Matches are optional because weights can be negative. Thus the computation is a weighted, spacing-constrained common-subsequence alignment.\",\n  \"plan\": \"Compute suffix alignment scores bottom-up. Each state compares skipping the current position in either recipe; equal identifiers also permit their value plus the score two positions ahead in both recipes. Retain only three rows. Alignment scores allow the empty selection internally; for nonempty input, compare the result with the largest element to enforce a nonempty answer. Runtime is O(n²), with O(n) auxiliary memory.\",\n  \"reason\": \"The ordered matching and independent single-recipe skip transitions directly compute the optimum. Advancing two positions after a match enforces the required nonadjacency without changing the input.\"\n}\n```\n```python\ndef max_sum_subseq(A):\n    n = len(A)\n    if n == 0:\n        return 0\n\n    # Recipe steps are input position identifiers, not element values.\n    next_row = [0] * (n + 2)\n    two_ahead = [0] * (n + 2)\n\n    for i in range(n - 1, -1, -1):\n        current = [0] * (n + 2)\n        for j in range(n - 1, -1, -1):\n            best = max(next_row[j], current[j + 1])\n            if i == j:\n                best = max(best, A[i] + two_ahead[j + 2])\n            current[j] = best\n        two_ahead, next_row = next_row, current\n\n    return max(max(A), next_row[0])\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 770,
+    "completion_tokens": 746,
+    "total_tokens": 1516,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 297,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

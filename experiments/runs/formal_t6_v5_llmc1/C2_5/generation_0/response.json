@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoe1nTh4c5azLFdNRYUO4BG7x8zmD",
+  "object": "chat.completion",
+  "created": 1795738975,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"For a weighted row, maintain the maximum total from nonadjacent plots: the optimum through the current plot is the maximum of skipping it and taking its value plus the optimum ending two plots earlier.\",\n  \"mapping\": \"For each candidate rotation, positions become plots with value 1 when the original and rotated code points differ, otherwise 0. The recurrence computes the maximum number of nonadjacent mismatch witnesses. This optimum is zero exactly when there are no mismatches, so it directly determines whether the rotation restores the string.\",\n  \"plan\": \"Return 0 for empty input. Check proper divisors of the string length in ascending order, since the smallest restoring rotation must divide the length. For each candidate, run the nonadjacent-plot recurrence over its mismatch values using constant auxiliary space. Return the first candidate with optimum zero; otherwise return the full length.\",\n  \"reason\": \"The required skip-versus-take-with-neighbor-excluded recurrence supplies the equality decision for each candidate rotation. Comparisons use exact Unicode code points.\"\n}\n```\n\n```python\ndef find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n\n    for distance in range(1, n):\n        if n % distance:\n            continue\n\n        best_two_back = 0\n        best_one_back = 0\n\n        for i in range(n):\n            mismatch = int(str[i] != str[(i + distance) % n])\n            best_current = max(\n                best_one_back,\n                best_two_back + mismatch,\n            )\n            best_two_back, best_one_back = best_one_back, best_current\n\n        if best_one_back == 0:\n            return distance\n\n    return n\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 695,
+    "completion_tokens": 721,
+    "total_tokens": 1416,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 337,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

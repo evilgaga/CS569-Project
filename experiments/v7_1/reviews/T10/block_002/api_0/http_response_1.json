@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyORnyi1e21Mkag38cijMWEE6U07",
+  "object": "chat.completion",
+  "created": 1795817259,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"binary_search_tails\",\n      \"mapping_correctness\": \"correct\",\n      \"source_sufficiency\": \"weak\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"mapping_evidence\": \"Routes, route lengths, and endpoint costs correspond consistently to subsequences, subsequence lengths, and minimum tails. Lower-bound replacement preserves strictness, including duplicate handling.\",\n      \"source_evidence\": \"The routing frontier is a coherent abstract construction, but no independently specified routing objective or real-system grounding is supplied. This makes the source weak, not contradictory.\",\n      \"equivalence_evidence\": \"Total shared-plus-side inputs specify the same tails invariant, bisect_left operation, return value, complexity, and restrictions. Routing terminology adds no substantive operations or assumptions.\",\n      \"public_information_evidence\": \"Uses only the supplied contract and explicit algorithmic instructions. No target outputs, timings, previous decisions, or hidden workload information appear.\"\n    },\n    {\n      \"id\": \"position_dynamic_programming\",\n      \"mapping_correctness\": \"correct\",\n      \"source_sufficiency\": \"weak\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"mapping_evidence\": \"Tasks correspond to positions, dependency edges to valid increasing predecessors, and dependency chains to subsequences. Left-to-right processing is topological, and the longest-chain recurrence matches ending-length dynamic programming.\",\n      \"source_evidence\": \"Dependency scheduling supplies task terminology and a coherent DAG mechanism, but no independent scheduling objective or concrete system context. The construction is underspecified as a source domain, not false.\",\n      \"equivalence_evidence\": \"Both total inputs explicitly provide the DAG edges, recurrence, processing order, complexity, empty case, and restrictions. Scheduling adds neither execution estimates nor extra graph operations.\",\n      \"public_information_evidence\": \"All algorithmic details are openly supplied material. Nothing invokes withheld outputs, measured performance, previous decisions, or nonpublic workload characteristics.\"\n    },\n    {\n      \"id\": \"ranked_prefix_maximum\",\n      \"mapping_correctness\": \"correct\",\n      \"source_sufficiency\": \"weak\",\n      \"information_equivalence\": \"equivalent\",\n      \"public_information_safe\": true,\n      \"mapping_evidence\": \"Events map to entries, arrival order to input order, and ordered keys to value ranks. Querying strictly lower ranks and maximize-updating the current rank correctly models increasing subsequence extension.\",\n      \"source_evidence\": \"Indexed event aggregation is coherent but abstract. Events have no independently specified real-system role or aggregation objective beyond the mapped chain computation, so source grounding is weak rather than invalid.\",\n      \"equivalence_evidence\": \"Both total inputs supply coordinate compression, Fenwick prefix maxima, strict-rank queries, updates, complexity, and restrictions. Event framing contributes no additional state, formulas, or cost cues.\",\n      \"public_information_evidence\": \"The material contains explicit algorithm descriptions consistent with the public contract, without target outputs, timings, prior judgments, or hidden-data claims.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2492,
+    "completion_tokens": 644,
+    "total_tokens": 3136,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2489,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

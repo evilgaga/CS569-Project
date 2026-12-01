@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for Unicode prefixes and suitable for disjoint alphabets.",
+      "cost_prediction": "Builds occurrence masks and performs one bitmap update per processed character. Predicted to avoid quadratic work at both lengths 30 and 300.",
+      "tradeoff": "Compact frontier, but disjoint inputs still incur bitmap arithmetic for every character; C3 needs only empty-match lookups."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct general-purpose prefix LCS, but does not exploit disjoint alphabets.",
+      "cost_prediction": "Evaluates 900 cells at 30-by-30 and 90,000 cells at 300-by-300, with linear row storage. Predicted to cost substantially more than either sparse matching or bitmap processing.",
+      "tradeoff": "Simple recurrence and predictable storage, but quadratic traversal is unnecessary for this workload."
+    },
+    {
+      "id": "C3",
+      "fit": "Directly exploits the absence of matching code points; the endpoint frontier remains empty.",
+      "cost_prediction": "Predicted linear indexing and lookup work in the prefix lengths, with no endpoint searches or updates. Expected to be competitive at length 30 and preferable at length 300.",
+      "tradeoff": "Stores occurrence positions and can become expensive on match-dense inputs, but disjoint alphabets eliminate that update cost."
+    }
+  ],
+  "reason": "Commit to C3 with both public sizes weighted equally. Disjoint alphabets produce no matching-position batches, so indexing and dictionary lookups suffice. C1 also avoids quadratic work but performs unnecessary frontier arithmetic; C2 visits every prefix pair. These are predictions, not measured timings."
+}

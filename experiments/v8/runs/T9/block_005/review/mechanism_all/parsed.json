@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes dependency lifetimes: upper is read before overwrite, diagonal carries that old value, and left comes from the updated row. Input swapping selects the shorter retained dimension.",
+      "execution_example": "For X='ab', Y='ab', each cell saves upper before replacement; the saved value becomes the next column's diagonal.",
+      "ambiguity": "The alphabet guard is additional membership logic, not evidence of positional posting-list transfer."
+    },
+    {
+      "id": "B002",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes rolling dependency storage through above, updated left, and saved diagonal. Traversal is left-to-right, and swapping places the shorter prefix along the mutable row.",
+      "execution_example": "During each inner iteration, above captures row[j] before any assignment; diagonal receives above afterward.",
+      "ambiguity": "The declaration emphasizes sets, but source attribution rests on visible rolling-row operations rather than that declaration."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes exact character-position postings, forward probes, descending occurrence traversal, and lower-bound endpoint replacement or append. These expose both transferred membership and separately supplied ordering mechanisms.",
+      "execution_example": "For X='aa', Y='aa', postings['a'] is [0,1]; each probe visits 1 then 0 using bisect_left.",
+      "ambiguity": "Input swapping changes indexing orientation; database execution mechanisms are not represented."
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Provisionally realizes positional membership indexing through character-keyed bit masks and probes. Each set bit records an occurrence position; missing keys bypass the state update.",
+      "execution_example": "For indexed prefix 'aba', masks['a'] has bits 0 and 2 set; probing an absent character skips the update.",
+      "ambiguity": "Bit masks substitute for posting lists. Descending traversal and minimal endpoints are absent; their relationship to the bit recurrence remains unresolved here."
+    },
+    {
+      "id": "B005",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes live-dependency retention with one row, saved upper values, and a carried diagonal. Strict left-over-upper selection and shorter-prefix orientation are explicit.",
+      "execution_example": "At column j, upper reads the old row[j]; a replacement may follow, then diagonal is assigned upper.",
+      "ambiguity": "The alphabet precheck adds membership filtering without implementing positional postings."
+    },
+    {
+      "id": "B006",
+      "source_ids": [
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes character-position indexing and missing-key skipping, then adds reverse posting visits and bisect_left endpoint updates. Shorter-prefix orientation changes storage selection without removing those mechanisms.",
+      "execution_example": "A missing character produces matches=None and continues; a present character visits its stored positions in reverse order.",
+      "ambiguity": "Database persistence and execution details are absent; ordering machinery comes from the supplied target derivation, not database membership alone."
+    }
+  ]
+}

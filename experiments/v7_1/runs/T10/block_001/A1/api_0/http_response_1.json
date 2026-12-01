@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoyao0Ky1FlIBh41dWBavdSVVEDer",
+  "object": "chat.completion",
+  "created": 1795818026,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Reduce strictly increasing subsequence length to longest common subsequence length against sorted distinct input values. Compute LCS using packed Python-integer bit operations rather than scalar table cells.\",\n      \"mechanism\": \"Replace C1's endpoint scores and predecessor scans with a packed LCS row. Preserve original input order and nonmutation. The comparison sequence contains each value once in increasing order, so common subsequences are strictly increasing. Bitwise row updates compute LCS length; the final population count is the answer.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    masks = {value: 1 << index for index, value in enumerate(values)}\\n    row = 0\\n    for value in arr:\\n        matches = masks[value] | row\\n        shifted = (row << 1) | 1\\n        row = matches & ~(matches - shifted)\\n    return row.bit_count()\\n\"\n    },\n    {\n      \"id\": \"include_exclude_branch_and_bound\",\n      \"strategy\": \"Search subsequence choices explicitly using an iterative depth-first traversal. Prune branches whose selected length plus remaining positions cannot improve the answer. Worst-case time is exponential; auxiliary space is O(n).\",\n      \"mechanism\": \"Replace C1's per-position scores and predecessor scans with include/exclude states. Preserve strict comparison, input order, empty-result behavior, and nonmutation. Explore inclusion first and prune using an optimistic remaining-length bound. This avoids recursion limits and makes strictly increasing inputs follow a complete inclusion path before pruning alternatives.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    n = len(arr)\\n    best = 0\\n    stack = [(0, None, 0)]\\n    while stack:\\n        index, last, length = stack.pop()\\n        if length > best:\\n            best = length\\n        if length + n - index <= best:\\n            continue\\n        value = arr[index]\\n        stack.append((index + 1, last, length))\\n        if last is None or value > last:\\n            stack.append((index + 1, value, length + 1))\\n    return best\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Two additional algorithm families are provided. The supplied endpoint-DP, Fenwick-tree, and binary-search-tails mechanisms already belong to the frozen set; relabeling or lightly modifying them would not constitute discoveries. No third distinct family is proposed.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2149,
+    "completion_tokens": 935,
+    "total_tokens": 3084,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2146,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 376,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

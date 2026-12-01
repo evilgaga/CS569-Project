@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeBAaIWzKVd2XmFd8aNcLbfnsvJK",
+  "object": "chat.completion",
+  "created": 1795739556,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Trim states that cannot participate in an accepting run, then process the acyclic transition graph topologically. Each state's optimal accumulated charge is its own signed charge plus the minimum accumulated charge of its incoming predecessors.\",\n  \"mapping\": \"Each cell is a state charged with its cost. Right, down, and diagonal down-right moves are transitions; (0,0) is initial and (m,n) is accepting. Restricting computation to rows 0 through m and columns 0 through n trims precisely the states irrelevant to acceptance. Row-major order is topological, so each cell receives the cheapest predecessor charge before adding its own cost.\",\n  \"plan\": \"Use one rolling row of accumulated charges. Initialize the first row by its only possible transitions. For subsequent rows, preserve the previous row's diagonal value while updating left to right, taking the minimum of the upper, left, and diagonal predecessors. Return the accepting cell's charge. Time is O((m+1)(n+1)); auxiliary space is O(n+1).\",\n  \"reason\": \"The cell transition graph is acyclic, so topological charge propagation is correct even with negative costs and does not mutate the input.\"\n}\n```\n\n```python\ndef min_cost(cost, m, n):\n    dp = [0] * (n + 1)\n    dp[0] = cost[0][0]\n\n    for j in range(1, n + 1):\n        dp[j] = dp[j - 1] + cost[0][j]\n\n    for i in range(1, m + 1):\n        diagonal = dp[0]\n        dp[0] += cost[i][0]\n        for j in range(1, n + 1):\n            above = dp[j]\n            dp[j] = cost[i][j] + min(above, dp[j - 1], diagonal)\n            diagonal = above\n\n    return dp[n]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 844,
+    "completion_tokens": 419,
+    "total_tokens": 1263,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

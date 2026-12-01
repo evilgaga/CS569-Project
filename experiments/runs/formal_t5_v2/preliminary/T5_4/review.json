@@ -1,0 +1,15 @@
+{
+  "task": "T5",
+  "trial": 4,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "An ordered physical card box and an integer-labeled search slip.",
+  "relations_evidence": "Left-to-right nondecreasing values justify early failure when an inspected label exceeds the request; input remains untouched.",
+  "action_evidence": "Searching [-5,-2,-2,4] for 0 rejects upon seeing 4, because subsequent labels cannot equal 0.",
+  "raw_evidence_excerpt": "**Source mechanism: finding a numbered card in an ordered physical card box.**\n\n- **Objects:** A box contains cards labeled with integers, arranged from smallest to largest. Labels may be negative or repeated. A separate slip bears the number being sought.\n- **Relations:** Each card has a position in the row, and no card’s label is smaller than the label before it.\n- **Actions:** Inspect cards from left to right without moving or marking them. If a label matches the slip, announce “present.” If a label exceeds the slip’s number, stop and announce “absent”: every remaining card is at least as large. If the box is empty or all cards have been inspected without a match, announce “absent.”\n- **Source-to-target mapping:** The ordered cards represent `item_list`; their labels represent its integer elements; the slip represents `item`; “present” maps to the Python bool `True`, and “absent” maps to `False`. Leaving the cards untouched represents not mutating the input.\n- **Concrete checkable decision:** For cards labeled `[-5, -2, -2, 4]` and a slip labeled `0`, inspect through the card labeled `4`. Because `4 > 0`, stop and return `False`.\n\nThis mechanism uses a left-to-right search; the retained function name does not require a binary-search strategy.",
+  "caveats": "A valid ordered scan, not evidence that the retained binary_search interface requires a binary strategy.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

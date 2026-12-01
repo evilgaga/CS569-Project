@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Each arriving item can extend only a display ending at an earlier, strictly smaller item. Its best display length is one plus the maximum eligible earlier display length.",
+  "mapping": "Boxes correspond to array elements, arrival order to array order, and displays to increasing subsequences. Processing elements left to right preserves arrival order. A prefix-maximum query over strictly smaller values identifies the longest earlier display that the current element can extend.",
+  "plan": "Coordinate-compress the values and maintain a Fenwick tree of maximum subsequence lengths by ending-value rank. For each element, query ranks strictly below its rank, add one, then update its rank with that length. Return the largest length found. This takes O(n log n) time and O(n) auxiliary space without mutating the input.",
+  "reason": "The prefix query and subsequent update directly implement the required earlier-and-strictly-smaller extension dependency. Excluding the current rank prevents equal values from extending each other."
+}

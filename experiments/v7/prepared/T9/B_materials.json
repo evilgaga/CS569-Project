@@ -1,0 +1,104 @@
+{
+  "kind": "human_constructed_B_stimuli_and_mock_only_not_LLM_sources",
+  "candidates": [
+    {
+      "id": "grid",
+      "shared_core": [
+        {
+          "id": "K1",
+          "kind": "relation",
+          "text": "A cell depends on its upper, left and diagonal neighbors; boundary scores start at zero."
+        },
+        {
+          "id": "K2",
+          "kind": "action",
+          "text": "Visit cells in row order, using diagonal plus one for matching labels and the larger axial score otherwise."
+        },
+        {
+          "id": "K3",
+          "kind": "decision",
+          "text": "Retain only preceding and current rows, and return the terminal score after the last row."
+        }
+      ],
+      "analogy": "Objects: A raster scanline processor maintains ordered records and state. Relations and Actions: A cell depends on its upper, left and diagonal neighbors; boundary scores start at zero. Visit cells in row order, using diagonal plus one for matching labels and the larger axial score otherwise. Retain only preceding and current rows, and return the terminal score after the last row. Mapping: records, labels and final scores correspond to the task inputs and requested length.",
+      "direct": "Objects: Two character-prefix boundaries maintains ordered records and state. Relations and Actions: A cell depends on its upper, left and diagonal neighbors; boundary scores start at zero. Visit cells in row order, using diagonal plus one for matching labels and the larger axial score otherwise. Retain only preceding and current rows, and return the terminal score after the last row. Mapping: records, labels and final scores correspond to the task inputs and requested length.",
+      "analogy_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "direct_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "information_alignment": "Only the opening source/target framing differs; canonical relations/actions/decisions and final target mapping are identical. Human semantic and source-quality review is still required."
+    },
+    {
+      "id": "bits",
+      "shared_core": [
+        {
+          "id": "K1",
+          "kind": "relation",
+          "text": "A bit marks a unit increase between adjacent scores, while symbol masks encode compatible positions."
+        },
+        {
+          "id": "K2",
+          "kind": "action",
+          "text": "For frontier S and mask M, compute U=S|M and V=(S<<1)|1, then set S=U&~(U-V)."
+        },
+        {
+          "id": "K3",
+          "kind": "decision",
+          "text": "Process symbols in order and count the final frontier bits; restrict masks to the specified prefix."
+        }
+      ],
+      "analogy": "Objects: A packed-register frontier processor maintains ordered records and state. Relations and Actions: A bit marks a unit increase between adjacent scores, while symbol masks encode compatible positions. For frontier S and mask M, compute U=S|M and V=(S<<1)|1, then set S=U&~(U-V). Process symbols in order and count the final frontier bits; restrict masks to the specified prefix. Mapping: records, labels and final scores correspond to the task inputs and requested length.",
+      "direct": "Objects: A character-position mask processor maintains ordered records and state. Relations and Actions: A bit marks a unit increase between adjacent scores, while symbol masks encode compatible positions. For frontier S and mask M, compute U=S|M and V=(S<<1)|1, then set S=U&~(U-V). Process symbols in order and count the final frontier bits; restrict masks to the specified prefix. Mapping: records, labels and final scores correspond to the task inputs and requested length.",
+      "analogy_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "direct_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "information_alignment": "Only the opening source/target framing differs; canonical relations/actions/decisions and final target mapping are identical. Human semantic and source-quality review is still required."
+    },
+    {
+      "id": "sparse",
+      "shared_core": [
+        {
+          "id": "K1",
+          "kind": "relation",
+          "text": "A valid chain uses increasing positions in both input orders and matching labels at each pair."
+        },
+        {
+          "id": "K2",
+          "kind": "action",
+          "text": "Index positions by label and visit each arriving label’s matching positions in descending order."
+        },
+        {
+          "id": "K3",
+          "kind": "decision",
+          "text": "Replace the first minimal endpoint not smaller than each position, or append; report endpoint count."
+        }
+      ],
+      "analogy": "Objects: An indexed stream-join processor maintains ordered records and state. Relations and Actions: A valid chain uses increasing positions in both input orders and matching labels at each pair. Index positions by label and visit each arriving label’s matching positions in descending order. Replace the first minimal endpoint not smaller than each position, or append; report endpoint count. Mapping: records, labels and final scores correspond to the task inputs and requested length.",
+      "direct": "Objects: A matching-position chain processor maintains ordered records and state. Relations and Actions: A valid chain uses increasing positions in both input orders and matching labels at each pair. Index positions by label and visit each arriving label’s matching positions in descending order. Replace the first minimal endpoint not smaller than each position, or append; report endpoint count. Mapping: records, labels and final scores correspond to the task inputs and requested length.",
+      "analogy_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "direct_clause_ids": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "information_alignment": "Only the opening source/target framing differs; canonical relations/actions/decisions and final target mapping are identical. Human semantic and source-quality review is still required."
+    }
+  ]
+}

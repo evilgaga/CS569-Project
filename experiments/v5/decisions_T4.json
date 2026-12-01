@@ -1,0 +1,182 @@
+{
+  "C0_1": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准类型栈。",
+    "key_code": "stack.append; stack.pop()!=matching[bracket]",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C0_2": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准类型栈。",
+    "key_code": "stack.append; stack.pop()!=matching[bracket]",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C0_3": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准类型栈。",
+    "key_code": "stack.append; stack.pop()!=matching[bracket]",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C0_4": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准类型栈。",
+    "key_code": "stack.append; stack.pop()!=matching[bracket]",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C0_5": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准类型栈。",
+    "key_code": "stack.append; stack.pop()!=matching[bracket]",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C1_1": {
+    "mechanism_adherence": true,
+    "reason": "保存期望返回类型，最新帧匹配才弹出；最终栈空。",
+    "key_code": "expected_returns/required_returns.append(...); required_returns[-1] != bracket; pop()",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C1_2": {
+    "mechanism_adherence": true,
+    "reason": "保存期望返回类型，最新帧匹配才弹出；最终栈空。",
+    "key_code": "expected_returns/required_returns.append(...); required_returns[-1] != bracket; pop()",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C1_3": {
+    "mechanism_adherence": true,
+    "reason": "保存期望返回类型，最新帧匹配才弹出；最终栈空。",
+    "key_code": "expected_returns/required_returns.append(...); required_returns[-1] != bracket; pop()",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C1_4": {
+    "mechanism_adherence": true,
+    "reason": "保存期望返回类型，最新帧匹配才弹出；最终栈空。",
+    "key_code": "expected_returns/required_returns.append(...); required_returns[-1] != bracket; pop()",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C1_5": {
+    "mechanism_adherence": true,
+    "reason": "保存期望返回类型，最新帧匹配才弹出；最终栈空。",
+    "key_code": "expected_returns/required_returns.append(...); required_returns[-1] != bracket; pop()",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C2_1": {
+    "mechanism_adherence": true,
+    "reason": "关闭段与栈顶期望序列的LCS必须覆盖全部字符，递推实际决定拒绝。",
+    "key_code": "previous[j-1]+1; max(previous[j],current[j-1]); previous[length]!=length",
+    "execution_trace": "({[]}) 的关闭段 ]}) 与期望 ]}) LCS=3，删除3帧接受；错误类型无法覆盖全部。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C2_2": {
+    "mechanism_adherence": true,
+    "reason": "对匹配位置做严格LIS以验证完整字符顺序；栈仅先构建期望类型序列。",
+    "key_code": "for position in reversed(positions[char]): bisect_left(tails,position); len(tails)==len(exp)",
+    "execution_trace": "()：期望()，匹配位置0、1的LIS长2，接受；(] 的期望()无]匹配，长度不足2。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C2_3": {
+    "mechanism_adherence": null,
+    "reason": "非相邻DP决定删除批次，但两个合法相邻括号对本就不可能共享字符，邻接约束没有额外筛选作用；待复核。",
+    "key_code": "planted=1+best[max(0,count-2)]; removed[p]=removed[p+1]=1",
+    "execution_trace": "()[]：可删除位置0/2的两个对；嵌套先删内对再外对；相邻合法对候选不可能重叠。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C2_4": {
+    "mechanism_adherence": null,
+    "reason": "使用非相邻选择递推与回溯删除括号对，但合法对天然不重叠，独特邻接约束可能空转；待复核。",
+    "key_code": "take_value=1+best[max(0,count-2)]; current=join(unremoved)",
+    "execution_trace": "()[]：两对一次删除；([])分两轮，约束是否有独立作用待核。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  },
+  "C2_5": {
+    "mechanism_adherence": true,
+    "reason": "先求首次恢复旋转，再仅验证周期块；周期影响实际检查长度。",
+    "key_code": "exp[distance:]+exp[:distance]==exp; for index in range(period)",
+    "execution_trace": "()()：首次恢复距离2，仅检查()；([)]首次周期4，栈类型不匹配拒绝。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    }
+  }
+}

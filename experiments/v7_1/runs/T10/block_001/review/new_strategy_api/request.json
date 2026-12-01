@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Blinded code-only strategy classification. No source, condition, model proposal labels or performance. Provisional pending human review."
+    },
+    {
+      "role": "user",
+      "content": "Task: Implement longest_increasing_subsequence(arr). arr is a Python list of integers. Return the length of a longest strictly increasing subsequence, preserving input order without requiring contiguity. Equal values cannot extend a subsequence. Empty list gives 0. Return an int, not a subsequence. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nCatalog: [\"quadratic endpoint dynamic programming\", \"patience tails and binary search\", \"coordinate compressed tree\", \"memoized recursion\", \"exhaustive subsequences\"]\nReturn JSON {items:[{id,families:[exact catalog label or other_pending],features:[strings],evidence:string}]}. Classify actual executed state/updates, not comments. Early gates, orientation, local caching and minor implementation differences are features, not new base families. Multiple genuine mechanisms may have multiple labels. Code: [{\"id\": \"B001\", \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    masks = {value: 1 << index for index, value in enumerate(values)}\\n    row = 0\\n    for value in arr:\\n        matches = row | masks[value]\\n        shifted = row << 1 | 1\\n        row = matches & ~(matches - shifted)\\n    return row.bit_count()\\n\"}, {\"id\": \"B002\", \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    masks = {value: 1 << index for index, value in enumerate(values)}\\n    row = 0\\n    for value in arr:\\n        matches = masks[value] | row\\n        shifted = row << 1 | 1\\n        row = matches & ~(matches - shifted)\\n    return row.bit_count()\\n\"}, {\"id\": \"B004\", \"code\": \"def longest_increasing_subsequence(arr):\\n    n = len(arr)\\n    best = 0\\n    stack = [(0, None, 0)]\\n    while stack:\\n        index, last, length = stack.pop()\\n        if length > best:\\n            best = length\\n        if length + n - index <= best:\\n            continue\\n        value = arr[index]\\n        stack.append((index + 1, last, length))\\n        if last is None or value > last:\\n            stack.append((index + 1, value, length + 1))\\n    return best\\n\"}]"
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

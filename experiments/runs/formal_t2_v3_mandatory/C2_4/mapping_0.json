@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Binary search maintains two boundaries around a sorted section. Comparing the sought item with its midpoint eliminates the half that cannot contain it, until a match is found or the section is empty.",
+  "mapping": "The alphabetized directory becomes the sorted distinct characters of second_string. Each character in string is a sought name. Two indices mark the remaining candidate section. A midpoint comparison determines which half can still contain that character. A found character is removed; an exhausted search means it survives.",
+  "plan": "Sort the distinct forbidden characters. For each input character, perform binary search with inclusive lower and upper boundaries. Append the character only when the search exhausts its candidate section without a match. Join the surviving characters, preserving order and repetitions.",
+  "reason": "Binary-search membership directly determines which characters survive, while Python string comparisons preserve case-sensitive Unicode code-point matching without normalization."
+}

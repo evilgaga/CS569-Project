@@ -1,0 +1,542 @@
+[
+  {
+    "task": "T6",
+    "implementation": "D3_1",
+    "condition": "D3",
+    "trial": 1,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "P1",
+    "selected_source_title": null,
+    "strategy": "doubled string search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "承诺的直接策略为双串原生查找，代码按首次正偏移搜索或无早期匹配时返回全长。无来源，机制N/A。",
+    "key_code": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\D3_1\\final.py",
+    "source_sha256": "42268d2428a794d92bf800ac12abb4aa5c8528034be605eac8fbbc1a99d09676",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab在双串abababab中的首次正起点为2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "D3_2",
+    "condition": "D3",
+    "trial": 2,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "P1",
+    "selected_source_title": null,
+    "strategy": "doubled string search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "承诺的直接策略为双串原生查找，代码按首次正偏移搜索或无早期匹配时返回全长。无来源，机制N/A。",
+    "key_code": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n\n    position = (str + str).find(str, 1, 2 * n - 1)\n    return position if position != -1 else n\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\D3_2\\final.py",
+    "source_sha256": "0551851a436f8312d86fde2f1c1b9d412120c05d831c68d34fd2ed2ae618a440",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab在双串abababab中的首次正起点为2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "D3_3",
+    "condition": "D3",
+    "trial": 3,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "P1",
+    "selected_source_title": null,
+    "strategy": "doubled string search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "承诺的直接策略为双串原生查找，代码按首次正偏移搜索或无早期匹配时返回全长。无来源，机制N/A。",
+    "key_code": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\D3_3\\final.py",
+    "source_sha256": "42268d2428a794d92bf800ac12abb4aa5c8528034be605eac8fbbc1a99d09676",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab在双串abababab中的首次正起点为2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "D3_4",
+    "condition": "D3",
+    "trial": 4,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "P2",
+    "selected_source_title": null,
+    "strategy": "doubled string search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "承诺的直接策略为双串原生查找，代码按首次正偏移搜索或无早期匹配时返回全长。无来源，机制N/A。",
+    "key_code": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\D3_4\\final.py",
+    "source_sha256": "42268d2428a794d92bf800ac12abb4aa5c8528034be605eac8fbbc1a99d09676",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab在双串abababab中的首次正起点为2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "D3_5",
+    "condition": "D3",
+    "trial": 5,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "P1",
+    "selected_source_title": null,
+    "strategy": "doubled string search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "承诺的直接策略为双串原生查找，代码按首次正偏移搜索或无早期匹配时返回全长。无来源，机制N/A。",
+    "key_code": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\D3_5\\final.py",
+    "source_sha256": "42268d2428a794d92bf800ac12abb4aa5c8528034be605eac8fbbc1a99d09676",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab在双串abababab中的首次正起点为2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "S1_1",
+    "condition": "S1",
+    "trial": 1,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T6_B1_A1",
+    "selected_source_title": "Failure-Link Framing for Repeated Packet Payloads",
+    "strategy": "prefix function periodicity",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "实际建立并沿失败链接回退的prefix表，使用末尾最长border求跨度并检查整除，所选失败链接核心已实现。",
+    "key_code": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n\n    prefix = [0] * n\n    matched = 0\n\n    for i in range(1, n):\n        while matched > 0 and str[i] != str[matched]:\n            matched = prefix[matched - 1]\n\n        if str[i] == str[matched]:\n            matched += 1\n\n        prefix[i] = matched\n\n    period = n - prefix[-1]\n    return period if n % period == 0 else n\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\S1_1\\final.py",
+    "source_sha256": "61a32346e57943ca15db557062756cd40cc09ee40cd7eb3401fde1bd992670e5",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab的prefix为[0,0,1,2]，候选跨度4-2=2，整除后返回2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "S1_2",
+    "condition": "S1",
+    "trial": 2,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T6_B2_A1",
+    "selected_source_title": "Failure Links for Reusing Partial Matches",
+    "strategy": "prefix function periodicity",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "实际建立并沿失败链接回退的prefix表，使用末尾最长border求跨度并检查整除，所选失败链接核心已实现。",
+    "key_code": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n\n    prefix = [0] * n\n    matched = 0\n\n    for i in range(1, n):\n        while matched > 0 and str[i] != str[matched]:\n            matched = prefix[matched - 1]\n\n        if str[i] == str[matched]:\n            matched += 1\n\n        prefix[i] = matched\n\n    period = n - prefix[-1]\n    return period if n % period == 0 else n\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\S1_2\\final.py",
+    "source_sha256": "61a32346e57943ca15db557062756cd40cc09ee40cd7eb3401fde1bd992670e5",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab的prefix为[0,0,1,2]，候选跨度4-2=2，整除后返回2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "S1_3",
+    "condition": "S1",
+    "trial": 3,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T6_B3_A2",
+    "selected_source_title": "Locate the Next Identical Window in a Circular Address Space",
+    "strategy": "doubled string search",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "双串的长度窗口表示循环位移，原生find从偏移1搜索首个等同窗口，实际实现所选窗口源。",
+    "key_code": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\S1_3\\final.py",
+    "source_sha256": "42268d2428a794d92bf800ac12abb4aa5c8528034be605eac8fbbc1a99d09676",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab双串中从1开始找到起点2，返回2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "S1_4",
+    "condition": "S1",
+    "trial": 4,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T6_B4_A2",
+    "selected_source_title": "Exact repeated-chunk validation over feasible chunk sizes",
+    "strategy": "divisor periodicity test",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "升序枚举整除长度的块宽，以块比较或模索引检查平铺，首次成功决定返回；所选存储平铺核心参与计算。",
+    "key_code": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n\n    for width in range(1, n):\n        if n % width != 0:\n            continue\n\n        reference = str[:width]\n        for start in range(width, n, width):\n            if str[start:start + width] != reference:\n                break\n        else:\n            return width\n\n    return n\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\S1_4\\final.py",
+    "source_sha256": "5a9d05e5d976f46f876f1ba21c16713868c9f2b1c0720764b199809685dc3277",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab的宽1不一致，宽2的两块都为ab，返回2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "S1_5",
+    "condition": "S1",
+    "trial": 5,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T6_B5_A2",
+    "selected_source_title": "Divisor-Restricted Repeated-Extent Verification",
+    "strategy": "divisor periodicity test",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "升序枚举整除长度的块宽，以块比较或模索引检查平铺，首次成功决定返回；所选存储平铺核心参与计算。",
+    "key_code": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n\n    for width in range(1, n):\n        if n % width != 0:\n            continue\n\n        for i in range(width, n):\n            if str[i] != str[i % width]:\n                break\n        else:\n            return width\n\n    return n\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\S1_5\\final.py",
+    "source_sha256": "e066bb12856ea49732ca5b89cfe702a6fcb2080b3faedfc08756f6ebc74c57d4",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab的宽1不一致，宽2的两块都为ab，返回2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "M3_1",
+    "condition": "M3",
+    "trial": 1,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T6_B1_A2",
+    "selected_source_title": "Recovering the Next Identical Ring Alignment",
+    "strategy": "doubled string search",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "双串的长度窗口表示循环位移，原生find从偏移1搜索首个等同窗口，实际实现所选窗口源。",
+    "key_code": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\M3_1\\final.py",
+    "source_sha256": "42268d2428a794d92bf800ac12abb4aa5c8528034be605eac8fbbc1a99d09676",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab双串中从1开始找到起点2，返回2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "M3_2",
+    "condition": "M3",
+    "trial": 2,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T6_B2_A1",
+    "selected_source_title": "Failure Links for Reusing Partial Matches",
+    "strategy": "prefix function periodicity",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "实际建立并沿失败链接回退的prefix表，使用末尾最长border求跨度并检查整除，所选失败链接核心已实现。",
+    "key_code": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n\n    prefix = [0] * n\n    matched = 0\n\n    for i in range(1, n):\n        while matched > 0 and str[i] != str[matched]:\n            matched = prefix[matched - 1]\n        if str[i] == str[matched]:\n            matched += 1\n        prefix[i] = matched\n\n    period = n - prefix[-1]\n    return period if n % period == 0 else n\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\M3_2\\final.py",
+    "source_sha256": "b4234b43c7e4f5b2c858a8227f82d46762b9cfd80e2457b8495f9fca797dacb6",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab的prefix为[0,0,1,2]，候选跨度4-2=2，整除后返回2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "M3_3",
+    "condition": "M3",
+    "trial": 3,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T6_B3_A2",
+    "selected_source_title": "Locate the Next Identical Window in a Circular Address Space",
+    "strategy": "doubled string search",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "双串的长度窗口表示循环位移，原生find从偏移1搜索首个等同窗口，实际实现所选窗口源。",
+    "key_code": "def find_Rotations(str):\n    if not str:\n        return 0\n    return (str + str).find(str, 1)\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\M3_3\\final.py",
+    "source_sha256": "42268d2428a794d92bf800ac12abb4aa5c8528034be605eac8fbbc1a99d09676",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab双串中从1开始找到起点2，返回2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "M3_4",
+    "condition": "M3",
+    "trial": 4,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T6_B4_A1",
+    "selected_source_title": "Failure-link recovery in a streaming frame recognizer",
+    "strategy": "prefix function periodicity",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "实际建立并沿失败链接回退的prefix表，使用末尾最长border求跨度并检查整除，所选失败链接核心已实现。",
+    "key_code": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n\n    prefix = [0] * n\n    matched = 0\n\n    for i in range(1, n):\n        char = str[i]\n        while matched > 0 and char != str[matched]:\n            matched = prefix[matched - 1]\n        if char == str[matched]:\n            matched += 1\n        prefix[i] = matched\n\n    period = n - prefix[-1]\n    return period if n % period == 0 else n\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\M3_4\\final.py",
+    "source_sha256": "065487a9a2717b6069fbacf82fae53910eada1f86064066987d84bc8692b3cc2",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab的prefix为[0,0,1,2]，候选跨度4-2=2，整除后返回2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  },
+  {
+    "task": "T6",
+    "implementation": "M3_5",
+    "condition": "M3",
+    "trial": 5,
+    "correct": true,
+    "outcome": "code_correct",
+    "selected_id": "T6_B5_A1",
+    "selected_source_title": "Failure-Link State in a Streaming Frame Recognizer",
+    "strategy": "prefix function periodicity",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "实际建立并沿失败链接回退的prefix表，使用末尾最长border求跨度并检查整除，所选失败链接核心已实现。",
+    "key_code": "def find_Rotations(str):\n    n = len(str)\n    if n == 0:\n        return 0\n\n    prefix = [0] * n\n    for i in range(1, n):\n        matched = prefix[i - 1]\n        while matched > 0 and str[i] != str[matched]:\n            matched = prefix[matched - 1]\n        if str[i] == str[matched]:\n            matched += 1\n        prefix[i] = matched\n\n    period = n - prefix[-1]\n    return period if n % period == 0 else n\n",
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t6_v6_multicandidate\\M3_5\\final.py",
+    "source_sha256": "cd95cb42457d696ba5f0367d8bced20aac4978713f84da84a4d53b4548ebe68f",
+    "execution_case": {
+      "args": [
+        "abab"
+      ],
+      "expected": 2
+    },
+    "execution_trace": "abab的prefix为[0,0,1,2]，候选跨度4-2=2，整除后返回2。",
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "source_actions_preserved": true,
+    "committed_core_realized": true,
+    "grading_ambiguity": null
+  }
+]

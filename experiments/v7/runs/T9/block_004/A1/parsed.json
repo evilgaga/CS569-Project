@@ -1,0 +1,17 @@
+{
+  "candidates": [
+    {
+      "id": "myers_edit_frontier",
+      "strategy": "Compute LCS length through a shortest insertion/deletion edit path using Myers frontiers.",
+      "mechanism": "Preserve prefix semantics and the empty/disjoint decisions from C1–C3. Replace their core actions with furthest-reaching edit diagonals and greedy equal-code-point runs. A shortest insertion/deletion distance d gives LCS length (m+n-d)//2. Unlike the supplied methods, the frontier is indexed by edit distance and diagonal, not DP columns or matching-position tails.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if set(a).isdisjoint(b):\n        return 0\n\n    frontier = {1: 0}\n    for d in range(m + n + 1):\n        current = {}\n        for k in range(-d, d + 1, 2):\n            if k == -d or (k != d and frontier[k - 1] < frontier[k + 1]):\n                x = frontier[k + 1]\n            else:\n                x = frontier[k - 1] + 1\n            y = x - k\n            while x < m and y < n and a[x] == b[y]:\n                x += 1\n                y += 1\n            if x >= m and y >= n:\n                return (m + n - d) // 2\n            current[k] = x\n        frontier = current\n    return 0\n"
+    },
+    {
+      "id": "descending_subsequence_enumeration",
+      "strategy": "Enumerate subsequences of the shorter prefix in descending length and test membership greedily.",
+      "mechanism": "Preserve designated-prefix behavior and empty/disjoint decisions from C1–C3; replace all bitmap, DP, and LIS actions with exhaustive index-combination enumeration. Greedy earliest-occurrence matching decides whether each candidate is a subsequence of the other prefix. The first feasible length is optimal. Worst-case work is exponential, but disjoint alphabets return before enumeration.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from itertools import combinations\n\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if set(a).isdisjoint(b):\n        return 0\n    if len(a) > len(b):\n        a, b = b, a\n\n    for length in range(len(a), 0, -1):\n        for indices in combinations(range(len(a)), length):\n            start = 0\n            for index in indices:\n                position = b.find(a[index], start)\n                if position == -1:\n                    break\n                start = position + 1\n            else:\n                return length\n    return 0\n"
+    }
+  ],
+  "exhaustion_reason": "Two additional distinct families are proposed: edit-distance frontiers and exhaustive subsequence enumeration. The supplied bitmap, rolling-DP, and sparse-LIS mechanisms already belong to the frozen initial set, so their reformulations are not included as discoveries."
+}

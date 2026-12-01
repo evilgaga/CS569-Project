@@ -1,0 +1,125 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Bit-parallel LCS-style state over sorted unique value ranks",
+        "Population count yields length",
+        "Empty and nonincreasing input shortcuts"
+      ],
+      "evidence": "“matches = 1 << ranks[value]”; “combined = row | matches”; “row = combined & ~(combined - (row << 1 | 1))”; “return row.bit_count()”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Maintains minimum tails by subsequence length",
+        "Leftmost insertion prevents equal-value extension"
+      ],
+      "evidence": "“position = bisect_left(tails, value)”; “tails.append(value)”; “tails[position] = value”; “return len(tails)”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "Explicit stack for include/exclude search",
+        "Upper-bound pruning",
+        "Strict increase required for inclusion",
+        "Empty and nonincreasing input shortcuts"
+      ],
+      "evidence": "“stack = [(0, None, 0)]”; “if length + n - index <= best:”; “stack.append((index + 1, last, length))”; “if last is None or value > last:”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B008",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "Per-index subsequence lengths",
+        "Scans all earlier endpoints",
+        "Empty and nonincreasing input shortcuts"
+      ],
+      "evidence": "“lengths = [1] * n”; “for j in range(i):”; “if arr[j] < arr[i]:”; “lengths[i] = max(lengths[i], lengths[j] + 1)”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B009",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "Sorted unique value ranks",
+        "Fenwick tree storing prefix maxima",
+        "Queries exclude equal values"
+      ],
+      "evidence": "“values = sorted(set(arr))”; “index = rank - 1”; “index -= index & -index”; “tree[index] = max(tree[index], current)”",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B002",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "explicit stack for include-or-skip exploration",
+        "strict increase required for inclusion",
+        "remaining-length upper-bound pruning",
+        "empty and nonincreasing input early returns"
+      ],
+      "evidence": "Stack states track the next index, last selected value and selected length. Each state branches into skipping or legally including the next value; branches unable to improve best are pruned. Classification is provisional pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "longest common subsequence dynamic programming against sorted distinct values",
+        "rolling rows",
+        "empty and nonincreasing input early returns"
+      ],
+      "evidence": "Each input value updates a row indexed by sorted distinct targets, using a diagonal increment on equality and the maximum of the previous-row and current-row neighbors otherwise. This is not endpoint dynamic programming or a tree mechanism. Classification is provisional pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "longest common subsequence dynamic programming against sorted distinct values",
+        "rolling rows",
+        "empty and nonincreasing input early returns"
+      ],
+      "evidence": "The executed updates compute common-subsequence lengths against sorted distinct input values using diagonal matches and neighboring-cell maxima, retaining only two rows. No endpoint state or tree is maintained. Classification is provisional pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B007",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "index combinations enumerated by descending length",
+        "strict adjacent-value checks within each candidate",
+        "first valid candidate early return",
+        "empty and nonincreasing input early returns"
+      ],
+      "evidence": "The code enumerates index combinations for each candidate length from largest to smallest and returns when every successive selected value strictly increases. Classification is provisional pending human review.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

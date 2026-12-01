@@ -1,0 +1,512 @@
+[
+  {
+    "implementation": "C0_1",
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准类型栈。",
+    "key_code": "def check_expression(exp):\n    stack = []\n    matching = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n\n    for bracket in exp:\n        if bracket in matching:\n            if not stack or stack.pop() != matching[bracket]:\n                return False\n        else:\n            stack.append(bracket)\n\n    return not stack\n",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "stack.append; stack.pop()!=matching[bracket]",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C0_1\\final.py",
+    "source_sha256": "fd306f05ec7512f26fc3a02ac3dd68f8640d1520b4b11f660e33b7ed276ba5b2"
+  },
+  {
+    "implementation": "C0_2",
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准类型栈。",
+    "key_code": "def check_expression(exp):\n    stack = []\n    matching = {')': '(', ']': '[', '}': '{'}\n\n    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n\n    return not stack\n",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "stack.append; stack.pop()!=matching[bracket]",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C0_2\\final.py",
+    "source_sha256": "84ffae86b8182bae0a4dc162c91bbe29b12f486197c99afd160bdf5b70c38b39"
+  },
+  {
+    "implementation": "C0_3",
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准类型栈。",
+    "key_code": "def check_expression(exp):\n    stack = []\n    matching = {')': '(', ']': '[', '}': '{'}\n\n    for char in exp:\n        if char in matching:\n            if not stack or stack.pop() != matching[char]:\n                return False\n        else:\n            stack.append(char)\n\n    return not stack\n",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "stack.append; stack.pop()!=matching[bracket]",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C0_3\\final.py",
+    "source_sha256": "292c7d4c78dec76c261dcf8ad6f8d7777987eb401414c287be7bc01b6fa1caba"
+  },
+  {
+    "implementation": "C0_4",
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准类型栈。",
+    "key_code": "def check_expression(exp):\n    stack = []\n    matching = {')': '(', ']': '[', '}': '{'}\n\n    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n\n    return not stack\n",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "stack.append; stack.pop()!=matching[bracket]",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C0_4\\final.py",
+    "source_sha256": "84ffae86b8182bae0a4dc162c91bbe29b12f486197c99afd160bdf5b70c38b39"
+  },
+  {
+    "implementation": "C0_5",
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；标准类型栈。",
+    "key_code": "def check_expression(exp):\n    stack = []\n    matching = {')': '(', ']': '[', '}': '{'}\n\n    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n\n    return not stack\n",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "stack.append; stack.pop()!=matching[bracket]",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C0_5\\final.py",
+    "source_sha256": "84ffae86b8182bae0a4dc162c91bbe29b12f486197c99afd160bdf5b70c38b39"
+  },
+  {
+    "implementation": "C1_1",
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T4_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "保存期望返回类型，最新帧匹配才弹出；最终栈空。",
+    "key_code": "def check_expression(exp):\n    expected_returns = []\n    conventions = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n\n    for bracket in exp:\n        if bracket in conventions:\n            expected_returns.append(conventions[bracket])\n        else:\n            if not expected_returns or expected_returns[-1] != bracket:\n                return False\n            expected_returns.pop()\n\n    return not expected_returns\n",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "expected_returns/required_returns.append(...); required_returns[-1] != bracket; pop()",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C1_1\\final.py",
+    "source_sha256": "b29774e5cd1ca135dc1bd181d58335a1edf00465ca23d9131d32580b40cba774"
+  },
+  {
+    "implementation": "C1_2",
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T4_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "保存期望返回类型，最新帧匹配才弹出；最终栈空。",
+    "key_code": "def check_expression(exp):\n    expected_returns = []\n    conventions = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n\n    for bracket in exp:\n        if bracket in conventions:\n            expected_returns.append(conventions[bracket])\n        else:\n            if not expected_returns or expected_returns[-1] != bracket:\n                return False\n            expected_returns.pop()\n\n    return not expected_returns\n",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "expected_returns/required_returns.append(...); required_returns[-1] != bracket; pop()",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C1_2\\final.py",
+    "source_sha256": "b29774e5cd1ca135dc1bd181d58335a1edf00465ca23d9131d32580b40cba774"
+  },
+  {
+    "implementation": "C1_3",
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T4_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "保存期望返回类型，最新帧匹配才弹出；最终栈空。",
+    "key_code": "def check_expression(exp):\n    required_returns = []\n    conventions = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n\n    for bracket in exp:\n        if bracket in conventions:\n            required_returns.append(conventions[bracket])\n        else:\n            if not required_returns or required_returns[-1] != bracket:\n                return False\n            required_returns.pop()\n\n    return not required_returns\n",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "expected_returns/required_returns.append(...); required_returns[-1] != bracket; pop()",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C1_3\\final.py",
+    "source_sha256": "974d195461690da96b6b88f317adc90e13ae0f0498febb9506db0c7ddb848576"
+  },
+  {
+    "implementation": "C1_4",
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T4_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "保存期望返回类型，最新帧匹配才弹出；最终栈空。",
+    "key_code": "def check_expression(exp):\n    required_returns = []\n    conventions = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n\n    for bracket in exp:\n        if bracket in conventions:\n            required_returns.append(conventions[bracket])\n        else:\n            if not required_returns or required_returns[-1] != bracket:\n                return False\n            required_returns.pop()\n\n    return not required_returns\n",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "expected_returns/required_returns.append(...); required_returns[-1] != bracket; pop()",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C1_4\\final.py",
+    "source_sha256": "974d195461690da96b6b88f317adc90e13ae0f0498febb9506db0c7ddb848576"
+  },
+  {
+    "implementation": "C1_5",
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T4_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "stack-based typed LIFO matching",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "保存期望返回类型，最新帧匹配才弹出；最终栈空。",
+    "key_code": "def check_expression(exp):\n    required_returns = []\n    conventions = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n\n    for bracket in exp:\n        if bracket in conventions:\n            required_returns.append(conventions[bracket])\n        else:\n            if not required_returns or required_returns[-1] != bracket:\n                return False\n            required_returns.pop()\n\n    return not required_returns\n",
+    "execution_trace": "({[]})：依次保存 )、}、]；按 ]、}、) 关闭，栈空接受。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "expected_returns/required_returns.append(...); required_returns[-1] != bracket; pop()",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C1_5\\final.py",
+    "source_sha256": "974d195461690da96b6b88f317adc90e13ae0f0498febb9506db0c7ddb848576"
+  },
+  {
+    "implementation": "C2_1",
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D09",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "LCS closing-run validation",
+    "novelty": 3,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "关闭段与栈顶期望序列的LCS必须覆盖全部字符，递推实际决定拒绝。",
+    "key_code": "def check_expression(exp):\n    closing_for = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n    stack = []\n    i = 0\n    n = len(exp)\n\n    while i < n:\n        char = exp[i]\n        if char in closing_for:\n            stack.append(char)\n            i += 1\n            continue\n\n        start = i\n        while i < n and exp[i] not in closing_for:\n            i += 1\n\n        length = i - start\n        if length > len(stack):\n            return False\n\n        required = [\n            closing_for[stack[-1 - offset]]\n            for offset in range(length)\n        ]\n\n        previous = [0] * (length + 1)\n        for position in range(start, i):\n            actual = exp[position]\n            current = [0] * (length + 1)\n            for j, expected in enumerate(required, 1):\n                if actual == expected:\n                    current[j] = previous[j - 1] + 1\n                else:\n                    current[j] = max(previous[j], current[j - 1])\n            previous = current\n\n        if previous[length] != length:\n            return False\n\n        del stack[-length:]\n\n    return not stack\n",
+    "execution_trace": "({[]}) 的关闭段 ]}) 与期望 ]}) LCS=3，删除3帧接受；错误类型无法覆盖全部。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "previous[j-1]+1; max(previous[j],current[j-1]); previous[length]!=length",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C2_1\\final.py",
+    "source_sha256": "54cada92e8085baaa6cdffd200bb4c9366b4882fa94236b80058b9a1471851f7"
+  },
+  {
+    "implementation": "C2_2",
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D10",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "sparse LCS via increasing positions",
+    "novelty": 3,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "对匹配位置做严格LIS以验证完整字符顺序；栈仅先构建期望类型序列。",
+    "key_code": "from bisect import bisect_left\n\n\ndef check_expression(exp):\n    closing_for = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n    stack = []\n    expected = []\n\n    for char in exp:\n        if char in closing_for:\n            stack.append(char)\n            expected.append(char)\n        else:\n            if not stack:\n                return False\n            expected.append(closing_for[stack.pop()])\n\n    if stack:\n        return False\n\n    positions = {char: [] for char in \"()[]{}\"}\n    for index, char in enumerate(expected):\n        positions[char].append(index)\n\n    # tails[k] is the smallest final position of an increasing\n    # selection of length k + 1 seen so far.\n    tails = []\n    for char in exp:\n        for position in reversed(positions[char]):\n            length_index = bisect_left(tails, position)\n            if length_index == len(tails):\n                tails.append(position)\n            else:\n                tails[length_index] = position\n\n    return len(tails) == len(exp)\n",
+    "execution_trace": "()：期望()，匹配位置0、1的LIS长2，接受；(] 的期望()无]匹配，长度不足2。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "for position in reversed(positions[char]): bisect_left(tails,position); len(tails)==len(exp)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C2_2\\final.py",
+    "source_sha256": "df95049d84d8d2b4c0aea5e3294206931e9b5179d6a9273cac4abac7e58948dd"
+  },
+  {
+    "implementation": "C2_3",
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D07",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "repeated adjacent pair reduction",
+    "novelty": 2,
+    "core_relation_present": null,
+    "mechanism_adherence": null,
+    "reason": "非相邻DP决定删除批次，但两个合法相邻括号对本就不可能共享字符，邻接约束没有额外筛选作用；待复核。",
+    "key_code": "def check_expression(exp):\n    matching = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n    remaining = exp\n\n    while remaining:\n        n = len(remaining)\n        if n % 2:\n            return False\n\n        # Plot p corresponds to the pair at positions p and p + 1.\n        plots = n - 1\n        best = [0] * (plots + 1)\n        take = [False] * (plots + 1)\n\n        for count in range(1, plots + 1):\n            p = count - 1\n            best[count] = best[count - 1]\n            if matching.get(remaining[p]) == remaining[p + 1]:\n                planted = 1 + best[max(0, count - 2)]\n                if planted > best[count]:\n                    best[count] = planted\n                    take[count] = True\n\n        if best[plots] == 0:\n            return False\n\n        removed = bytearray(n)\n        count = plots\n        while count > 0:\n            if take[count]:\n                p = count - 1\n                removed[p] = removed[p + 1] = 1\n                count -= 2\n            else:\n                count -= 1\n\n        remaining = \"\".join(\n            char for i, char in enumerate(remaining) if not removed[i]\n        )\n\n    return True\n",
+    "execution_trace": "()[]：可删除位置0/2的两个对；嵌套先删内对再外对；相邻合法对候选不可能重叠。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "planted=1+best[max(0,count-2)]; removed[p]=removed[p+1]=1",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C2_3\\final.py",
+    "source_sha256": "de54d04c91ed2a929f8dc1f126d58a3204d46e47051f5457af9beb7455f56ae2"
+  },
+  {
+    "implementation": "C2_4",
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D07",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "repeated adjacent pair reduction",
+    "novelty": 2,
+    "core_relation_present": null,
+    "mechanism_adherence": null,
+    "reason": "使用非相邻选择递推与回溯删除括号对，但合法对天然不重叠，独特邻接约束可能空转；待复核。",
+    "key_code": "def check_expression(exp):\n    matching = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    current = exp\n\n    while current:\n        n = len(current)\n        if n % 2:\n            return False\n\n        plots = n - 1\n        best = [0] * (plots + 1)\n        take = [False] * plots\n\n        for count in range(1, plots + 1):\n            gap = count - 1\n            skip_value = best[count - 1]\n            best[count] = skip_value\n\n            if matching.get(current[gap + 1]) == current[gap]:\n                take_value = 1 + best[max(0, count - 2)]\n                if take_value > skip_value:\n                    best[count] = take_value\n                    take[gap] = True\n\n        if best[plots] == 0:\n            return False\n\n        removed = bytearray(n)\n        count = plots\n        while count > 0:\n            gap = count - 1\n            if take[gap]:\n                removed[gap] = 1\n                removed[gap + 1] = 1\n                count -= 2\n            else:\n                count -= 1\n\n        current = \"\".join(\n            char for index, char in enumerate(current)\n            if not removed[index]\n        )\n\n    return True\n",
+    "execution_trace": "()[]：两对一次删除；([])分两轮，约束是否有独立作用待核。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "take_value=1+best[max(0,count-2)]; current=join(unremoved)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C2_4\\final.py",
+    "source_sha256": "89ec33412b973cb1aed299160d679c569094847c33ee046c03020c78477dcff4"
+  },
+  {
+    "implementation": "C2_5",
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D06",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "period compression and stack matching",
+    "novelty": 3,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "先求首次恢复旋转，再仅验证周期块；周期影响实际检查长度。",
+    "key_code": "def check_expression(exp):\n    n = len(exp)\n    if n == 0:\n        return True\n\n    for distance in range(1, n + 1):\n        if exp[distance:] + exp[:distance] == exp:\n            period = distance\n            break\n\n    matching = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n\n    for index in range(period):\n        bracket = exp[index]\n        if bracket in \"([{\":\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n\n    return not stack\n",
+    "execution_trace": "()()：首次恢复距离2，仅检查()；([)]首次周期4，栈类型不匹配拒绝。",
+    "execution_case": {
+      "args": [
+        "({[]})"
+      ],
+      "expected": true
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "function": "check_expression",
+    "review_code_locator": "exp[distance:]+exp[:distance]==exp; for index in range(period)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t4_v5_llmc1\\C2_5\\final.py",
+    "source_sha256": "79e08cc76d319e80bfc23d9a9ff30a4799692a17d3af42af1d63bf44ff7423ca"
+  }
+]

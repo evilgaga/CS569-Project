@@ -1,0 +1,242 @@
+{
+  "D3_1": {
+    "mechanism_adherence": "N/A",
+    "reason": "无类比；按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true
+  },
+  "D3_2": {
+    "mechanism_adherence": "N/A",
+    "reason": "无类比；按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true
+  },
+  "D3_3": {
+    "mechanism_adherence": "N/A",
+    "reason": "无类比；按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true
+  },
+  "D3_4": {
+    "mechanism_adherence": "N/A",
+    "reason": "无类比；按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true
+  },
+  "D3_5": {
+    "mechanism_adherence": "N/A",
+    "reason": "无类比；按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": "N/A",
+    "committed_core_realized": true
+  },
+  "S1_1": {
+    "mechanism_adherence": true,
+    "reason": "构造字符倒排位置表，逆序遍历每批匹配位置，以bisect_left替换/追加最小终点，落实倒排连接和有序前沿。",
+    "execution_trace": "索引abc，扫描ac依次给出位置0、2；最小终点前沿[0]、[0,2]，长度2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "S1_2": {
+    "mechanism_adherence": true,
+    "reason": "以previous/current两行扫网格，相等取左上+1，不等取上/左最大，交换行缓冲，落实扫描线依赖机制。",
+    "execution_trace": "abc/ac的网格最终行[0,1,2]，返回2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "S1_3": {
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "S1_4": {
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "S1_5": {
+    "mechanism_adherence": true,
+    "reason": "构造字符倒排位置表，逆序遍历每批匹配位置，以bisect_left替换/追加最小终点，落实倒排连接和有序前沿。",
+    "execution_trace": "索引abc，扫描ac依次给出位置0、2；最小终点前沿[0]、[0,2]，长度2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "M3_1": {
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "M3_2": {
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "M3_3": {
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "M3_4": {
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  },
+  "M3_5": {
+    "mechanism_adherence": true,
+    "reason": "按字符构造位置掩码，以移位/减法借位更新前沿并bit_count取长度；所选位图前沿核心在执行代码中。",
+    "execution_trace": "abc/ac的位置掩码为a=001,c=100；前沿经a为001，经c为101，bit_count=2。",
+    "execution_case": {
+      "args": [
+        "abc",
+        "ac",
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    "source_actions_preserved": true,
+    "committed_core_realized": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyoXTl50Uw9CwCUCOsC9WVTWEs1e",
+  "object": "chat.completion",
+  "created": 1795818877,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B002\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"sorted distinct-value bit positions\",\n        \"bit-parallel longest common subsequence state\",\n        \"shift and subtraction row update\",\n        \"population-count result\",\n        \"provisional pending human review\"\n      ],\n      \"evidence\": \"Maps each distinct value to a bit in sorted order, then updates a packed row using matches & ~(matches - shifted). The final row.bit_count() yields the subsequence length; no tree or binary search is executed.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"sorted distinct-value bit positions\",\n        \"bit-parallel longest common subsequence state\",\n        \"shift and subtraction row update\",\n        \"population-count result\",\n        \"provisional pending human review\"\n      ],\n      \"evidence\": \"Maintains a packed state over sorted distinct values, updating it with matches & ~(matches - shifted) for each input value and returning state.bit_count().\"\n    },\n    {\n      \"id\": \"B006\",\n      \"families\": [\"exhaustive subsequences\"],\n      \"features\": [\n        \"strictly increasing whole-input early return\",\n        \"explicit depth-first stack\",\n        \"skip and valid-take branching\",\n        \"remaining-length bound pruning\",\n        \"provisional pending human review\"\n      ],\n      \"evidence\": \"Stack entries track index, previous selected value, and length. Each explored entry branches by skipping or taking a strictly larger value, while branches unable to improve best are pruned.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 601,
+    "completion_tokens": 350,
+    "total_tokens": 951,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

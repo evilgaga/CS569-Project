@@ -1,0 +1,44 @@
+{
+  "task": "T9",
+  "mbpp_id": 187,
+  "condition": "C1",
+  "trial": 3,
+  "source_id": "LLM_T9_C1_01",
+  "kind": "real",
+  "config_version": "t9-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "A position-grid scheduler preserves FIFO order by consuming either head alone for zero credit, or identical heads together for one credit, maximizing accumulated credits; exhausted traces yield zero further credits.",
+    "mapping": "The two string prefixes are bounded command traces, and Unicode code points are exact command tags. Consumed positions identify grid states. Issuing equal heads together selects one common subsequence character; consuming a head alone skips it. FIFO consumption preserves subsequence order, so maximum coalescing credits equal the LCS length.",
+    "plan": "Compute suffix-grid values backward with one rolling row. Each cell maximizes skipping either head and, only when the heads match, consuming both for one credit plus the diagonal value. Empty suffixes have value zero. Use the shorter prefix as the row width for O(min(m,n)) memory and O(m*n) time.",
+    "reason": "The credit-maximizing FIFO transitions directly compute the required case-sensitive longest common subsequence length."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 53,
+    "total": 53,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:43:13.628331+00:00",
+  "evaluator_version": "v5.1-safe-getitem",
+  "generation_reused_from": "runs\\formal_t9_v5_llmc1\\C1_3",
+  "prior_selected_generation": 0,
+  "paid_repair_attempts_preserved": 0
+}

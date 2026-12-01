@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "myers_edit_frontier",
+      "strategy": "Compute LCS length through a shortest insertion/deletion edit path.",
+      "mechanism": "For each edit budget, retain the furthest reachable position on each edit-grid diagonal, then extend through equal characters without edits. The first path reaching both prefix ends gives distance D and LCS length (m+n-D)//2. This uses edit-distance frontiers rather than the frozen strategies; worst-case time is O((m+n)^2) and space O(m+n).",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    frontier = {1: 0}\n    for distance in range(m + n + 1):\n        for diagonal in range(-distance, distance + 1, 2):\n            if diagonal == -distance or (\n                diagonal != distance\n                and frontier[diagonal - 1] < frontier[diagonal + 1]\n            ):\n                x = frontier[diagonal + 1]\n            else:\n                x = frontier[diagonal - 1] + 1\n            y = x - diagonal\n\n            while x < m and y < n and X[x] == Y[y]:\n                x += 1\n                y += 1\n\n            frontier[diagonal] = x\n            if x >= m and y >= n:\n                return (m + n - distance) // 2\n"
+    }
+  ],
+  "exhaustion_reason": "One additional distinct family is proposed. Variants of the frozen bit-parallel, row-DP, and matching-position strategies are omitted rather than counted as discoveries."
+}

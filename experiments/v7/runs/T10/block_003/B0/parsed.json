@@ -1,0 +1,24 @@
+{
+  "selected_id": "C2",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correctly preserves order and excludes equal-value extensions by querying strictly lower ranks. Can leave the input unchanged.",
+      "cost_prediction": "Expected O(n log n) time and O(n) space, including compression. Sorting, rank mapping, and Fenwick traversal likely add overhead at both public sizes.",
+      "tradeoff": "Scales well, but uses more machinery than needed for a length-only result."
+    },
+    {
+      "id": "C2",
+      "fit": "Directly computes strict LIS length without mutating input. First-not-smaller replacement prevents duplicates from extending the result; empty input naturally returns zero.",
+      "cost_prediction": "O(n log(L+1)) time and O(L) space, where L is the LIS length. Standard-library bisect_left should offer low overhead at both 100 and 3000 elements.",
+      "tradeoff": "Stores terminal summaries rather than actual subsequences, which fully satisfies this interface."
+    },
+    {
+      "id": "C3",
+      "fit": "Correctly computes ending depths using only earlier, strictly smaller values. Requires separate depth storage but no input mutation.",
+      "cost_prediction": "O(n²) time and O(n) space. Predicts 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000, regardless of duplicates.",
+      "tradeoff": "Simple recurrence, but quadratic scanning is unattractive at 3000 and offers no clear predicted advantage at 100."
+    }
+  ],
+  "reason": "Commit to C2, weighting both sizes equally. It avoids compression and quadratic predecessor scans, supports strictness directly through bisect_left, and needs only compact terminal summaries. Its predicted overhead and scaling make it the strongest choice across both public sizes."
+}

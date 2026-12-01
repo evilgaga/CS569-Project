@@ -1,0 +1,24 @@
+{
+  "selected_id": "C2",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for strict increases, duplicates, and empty input; cached depths need not mutate the input.",
+      "cost_prediction": "O(n²) time and O(n) space. Predict roughly 4,950 predecessor inspections at length 100 and 4,498,500 at length 3000.",
+      "tradeoff": "Simple recurrence, but quadratic work makes it less attractive when both public sizes matter equally."
+    },
+    {
+      "id": "C2",
+      "fit": "Directly satisfies the contract: process values in order, replace the first terminal value greater than or equal to each arrival, and return the number of occupied slots.",
+      "cost_prediction": "O(n log L) time and O(L) space, where L is the LIS length. Standard-library bisect_left should keep search overhead low at both sizes.",
+      "tradeoff": "Returns length without reconstructing a subsequence, exactly as requested. Requires only a separate terminal-value list and no sorting or rank compression."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct when prefix queries exclude the current rank; duplicate values cannot extend each other. Compression can leave the input unchanged.",
+      "cost_prediction": "O(n log m + m log m) time and O(m) space for m distinct values. Predict more setup and Python-level operations than C2 at both sizes.",
+      "tradeoff": "Useful for richer prefix-score problems, but compression and Fenwick bookkeeping add complexity without helping this length-only task."
+    }
+  ],
+  "reason": "Commit to C2 before timings or implementations. Giving lengths 100 and 3000 equal importance, it offers efficient scaling with little setup. Its lower-bound replacement rule handles duplicates correctly, preserves input order, avoids mutation, and naturally returns zero for empty input."
+}

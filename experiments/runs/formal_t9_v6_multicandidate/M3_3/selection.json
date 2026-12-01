@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "T9_B3_A2",
+  "evaluations": [
+    {
+      "id": "T9_B3_A1",
+      "mechanism": "Two-row dynamic programming: matching symbols extend the diagonal; otherwise retain the maximum of north and west.",
+      "fit_reason": "Directly computes the exact LCS length for arbitrary Unicode prefixes, including unequal lengths and empty prefixes.",
+      "time_complexity": "O(m*n).",
+      "space_complexity": "O(min(m,n)) auxiliary integer cells.",
+      "python_cost": "Simple lists and integers, but every grid cell requires Python-level iteration, indexing, comparisons, and assignment.",
+      "applicable_regimes": "Reliable for both lengths 30 and 300, shared small alphabets, disjoint alphabets, and unequal prefixes.",
+      "rejection_or_advantage": "Predictable baseline, but processes all cells even when alphabets are disjoint; substantially more interpreted operations than packed frontier propagation."
+    },
+    {
+      "id": "T9_B3_A2",
+      "mechanism": "Build positional symbol bitmaps and propagate the LCS row-increment frontier using bitwise operations, a shift, and subtraction.",
+      "fit_reason": "The frontier exactly encodes increases in LCS prefix scores; its population count yields the required integer length. Unicode characters serve as exact dictionary keys.",
+      "time_complexity": "With s=min(m,n), t=max(m,n), d distinct indexed symbols, and B Python integer limb width: O((s+t)*ceil(s/B)) worst-case limb work, including incremental mask construction.",
+      "space_complexity": "O((d+1)*ceil(s/B)) integer limbs plus O(d) dictionary entries.",
+      "python_cost": "One dictionary lookup and several big-integer operations per streamed character. Arithmetic executes in C; mask construction and temporary integers add overhead, especially at length 30.",
+      "applicable_regimes": "Fits both advertised lengths and unequal prefixes. Small shared alphabets keep masks compact; absent-symbol rows can be skipped for disjoint alphabets.",
+      "rejection_or_advantage": "Selected for packing many DP dependencies into a few C-level integer operations. Avoids quadratic Python loops and dense matching-event enumeration."
+    },
+    {
+      "id": "T9_B3_A3",
+      "mechanism": "Index symbol occurrence positions, visit matching positions backwards for each streamed symbol, and maintain minimum chain endpoints using binary search.",
+      "fit_reason": "Ordered matching anchors correspond exactly to common subsequences. Reverse traversal prevents reuse of one streamed character within a chain.",
+      "time_complexity": "O(m+n+r*log(L+1)), where r is the number of matching position pairs and L is the LCS length.",
+      "space_complexity": "O(min(m,n)+L) auxiliary storage when indexing the shorter prefix.",
+      "python_cost": "Dictionary and list construction plus Python iteration over each matching pair; standard-library bisect reduces binary-search overhead but not event enumeration.",
+      "applicable_regimes": "Excellent for disjoint alphabets and sparse matches at either advertised length. Shared small alphabets can produce quadratically many matching pairs.",
+      "rejection_or_advantage": "Avoids dense-grid work on sparse inputs, but the explicitly important shared-small-alphabet family creates unnecessary event processing compared with packed arithmetic."
+    }
+  ],
+  "ranking": [
+    "T9_B3_A2",
+    "T9_B3_A3",
+    "T9_B3_A1"
+  ],
+  "selection_reason": "Commit to T9_B3_A2. All three mechanisms satisfy the contract, but packed frontier propagation offers the strongest predicted balance across shared small alphabets and disjoint alphabets at lengths 30 and 300. It replaces per-cell or per-match Python work with short arbitrary-precision integer operations. Missing-symbol rows need no update. These are cost predictions, not measured timings.",
+  "selected_core": "Represent LCS row-score increases as set bits. For each streamed character, combine its positional mask with the frontier, subtract the shifted frontier with a low boundary bit, and retain the candidate bits excluded by that subtraction. Return the final frontier population count.",
+  "mapping": "Index the shorter requested prefix, assigning bit j to its character at position j. Dictionary masks preserve exact Unicode code-point equality. Stream only the other requested prefix. Given frontier S and character mask M, set U=S OR M and update S=U AND NOT(U-((S shifted left by one) OR 1)). U bounds all retained bits despite Python's unbounded complement. Empty prefixes return zero.",
+  "plan": "Implement only the committed bitmap core. Handle empty prefixes, choose the shorter prefix for positional indexing, and build its character masks. Traverse the other prefix, skipping characters without indexed occurrences and otherwise applying the arithmetic frontier update. Return its population count as an int. Keep all state local, leave inputs unchanged, and perform no I/O or external operations."
+}

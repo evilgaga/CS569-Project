@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EodQ7x843UrMcbfoG5NiV3l4LBdE5",
+  "object": "chat.completion",
+  "created": 1795736639,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Entry pushes a frame recording its required return convention. A return can remove only the newest frame and faults if the stack is empty or its convention differs. Successful completion requires an empty stack.\",\n  \"mapping\": \"Opening brackets are procedure entries, and closing brackets are return events. Each opening bracket pushes its required closing bracket as the frame's return convention. A closing bracket must match the newest frame; matching an older frame is forbidden, which rejects crossing matches. Remaining frames represent unmatched openings.\",\n  \"plan\": \"Maintain a local list of required closing brackets. Push on each opening bracket. For each closing bracket, return False if the list is empty or its last element differs; otherwise pop. Return whether the list is empty after processing the expression.\",\n  \"reason\": \"The frame-entry and convention-checked last-in-first-out return transitions directly enforce bracket type matching and proper nesting, including empty and adjacent balanced expressions.\"\n}\n```\n\n```python\ndef check_expression(exp):\n    required_returns = []\n    conventions = {\"(\": \")\", \"[\": \"]\", \"{\": \"}\"}\n\n    for bracket in exp:\n        if bracket in conventions:\n            required_returns.append(conventions[bracket])\n        else:\n            if not required_returns or required_returns[-1] != bracket:\n                return False\n            required_returns.pop()\n\n    return not required_returns\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 717,
+    "completion_tokens": 295,
+    "total_tokens": 1012,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "bit_parallel_lcs",
+      "strategy": "Compute the longest common subsequence with the sorted distinct input values using integer bitsets. This equals the strictly increasing subsequence length. Python's arbitrary-precision integers process many dynamic-programming columns together, avoiding a Python-level quadratic inner loop.",
+      "mechanism": "Assign each distinct value one bit in sorted order. Maintain a bitset encoding adjacent differences in an LCS dynamic-programming row. Update it with shifts, subtraction, and Boolean operations for each input value. Count the final set bits. The distinct sorted comparison sequence enforces strict increases.",
+      "code": "def longest_increasing_subsequence(arr):\n    masks = {\n        value: 1 << index\n        for index, value in enumerate(sorted(set(arr)))\n    }\n    row = 0\n    for value in arr:\n        matches = row | masks[value]\n        shifted = (row << 1) | 1\n        row = matches & ~(matches - shifted)\n    return row.bit_count()\n"
+    }
+  ],
+  "exhaustion_reason": "Provided one additional distinct family: bit-parallel longest common subsequence. Variants of tail maintenance, ranked prefix aggregation, and endpoint dynamic programming would overlap the frozen set; no such variants were added merely to fill the candidate limit."
+}

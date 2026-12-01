@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozP6jPn6imkS7nzdWcQuEdAhIOku",
+  "object": "chat.completion",
+  "created": 1795821144,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"alphabet_guard_dp\",\n      \"strategy\": \"Check prefix alphabets for disjointness and return zero immediately when possible. Otherwise compute LCS with one mutable row over the shorter prefix.\",\n      \"mechanism\": \"Retain S_LINE's upper, left, and saved-diagonal dependencies and overwrite lifetime invariant. Change storage to the shorter dimension. Reject image-filter arithmetic and hardware claims as unrelated. The independent alphabet guard proves zero without evaluating recurrence cells.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if set(a).isdisjoint(b):\\n        return 0\\n    if len(a) < len(b):\\n        a, b = b, a\\n    row = [0] * (len(b) + 1)\\n    for x in a:\\n        diagonal = 0\\n        for j, y in enumerate(b, 1):\\n            upper = row[j]\\n            if x == y:\\n                row[j] = diagonal + 1\\n            elif row[j - 1] > upper:\\n                row[j] = row[j - 1]\\n            diagonal = upper\\n    return row[-1]\"\n    },\n    {\n      \"id\": \"postings\",\n      \"strategy\": \"Index character positions in the shorter prefix. Scan the other prefix, visiting matching positions backward and updating minimal strictly increasing chain endpoints with binary search.\",\n      \"mechanism\": \"Retain S_POSTINGS's character-to-position membership probes. Add descending posting traversal to prevent reusing a scanned character and lower-bound endpoint replacement to enforce strict position order. Reject database execution details: membership alone does not establish subsequence order.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    from bisect import bisect_left\\n\\n    if m == 0 or n == 0:\\n        return 0\\n    if m < n:\\n        X, Y, m, n = Y, X, n, m\\n    postings = {}\\n    for j in range(n):\\n        postings.setdefault(Y[j], []).append(j)\\n    endpoints = []\\n    for i in range(m):\\n        for p in reversed(postings.get(X[i], ())):\\n            k = bisect_left(endpoints, p)\\n            if k == len(endpoints):\\n                endpoints.append(p)\\n            else:\\n                endpoints[k] = p\\n    return len(endpoints)\"\n    }\n  ],\n  \"selected_id\": \"alphabet_guard_dp\",\n  \"comparisons\": [\n    {\n      \"id\": \"alphabet_guard_dp\",\n      \"reason\": \"For disjoint lengths 30 and 300, the guard requires linear prefix work rather than 900 or 90,000 recurrence cells. General inputs retain an O(mn) fallback. Including prefix copies, auxiliary space is O(m+n).\"\n    },\n    {\n      \"id\": \"postings\",\n      \"reason\": \"Also linear for disjoint inputs at both sizes, with O(min(m,n)) auxiliary space. Sparse overlap benefits from processing only matching pairs, but dense overlap can require O(mn log(min(m,n)+1)) work.\"\n    }\n  ],\n  \"selection_reason\": \"Commit alphabet_guard_dp before testing or timing. Both public sizes receive linear disjoint-case work through an explicit impossibility check. Its fallback has predictable O(mn) time on overlapping inputs without postings' dense-match logarithmic factor. No empirical performance advantage is claimed.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1449,
+    "completion_tokens": 781,
+    "total_tokens": 2230,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1446,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

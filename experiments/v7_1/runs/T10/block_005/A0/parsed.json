@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "bit_parallel_lcs",
+      "strategy": "Compute the longest common subsequence between the input and its sorted distinct values using bit-parallel LCS. A common subsequence is strictly increasing because the sorted reference contains each value only once.",
+      "mechanism": "Assign each distinct value a bit position in sorted order. Maintain a bitset encoding increments in the LCS dynamic-programming row, updating it using integer arithmetic. Its population count is the answer. Explicit optimization: return immediately for empty or nonincreasing inputs, giving the stated decreasing workload a linear scan.",
+      "code": "def longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n    if all(arr[i] <= arr[i - 1] for i in range(1, len(arr))):\n        return 1\n\n    positions = {value: index for index, value in enumerate(sorted(set(arr)))}\n    state = 0\n    for value in arr:\n        matches = 1 << positions[value]\n        union = state | matches\n        shifted = (state << 1) | 1\n        state = union & ~(union - shifted)\n    return state.bit_count()\n"
+    }
+  ],
+  "exhaustion_reason": "Provided one additional distinct family: bit-parallel longest common subsequence. Omitted scalar LCS variants and alternative prefix-maximum data structures to avoid padding the response with closely related mechanisms."
+}

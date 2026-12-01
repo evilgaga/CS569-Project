@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozYDF5S54X36jiGClVFd8wShaduL",
+  "object": "chat.completion",
+  "created": 1795821709,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"tails_fast_append\",\n      \"strategy\": \"Maintain minimum tails. Append immediately when a value exceeds the last tail; otherwise use bisect_left to replace the first tail greater than or equal to it. Handle an empty frontier by appending.\",\n      \"fit\": \"Best fit for strictly increasing inputs at both lengths 100 and 3000: every value takes the append path. Also handles arbitrary order and duplicates without modifying the input.\",\n      \"cost_prediction\": \"O(n) time on strictly increasing inputs; O(n log n) worst-case time and O(n) auxiliary space. Comparisons use ordinary integer-comparison accounting.\",\n      \"mechanism_choice\": \"Use S_PATHS with an append shortcut. Lower-bound replacement prevents equal values from extending the frontier. Return its length, including zero for empty input.\"\n    },\n    {\n      \"id\": \"tails_standard\",\n      \"strategy\": \"Maintain minimum tails using bisect_left for every value, replacing an existing tail or appending when the insertion position equals the frontier length.\",\n      \"fit\": \"Simple, established choice for both sizes and arbitrary inputs. On the specified increasing family, it performs searches that the append-shortcut version avoids.\",\n      \"cost_prediction\": \"O(n log n) time and O(n) auxiliary space, including for increasing inputs. Standard-library binary search offers a compact implementation but retains unnecessary searches for this workload.\",\n      \"mechanism_choice\": \"Use S_PATHS directly. Minimum tails preserve extension opportunities; bisect_left enforces strict increase. Read the input without mutation and return an integer length.\"\n    },\n    {\n      \"id\": \"fenwick_max\",\n      \"strategy\": \"Coordinate-compress values, then process positions using a Fenwick prefix-maximum query below each rank and a maximum update at that rank.\",\n      \"fit\": \"Correct for both sizes, but sorting, rank storage, and tree operations are unnecessary overhead for strictly increasing inputs. More machinery than the length-only task requires.\",\n      \"cost_prediction\": \"O(n log n) time and O(m) auxiliary space for m distinct values. Here m equals n at both sizes, with coordinate preparation and logarithmic queries and updates.\",\n      \"mechanism_choice\": \"Use S_FREQ unchanged. Query rank minus one to exclude equal values; maximum updates preserve prefix summaries. Return the largest score, or zero for empty input.\"\n    }\n  ],\n  \"selection_criteria\": \"Select tails_fast_append for both equally weighted sizes: it retains general correctness and worst-case efficiency while exploiting the supplied increasing workload. Prefer standard tails for minimal branching; Fenwick offers no workload-specific advantage. No measured performance claims are assumed.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 746,
+    "completion_tokens": 553,
+    "total_tokens": 1299,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

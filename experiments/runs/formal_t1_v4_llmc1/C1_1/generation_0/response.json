@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EocqYEq5u6acvR6sMcjDhvRbFxTpM",
+  "object": "chat.completion",
+  "created": 1795734434,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Heapify a private queue snapshot, then repeatedly remove its minimum timestamp until the dispatch budget or queue is exhausted, preserving duplicate records and leaving the original queue unchanged.\",\n  \"mapping\": \"Input integers act as event timestamps, each occurrence is a separate pending record, and n is the dispatch budget. A minimum heap of a copied input ensures each removal produces the next smallest value, including repeated occurrences.\",\n  \"plan\": \"Return an empty list immediately for a zero budget. Otherwise copy list1, heapify the copy, and pop its minimum min(n, len(list1)) times into the result.\",\n  \"reason\": \"The heap-based dispatch transition directly produces the required ascending values without mutating the input.\"\n}\n```\n\n```python\nimport heapq\n\n\ndef small_nnum(list1, n):\n    if n == 0:\n        return []\n\n    snapshot = list1.copy()\n    heapq.heapify(snapshot)\n    return [\n        heapq.heappop(snapshot)\n        for _ in range(min(n, len(snapshot)))\n    ]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 832,
+    "completion_tokens": 235,
+    "total_tokens": 1067,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

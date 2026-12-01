@@ -1,0 +1,26 @@
+{
+  "plans": [
+    {
+      "id": "bitset",
+      "strategy": "Build character-position integer masks for the shorter prefix. Track DP-row increments as bits; for each character mask M, update U=S|M, V=(S<<1)|1, then S=U&~(U-V). Return S.bit_count().",
+      "fit": "Strong candidate for both length 30 and 300. Small alphabets keep mask storage compact, while Python integer operations process multiple positions together. Exact Unicode characters serve as dictionary keys.",
+      "cost_prediction": "For shorter length a, longer length b, and k distinct shorter-prefix characters: approximately O((a+b)ceil(a/w)) word work and O(k ceil(a/w)) mask storage. Dictionary and integer-operation overhead matter at length 30.",
+      "mechanism_choice": "Use established bit-parallel LCS rather than force either supplied mapping. Bits encode adjacent DP-length differences; the update preserves that representation, and population count yields the final length."
+    },
+    {
+      "id": "rolling_dp",
+      "strategy": "Keep one length row over the shorter prefix. Process the other prefix forward, saving the old upper value before overwriting each cell so the next diagonal remains available.",
+      "fit": "Reliable baseline at both sizes. Length 30 requires little work; length 300 entails substantially more Python-level iterations than bit-parallel LCS. Alphabet density does not change its operation count.",
+      "cost_prediction": "O(mn) time and O(min(m,n)) auxiliary space. Approximately 900 cell updates for equal length 30 and 90,000 for equal length 300, without counting initialization.",
+      "mechanism_choice": "Retain S_LINE's storage-lifetime invariant and standard LCS recurrence. Use exact character equality; preserve upper values on ties. No image-processing arithmetic or throughput assumptions transfer."
+    },
+    {
+      "id": "postings",
+      "strategy": "Index positions by character in one prefix. Scan the other prefix forward, visiting each matching posting list backward and updating minimal increasing-chain endpoints with bisect_left.",
+      "fit": "Known efficient option when matches are sparse. A shared small alphabet encourages dense matching, limiting its appeal at both 30 and 300; length 300 amplifies repeated binary-search work.",
+      "cost_prediction": "O(m+n+r log(min(m,n)+1)) time and O(min(m,n)) auxiliary space, indexing the shorter prefix. Here r counts matching position pairs and can reach mn.",
+      "mechanism_choice": "Use S_POSTINGS with Hunt–Szymanski's ordering invariant. Descending visits prevent reusing one scanned character; lower-bound replacement enforces strictly increasing matched positions."
+    }
+  ],
+  "selection_criteria": "Prefer bit-parallel LCS for the stated small-alphabet workload, weighting lengths 30 and 300 equally. Choose rolling DP for simpler recurrence-based maintenance; reserve postings for demonstrably sparse matches. No measured ranking is claimed. All approaches use only requested prefixes and return zero for empty prefixes."
+}

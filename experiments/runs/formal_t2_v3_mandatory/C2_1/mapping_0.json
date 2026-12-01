@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Binary search maintains two boundaries around a sorted section. Comparing its middle entry with the sought value either finds it or eliminates the half that cannot contain it, repeating until the section is empty.",
+  "mapping": "The directory becomes the sorted distinct Unicode characters in second_string. Each character in string is a sought entry. Binary search determines whether that character occurs in the directory; only absent characters survive. Python's character ordering and equality operate consistently on Unicode code points without normalization.",
+  "plan": "Sort the distinct characters of second_string. For each character in string, use bisect_left to perform binary search and check the returned position for equality. Join absent characters in their original traversal order, preserving all surviving repetitions. Return string directly when either input is empty.",
+  "reason": "Binary-search membership directly decides which characters survive, preserving both the mandatory mechanism and the filtering contract."
+}

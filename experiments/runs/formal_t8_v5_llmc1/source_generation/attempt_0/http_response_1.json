@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoe9Yncrd9mhhEedoRs5STG0qHqxc",
+  "object": "chat.completion",
+  "created": 1795739456,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"source_domain\": \"computing\",\n  \"source_title\": \"Minimum-weight acceptance in an acyclic weighted automaton\",\n  \"description\": \"Objects: An acyclic weighted automaton contains states, directed transitions, an initial state, and an accepting state; each state carries a signed charge. Relations: A run follows transitions and accumulates charges for every entered state, including initialization. Actions: Trim states irrelevant to acceptance, process remaining states topologically, and retain each state's cheapest incoming accumulated charge plus its own charge.\",\n  \"core_mechanism\": \"Initialize the initial state's accumulated charge to its own charge. In topological order, compute each other reachable state's value from the minimum value among its predecessors, then add its state charge. Missing predecessors contribute no candidate. Report the accepting state's value. Signed charges are safe because acyclicity prevents repeated-state cycles and guarantees all predecessor values are finalized before use.\",\n  \"mapping_rationale\": \"Represent each permitted matrix cell as an automaton state carrying that cell's cost. Legal right, down, and diagonal moves become transitions. The origin is initial and the destination accepting. Increasing row-plus-column provides a topological order. Trimming excludes cells outside the destination rectangle. State charges count both endpoints, while minimum-weight acceptance produces the requested integer without retaining a path or modifying the matrix.\"\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 521,
+    "completion_tokens": 483,
+    "total_tokens": 1004,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 199,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,15 @@
+{
+  "mbpp_id": 895,
+  "function": "max_sum_subseq",
+  "interface": "max_sum_subseq(A)",
+  "title": "非相邻元素最大和",
+  "contract": "Implement max_sum_subseq(A). A is a Python list of integers, including negative values. Return the maximum sum of a nonempty subsequence containing no adjacent input positions. For empty A return 0. For nonempty A at least one element must be selected, so an all-negative list returns its largest element. Return an int. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.",
+  "clarification": "全负数是否允许空选择需要确认；不以参考代码独占定义。",
+  "catalog": [
+    "take skip dynamic programming",
+    "prefix dynamic programming",
+    "memoized recursion",
+    "exhaustive independent subsets"
+  ],
+  "probe": "def max_sum_subseq(A):\n if not A:return 0\n a=b=0\n for x in A:a,b=b,max(b,a+x)\n return b if b else max(A)\n"
+}

@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Nested containers close in last-opened-first-closed order, and a closing lid must match the particular container awaiting it.",
+  "mapping": "Each unresolved LCS subproblem is a container. Its recursive dependencies open nested containers. A completed dependency returns a lid tagged with its prefix-length pair and result. Only the latest open frame can receive that lid, and its tag must match the dependency that frame is awaiting. A frame cannot close until all its dependencies have closed.",
+  "plan": "Evaluate the memoized LCS recurrence using explicit stack frames rather than Python recursion. Each frame stores its dependency keys and their completed values. Open unresolved dependencies, deliver cached or newly completed results as tagged lids, and reject mismatched delivery or premature closure. Return the completed root value.",
+  "reason": "The nested closure discipline directly controls dependency evaluation and result delivery, while memoization avoids repeated subproblems."
+}

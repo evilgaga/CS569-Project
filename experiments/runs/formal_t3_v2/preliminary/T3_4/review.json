@@ -1,0 +1,15 @@
+{
+  "task": "T3",
+  "trial": 4,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "A ticket office counting table with tally cards and four physical display slots.",
+  "relations_evidence": "Distinct labels get one card each; first occurrence recorded and reused to break final count ties.",
+  "action_evidence": "All three labels in blank,Oak,oak,blank,oak,Oak count two; the result follows blank,Oak,oak.",
+  "raw_evidence_excerpt": "Imagine a counting table at a ticket office.\n\n**Objects:** An ordered stack of tickets, blank tally cards, and four display slots. Each ticket bears a label; a label may be empty.\n\n**Relations:** Each distinct label has exactly one tally card. A card records its label, tally, and the position where that label first appeared. Labels match only when exactly identical, including capitalization.\n\n**Actions:** Read tickets from first to last without marking or rearranging them. For a label’s first appearance, create a card with tally one and record its position. For later appearances, increase that card’s tally. After reading all tickets, rank cards by larger tally first; among equal tallies, place the card with the earlier recorded position first. Fill up to four display slots from this ranking. If there are fewer than four cards, display them all; if there are no tickets, display nothing.\n\n**Source-to-target mapping:** The ticket stack is `words`; ticket labels are strings; cards represent distinct words and their counts; recorded positions enforce first-occurrence tie-breaking; displayed cards become the returned list of `(word, count)` tuples. The untouched stack represents nonmutation.\n\n**Checkable decision:** For `[\"\", \"Oak\", \"oak\", \"\", \"oak\", \"Oak\"]`, all three labels have count two. Their first appearances determine the result: `[(\"\", 2), (\"Oak\", 2), (\"oak\", 2)]`.",
+  "caveats": "Physical narrative may largely restate the target operation; passing minimal criteria does not establish novel domain knowledge or performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

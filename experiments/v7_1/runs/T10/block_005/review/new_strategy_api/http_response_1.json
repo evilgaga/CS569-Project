@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoyp3YGeR8lpj6361JMwEMncPq0IA",
+  "object": "chat.completion",
+  "created": 1795818909,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"exhaustive subsequences\"],\n      \"features\": [\n        \"explicit-stack take-or-skip exploration\",\n        \"strict increase required for take branch\",\n        \"remaining-length upper-bound pruning\",\n        \"empty and nonincreasing input early gates\",\n        \"provisional pending human review\"\n      ],\n      \"evidence\": \"Stack states hold index, last selected value, and selected length. Updates explore skipping or taking each value, while pruning states that cannot improve best.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"longest common subsequence dynamic programming against sorted distinct values\",\n        \"two rolling rows\",\n        \"empty and nonincreasing input early gates\",\n        \"provisional pending human review\"\n      ],\n      \"evidence\": \"Each input value updates a row over sorted(set(arr)): matching values use previous[j - 1] + 1, and other cells use max(previous[j], current[j - 1]). This is prefix-pair dynamic programming, not endpoint dynamic programming or a tree.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"longest common subsequence dynamic programming against sorted distinct values\",\n        \"single in-place rolling row\",\n        \"saved diagonal cell\",\n        \"empty and nonincreasing input early gates\",\n        \"provisional pending human review\"\n      ],\n      \"evidence\": \"The row tracks prefix-pair results against sorted(set(arr)). Matches use the saved previous-row diagonal plus one; other cells take the maximum of above and left.\"\n    },\n    {\n      \"id\": \"B008\",\n      \"families\": [\"exhaustive subsequences\"],\n      \"features\": [\n        \"explicit-stack take-or-skip exploration\",\n        \"strict increase required for take branch\",\n        \"remaining-length upper-bound pruning\",\n        \"empty and nonincreasing input early gates\",\n        \"provisional pending human review\"\n      ],\n      \"evidence\": \"Stack states hold index, last selected value, and selected length. Updates explore skipping or taking each value, while pruning states that cannot improve best.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 982,
+    "completion_tokens": 476,
+    "total_tokens": 1458,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

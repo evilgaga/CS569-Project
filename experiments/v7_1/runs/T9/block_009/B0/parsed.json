@@ -1,0 +1,24 @@
+{
+  "selected_id": "C3",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for Unicode prefixes; bit-parallel updates avoid a quadratic cell scan.",
+      "cost_prediction": "Mask construction and one integer update per processed character should be inexpensive at lengths 30 and 300, but disjoint inputs still incur frontier arithmetic.",
+      "tradeoff": "Handles dense matches efficiently, but performs unnecessary bitmap operations when every matching mask is absent."
+    },
+    {
+      "id": "C2",
+      "fit": "Correct and straightforward, but does not exploit disjoint alphabets.",
+      "cost_prediction": "Predicts 900 cell updates at size 30 and 90,000 at size 300 for square prefixes, with linear row storage.",
+      "tradeoff": "Simple recurrence and predictable storage, but quadratic Python-level work makes it a weaker fit at both equally weighted sizes."
+    },
+    {
+      "id": "C3",
+      "fit": "Directly exploits the workload: disjoint alphabets produce no matching-position batches.",
+      "cost_prediction": "Predicts linear indexing and lookup work at both sizes, with no endpoint searches or updates. Expected to have the lowest overhead overall.",
+      "tradeoff": "Stores occurrence lists and can become expensive with dense matches, but those costs are absent in the supplied workload family."
+    }
+  ],
+  "reason": "Commit to C3. At both equally weighted sizes, disjoint alphabets eliminate all match-processing work. Its indexing and dictionary lookups should outperform quadratic row scanning and avoid C1’s per-character bitmap arithmetic. This is a prediction, not a measured result."
+}

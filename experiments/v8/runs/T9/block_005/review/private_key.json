@@ -1,0 +1,50 @@
+[
+  {
+    "arm": "A",
+    "candidate": 1,
+    "source_id": "alphabet_guard_dp",
+    "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if set(a).isdisjoint(b):\n        return 0\n    if len(a) < len(b):\n        a, b = b, a\n    row = [0] * (len(b) + 1)\n    for x in a:\n        diagonal = 0\n        for j, y in enumerate(b, 1):\n            upper = row[j]\n            if x == y:\n                row[j] = diagonal + 1\n            elif row[j - 1] > upper:\n                row[j] = row[j - 1]\n            diagonal = upper\n    return row[-1]",
+    "mechanism": "Retain S_LINE's upper, left, and saved-diagonal dependencies and overwrite lifetime invariant. Change storage to the shorter dimension. Reject image-filter arithmetic and hardware claims as unrelated. The independent alphabet guard proves zero without evaluating recurrence cells.",
+    "blind_id": "B001"
+  },
+  {
+    "arm": "D",
+    "candidate": 1,
+    "source_id": "alphabet_guard",
+    "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if set(a).isdisjoint(set(b)):\n        return 0\n    if len(a) > len(b):\n        a, b = b, a\n    row = [0] * (len(a) + 1)\n    for cb in b:\n        diagonal = 0\n        for j, ca in enumerate(a, 1):\n            above = row[j]\n            if ca == cb:\n                row[j] = diagonal + 1\n            elif row[j - 1] > above:\n                row[j] = row[j - 1]\n            diagonal = above\n    return row[-1]\n",
+    "mechanism": "Retain prefix-only sets, isdisjoint, and rolling-row LCS. Change the fallback to index the shorter prefix for smaller row storage. Reject quadratic processing for disjoint inputs because character overlap is necessary for any nonempty common subsequence.",
+    "blind_id": "B002"
+  },
+  {
+    "arm": "A",
+    "candidate": 2,
+    "source_id": "postings",
+    "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n\n    if m == 0 or n == 0:\n        return 0\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    postings = {}\n    for j in range(n):\n        postings.setdefault(Y[j], []).append(j)\n    endpoints = []\n    for i in range(m):\n        for p in reversed(postings.get(X[i], ())):\n            k = bisect_left(endpoints, p)\n            if k == len(endpoints):\n                endpoints.append(p)\n            else:\n                endpoints[k] = p\n    return len(endpoints)",
+    "mechanism": "Retain S_POSTINGS's character-to-position membership probes. Add descending posting traversal to prevent reusing a scanned character and lower-bound endpoint replacement to enforce strict position order. Reject database execution details: membership alone does not establish subsequence order.",
+    "blind_id": "B003"
+  },
+  {
+    "arm": "D",
+    "candidate": 2,
+    "source_id": "bit_parallel",
+    "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if len(a) > len(b):\n        a, b = b, a\n    masks = {}\n    for i, char in enumerate(a):\n        masks[char] = masks.get(char, 0) | (1 << i)\n    state = 0\n    for char in b:\n        mask = masks.get(char, 0)\n        if mask:\n            merged = state | mask\n            state = merged & ~(merged - ((state << 1) | 1))\n    return state.bit_count()\n",
+    "mechanism": "Retain Unicode dictionary keys, position masks, the standard bit-parallel recurrence, and skipping absent characters. Reject a separate alphabet guard here because mask lookups already identify absent characters. Return the population count of the final difference row.",
+    "blind_id": "B004"
+  },
+  {
+    "arm": "M",
+    "candidate": 2,
+    "source_id": "disjoint_guard_dp",
+    "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n\n    alphabet = {Y[j] for j in range(n)}\n    for i in range(m):\n        if X[i] in alphabet:\n            break\n    else:\n        return 0\n\n    row = [0] * (n + 1)\n    for i in range(m):\n        diagonal = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            upper = row[j]\n            if char == Y[j - 1]:\n                row[j] = diagonal + 1\n            elif row[j - 1] > upper:\n                row[j] = row[j - 1]\n            diagonal = upper\n    return row[n]",
+    "mechanism": "Retains S_LINE equality-to-diagonal-plus-one, mismatch maximum, saved upper-to-diagonal transfer, and strict left-over-upper selection. Adds an exact disjointness guard and orients the shorter prefix along the row. The guard skips the recurrence only when every possible character match is absent.",
+    "blind_id": "B005"
+  },
+  {
+    "arm": "M",
+    "candidate": 1,
+    "source_id": "postings",
+    "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n\n    positions = {}\n    for j in range(n):\n        positions.setdefault(Y[j], []).append(j)\n\n    endpoints = []\n    for i in range(m):\n        matches = positions.get(X[i])\n        if matches is None:\n            continue\n        for p in reversed(matches):\n            k = bisect_left(endpoints, p)\n            if k == len(endpoints):\n                endpoints.append(p)\n            else:\n                endpoints[k] = p\n    return len(endpoints)",
+    "mechanism": "Retains S_POSTINGS character-position lists, backward position visits, and bisect_left endpoint replacement or append. Backward visits prevent reuse of a scanned occurrence; lower bounds enforce strict position growth. Changes only orientation to index the shorter prefix, reducing storage.",
+    "blind_id": "B006"
+  }
+]

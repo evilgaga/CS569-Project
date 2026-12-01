@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EodQDXjlNp43cl7R8Y4Gtmu5VTWZH",
+  "object": "chat.completion",
+  "created": 1795736645,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Turn a circular sequence by positive distances in increasing order and select the first distance that restores the entire original arrangement.\",\n  \"mapping\": \"Bracket characters are the ribbon's colored marks. A turn is a cyclic string rotation. The first restoring distance identifies the shortest repeating block. This block determines the answer: a repetition is balanced exactly when its repeated block is balanced. Thus the restoring distance controls how much of the expression must undergo nesting validation.\",\n  \"plan\": \"Return True for an empty expression. Otherwise, try cyclic rotations at increasing positive distances until one equals the original expression. Validate only the prefix of that length using a bracket stack. Reject mismatched or unmatched closing brackets, and accept only if the stack finishes empty.\",\n  \"reason\": \"The first restoring rotation gives a period dividing the expression length. If the block is balanced, every repetition is balanced. Conversely, a balanced repetition forces its block to have zero net bracket depth, no negative prefix depth, and no type mismatch, so the block is balanced.\"\n}\n```\n\n```python\ndef check_expression(exp):\n    n = len(exp)\n    if n == 0:\n        return True\n\n    for distance in range(1, n + 1):\n        if exp[distance:] + exp[:distance] == exp:\n            period = distance\n            break\n\n    matching = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n\n    for index in range(period):\n        bracket = exp[index]\n        if bracket in \"([{\":\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n\n    return not stack\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 707,
+    "completion_tokens": 599,
+    "total_tokens": 1306,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 231,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

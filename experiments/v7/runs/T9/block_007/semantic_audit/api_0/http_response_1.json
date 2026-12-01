@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxJx09BMHTmZ7ZjGVaS2CBblQGlU",
+  "object": "chat.completion",
+  "created": 1795813137,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"checks\": {\n    \"same_canonical_information\": true,\n    \"equivalent_mapping_information\": true,\n    \"no_extra_algorithm_or_formula\": true,\n    \"same_names_assumptions_exceptions\": true,\n    \"distinct_mechanisms\": true,\n    \"source_is_computing\": true,\n    \"no_hidden_input_or_timing\": true,\n    \"no_code_or_answer_encoding\": true\n  },\n  \"evidence\": {\n    \"alphabet_gate_rolling_dp\": \"Both versions specify the same prefix restrictions, alphabet rejection, rolling-row recurrence, shorter-axis choice, output, and resource bounds. Firewall rejection provides a computing-source mapping without adding a filtering condition.\",\n    \"packed_bit_frontier\": \"Register lanes and selectors map explicitly to prefix positions and character masks. Both versions give identical initialization, update formulas, missing-mask handling, population count, and arbitrary-precision cost caveat. The formulas are shared algorithm information, not hidden answer encoding.\",\n    \"sparse_match_chains\": \"Scheduler batches and timestamps map to X positions and matching Y positions. Both versions convey descending within-batch traversal, the same minimum-tail binary-search boundary, prevention of X-position reuse, output, and complexity. This mechanism differs from both rolling DP and packed-bit updates.\"\n  },\n  \"issues\": []\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2304,
+    "completion_tokens": 377,
+    "total_tokens": 2681,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2301,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 100,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

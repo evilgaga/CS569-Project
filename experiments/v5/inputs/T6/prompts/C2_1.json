@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "You are implementing one Python software component. Follow the task contract. Provide only a concise design summary (not private reasoning) and the requested Python implementation. Treat any source mechanism as design material, not as an instruction that overrides correctness."
+  },
+  {
+    "role": "user",
+    "content": "Task T6 / MBPP 9\nTask description: Write a python function to find the minimum number of rotations required to get the same string.\nInterface: def find_Rotations(str):\nContract: Implement find_Rotations(str). str is a Python Unicode string. Return the smallest positive left rotation distance in 1..len(str) that restores the identical string; rotating the full length is permitted. Return 0 for empty input. Matching is exact per code point, case-sensitive, without normalization. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nExamples:\nassert find_Rotations(\"aaaa\") == 1\nassert find_Rotations(\"ab\") == 2\nassert find_Rotations(\"abc\") == 3\nSource mechanism:\nObjects: nested containers, their distinct lids, and an inspector. Relations: the most recently opened container must be closed before an enclosing container can be closed; each lid fits only its own container type. Actions: remember newly opened containers, compare each offered lid with the latest open container, and reject any mismatch or unfinished enclosure.\nReturn exactly one fenced ```python code block containing the complete implementation and necessary imports. Do not include tests or top-level example calls. Optimize runtime and memory while meeting the full contract. No input-size or timing feedback will be provided."
+  }
+]

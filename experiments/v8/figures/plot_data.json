@@ -1,0 +1,244 @@
+[
+  {
+    "task": "T9",
+    "summary": {
+      "task": "T9",
+      "counts": {
+        "D": {
+          "contexts": 5,
+          "committed": 5,
+          "selected_correct": 5,
+          "submitted": 10,
+          "correct_candidates": 10,
+          "solver_cost_usd": 0.07762,
+          "selected_mechanism": null,
+          "secondary_selected_near_reference": 4
+        },
+        "A": {
+          "contexts": 5,
+          "committed": 5,
+          "selected_correct": 5,
+          "submitted": 10,
+          "correct_candidates": 10,
+          "solver_cost_usd": 0.11774699999999999,
+          "selected_mechanism": {
+            "True": 5,
+            "False": 0,
+            "None": 0
+          },
+          "secondary_selected_near_reference": 5
+        },
+        "M": {
+          "contexts": 5,
+          "committed": 5,
+          "selected_correct": 5,
+          "submitted": 10,
+          "correct_candidates": 10,
+          "solver_cost_usd": 0.115355,
+          "selected_mechanism": {
+            "True": 5,
+            "False": 0,
+            "None": 0
+          },
+          "secondary_selected_near_reference": 4
+        }
+      },
+      "effects": [
+        {
+          "contrast": "A vs D",
+          "valid_pairs": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "missing_pairs": [],
+          "geometric_speedup": 0.9188465519691196,
+          "paired_log_speedup": {
+            "pairs": 5,
+            "mean_difference": -0.08463614339808515,
+            "bootstrap_95": [
+              -0.22985465566326485,
+              0.04095291963982317
+            ],
+            "unit": "paired block",
+            "interval": "percentile bootstrap; exploratory at n=5",
+            "exact_p": 0.375,
+            "test": "paired sign-flip randomization, exchangeability under the null"
+          }
+        },
+        {
+          "contrast": "M vs D",
+          "valid_pairs": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "missing_pairs": [],
+          "geometric_speedup": 0.7943892676913771,
+          "paired_log_speedup": {
+            "pairs": 5,
+            "mean_difference": -0.23018167629790143,
+            "bootstrap_95": [
+              -0.4365908188732358,
+              -0.023772533722567053
+            ],
+            "unit": "paired block",
+            "interval": "percentile bootstrap; exploratory at n=5",
+            "exact_p": 0.25,
+            "test": "paired sign-flip randomization, exchangeability under the null"
+          }
+        },
+        {
+          "contrast": "A vs M",
+          "valid_pairs": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "missing_pairs": [],
+          "geometric_speedup": 1.1566703999406176,
+          "paired_log_speedup": {
+            "pairs": 5,
+            "mean_difference": 0.14554553289981625,
+            "bootstrap_95": [
+              0.0647254533623902,
+              0.24955785540110517
+            ],
+            "unit": "paired block",
+            "interval": "percentile bootstrap; exploratory at n=5",
+            "exact_p": 0.0625,
+            "test": "paired sign-flip randomization, exchangeability under the null"
+          }
+        }
+      ],
+      "human_reviewed": false
+    }
+  },
+  {
+    "task": "T10",
+    "summary": {
+      "task": "T10",
+      "counts": {
+        "D": {
+          "contexts": 5,
+          "committed": 5,
+          "selected_correct": 5,
+          "submitted": 8,
+          "correct_candidates": 8,
+          "solver_cost_usd": 0.06614199999999999,
+          "selected_mechanism": null,
+          "secondary_selected_near_reference": 4
+        },
+        "A": {
+          "contexts": 5,
+          "committed": 5,
+          "selected_correct": 5,
+          "submitted": 6,
+          "correct_candidates": 6,
+          "solver_cost_usd": 0.103726,
+          "selected_mechanism": {
+            "True": 5,
+            "False": 0,
+            "None": 0
+          },
+          "secondary_selected_near_reference": 4
+        },
+        "M": {
+          "contexts": 5,
+          "committed": 5,
+          "selected_correct": 5,
+          "submitted": 6,
+          "correct_candidates": 6,
+          "solver_cost_usd": 0.09999,
+          "selected_mechanism": {
+            "True": 5,
+            "False": 0,
+            "None": 0
+          },
+          "secondary_selected_near_reference": 5
+        }
+      },
+      "effects": [
+        {
+          "contrast": "A vs D",
+          "valid_pairs": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "missing_pairs": [],
+          "geometric_speedup": 0.9532947852267205,
+          "paired_log_speedup": {
+            "pairs": 5,
+            "mean_difference": -0.04783109973073481,
+            "bootstrap_95": [
+              -0.2953943534083579,
+              0.25620824253693214
+            ],
+            "unit": "paired block",
+            "interval": "percentile bootstrap; exploratory at n=5",
+            "exact_p": 0.75,
+            "test": "paired sign-flip randomization, exchangeability under the null"
+          }
+        },
+        {
+          "contrast": "M vs D",
+          "valid_pairs": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "missing_pairs": [],
+          "geometric_speedup": 0.9324853239998834,
+          "paired_log_speedup": {
+            "pairs": 5,
+            "mean_difference": -0.0699018659259421,
+            "bootstrap_95": [
+              -0.2908502301730042,
+              0.14107944190073599
+            ],
+            "unit": "paired block",
+            "interval": "percentile bootstrap; exploratory at n=5",
+            "exact_p": 0.75,
+            "test": "paired sign-flip randomization, exchangeability under the null"
+          }
+        },
+        {
+          "contrast": "A vs M",
+          "valid_pairs": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "missing_pairs": [],
+          "geometric_speedup": 1.0223161273333239,
+          "paired_log_speedup": {
+            "pairs": 5,
+            "mean_difference": 0.022070766195207276,
+            "bootstrap_95": [
+              -0.06048333282525252,
+              0.12498468578748992
+            ],
+            "unit": "paired block",
+            "interval": "percentile bootstrap; exploratory at n=5",
+            "exact_p": 0.75,
+            "test": "paired sign-flip randomization, exchangeability under the null"
+          }
+        }
+      ],
+      "human_reviewed": false
+    }
+  }
+]

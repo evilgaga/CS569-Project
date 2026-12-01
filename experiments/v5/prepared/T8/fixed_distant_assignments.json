@@ -1,0 +1,32 @@
+[
+  {
+    "task": "T8",
+    "trial": 1,
+    "source_id": "D07",
+    "description": "Objects: a row of planting plots and a harvest value for each plot. Relations: two neighboring plots cannot both be planted; separated plots contribute their values together. Actions: advance along the row, compare the best total obtained by leaving the current plot empty with the total obtained by planting it and leaving its neighbor empty, and retain the better total."
+  },
+  {
+    "task": "T8",
+    "trial": 2,
+    "source_id": "D05",
+    "description": "Objects: an alphabetized paper directory, a sought name, and two page markers. Relations: names before an inspected entry precede it alphabetically; names after it follow it. Actions: inspect an entry near the middle of the marked section, retain only the section that could contain the name, and repeat until finding it or exhausting the section."
+  },
+  {
+    "task": "T8",
+    "trial": 3,
+    "source_id": "D01",
+    "description": "Objects: racers, finish times, and a qualifying group with a fixed number of places. Relations: smaller times rank ahead of larger times; the slowest qualifier defines the current boundary. Actions: admit arrivals until places fill, then replace the boundary racer only when a faster racer arrives; finally announce qualifiers in increasing time order."
+  },
+  {
+    "task": "T8",
+    "trial": 4,
+    "source_id": "D03",
+    "description": "Objects: paper ballots, named candidates, and tally sheets. Relations: every ballot contributes one mark to its named candidate; larger tallies rank ahead of smaller ones, with earlier first appearances settling ties. Actions: read ballots in arrival order, add marks to the corresponding sheet, and announce a fixed number of leading candidates with their totals."
+  },
+  {
+    "task": "T8",
+    "trial": 5,
+    "source_id": "D08",
+    "description": "Objects: terrain squares, entry tolls, and a traveler moving toward a destination. Relations: a square may be reached from specified neighboring squares, and its route cost includes the tolls already paid. Actions: examine reachable predecessors, extend the least costly route by paying the current toll, and retain that total for comparison at subsequent squares."
+  }
+]

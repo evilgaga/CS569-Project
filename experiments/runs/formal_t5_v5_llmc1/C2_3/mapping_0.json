@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Each reachable square retains the minimum predecessor route cost plus its entry toll. Predecessor costs must be available before extending routes to later squares.",
+  "mapping": "Represent each list position by an unselected lane and a selected lane. A traveler can bypass elements freely in either lane, but must cross through one inspection square to enter the selected lane. That square charges abs(value - item). Thus the cheapest completed route costs zero exactly when an element equals item. The selected-lane state retains the cheapest route among previously inspected elements.",
+  "plan": "Process positions in order. For each element, extend the unselected route through its inspection square by paying its absolute-difference toll. At the next selected-lane square, compare that route with the previous selected route extended at zero cost. Retain the cheaper total. Return True immediately for a zero-cost completed route; otherwise return False after all positions. Empty input has no completed route.",
+  "reason": "The minimum-cost predecessor recurrence directly determines membership, without mutating the input. The implementation uses constant auxiliary space."
+}

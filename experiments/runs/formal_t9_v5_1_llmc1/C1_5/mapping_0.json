@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "A position-grid scheduler consumes either FIFO head alone for no credit, or identical heads together for one credit, preserving order and maximizing accumulated credits. Exhausted traces yield zero further credits.",
+  "mapping": "The string prefixes are the two bounded command traces, and Unicode characters are exact command tags. Joint consumption corresponds to selecting one common subsequence character. Consuming a head alone skips that character. Maximum coalescing credits therefore equal the longest common subsequence length.",
+  "plan": "Compute suffix-grid values backward using one rolling row over the shorter prefix. Each state maximizes skipping either head and, when the heads are equal, consuming both for one credit. Preserve the previous diagonal value before overwriting each cell. Empty suffixes have value zero. Time is O(m*n), and auxiliary space is O(min(m,n)).",
+  "reason": "The scheduler's order-preserving, equal-tag joint-consumption transitions directly compute the required subsequence length."
+}

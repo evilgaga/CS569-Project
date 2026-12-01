@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozcaY4prRfw7O6HJm6VjKgBo6GC0",
+  "object": "chat.completion",
+  "created": 1795821980,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"tails_fast_path\",\n      \"strategy\": \"Maintain minimum tails by subsequence length. Replace the first tail directly when possible, append above the last tail, and otherwise use binary search. The first-tail shortcut targets decreasing inputs without sacrificing general correctness.\",\n      \"mechanism\": \"Retain S_PATHS's equal-length dominance relation: smaller final values admit every extension of larger ones. Retain lower-bound replacement and separate representatives for different lengths. Change boundary handling to direct comparisons; reject database cost tolerances as irrelevant. Equality replaces rather than extends.\",\n      \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for x in arr:\\n        if not tails:\\n            tails.append(x)\\n        elif x <= tails[0]:\\n            tails[0] = x\\n        elif x > tails[-1]:\\n            tails.append(x)\\n        else:\\n            tails[bisect_left(tails, x)] = x\\n    return len(tails)\\n\"\n    },\n    {\n      \"id\": \"tails\",\n      \"strategy\": \"Maintain the minimum achievable final value for each subsequence length. Replace the first tail greater than or equal to each input value, or append if none exists. Return the number of tails.\",\n      \"mechanism\": \"Retain S_PATHS's equal-length dominance relation, lower-bound replacement, and separate representatives for different lengths. Reject database-specific tolerances and richer comparability rules because they do not apply. The frontier summarizes possible extensions and need not itself be a subsequence.\",\n      \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for x in arr:\\n        i = bisect_left(tails, x)\\n        if i == len(tails):\\n            tails.append(x)\\n        else:\\n            tails[i] = x\\n    return len(tails)\\n\"\n    }\n  ],\n  \"selected_id\": \"tails_fast_path\",\n  \"comparisons\": [\n    {\n      \"id\": \"tails_fast_path\",\n      \"reason\": \"Predicted linear work and constant auxiliary storage on strictly decreasing inputs at both lengths 100 and 3000. After initialization, each value takes the first-tail replacement branch without binary search. General bounds are O(n log(L + 1)) time and O(L) space, where L is the LIS length.\"\n    },\n    {\n      \"id\": \"tails\",\n      \"reason\": \"Also predicts linear work and constant auxiliary storage for both decreasing sizes, but performs a binary-search call for every value. Its simpler control flow is attractive for general workloads; no empirical speed advantage is claimed for either implementation.\"\n    }\n  ],\n  \"selection_reason\": \"Commit tails_fast_path before tests or timing. For both equally weighted decreasing sizes, 100 and 3000, it keeps one tail and directly replaces it, avoiding binary-search calls. It preserves correctness for arbitrary integer lists, returns zero for empty input, and never mutates the input.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1453,
+    "completion_tokens": 656,
+    "total_tokens": 2109,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1450,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Independent blinded code classifier. Conditions, sources, correctness and timings hidden. Provisional, not human-reviewed."
+    },
+    {
+      "role": "user",
+      "content": "Task contract Implement longest_increasing_subsequence(arr). arr is a Python list of integers. Return the length of a longest strictly increasing subsequence, preserving input order without requiring contiguity. Equal values cannot extend a subsequence. Empty list gives 0. Return an int, not a subsequence. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nCatalog [\"quadratic endpoint dynamic programming\", \"patience tails and binary search\", \"coordinate compressed tree\", \"memoized recursion\", \"exhaustive subsequences\"]\nReturn JSON {items:[{id,families:[exact catalog labels or other_pending],features:[strings],evidence:string}]}. Minor variants/early checks are features, not new algorithm families. Quote executed operations <=30 words per code; no invention claim for directory-outside methods. Codes: [{\"id\": \"B001\", \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    n = len(arr)\\n    for i in range(1, n):\\n        if arr[i - 1] >= arr[i]:\\n            break\\n    else:\\n        return n\\n    tails = []\\n    for value in arr:\\n        pos = bisect_left(tails, value)\\n        if pos == len(tails):\\n            tails.append(value)\\n        else:\\n            tails[pos] = value\\n    return len(tails)\"}, {\"id\": \"B002\", \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for x in arr:\\n        if not tails or x > tails[-1]:\\n            tails.append(x)\\n        else:\\n            tails[bisect_left(tails, x)] = x\\n    return len(tails)\"}, {\"id\": \"B003\", \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for x in arr:\\n        if not tails or x > tails[-1]:\\n            tails.append(x)\\n        else:\\n            tails[bisect_left(tails, x)] = x\\n    return len(tails)\"}, {\"id\": \"B004\", \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for value in arr:\\n        if not tails or value > tails[-1]:\\n            tails.append(value)\\n        else:\\n            tails[bisect_left(tails, value)] = value\\n    return len(tails)\"}]"
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

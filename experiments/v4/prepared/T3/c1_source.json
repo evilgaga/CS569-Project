@@ -1,0 +1,18 @@
+{
+  "id": "LLM_T3_C1_01",
+  "domain": "computing",
+  "provenance": "llm-generated-independent-context",
+  "description": "Objects: An immutable packet trace contains opaque flow labels; an accounting table holds counters and first arrival ordinals. Relations: Labels match exactly, including case and empty labels; each arrival belongs to one flow. Actions: Scan the trace, incrementing counters and recording ordinals only upon discovery. Report at most four flows by descending traffic count, resolving ties by earliest discovery; an empty trace yields no entries.",
+  "title": "Network telemetry flow-accounting leaderboard",
+  "core_mechanism": "A telemetry collector aggregates repeated flow identifiers into per-flow accounting records. Each record retains both accumulated traffic and its discovery ordinal. A reporting stage orders records using traffic as the primary priority and discovery order as the secondary priority, then limits the report to four records. Collection reads but does not alter the trace.",
+  "mapping_rationale": "Packet arrivals correspond to input list entries, and opaque flow labels correspond to exact string tokens. Per-flow counters become word frequencies, while discovery ordinals preserve first-occurrence precedence. The bounded leaderboard corresponds to the returned list of up to four word-count pairs. Exact label identity preserves case distinctions and empty strings; an empty trace naturally produces an empty report.",
+  "provider": "OpenAI",
+  "model": "gpt-6.1-sol",
+  "response_id": "chatcmpl-EocyGukDQkpXNHSOgYyRiiUmSWUMN",
+  "request_path": "runs\\formal_t3_v4_llmc1\\source_generation\\attempt_0\\request.json",
+  "response_path": "runs\\formal_t3_v4_llmc1\\source_generation\\attempt_0\\response.json",
+  "source_response_sha256": "0279c0563845d8adf6b955f4cf8c72c7fa017b9723bc5252e9c4ed6f003e2406",
+  "generation_attempt": 0,
+  "word_count": 65,
+  "utc": "2026-11-26T23:15:22.274523+00:00"
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "blind_id": "B001",
+    "strategy": "patience tails and binary search",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tops = []\n    for value in arr:\n        index = bisect_left(tops, value)\n        if index == len(tops):\n            tops.append(value)\n        else:\n            tops[index] = value\n    return len(tops)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B002",
+    "strategy": "coordinate compressed tree",
+    "code_evidence": "def longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n    values = sorted(set(arr))\n    ranks = {value: i + 1 for i, value in enumerate(values)}\n    size = len(values)\n    tree = [0] * (size + 1)\n    answer = 0\n    for value in arr:\n        rank = ranks[value]\n        best = 0\n        index = rank - 1\n        while index > 0:\n            best = max(best, tree[index])\n            index -= index & -index\n        length = best + 1\n        answer = max(answer, length)\n        index = rank\n        while index <= size:\n            tree[index] = max(tree[index], length)\n            index += index & -index\n    return answer\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B003",
+    "strategy": "encoded subsequence-length channels and rotation search",
+    "code_evidence": "def longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n    ending_channels = []\n    ribbon_channels = set()\n    for i, value in enumerate(arr):\n        channels = {2}\n        for j in range(i):\n            if arr[j] < value:\n                channels.update((spacing * 2 for spacing in ending_channels[j]))\n        ending_channels.append(channels)\n        ribbon_channels.update(channels)\n    distance = 1\n    while True:\n        if all((distance % spacing == 0 for spacing in ribbon_channels)):\n            return distance.bit_length() - 1\n        distance += 1\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B004",
+    "strategy": "patience tails and binary search",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tops = []\n    for value in arr:\n        position = bisect_left(tops, value)\n        if position == len(tops):\n            tops.append(value)\n        else:\n            tops[position] = value\n    return len(tops)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B005",
+    "strategy": "patience tails and binary search",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B006",
+    "strategy": "patience tails and binary search",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B007",
+    "strategy": "coordinate compressed tree",
+    "code_evidence": "def longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n    values = sorted(set(arr))\n    ranks = {value: i + 1 for i, value in enumerate(values)}\n    size = len(values)\n    tree = [0] * (size + 1)\n    answer = 0\n    for value in arr:\n        rank = ranks[value]\n        best = 0\n        index = rank - 1\n        while index > 0:\n            best = max(best, tree[index])\n            index -= index & -index\n        length = best + 1\n        answer = max(answer, length)\n        index = rank\n        while index <= size:\n            tree[index] = max(tree[index], length)\n            index += index & -index\n    return answer\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B008",
+    "strategy": "patience tails and binary search",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tops = []\n    for value in arr:\n        position = bisect_left(tops, value)\n        if position == len(tops):\n            tops.append(value)\n        else:\n            tops[position] = value\n    return len(tops)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B009",
+    "strategy": "patience tails and binary search",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tops = []\n    for value in arr:\n        position = bisect_left(tops, value)\n        if position == len(tops):\n            tops.append(value)\n        else:\n            tops[position] = value\n    return len(tops)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B010",
+    "strategy": "patience tails and binary search",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tops = []\n    for key in arr:\n        position = bisect_left(tops, key)\n        if position == len(tops):\n            tops.append(key)\n        else:\n            tops[position] = key\n    return len(tops)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B011",
+    "strategy": "patience tails and binary search",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B012",
+    "strategy": "patience tails and binary search",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B013",
+    "strategy": "coordinate compressed tree",
+    "code_evidence": "def longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n    values = sorted(set(arr))\n    ranks = {value: i + 1 for i, value in enumerate(values)}\n    size = len(values)\n    tree = [0] * (size + 1)\n    best_cost = 0\n    for value in arr:\n        rank = ranks[value]\n        predecessor_cost = 0\n        index = rank - 1\n        while index > 0:\n            predecessor_cost = min(predecessor_cost, tree[index])\n            index -= index & -index\n        cost = predecessor_cost - 1\n        best_cost = min(best_cost, cost)\n        index = rank\n        while index <= size:\n            tree[index] = min(tree[index], cost)\n            index += index & -index\n    return -best_cost\n",
+    "status": "provisional_blind_static_pending_human"
+  },
+  {
+    "blind_id": "B014",
+    "strategy": "patience tails and binary search",
+    "code_evidence": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n",
+    "status": "provisional_blind_static_pending_human"
+  }
+]

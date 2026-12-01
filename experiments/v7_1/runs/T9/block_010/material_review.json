@@ -1,0 +1,47 @@
+{
+  "status": "provisional_accepted",
+  "human_reviewed": false,
+  "review_version": "v7.1-separated",
+  "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7_1\\reviews\\T9\\block_010\\review.json",
+  "dimensions": [
+    {
+      "id": "grid_dynamic_programming",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Spreadsheet cells correspond to prefix-pair states, dependencies to recurrence inputs, and ordered evaluation to table filling. Initialization, recurrence, and return value correspond consistently.",
+      "source_evidence": "Spreadsheet dependency evaluation is recognizable, but the presentation supplies no independent spreadsheet task or developed source process beyond relabeling the LCS table. This is weak grounding, not a contradiction.",
+      "equivalence_evidence": "Both total inputs specify identical states, initialization, recurrence, evaluation order, output, and restrictions. Spreadsheet terminology adds no substantive operation, assumption, or cost cue.",
+      "public_information_evidence": "The material uses the supplied task contract and public examples' problem family. It introduces no hidden workloads, target outputs, timings, or prior decisions.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "bit_parallel_frontier",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Register lanes correspond to Y positions and set bits to row increases. Mask construction, initial state, update formulas, and population-count output agree across presentations; no fixed-width register requirement is asserted.",
+      "source_evidence": "The packed-register engine is a coherent abstract mechanism, but no independent source goal or concrete register-system application is developed. Its operations primarily restate the target representation; this does not make it invalid.",
+      "equivalence_evidence": "Both total inputs contain the same masks, zero default, initialization, exact update formulas, population count, and restrictions. Register framing adds neither hardware requirements nor performance claims.",
+      "public_information_evidence": "All algorithmic details are openly supplied to both conditions. Nothing invokes hidden test cases, measured performance, target outputs, or previous decisions.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "indexed_match_chains",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Postings correspond to matching Y-position lists, and chain summaries to minimum ending positions. Descending processing and lower-bound replacement preserve the same strictly increasing-chain mechanism and X-position reuse safeguard.",
+      "source_evidence": "Inverted-index postings provide recognizable terminology, but no independent retrieval task or grounded source workflow explains the chain summaries. The source remains a coherent abstract construction rather than a developed real-system analogy.",
+      "equivalence_evidence": "Both total inputs specify identical indexing, scan order, descending matches, binary-search replacement, tails invariant, output, and restrictions. The inverted-index framing supplies no additional retrieval, persistence, ranking, or cost assumptions.",
+      "public_information_evidence": "The presentation contains task-compatible algorithmic instructions shared across conditions, without hidden workload information, target outputs, timings, or earlier judgments.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ]
+}

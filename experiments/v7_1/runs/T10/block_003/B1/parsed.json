@@ -1,0 +1,24 @@
+{
+  "selected_id": "C2",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correctly enforces input order and strict increase through prefix queries below each value’s rank. Can preserve the input and return zero when empty.",
+      "cost_prediction": "O(n log n) time and O(m) auxiliary space for m distinct values. Predicted slower than C2 at both sizes due to compression and Fenwick query/update overhead.",
+      "tradeoff": "Scales well, but requires more machinery than this length-only task needs."
+    },
+    {
+      "id": "C2",
+      "fit": "Directly computes the required length. Processing in order preserves subsequence order; replacing the first representative greater than or equal to each value prevents duplicates from extending it.",
+      "cost_prediction": "O(n log(L + 1)) time and O(L) auxiliary space for LIS length L. Standard-library bisect_left should offer low overhead at both 100 and 3000 elements.",
+      "tradeoff": "Maintains only minimal terminal values, not an actual subsequence, which matches the requested output."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct dynamic programming formulation with strictly smaller earlier predecessors. Handles duplicates and empty input without mutating the list.",
+      "cost_prediction": "O(n²) time and O(n) auxiliary space. Inspects 4,950 predecessor pairs at length 100 and 4,498,500 at length 3000; predicted substantially more costly at the larger size.",
+      "tradeoff": "Simple recurrence, but exhaustive predecessor inspection sacrifices scalability without improving the requested result."
+    }
+  ],
+  "reason": "Commit to C2 with both public sizes weighted equally. It avoids C1’s compression and index-maintenance overhead and C3’s quadratic inspection count. Its strict lower-bound replacement rule handles duplicates correctly, and its compact state directly supports the length-only contract."
+}

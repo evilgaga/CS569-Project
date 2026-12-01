@@ -1,0 +1,129 @@
+{
+  "human_reviewed": false,
+  "status": "provisional_mixed_reused_and_new",
+  "items": [
+    {
+      "id": "B002",
+      "families": [
+        "patience tails and binary search"
+      ],
+      "features": [
+        "Maintains minimum tails by subsequence length",
+        "Leftmost insertion prevents equal values extending a subsequence"
+      ],
+      "evidence": "\"index = bisect_left(tails, value)\"; \"tails.append(value)\"; \"tails[index] = value\"; \"return len(tails)\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B005",
+      "families": [
+        "coordinate compressed tree"
+      ],
+      "features": [
+        "Sorted distinct coordinate ranks",
+        "Fenwick tree maintains prefix maxima",
+        "Queries ranks strictly below current value",
+        "Propagates endpoint length through maximum updates"
+      ],
+      "evidence": "\"ranks = {value: i + 1 for i, value in enumerate(values)}\"; \"index = rank - 1\"; \"index -= index & -index\"; \"tree[index] = max(tree[index], current)\"; \"index += index & -index\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B006",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Bit-parallel LCS-style updates against sorted distinct values",
+        "Assigns one bit per distinct value",
+        "Returns population count of final bit state",
+        "Empty and nonincreasing input shortcuts"
+      ],
+      "evidence": "\"enumerate(sorted(set(arr)))\"; \"x = row | masks[value]\"; \"shifted = row << 1 | 1\"; \"row = x & ~(x - shifted)\"; \"return bin(row).count('1')\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B008",
+      "families": [
+        "quadratic endpoint dynamic programming"
+      ],
+      "features": [
+        "Stores best length ending at each index",
+        "Strict predecessor comparison",
+        "Empty and nonincreasing input shortcuts"
+      ],
+      "evidence": "\"lengths = [1] * n\"; \"for j in range(i)\"; \"if arr[j] < arr[i]: lengths[i] = max(lengths[i], lengths[j] + 1)\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B009",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "Explicit stack explores skip/take choices",
+        "Strict comparison permits taking a value",
+        "Upper-bound pruning",
+        "Empty and nonincreasing input shortcuts"
+      ],
+      "evidence": "\"stack.append((index + 1, last, length))\"; \"if last is None or value > last\"; \"stack.append((index + 1, value, length + 1))\"; \"if length + n - index <= best\"",
+      "score_origin": "v7_reused_unchanged_code"
+    },
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "rolling-row longest common subsequence dynamic programming",
+        "sorted distinct values as comparison sequence",
+        "empty and nonincreasing early returns"
+      ],
+      "evidence": "Provisional pending human review: row[j] tracks a prefix-pair result; equality uses the saved diagonal plus one, while other updates propagate the left prefix maximum.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B003",
+      "families": [
+        "exhaustive subsequences"
+      ],
+      "features": [
+        "explicit stack traversal",
+        "take-or-skip branching",
+        "strictly increasing take gate",
+        "remaining-length bound pruning",
+        "empty and nonincreasing early returns"
+      ],
+      "evidence": "Provisional pending human review: stack states contain the index, last selected value and selected length; execution explores skipping or taking each value and prunes states unable to improve best.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B004",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "bipartite matching reduction",
+        "forward nonincreasing edges",
+        "breadth-first augmenting-path search",
+        "alternating-path match updates",
+        "empty and nonincreasing early returns"
+      ],
+      "evidence": "Provisional pending human review: edges connect earlier indices to later indices with no greater value; augmenting paths update left_match and right_match, and the result is n minus the matching size.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    },
+    {
+      "id": "B007",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "rolling-row longest common subsequence dynamic programming",
+        "sorted distinct values as comparison sequence",
+        "empty and nonincreasing early returns"
+      ],
+      "evidence": "Provisional pending human review: each input value updates a prefix-comparison row against sorted distinct values, using diagonal plus one on equality and the maximum of upper and left entries otherwise.",
+      "score_origin": "v7_1_new_code_LLM_provisional"
+    }
+  ]
+}

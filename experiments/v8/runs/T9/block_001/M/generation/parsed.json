@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    {
+      "id": "bitset",
+      "strategy": "Use integer bit-parallel LCS, placing the shorter prefix in bit positions. Character masks encode exact Unicode matches; each scanned character updates the frontier with integer operations.",
+      "mechanism": "Replace S_LINE cell updates with an established bit-vector recurrence encoding adjacent LCS-length increments. Reject S_POSTINGS match-by-match traversal because a shared small alphabet can produce dense matches. Retain exact equality, prefix bounds, local state, and length-only output.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(m):\n        c = X[i]\n        masks[c] = masks.get(c, 0) | bit\n        bit <<= 1\n\n    frontier = 0\n    for j in range(n):\n        matches = masks.get(Y[j], 0)\n        combined = frontier | matches\n        shifted = (frontier << 1) | 1\n        frontier = combined & ~(combined - shifted)\n    return frontier.bit_count()\n"
+    },
+    {
+      "id": "rolling_row",
+      "strategy": "Compute LCS with one dynamic-programming row over the shorter prefix, preserving the previous diagonal during each left-to-right pass.",
+      "mechanism": "Retain S_LINE's equality/diagonal relation, mismatch maximum, saved upper value, and strict left-greater comparison. Change orientation to minimize row storage. Reject S_POSTINGS traversal because dense matching pairs offer no predictable benefit for the stated alphabet.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    row = [0] * (n + 1)\n    for i in range(m):\n        c = X[i]\n        diagonal = 0\n        left = 0\n        for j in range(1, n + 1):\n            upper = row[j]\n            if c == Y[j - 1]:\n                value = diagonal + 1\n            elif left > upper:\n                value = left\n            else:\n                value = upper\n            row[j] = value\n            diagonal = upper\n            left = value\n    return row[n]\n"
+    }
+  ],
+  "selected_id": "bitset",
+  "comparisons": [
+    {
+      "id": "bitset",
+      "reason": "At equal prefix lengths 30 and 300, mask construction visits 30 and 300 characters, respectively, followed by 30 and 300 frontier updates. Each update uses a constant number of integer operations whose cost grows with bit width. A small alphabet limits distinct masks."
+    },
+    {
+      "id": "rolling_row",
+      "reason": "Uses O(min(m,n)) auxiliary space and O(mn) time, performing 900 cell updates at length 30 and 90,000 at length 300. It is a straightforward reference alternative, but retains substantially more Python-level iteration than the selected bit-parallel implementation."
+    }
+  ],
+  "selection_reason": "Commit to bitset before testing or timing. Both public sizes fit compact integer frontiers, with 30 or 300 scan updates instead of 900 or 90,000 DP cells. Shared small alphabets favor reusable masks. This is a predicted operation-cost advantage, not an empirical speed claim."
+}

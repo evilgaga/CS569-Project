@@ -1,0 +1,41 @@
+{
+  "task": "T2",
+  "mbpp_id": 18,
+  "condition": "C2",
+  "trial": 3,
+  "source_id": "D04",
+  "kind": "real",
+  "config_version": "t2-v3-mandatory",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Typed enclosures are validated in last-opened, first-closed order: each offered lid must match the latest open container, and acceptance requires no unfinished containers.",
+    "mapping": "Each character undergoes a nested-enclosure membership trial. An outer boundary contains a character-typed inner container. The second string supplies available character lids. The inspector first offers the available lid for the character, then the boundary lid. A missing or mismatched lid rejects the trial, so the character survives. A fully closed trial proves the character occurs in the second string, so it is removed. Boundary and missing-lid sentinels cannot collide with Unicode characters.",
+    "plan": "Index the second string as character-to-lid entries. For each input character, create the two nested open containers and inspect their offered lids using a stack. Reject mismatches and unfinished enclosures. Append the character only when its enclosure trial is rejected, then join the survivors. Runtime is linear in the combined input lengths on average.",
+    "reason": "The stack's typed, innermost-first closure decision directly determines removal, while preserving Unicode code points, order, and surviving repetitions."
+  },
+  "outcome": "code_correct_pending_mechanism_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "mechanism_adherence": null,
+  "utc": "2026-11-26T22:37:55.088806+00:00"
+}

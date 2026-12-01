@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Independent source-only reviewer. No target task/code or results are supplied. Do not claim you browsed links; distinguish supplied provenance/evidence from externally verified facts. All judgments provisional."
+    },
+    {
+      "role": "user",
+      "content": "Assess whether this source describes a genuine independent computing problem and a coherent grounded mechanism, not a renamed unknown target. Return JSON {source_id,source_sufficiency:grounded|weak|invalid|uncertain,independent_goal:boolean,mechanism_coherent:boolean,evidence:string,limitations:string,human_reviewed:false}. Evidence <=45 words. Card: {\"id\": \"S_PATHS\", \"provenance\": \"https://doxygen.postgresql.org/pathnode_8c_source.html\", \"document\": \"PostgreSQL pathnode.c add_path, retrieved 2026-11-27\", \"evidence_location\": \"add_path commentary source lines 408-412 and path-cost comparisons\", \"independent_problem\": \"Keep useful execution-plan alternatives during database query optimization without retaining every generated plan.\", \"objects\": \"Plans for the same relation with cost, ordering, parameterization, row-count and parallel-safety properties.\", \"relations\": \"A plan may dominate another only when it is no worse on the relevant properties and better on a useful criterion. Incomparable alternatives may both be needed.\", \"actions\": \"Compare a new plan with existing comparable alternatives; reject a dominated new plan or remove old plans it dominates; retain relevant incomparable alternatives.\", \"invariant\": \"Pruning must preserve alternatives needed by later planning decisions under the stated comparison properties.\", \"boundary\": \"Actual PostgreSQL uses richer properties and fuzzy cost comparisons. Transfer only the dominance-pruning principle, not its numeric tolerances or an assumption that all plans are comparable. A target-specific future-extension dominance proof and exact comparisons are required. The source itself has no subsequence lengths or tails array.\", \"evidence_kind\": \"researcher paraphrase of official source commentary; not verbatim, not LLM invented\"}"
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eobsk5A6w1m4UoWNwlGdVb7Kn8B7X",
+  "object": "chat.completion",
+  "created": 1795730726,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Source-to-target mapping: Event messages correspond to input strings, and categories correspond to distinct, case-sensitive words. Category totals become word counts. First arrival positions determine ties. The concrete source action implemented is updating a shared counter for each occurrence, then selecting the four highest totals while favoring earlier appearances.\n\nImplementation plan: Count words in an insertion-ordered dictionary. Select up to four entries using a bounded heap, ranking by descending count and then first-occurrence order. Return the selected `(word, count)` tuples without modifying the input. This takes O(n) time and O(u) memory for n tokens and u distinct words.\n\n```python\nfrom heapq import nsmallest\n\n\ndef count_common(words):\n    counts = {}\n    for word in words:\n        counts[word] = counts.get(word, 0) + 1\n\n    ranked = nsmallest(\n        4,\n        enumerate(counts.items()),\n        key=lambda entry: (-entry[1][1], entry[0]),\n    )\n    return [item for _, item in ranked]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 592,
+    "completion_tokens": 217,
+    "total_tokens": 809,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

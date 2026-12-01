@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "source_id": "S_PATHS",
+      "source_sufficiency": "grounded",
+      "mapping_correctness": "correct",
+      "information_equivalence": "unequal",
+      "public_information_safe": true,
+      "source_evidence": "The supplied PostgreSQL commentary supports pruning dominated execution plans while retaining relevant incomparable alternatives. Its independent goal is controlling query-planning alternatives, not computing subsequences. This grounds the transferred principle without supplying the target algorithm.",
+      "mapping_evidence": "Equal-length subsequences with smaller tails preserve every future extension available to larger tails. The prefix induction justifies minimum-tail representatives, lower-bound replacement, and strict equality handling. Different lengths retain separate representatives; the frontier need not be a witness.",
+      "equivalence_evidence": "The core algorithms agree, but the direct version additionally states ordinary integer-comparison accounting and warns about large-integer comparison overhead. That qualification is absent from the analogy, so total target-information equivalence does not hold.",
+      "boundary_evidence": "The material explicitly separates the target-specific dominance proof and tails invariant from database planning. It excludes fuzzy comparisons and richer plan properties. Only supplied public task and source information is used; no hidden performance or implementation evidence is asserted."
+    },
+    {
+      "source_id": "S_FREQ",
+      "source_sufficiency": "grounded",
+      "mapping_correctness": "correct",
+      "information_equivalence": "unequal",
+      "public_information_safe": true,
+      "source_evidence": "The supplied Fenwick report description supports binary-indexed interval decomposition, cumulative queries, and updates to containing blocks for adaptive frequency tables. This independently grounds the indexing mechanism, though not maximum aggregation or the subsequence recurrence.",
+      "mapping_evidence": "Maximum is associative with identity zero for nonnegative lengths. Monotone maximum updates preserve block summaries. Order-preserving compression, left-to-right processing, and querying through rank minus one correctly enforce earlier positions and strictly smaller predecessor values.",
+      "equivalence_evidence": "The direct version explicitly adds tracking and returning the largest computed score, including zero for empty input. The analogy gives the recurrence and updates without that output operation. The direct version also adds the large-integer comparison-cost qualification.",
+      "boundary_evidence": "Coordinate compression and the subsequence recurrence are explicitly target-only deductions. The transfer excludes subtraction, inverse cumulative search, and arbitrary decreases. Separate coordinate storage protects the input. No hidden inputs, implementation results, or performance measurements are invoked."
+    }
+  ],
+  "human_reviewed": false
+}

@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "myers_edit_frontier",
+      "strategy": "Compute LCS length through a shortest insertion/deletion edit path using Myers diagonal frontiers.",
+      "mechanism": "Preserve exact Unicode equality, prefix boundaries, and the integer-only result. Replace C1's indexed-match/LIS actions, C2's bitsets, and C3's row recurrence with furthest-reaching edit diagonals, greedily extending equal-character runs. If the minimum insertion/deletion count is D, return (m+n-D)//2. Time is O((m+n)(D+1)); auxiliary space is O(D+1).",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    frontier = {1: 0}\n    for distance in range(m + n + 1):\n        next_frontier = {}\n        for diagonal in range(-distance, distance + 1, 2):\n            if diagonal == -distance or (\n                diagonal != distance\n                and frontier[diagonal - 1] < frontier[diagonal + 1]\n            ):\n                x = frontier[diagonal + 1]\n            else:\n                x = frontier[diagonal - 1] + 1\n            y = x - diagonal\n\n            while x < m and y < n and X[x] == Y[y]:\n                x += 1\n                y += 1\n\n            if x >= m and y >= n:\n                return (m + n - distance) // 2\n            next_frontier[diagonal] = x\n        frontier = next_frontier\n"
+    }
+  ],
+  "exhaustion_reason": "Returned one additional algorithm family. The supplied C1–C3 mechanisms already occur in the frozen set, so they are not repeated. Myers edit-frontier search is a distinct alternative; no claim of exhaustive algorithm discovery is made."
+}

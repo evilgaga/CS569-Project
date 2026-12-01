@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoxs9gmpFnF70qYdGzuDrfshjNvke",
+  "object": "chat.completion",
+  "created": 1795815257,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"items\":[{\"id\":\"B001\",\"families\":[\"coordinate compressed tree\"],\"features\":[\"Sorted unique values mapped to 1-based ranks\",\"Fenwick tree stores prefix maximum subsequence lengths\",\"Queries ranks strictly below the current rank to exclude equal values\"],\"evidence\":\"\\\"values = sorted(set(arr))\\\"; \\\"index = rank - 1\\\"; \\\"index -= index & -index\\\"; \\\"tree[index] = current\\\"; \\\"index += index & -index\\\"\"},{\"id\":\"B002\",\"families\":[\"quadratic endpoint dynamic programming\"],\"features\":[\"Stores the best subsequence length ending at each input index\",\"Scans earlier indices and extends only strictly smaller values\",\"Tracks the maximum endpoint length\"],\"evidence\":\"\\\"lengths = [1] * n\\\"; \\\"for j in range(i)\\\"; \\\"if arr[j] < arr[i]\\\"; \\\"candidate = lengths[j] + 1\\\"; \\\"lengths[i] = best\\\"\"},{\"id\":\"B003\",\"families\":[\"patience tails and binary search\"],\"features\":[\"Maintains minimum tail values by subsequence length\",\"Uses leftmost insertion position so equal values replace rather than extend\"],\"evidence\":\"\\\"position = bisect_left(tails, value)\\\"; \\\"tails.append(value)\\\"; \\\"tails[position] = value\\\"; \\\"return len(tails)\\\"\"},{\"id\":\"B004\",\"families\":[\"other_pending\"],\"features\":[\"Maps sorted unique values to bit positions\",\"Uses a bit-parallel longest-common-subsequence-style state update against sorted distinct values\",\"Returns the population count of the final bit state\"],\"evidence\":\"\\\"masks = {value: 1 << index for index, value in enumerate(values)}\\\"; \\\"matches = state | masks[value]\\\"; \\\"shifted = state << 1 | 1\\\"; \\\"state = matches & ~(matches - shifted)\\\"; \\\"return bin(state).count('1')\\\"\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 770,
+    "completion_tokens": 405,
+    "total_tokens": 1175,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

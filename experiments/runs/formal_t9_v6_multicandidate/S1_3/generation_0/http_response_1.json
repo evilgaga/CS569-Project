@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofFJiZvb875ovlhx8UgsNKO46wj9",
+  "object": "chat.completion",
+  "created": 1795743657,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Use the shorter requested prefix as bit positions and build a Unicode-character-to-position-mask dictionary. Scan the other prefix, updating a packed LCS frontier through bitwise operations and subtraction. Skip characters with no matching positions. Return the frontier’s set-bit count.\n\n```python\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if m <= n:\n        shorter, longer = X, Y\n        short_len, long_len = m, n\n    else:\n        shorter, longer = Y, X\n        short_len, long_len = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(short_len):\n        char = shorter[i]\n        masks[char] = masks.get(char, 0) | bit\n        bit <<= 1\n\n    frontier = 0\n    for i in range(long_len):\n        matches = masks.get(longer[i], 0)\n        if matches:\n            candidates = frontier | matches\n            boundaries = (frontier << 1) | 1\n            frontier = candidates & ~(candidates - boundaries)\n\n    return frontier.bit_count()\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1554,
+    "completion_tokens": 251,
+    "total_tokens": 1805,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1551,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

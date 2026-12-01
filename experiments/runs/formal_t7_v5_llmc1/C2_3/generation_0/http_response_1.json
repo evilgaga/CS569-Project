@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eoe66B6DYeW70iBsMCSJQYb4nQj5T",
+  "object": "chat.completion",
+  "created": 1795739242,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Try positive uniform circular shifts in increasing order and select the first shift restoring the entire arrangement.\",\n  \"mapping\": \"The array is the ribbon, and integer values are its marks. Its first restoring circular shift identifies the shortest repeating block. That block's nonadjacent-selection transition is composed once and raised to the number of repetitions, so the detected rotational symmetry directly determines the computation of the answer.\",\n  \"plan\": \"Find the first restoring shift by comparing all positions under each positive rotation. Build a two-state max-plus transition for the resulting block, then apply it repeatedly using matrix exponentiation. The states track optimal sums for consecutive prefix lengths, preserving adjacency constraints across block boundaries. Allow an empty selection internally; if its optimum is zero, return the largest array element to enforce nonempty selection.\",\n  \"reason\": \"The rotational restoration search supplies the repeating unit and repetition count used to compute the required optimum. Empty input is handled separately.\"\n}\n```\n\n```python\ndef max_sum_subseq(A):\n    n = len(A)\n    if n == 0:\n        return 0\n\n    period = n\n    for shift in range(1, n + 1):\n        if all(A[i] == A[(i + shift) % n] for i in range(n)):\n            period = shift\n            break\n\n    # None represents an impossible transition (negative infinity).\n    def multiply(left, right):\n        result = []\n        for row in range(2):\n            for col in range(2):\n                best = None\n                for k in range(2):\n                    a = left[2 * row + k]\n                    b = right[2 * k + col]\n                    if a is not None and b is not None:\n                        value = a + b\n                        if best is None or value > best:\n                            best = value\n                result.append(best)\n        return tuple(result)\n\n    identity = (0, None, None, 0)\n    block = identity\n    for i in range(period):\n        # (best_prefix, best_previous_prefix) -> next state.\n        transition = (0, A[i], 0, None)\n        block = multiply(transition, block)\n\n    repetitions = n // period\n    combined = identity\n    while repetitions:\n        if repetitions & 1:\n            combined = multiply(block, combined)\n        repetitions >>= 1\n        if repetitions:\n            block = multiply(block, block)\n\n    # Both initial prefix states have value zero.\n    best = max(value for value in combined[:2] if value is not None)\n    return best if best > 0 else max(A)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 771,
+    "completion_tokens": 853,
+    "total_tokens": 1624,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 286,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

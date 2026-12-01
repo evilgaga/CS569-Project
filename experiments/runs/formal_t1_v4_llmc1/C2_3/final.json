@@ -1,0 +1,40 @@
+{
+  "task": "T1",
+  "mbpp_id": 10,
+  "condition": "C2",
+  "trial": 3,
+  "source_id": "D01",
+  "kind": "real",
+  "config_version": "t1-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Fill a fixed-capacity qualifying group, then replace its slowest member only when a faster arrival appears. Announce the final group in increasing time order.",
+    "mapping": "Each integer is a racer's finish time. The qualifying capacity is min(n, len(list1)). A max-heap retains qualifying values, with its largest value defining the boundary. Duplicate values represent distinct arrivals and remain separate entries.",
+    "plan": "Return immediately for zero capacity. Store negated values in a min-heap to represent a max-heap. Admit values until capacity is reached; afterward, replace the root only when the incoming value is smaller than the current largest qualifier. Sort the retained values in ascending order without modifying the input.",
+    "reason": "The heap boundary and strict replacement condition directly realize the required qualifying mechanism. Runtime is O(len(list1) log(k + 1) + k log(k + 1)) and auxiliary space is O(k), where k = min(n, len(list1))."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 72,
+    "total": 72,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 72,
+    "total": 72,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 327,
+    "total": 327,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:07:59.640056+00:00"
+}

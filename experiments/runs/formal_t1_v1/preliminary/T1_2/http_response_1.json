@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobTGiEhHRArbZB5mj7mVZuEM4XQt",
+  "object": "chat.completion",
+  "created": 1795729146,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**Source mechanism: selecting the lightest stones**\n\nImagine a tray of stones, each marked with an integer weight. Negative markings are allowed, and distinct stones can have identical markings. You want to display up to **n** stones, lightest first.\n\n**Objects and relations:** The original tray holds the stones. A separate work tray holds one matching token for each stone. Tokens are ordered by their marked values; equal-valued tokens remain separate objects.\n\n**Actions:** Copy every stone’s marking onto its own token without moving or changing the original stones. Arrange all tokens on the work tray from smallest marking to largest. Transfer the first **min(n, number of tokens)** tokens into a display row, preserving that order. If **n = 0**, transfer none. If there are fewer than **n** tokens, transfer them all.\n\n**Source-to-target mapping:**\n- Original tray → `list1`, left unchanged.\n- Each stone’s marking → an integer value.\n- Separate tokens → a new list retaining every occurrence, including duplicates.\n- Ordering the tokens → sorting that new list in ascending order.\n- Display row → the returned list.\n- Display capacity → `n`.\n\n**Checkable decision:** If the ordered markings are `[-3, -3, 2, 8]` and the capacity is `2`, select both `-3` tokens—not one token per distinct marking. The result must contain exactly **min(n, len(list1))** entries.",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 197,
+    "completion_tokens": 303,
+    "total_tokens": 500,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "mock_not_empirical",
+  "candidates": [
+    {
+      "id": "P1",
+      "strategy": "tails",
+      "mechanism": "Handwritten fixture, not a model proposal.",
+      "code": "from bisect import bisect_left\ndef longest_increasing_subsequence(arr):\n    tails=[]\n    for x in arr:\n        p=bisect_left(tails,x)\n        if p==len(tails):tails.append(x)\n        else:tails[p]=x\n    return len(tails)\n"
+    },
+    {
+      "id": "P2",
+      "strategy": "tree",
+      "mechanism": "Handwritten fixture, not a model proposal.",
+      "code": "def longest_increasing_subsequence(arr):\n    values=sorted(set(arr));ranks={x:i+1 for i,x in enumerate(values)}\n    tree=[0]*(len(values)+1);answer=0\n    for x in arr:\n        k=ranks[x]-1;best=0\n        while k:\n            best=max(best,tree[k]);k-=k&-k\n        best+=1;answer=max(answer,best);k=ranks[x]\n        while k<len(tree):\n            tree[k]=max(tree[k],best);k+=k&-k\n    return answer\n"
+    },
+    {
+      "id": "P3",
+      "strategy": "quadratic",
+      "mechanism": "Handwritten fixture, not a model proposal.",
+      "code": "def longest_increasing_subsequence(arr):\n    depths=[1]*len(arr)\n    for i,x in enumerate(arr):\n        for j in range(i):\n            if arr[j]<x:depths[i]=max(depths[i],depths[j]+1)\n    return max(depths,default=0)\n"
+    }
+  ],
+  "exhaustion_reason": ""
+}

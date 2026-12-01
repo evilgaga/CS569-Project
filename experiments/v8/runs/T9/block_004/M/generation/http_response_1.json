@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozNntDNvGbojBTSRhNdCsaPac6FE",
+  "object": "chat.completion",
+  "created": 1795821063,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"disjoint_guard_dp\",\n      \"strategy\": \"Return zero for empty prefixes or disjoint prefix alphabets. Otherwise compute rolling-row LCS with the shorter prefix as columns. Disjoint inputs take O(m+n) time; general inputs take O(mn) time.\",\n      \"mechanism\": \"Retain S_LINE's equality recurrence, upper/left maximum, saved diagonal, and strict left-greater update. Change dimension selection to minimize row storage and add an exact disjointness guard to avoid unnecessary cell updates. Do not use S_POSTINGS; the fallback keeps predictable quadratic bounds.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if n > m:\\n        X, Y = Y, X\\n        m, n = n, m\\n\\n    alphabet = {Y[j] for j in range(n)}\\n    for i in range(m):\\n        if X[i] in alphabet:\\n            break\\n    else:\\n        return 0\\n    del alphabet\\n\\n    row = [0] * (n + 1)\\n    for i in range(m):\\n        diagonal = 0\\n        char = X[i]\\n        for j in range(1, n + 1):\\n            upper = row[j]\\n            if char == Y[j - 1]:\\n                row[j] = diagonal + 1\\n            elif row[j - 1] > upper:\\n                row[j] = row[j - 1]\\n            diagonal = upper\\n    return row[n]\"\n    },\n    {\n      \"id\": \"postings\",\n      \"strategy\": \"Build position lists for the shorter prefix, then scan the other prefix while maintaining minimal increasing-chain endpoints. Time is O(m+n+r log(min(m,n)+1)), where r counts matching position pairs; auxiliary space is O(min(m,n)+1).\",\n      \"mechanism\": \"Retain S_POSTINGS's character-position mapping, backward posting traversal, and lower-bound endpoint replacement or append. Change only orientation to index the shorter prefix. Reverse traversal prevents reuse of a scanned occurrence; lower bounds enforce strictly increasing positions. Reject S_LINE's full cell scan because sparse matches need no such work.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    from bisect import bisect_left\\n\\n    if m == 0 or n == 0:\\n        return 0\\n    if n > m:\\n        X, Y = Y, X\\n        m, n = n, m\\n\\n    positions = {}\\n    for j in range(n):\\n        char = Y[j]\\n        if char in positions:\\n            positions[char].append(j)\\n        else:\\n            positions[char] = [j]\\n\\n    endpoints = []\\n    for i in range(m):\\n        for position in reversed(positions.get(X[i], ())):\\n            index = bisect_left(endpoints, position)\\n            if index == len(endpoints):\\n                endpoints.append(position)\\n            else:\\n                endpoints[index] = position\\n    return len(endpoints)\"\n    }\n  ],\n  \"selected_id\": \"disjoint_guard_dp\",\n  \"comparisons\": [\n    {\n      \"id\": \"disjoint_guard_dp\",\n      \"reason\": \"For disjoint lengths 30 and 300, builds a character set from 30 or 300 characters and checks the other prefix once, avoiding all 900 or 90,000 DP cells. The fallback has O(mn) time and O(min(m,n)) auxiliary space.\"\n    },\n    {\n      \"id\": \"postings\",\n      \"reason\": \"Also linear for both disjoint sizes: builds 30 or 300 stored positions and performs 30 or 300 unsuccessful character lookups, with no endpoint updates. Attractive for sparse overlap, but dense matches can require O(mn log(min(m,n)+1)) work.\"\n    }\n  ],\n  \"selection_reason\": \"Commit to disjoint_guard_dp before testing or timing. Both public sizes receive linear disjoint handling, while the fallback retains quadratic worst-case time. A character set avoids storing position lists unnecessary for the stated workload. This is a structural cost prediction, not an empirical constant-factor ranking.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1399,
+    "completion_tokens": 934,
+    "total_tokens": 2333,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1396,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

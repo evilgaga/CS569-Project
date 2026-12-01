@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Separate tails entries represent different lengths. bisect_left selects the first tail at least value; replacement retains the smaller equal-length representative, while append retains an additional length.",
+      "execution_example": "Illustrative trace: values 3, 1, 2 produce frontier states [3], [1], [1, 2]; another 2 replaces the same entry.",
+      "ambiguity": "Provisional source-transfer assessment: code realizes the mapped pruning mechanism, but source influence cannot be established from implementation alone."
+    },
+    {
+      "id": "B002",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "The implementation retains a per-length tails frontier through bisect_left, replacement, and append. Equal values select replacement rather than append, visibly implementing the mapped exact-comparison pruning decision.",
+      "execution_example": "Illustrative trace: values 4, 2, 2 leave successive frontier states [4], [2], [2], using replacement for both later values.",
+      "ambiguity": "Provisional mapping to S_PATHS rests on the realized frontier mechanism, not the declaration; no Fenwick block mechanism appears."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "S_PATHS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Left-to-right traversal maintains separate tails storage. Lower-bound selection and replacement encode equal-length smaller-tail dominance; appending preserves a separate representative for an additional length.",
+      "execution_example": "Illustrative trace: values 2, 5, 3 produce [2], [2, 5], [2, 3], replacing only the second length's representative.",
+      "ambiguity": "Provisional labels concern the visible target mechanism; PostgreSQL-specific comparisons are absent, and historical derivation from that source remains unestablished."
+    }
+  ]
+}

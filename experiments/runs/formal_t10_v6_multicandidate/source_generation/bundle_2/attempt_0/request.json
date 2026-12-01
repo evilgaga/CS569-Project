@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You generate analogy-source candidates for an experiment in a fresh context. You never write target code or receive generated code, hidden tests, measured performance, or previous source examples."
+    },
+    {
+      "role": "user",
+      "content": "Task: Write a function to find the length of the longest increasing subsequence of the given sequence.\nInterface: longest_increasing_subsequence(arr)\nContract: Implement longest_increasing_subsequence(arr). arr is a Python list of integers. Return the length of a longest strictly increasing subsequence, preserving input order without requiring contiguity. Equal values cannot extend a subsequence. Empty list gives 0. Return an int, not a subsequence. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nPublic examples:\nassert longest_increasing_subsequence([10, 22, 9, 33, 21, 50, 41, 60]) == 5\nassert longest_increasing_subsequence([3, 10, 2, 1, 20]) == 3\nassert longest_increasing_subsequence([50, 3, 10, 7, 40, 80]) == 4 \nPublic workload profile (no actual inputs or timing): Lengths 100 and 10000. Random values with duplicates, strictly decreasing inputs, and strictly increasing inputs all matter.\nGenerate exactly THREE distinct computing-domain source mechanisms from different computing subsystems/processes. They must offer meaningfully different computational decisions or state representations, not three names for one algorithm. Each must plausibly map to this task. Do not hide already-solved target output in an artificial encoding. Provide no target code. Return exactly one fenced JSON object with candidates: a list of exactly 3 objects. Each object has string fields source_domain (computing), title, description, core_mechanism, mapping_rationale. Each description must be 45–65 whitespace-delimited words with Objects: ... Relations: ... Actions: ... . Only description/title/ID reach the code model. core_mechanism <=70 words; mapping_rationale <=80 words. Be candid about mechanisms; no claims of measured advantage. The first valid set will be used without outcome-based resampling."
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

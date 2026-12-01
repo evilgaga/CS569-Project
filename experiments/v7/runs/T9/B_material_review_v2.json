@@ -1,0 +1,23 @@
+{
+  "status": "provisional_accepted",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "7252bcf01fa7ae3dc87be9e20ea0a9adafbe197616ac53d55f2209014081a49d",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": true,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "grid": "Both renderings specify the same zero-boundary recurrence, row-order evaluation, two-row storage and terminal-cell result. Spreadsheet recalculation provides a genuine computing source with explicit dependency and storage mappings.",
+    "bits": "Both renderings map symbol occurrences to masks and score increments to frontier bits, with ordered updates and final population count. The exact formula is shared canonical information, not an asymmetric addition. Bitmap indexing is a computing-domain source.",
+    "sparse": "Both renderings convey indexed equality lookups, descending matching-position batches, lower-bound endpoint replacement and frontier-length output. The direct version fixes first/second-prefix orientation; the analogy leaves that symmetric choice open without changing the actionable mechanism. Indexed equijoin is a genuine computing source. This mechanism differs from both rolling-row and bit-parallel evaluation."
+  },
+  "issues": [],
+  "utc": "2026-11-27T21:02:25.256117+00:00"
+}

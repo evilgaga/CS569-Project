@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "A uniform rotation restores a circular marked arrangement exactly when it restores every mark channel. Positive rotation distances are tested in increasing order, and the first complete restoration is reported.",
+  "mapping": "Represent each attainable increasing-subsequence length k by a colored channel marked every 2**k positions on a conceptual ribbon of circumference 2**len(arr). A rotation restores that channel exactly when its distance is divisible by 2**k. Consequently, the first rotation restoring all channels is 2**L, where L is the longest increasing-subsequence length. Channels are represented symbolically rather than allocating the exponentially large ribbon.",
+  "plan": "For each input position, construct the channel spacings for increasing subsequences ending there, extending only earlier positions with strictly smaller values. Collect the distinct spacings. Try positive rotation distances consecutively until every channel is restored, then convert that distance to its base-two exponent. Handle empty input separately. This deliberately preserves the required rotation search, so runtime can be exponential.",
+  "reason": "The restoration search performs the aggregation that determines the answer; the implementation never separately computes the maximum subsequence length. Divisibility is an exact symbolic test of the entire corresponding periodic mark channel."
+}

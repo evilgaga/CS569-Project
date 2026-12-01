@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeI5Dy4rGIwEtcgKT12Tspp6HnHl",
+  "object": "chat.completion",
+  "created": 1795739985,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Nested containers close in last-opened-first-closed order, and a closing lid must match the particular container awaiting it.\",\n  \"mapping\": \"Each unresolved LCS subproblem is a container. Its recursive dependencies open nested containers. A completed dependency returns a lid tagged with its prefix-length pair and result. Only the latest open frame can receive that lid, and its tag must match the dependency that frame is awaiting. A frame cannot close until all its dependencies have closed.\",\n  \"plan\": \"Evaluate the memoized LCS recurrence using explicit stack frames rather than Python recursion. Each frame stores its dependency keys and their completed values. Open unresolved dependencies, deliver cached or newly completed results as tagged lids, and reject mismatched delivery or premature closure. Return the completed root value.\",\n  \"reason\": \"The nested closure discipline directly controls dependency evaluation and result delivery, while memoization avoids repeated subproblems.\"\n}\n```\n\n```python\ndef longest_common_subsequence(X, Y, m, n):\n    memo = {}\n\n    def make_frame(i, j):\n        if i == 0 or j == 0:\n            dependencies = ()\n        elif X[i - 1] == Y[j - 1]:\n            dependencies = ((i - 1, j - 1),)\n        else:\n            dependencies = ((i - 1, j), (i, j - 1))\n        return [(i, j), dependencies, []]\n\n    stack = [make_frame(m, n)]\n\n    def accept_lid(lid):\n        if not stack:\n            raise RuntimeError(\"No open container for result\")\n        _, dependencies, values = stack[-1]\n        if len(values) >= len(dependencies):\n            raise RuntimeError(\"Container is not awaiting a dependency\")\n        key, value = lid\n        if dependencies[len(values)] != key:\n            raise RuntimeError(\"Dependency lid mismatch\")\n        values.append(value)\n\n    while stack:\n        key, dependencies, values = stack[-1]\n\n        if len(values) < len(dependencies):\n            dependency = dependencies[len(values)]\n            if dependency in memo:\n                accept_lid((dependency, memo[dependency]))\n            else:\n                stack.append(make_frame(*dependency))\n            continue\n\n        i, j = key\n        if i == 0 or j == 0:\n            result = 0\n        elif len(dependencies) == 1:\n            result = values[0] + 1\n        else:\n            result = max(values)\n\n        memo[key] = result\n        stack.pop()\n\n        if stack:\n            accept_lid((key, result))\n        else:\n            if key != (m, n):\n                raise RuntimeError(\"Unfinished root enclosure\")\n            return result\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 764,
+    "completion_tokens": 900,
+    "total_tokens": 1664,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 313,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

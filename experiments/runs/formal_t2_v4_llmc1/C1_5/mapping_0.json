@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Build an exact denylist membership index, then traverse the ordered trace, rejecting an item if and only if its identifier belongs to that index and retaining every other item unchanged.",
+  "mapping": "Each character in string is a packet whose identifier is its Unicode code point. Characters in second_string form the denylist. Exact, case-sensitive membership determines rejection; traversal order and all surviving repetitions are preserved.",
+  "plan": "Construct a set from second_string. Scan string in order and join precisely those characters absent from the set. Return string directly when either argument is empty.",
+  "reason": "The filtering decision directly implements denylist membership without normalization or input mutation."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eocv89Dzr59K95AIdftBIEtxvP9PR",
+  "object": "chat.completion",
+  "created": 1795734718,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Binary search maintains two boundaries around a sorted section. Comparing its middle entry with the sought value eliminates the half that cannot contain that value, repeating until a match is found or the section is exhausted.\",\n  \"mapping\": \"The alphabetized directory becomes the sorted distinct Unicode characters of second_string. Each character in string is a sought entry. Two indices mark the candidate section; code-point comparisons determine which half can still contain the character. Only characters whose searches exhaust the section survive.\",\n  \"plan\": \"Sort the distinct characters of second_string. For each character in string, binary-search this directory using inclusive lower and upper indices. Discard the character upon a match; otherwise append it after the search interval becomes empty. Join surviving characters in their original order. Return string directly when either input is empty.\",\n  \"reason\": \"Binary-search membership directly determines filtering, preserving case-sensitive code-point matching, order, and all surviving repetitions without normalization.\"\n}\n```\n\n```python\ndef remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n\n    directory = sorted(set(second_string))\n    survivors = []\n\n    for char in string:\n        low, high = 0, len(directory) - 1\n\n        while low <= high:\n            middle = (low + high) // 2\n            entry = directory[middle]\n\n            if char == entry:\n                break\n            if char < entry:\n                high = middle - 1\n            else:\n                low = middle + 1\n        else:\n            survivors.append(char)\n\n    return \"\".join(survivors)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 731,
+    "completion_tokens": 351,
+    "total_tokens": 1082,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

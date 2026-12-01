@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eod1aowlndzg00b3gvjb0rFKZYGmP",
+  "object": "chat.completion",
+  "created": 1795735118,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Each exact label identifies one accounting entry. Every arrival increments its counter, while its first-arrival ordinal is recorded only on discovery and never changed. Reports rank entries by decreasing count, then increasing first-arrival ordinal.\",\n  \"mapping\": \"The input list is the read-only packet trace, each string is an opaque flow label, and a dictionary stores each word's count and first occurrence. Exact string equality preserves case and empty tokens.\",\n  \"plan\": \"Scan words once, creating accounting entries on first occurrence and incrementing existing counters thereafter. Use heapq.nsmallest to select at most four entries by negative count and first-occurrence ordinal, then return their word-count pairs.\",\n  \"reason\": \"The accounting state and discovery-order tie breaker directly implement the required frequency ranking without mutating the input.\"\n}\n```\n\n```python\nfrom heapq import nsmallest\n\n\ndef count_common(words):\n    accounting = {}\n    for ordinal, word in enumerate(words):\n        if word in accounting:\n            accounting[word][0] += 1\n        else:\n            accounting[word] = [1, ordinal]\n\n    ranked = nsmallest(\n        4,\n        accounting.items(),\n        key=lambda item: (-item[1][0], item[1][1]),\n    )\n    return [(word, data[0]) for word, data in ranked]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 892,
+    "completion_tokens": 300,
+    "total_tokens": 1192,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

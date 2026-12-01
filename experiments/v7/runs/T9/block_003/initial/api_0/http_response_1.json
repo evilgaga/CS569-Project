@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxOX36Vu2tcaz5ZFc10o2mgapswH",
+  "object": "chat.completion",
+  "created": 1795813421,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Dynamic programming with one rolling row and an alphabet-disjointness shortcut.\",\n      \"mechanism\": \"Return zero immediately when prefix alphabets are disjoint, matching the stated workload. Otherwise place the shorter prefix on the column axis and update one DP row while preserving the previous diagonal. Worst-case time is O(m*n); auxiliary space is O(m+n), including prefix copies and alphabet sets.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if set(a).isdisjoint(b):\\n        return 0\\n    if len(a) < len(b):\\n        a, b = b, a\\n    row = [0] * (len(b) + 1)\\n    for x in a:\\n        diagonal = 0\\n        for j, y in enumerate(b, 1):\\n            above = row[j]\\n            if x == y:\\n                row[j] = diagonal + 1\\n            elif row[j - 1] > above:\\n                row[j] = row[j - 1]\\n            diagonal = above\\n    return row[-1]\\n\"\n    },\n    {\n      \"id\": \"sparse_matches\",\n      \"strategy\": \"Sparse matching positions reduced to a longest strictly increasing subsequence.\",\n      \"mechanism\": \"Index each character's positions in the shorter prefix. Process matching positions in descending order for each character of the other prefix, updating increasing-subsequence tails with bisect_left. Descending order prevents reusing one character. Disjoint alphabets generate no updates. With r matching pairs, time is O(m+n+r*log(min(m,n)+1)).\",\n      \"code\": \"from bisect import bisect_left\\n\\ndef longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if len(a) < len(b):\\n        a, b = b, a\\n    positions = {}\\n    for j, char in enumerate(b):\\n        positions.setdefault(char, []).append(j)\\n    tails = []\\n    for char in a:\\n        for j in reversed(positions.get(char, ())):\\n            k = bisect_left(tails, j)\\n            if k == len(tails):\\n                tails.append(j)\\n            else:\\n                tails[k] = j\\n    return len(tails)\\n\"\n    },\n    {\n      \"id\": \"bit_parallel\",\n      \"strategy\": \"Bit-parallel dynamic programming using Python integers.\",\n      \"mechanism\": \"Encode positions in the shorter prefix as per-character bit masks. The state bits represent adjacent differences of a DP row; a shift, subtraction, and masking update that state for each character. Skip characters absent from the masks, so disjoint alphabets require no DP updates. Count final state bits to obtain the length.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if len(a) < len(b):\\n        a, b = b, a\\n    masks = {}\\n    for j, char in enumerate(b):\\n        masks[char] = masks.get(char, 0) | (1 << j)\\n    state = 0\\n    for char in a:\\n        matches = masks.get(char, 0)\\n        if matches:\\n            merged = state | matches\\n            shifted = (state << 1) | 1\\n            state = merged & ~(merged - shifted)\\n    return bin(state).count('1')\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"The three-candidate limit is reached with distinct mechanisms: scalar dynamic programming, sparse-match increasing subsequences, and bit-parallel dynamic programming.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 399,
+    "completion_tokens": 900,
+    "total_tokens": 1299,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

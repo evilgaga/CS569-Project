@@ -1,0 +1,15 @@
+{
+  "task": "T4",
+  "trial": 2,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "A worker places and removes shaped trays from one physical pile.",
+  "relations_evidence": "Placement order induces latest-pending-first removal, correct shape, empty-stack rejection and empty-final acceptance.",
+  "action_evidence": "The ) request after ([ rejects because the top tray is square; adjacent balanced groups can empty then reuse the pile.",
+  "raw_evidence_excerpt": "### Source mechanism: a stack of shaped trays\n\nImagine a worker receiving instructions to place or remove trays. Each tray has one of three shapes: round, square, or curly-edged. Trays form a single pile, so only the top tray can be removed.\n\n**Objects and relations:** The pile holds trays in placement order. Its top is the most recently placed tray that has not yet been removed.\n\n**Actions:** An opening bracket tells the worker to place a tray of the corresponding shape on top. A closing bracket tells the worker to remove a tray of that shape. If the pile is empty, or its top tray has a different shape, the worker rejects the instructions immediately. After all instructions, the worker accepts only if the pile is empty.\n\n**Source-to-target mapping:**\n- Tray shapes → the three bracket types: `()`, `[]`, `{}`.\n- Placing a tray → recording an opening bracket.\n- Removing the matching top tray → matching a closing bracket with the latest unmatched opening bracket.\n- Rejection → `False`; acceptance → `True`.\n\n**Concrete checkable decision:** For `([)]`, the worker places a round tray, then a square tray. The next instruction, `)`, requests a round tray, but the top tray is square. Reject: crossing matches cannot be completed.\n\nAn empty instruction sequence is accepted. Adjacent balanced groups are allowed because the pile may become empty and then be used again. The original instruction string remains unchanged.",
+  "caveats": "Physical narrative may largely restate the target operation; passing minimal criteria does not establish novel domain knowledge or performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxbEvqmCAC2B02mpcDS7vLgnZQBD",
+  "object": "chat.completion",
+  "created": 1795814208,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"Edit-distance diagonal frontier with greedy matching runs\",\n        \"Converts insertion/deletion distance to LCS length\",\n        \"Early empty-prefix and disjoint-alphabet checks\"\n      ],\n      \"evidence\": \"\\\"frontier[diagonal] = x\\\"; \\\"while x < m and y < n and (a[x] == b[y])\\\"; \\\"return (m + n - distance) // 2\\\"\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\n        \"Character-position bit masks\",\n        \"Uses the shorter prefix as the bitset dimension\",\n        \"Skips updates for characters without matches\",\n        \"Returns population count of final state\"\n      ],\n      \"evidence\": \"\\\"masks[c] = masks.get(c, 0) | 1 << j\\\"; \\\"state = merged & ~(merged - shifted)\\\"; \\\"return state.bit_count()\\\"\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"Exhaustively enumerates candidate subsequences in descending length\",\n        \"Tests candidates using greedy forward string searches\",\n        \"Filters characters absent from the other prefix\",\n        \"Enumerates candidates from the shorter filtered string\"\n      ],\n      \"evidence\": \"\\\"for indices in combinations(range(len(a)), length)\\\"; \\\"position = b.find(a[index], position)\\\"; \\\"return length\\\"\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\n        \"Single in-place DP row with saved previous diagonal\",\n        \"Uses the shorter prefix as the row dimension\",\n        \"Early empty-prefix and disjoint-alphabet checks\"\n      ],\n      \"evidence\": \"\\\"row = [0] * (n + 1)\\\"; \\\"above = row[j]\\\"; \\\"row[j] = diagonal + 1\\\"; \\\"diagonal = above\\\"\"\n    },\n    {\n      \"id\": \"B005\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\n        \"Indexes matching positions by character\",\n        \"Processes each character's matching positions in reverse\",\n        \"Maintains increasing-subsequence tails by binary search\",\n        \"Indexes the shorter prefix\"\n      ],\n      \"evidence\": \"\\\"positions.setdefault(Y[j], []).append(j)\\\"; \\\"for j in reversed(positions.get(X[i], ()))\\\"; \\\"k = bisect_left(tails, j)\\\"; \\\"tails[k] = j\\\"\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1359,
+    "completion_tokens": 581,
+    "total_tokens": 1940,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1356,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

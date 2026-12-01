@@ -1,0 +1,554 @@
+[
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C0_1",
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "patience tails and binary search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；二分维护每个可达长度的最小尾值。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "bisect_left(tails,value); replace/append; len(tails)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C0_1\\final.py",
+    "source_sha256": "c5490df02c379dfe968f165fb2448f487cb656c48961a851d5cf8145980fd64c"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C0_2",
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "patience tails and binary search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；二分维护每个可达长度的最小尾值。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "bisect_left(tails,value); replace/append; len(tails)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C0_2\\final.py",
+    "source_sha256": "c5490df02c379dfe968f165fb2448f487cb656c48961a851d5cf8145980fd64c"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C0_3",
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "patience tails and binary search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；二分维护每个可达长度的最小尾值。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "bisect_left(tails,value); replace/append; len(tails)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C0_3\\final.py",
+    "source_sha256": "c5490df02c379dfe968f165fb2448f487cb656c48961a851d5cf8145980fd64c"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C0_4",
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "patience tails and binary search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；二分维护每个可达长度的最小尾值。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "bisect_left(tails,value); replace/append; len(tails)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C0_4\\final.py",
+    "source_sha256": "c5490df02c379dfe968f165fb2448f487cb656c48961a851d5cf8145980fd64c"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C0_5",
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "patience tails and binary search",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；二分维护每个可达长度的最小尾值。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "bisect_left(tails,value); replace/append; len(tails)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C0_5\\final.py",
+    "source_sha256": "c5490df02c379dfe968f165fb2448f487cb656c48961a851d5cf8145980fd64c"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C1_1",
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T10_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "patience tails and binary search",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "有序堆顶上bisect_left寻找首个>=当前值的位置，替换或增堆，等值不增加堆数；返回堆数。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tops = []\n    for key in arr:\n        position = bisect_left(tops, key)\n        if position == len(tops):\n            tops.append(key)\n        else:\n            tops[position] = key\n    return len(tops)\n",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "bisect_left(tops,value); replace tops[position] or append; len(tops)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C1_1\\final.py",
+    "source_sha256": "4f5b36cfd25365605e68049b5843d5f5cceedbf1d4045f134c4c19b19a804fda"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C1_2",
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T10_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "patience tails and binary search",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "有序堆顶上bisect_left寻找首个>=当前值的位置，替换或增堆，等值不增加堆数；返回堆数。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tops = []\n    for value in arr:\n        index = bisect_left(tops, value)\n        if index == len(tops):\n            tops.append(value)\n        else:\n            tops[index] = value\n    return len(tops)\n",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "bisect_left(tops,value); replace tops[position] or append; len(tops)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C1_2\\final.py",
+    "source_sha256": "15d3232f257afad7de80c10315ef8125da797163a0b435d401d3f11eebc80ef1"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C1_3",
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T10_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "patience tails and binary search",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "有序堆顶上bisect_left寻找首个>=当前值的位置，替换或增堆，等值不增加堆数；返回堆数。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tops = []\n    for value in arr:\n        position = bisect_left(tops, value)\n        if position == len(tops):\n            tops.append(value)\n        else:\n            tops[position] = value\n    return len(tops)\n",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "bisect_left(tops,value); replace tops[position] or append; len(tops)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C1_3\\final.py",
+    "source_sha256": "0bbba341b993ac0b7bd9cf59b9175412aee260bd29806398d0bf7f5492366d87"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C1_4",
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T10_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "patience tails and binary search",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "有序堆顶上bisect_left寻找首个>=当前值的位置，替换或增堆，等值不增加堆数；返回堆数。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tops = []\n    for value in arr:\n        position = bisect_left(tops, value)\n        if position == len(tops):\n            tops.append(value)\n        else:\n            tops[position] = value\n    return len(tops)\n",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "bisect_left(tops,value); replace tops[position] or append; len(tops)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C1_4\\final.py",
+    "source_sha256": "0bbba341b993ac0b7bd9cf59b9175412aee260bd29806398d0bf7f5492366d87"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C1_5",
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T10_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "patience tails and binary search",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "有序堆顶上bisect_left寻找首个>=当前值的位置，替换或增堆，等值不增加堆数；返回堆数。",
+    "key_code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tops = []\n    for value in arr:\n        position = bisect_left(tops, value)\n        if position == len(tops):\n            tops.append(value)\n        else:\n            tops[position] = value\n    return len(tops)\n",
+    "execution_trace": "[3,1,2]堆顶依次[3]、[1]、[1,2]，返回2；重复值替换不延长。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "bisect_left(tops,value); replace tops[position] or append; len(tops)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C1_5\\final.py",
+    "source_sha256": "0bbba341b993ac0b7bd9cf59b9175412aee260bd29806398d0bf7f5492366d87"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C2_1",
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D10",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "coordinate compressed tree",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按值排名查询严格较小键的最大可达长度再加1，并写入Fenwick树；输入到达顺序和严格递增关系实际约束状态。",
+    "key_code": "def longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n\n    values = sorted(set(arr))\n    ranks = {value: i + 1 for i, value in enumerate(values)}\n    size = len(values)\n    tree = [0] * (size + 1)\n    answer = 0\n\n    for value in arr:\n        rank = ranks[value]\n\n        best = 0\n        index = rank - 1\n        while index > 0:\n            best = max(best, tree[index])\n            index -= index & -index\n\n        length = best + 1\n        answer = max(answer, length)\n\n        index = rank\n        while index <= size:\n            tree[index] = max(tree[index], length)\n            index += index & -index\n\n    return answer\n",
+    "execution_trace": "[3,1,2]到达3/1/2时更小排名的最长前驱为0/0/1，长度1/1/2，返回2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "index=rank-1; best=max(best,tree[index]); length=best+1; prefix maximum updates",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C2_1\\final.py",
+    "source_sha256": "cdf36e21a5823295612e69d78abd4be8a3290b1a5199daaa78e86ebac905508e"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C2_2",
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D06",
+    "correct": false,
+    "outcome": "code_incorrect",
+    "strategy": "encoded subsequence-length channels and rotation search",
+    "novelty": null,
+    "core_relation_present": true,
+    "mechanism_adherence": false,
+    "reason": "先枚举可达子序列长度对应的2次幂通道，再逐距离测试所有通道恢复，返回周期的log2；机制形式可见，但held-out超时，联合reliability=false。",
+    "key_code": "def longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n\n    ending_channels = []\n    ribbon_channels = set()\n\n    for i, value in enumerate(arr):\n        channels = {2}  # A one-element subsequence has spacing 2**1.\n        for j in range(i):\n            if arr[j] < value:\n                channels.update(\n                    spacing * 2 for spacing in ending_channels[j]\n                )\n        ending_channels.append(channels)\n        ribbon_channels.update(channels)\n\n    # On the conceptual circular ribbon, channel spacing p places\n    # marks precisely at positions divisible by p. A uniform turn d\n    # restores that entire channel if and only if d % p == 0.\n    distance = 1\n    while True:\n        if all(distance % spacing == 0 for spacing in ribbon_channels):\n            return distance.bit_length() - 1\n        distance += 1\n",
+    "execution_trace": "[3,1,2]可达长度1、2编码通道2、4，首次共同恢复距离4，解码2；更大L具有指数距离搜索上界，未确定实际超时发生行。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "channels.update(spacing*2...); all(distance%spacing==0...); distance+=1; bit_length()-1",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C2_2\\final.py",
+    "source_sha256": "1aff198dd9b3a7647e52ce613b7ca06665f5084c95ca1def1ae0b24e660a9339"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C2_3",
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D08",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "coordinate compressed tree",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "将每个可达前驱看作路段，排名前缀树保留最低累计成本，再付-1单位费用；负的最短费用给出最大递增长度。",
+    "key_code": "def longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n\n    values = sorted(set(arr))\n    ranks = {value: i + 1 for i, value in enumerate(values)}\n    size = len(values)\n    tree = [0] * (size + 1)\n    best_cost = 0\n\n    for value in arr:\n        rank = ranks[value]\n\n        predecessor_cost = 0\n        index = rank - 1\n        while index > 0:\n            predecessor_cost = min(predecessor_cost, tree[index])\n            index -= index & -index\n\n        cost = predecessor_cost - 1\n        best_cost = min(best_cost, cost)\n\n        index = rank\n        while index <= size:\n            tree[index] = min(tree[index], cost)\n            index += index & -index\n\n    return -best_cost\n",
+    "execution_trace": "[3,1,2]最小到达费用依次-1、-1、-2，最终取负得2；重复值不能查询自身排名。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "predecessor_cost=min(predecessor_cost,tree[index]); cost=predecessor_cost-1; return -best_cost",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C2_3\\final.py",
+    "source_sha256": "9f525863493842b96e6a30bf896a31b35433c542093ba7ca1f3c4245440cdac9"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C2_4",
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D10",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "coordinate compressed tree",
+    "novelty": 2,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "每个到达值只查询更小排名上的已有展示最大长度，延长并保留最大值；Fenwick查询实际实现来源的最优展示关系。",
+    "key_code": "def longest_increasing_subsequence(arr):\n    if not arr:\n        return 0\n\n    values = sorted(set(arr))\n    ranks = {value: i + 1 for i, value in enumerate(values)}\n    size = len(values)\n    tree = [0] * (size + 1)\n    answer = 0\n\n    for value in arr:\n        rank = ranks[value]\n\n        best = 0\n        index = rank - 1\n        while index > 0:\n            best = max(best, tree[index])\n            index -= index & -index\n\n        length = best + 1\n        answer = max(answer, length)\n\n        index = rank\n        while index <= size:\n            tree[index] = max(tree[index], length)\n            index += index & -index\n\n    return answer\n",
+    "execution_trace": "[3,1,2]先保留长度1在排名3，再在排名1保留1，排名2查询前驱长度1并得到2。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          2
+        ]
+      ],
+      "expected": 2
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "best prefix rank-1; length=best+1; tree[index]=max(tree[index],length)",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t10_v5_llmc1\\C2_4\\final.py",
+    "source_sha256": "cdf36e21a5823295612e69d78abd4be8a3290b1a5199daaa78e86ebac905508e"
+  },
+  {
+    "function": "longest_increasing_subsequence",
+    "implementation": "C2_5",
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D06",
+    "correct": false,
+    "outcome": "unmappable",
+    "strategy": null,
+    "novelty": null,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "模型明确声明旋转恢复只测试循环平移相等，不能直接给出严格递增子序列；拒绝先求LIS再包装周期，未输出备用代码。声明不等于数学上证明所有映射不可能。",
+    "key_code": null,
+    "execution_trace": "例如[3,1,2]和其旋转[1,2,3]的最短恢复周期都为3，但LIS长度分别2、3；周期本身不足以确定答案。",
+    "execution_case": null,
+    "execution_result": null,
+    "human_reviewed": false,
+    "status": "provisional_pending_human"
+  }
+]

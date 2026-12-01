@@ -1,0 +1,28 @@
+{
+  "task": "T7",
+  "condition": "C2",
+  "trial": 2,
+  "workload": {
+    "id": "n10000_mixed",
+    "size": 10000,
+    "distribution": "mixed",
+    "batch": 1
+  },
+  "timing": {
+    "status": "timeout",
+    "timeout_seconds": 15,
+    "memory_limit_mib": 1024
+  },
+  "memory": {
+    "status": "pass",
+    "peak_working_set_bytes": 22659072,
+    "peak_mib": 21.609375,
+    "before_call_rss_bytes": 22040576,
+    "method": "Windows process peak working set including interpreter, input, expected and result",
+    "unit": "bytes"
+  },
+  "source_sha256": "106a4a35459a58bdca8669e7a169c878af6f9d9a94fb0d9a98bd3ab1d00c140d",
+  "evaluator_version": "original-T7",
+  "prompt_version": "v5-llmc1",
+  "utc": "2026-11-27T00:29:36.571660+00:00"
+}

@@ -1,0 +1,41 @@
+{
+  "task": "T10",
+  "mbpp_id": 548,
+  "condition": "C2",
+  "trial": 1,
+  "source_id": "D10",
+  "kind": "real",
+  "config_version": "t10-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Each arriving box extends the longest earlier display whose final box is strictly smaller. Retaining the best display lengths preserves arrival order and strict growth.",
+    "mapping": "Array elements represent arriving boxes. A display is an increasing subsequence. Processing elements left to right enforces arrival order; querying only smaller values enforces strict increase. A Fenwick tree stores the maximum achievable display length by final-value rank.",
+    "plan": "Coordinate-compress the values. For each element, query the Fenwick prefix ending just below its rank, add one, and update its rank with that length. Track the maximum length. Empty input returns zero. Runtime is O(n log n), with O(n) auxiliary space and no input mutation.",
+    "reason": "The prefix maximum selects the best eligible earlier display, and the update records the display formed by appending the current element."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:49:38.717931+00:00",
+  "evaluator_version": "v5.1-safe-getitem"
+}

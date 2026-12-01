@@ -1,0 +1,40 @@
+{
+  "task": "T4",
+  "mbpp_id": 771,
+  "condition": "C2",
+  "trial": 2,
+  "source_id": "D10",
+  "kind": "real",
+  "config_version": "t4-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Maintain the maximum-length selection of arriving values whose arrival order is preserved and whose values are strictly increasing; each value extends an earlier selection with a smaller final value.",
+    "mapping": "First construct the correctly typed expression implied by the input's opening brackets and untyped nesting structure. To compare that candidate with the input, arriving boxes are matching candidate positions, emitted for each input character in descending position order. A strictly increasing selection represents a common subsequence. Descending positions within each character's block prevent selecting that input character twice. The maximum selection has input length exactly when every character matches, so the source mechanism performs the bracket-type validation.",
+    "plan": "Use a stack to reject unmatched opening or closing brackets and construct the expected expression without comparing closing types. Index its character positions. Process input characters in order, feeding their matching positions in reverse order into a strict longest-increasing-subsequence computation using binary-search tails. Accept exactly when its maximum length equals the input length. Empty input is accepted. Worst-case time is O(n² log n), with O(n) auxiliary space.",
+    "reason": "The increasing-subsequence computation is essential to checking closing-bracket types; the preliminary stack checks only nesting shape and constructs the comparison candidate."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 85,
+    "total": 85,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 85,
+    "total": 85,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 315,
+    "total": 315,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:46:20.361656+00:00"
+}

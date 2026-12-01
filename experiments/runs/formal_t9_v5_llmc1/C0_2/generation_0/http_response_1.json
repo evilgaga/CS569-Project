@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoeISWcUelH5OjHnEbCNH6HJukSG5",
+  "object": "chat.completion",
+  "created": 1795740008,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Use dynamic programming with one row, placing the shorter prefix along the row to minimize memory. Each update combines the previous diagonal, previous row, and current row values. Time complexity is O(mn), with O(min(m, n)) auxiliary space.\n\n```python\ndef longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    dp = [0] * (n + 1)\n\n    for i in range(m):\n        diagonal = 0\n        char = X[i]\n        for j in range(1, n + 1):\n            above = dp[j]\n            if char == Y[j - 1]:\n                dp[j] = diagonal + 1\n            elif dp[j - 1] > above:\n                dp[j] = dp[j - 1]\n            diagonal = above\n\n    return dp[n]\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 361,
+    "completion_tokens": 298,
+    "total_tokens": 659,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 78,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

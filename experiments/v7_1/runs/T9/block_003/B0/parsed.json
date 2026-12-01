@@ -1,0 +1,24 @@
+{
+  "selected_id": "C2",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for Unicode prefixes; disjoint alphabets keep the frontier zero.",
+      "cost_prediction": "Mask construction and frontier updates require linear passes, with additional bitmap arithmetic. Predicted competitive at 30 and 300, but unnecessary arithmetic may cost more than C2's unmatched lookups.",
+      "tradeoff": "Compact frontier and strong general-purpose performance, but little benefit from bit parallelism when no matches exist."
+    },
+    {
+      "id": "C2",
+      "fit": "Directly exploits disjoint alphabets: every matching-position batch is empty.",
+      "cost_prediction": "Predicted O(m+n) time on this workload, with index construction followed by dictionary lookups and no endpoint searches. Expected favorable at both 30 and 300.",
+      "tradeoff": "Stores occurrence lists, but avoids quadratic cell evaluation and per-character frontier arithmetic. Match-heavy inputs would increase work."
+    },
+    {
+      "id": "C3",
+      "fit": "Correct, but does not exploit the absence of matching symbols.",
+      "cost_prediction": "Evaluates 900 cells at 30 by 30 and 90,000 cells at 300 by 300. Predicted slower than the sparse-match approach, especially at 300.",
+      "tradeoff": "Straightforward recurrence with linear row storage and predictable costs, but unnecessary quadratic work for disjoint alphabets."
+    }
+  ],
+  "reason": "Commit to C2. Giving both public sizes equal importance, its empty matching batches offer a favorable linear-work path at each size. C1 adds bitmap operations without useful matching work; C3 evaluates every prefix pair. These are predictions based on the supplied strategies, not measured timings."
+}

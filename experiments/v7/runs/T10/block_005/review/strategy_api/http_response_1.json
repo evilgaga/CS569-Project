@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxrpW90jvSgvYWiQPhXj8ZGSqtDx",
+  "object": "chat.completion",
+  "created": 1795815237,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"patience tails and binary search\"],\n      \"features\": [\"Lower-bound search prevents equal values from extending the subsequence\", \"Maintains minimum tails by subsequence length\"],\n      \"evidence\": \"\\\"index = bisect_left(tails, value)\\\"; \\\"tails.append(value)\\\" or \\\"tails[index] = value\\\"; \\\"return len(tails)\\\"\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\"Coordinate-compressed bit-parallel subsequence state, without a tree\", \"Non-increasing input early return\", \"Returns population count of final bit state\"],\n      \"evidence\": \"\\\"positions = {value: index for index, value in enumerate(sorted(set(arr)))}\\\"; \\\"state = union & ~(union - shifted)\\\"; \\\"return state.bit_count()\\\"\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"quadratic endpoint dynamic programming\"],\n      \"features\": [\"One length per input endpoint\", \"Strict predecessor comparison\", \"Empty and non-increasing input early returns\"],\n      \"evidence\": \"\\\"lengths = [1] * n\\\"; \\\"for j in range(i)\\\"; \\\"if arr[j] < arr[i]: lengths[i] = max(lengths[i], lengths[j] + 1)\\\"\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"coordinate compressed tree\"],\n      \"features\": [\"Fenwick tree storing prefix maxima\", \"Queries ranks strictly below the current value\", \"Point maximum updates propagate upward\"],\n      \"evidence\": \"\\\"index = rank - 1\\\"; \\\"best = max(best, tree[index])\\\"; \\\"index -= index & -index\\\"; \\\"tree[index] = max(tree[index], current)\\\"; \\\"index += index & -index\\\"\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 816,
+    "completion_tokens": 415,
+    "total_tokens": 1231,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,28 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "35fe054f7d5a1298d418575f1e0cdf0b97ab026d569a884233b5574668eea7bb",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": false,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": false,
+    "no_code_or_answer_encoding": true
+  },
+  "evidence": {
+    "binary_search_tails": "Both versions specify the same tails invariant, lower-bound search, replacement/appending, equality handling, complexity, and return behavior. Routing slots merely rename tails entries rather than supplying an independently described routing mechanism. The alignment text unexpectedly references input lengths 100 and 3000.",
+    "quadratic_endpoint_dp": "Both versions convey identical endpoint DP initialization, exhaustive earlier-position comparisons, strict eligibility, and maximization. Scheduler dependencies provide a recognizable computing interpretation, although eligibility is defined directly by the target task.",
+    "compressed_prefix_max": "Both versions name the Fenwick tree and convey identical rank compression, strict-prefix queries, maximum updates, and complexity. The telemetry index largely relabels the target's ranks and input occurrences rather than describing a distinct source mechanism."
+  },
+  "issues": [
+    "Reject provisionally: the routing and telemetry analogies are predominantly computing-themed renamings of the target algorithms, not independently grounded source mechanisms. The three target algorithms themselves are distinct.",
+    "The binary_search_tails alignment references 'the stated lengths 100 and 3000', but neither length is stated in the task contract or paired stimulus text. This introduces unexplained input-specific metadata; no measured timing is provided.",
+    "Algorithmic information in each shared core is shared equally and is not an asymmetric disclosure.",
+    "This is provisional LLM review, not human approval."
+  ],
+  "utc": "2026-11-27T21:21:21.472980+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Heapify a private queue snapshot, then repeatedly remove its minimum timestamp until the dispatch budget or queue is exhausted, preserving duplicate records and leaving the original queue unchanged.",
+  "mapping": "Input integers act as event timestamps, each occurrence is a separate pending record, and n is the dispatch budget. A minimum heap of a copied input ensures each removal produces the next smallest value, including repeated occurrences.",
+  "plan": "Return an empty list immediately for a zero budget. Otherwise copy list1, heapify the copy, and pop its minimum min(n, len(list1)) times into the result.",
+  "reason": "The heap-based dispatch transition directly produces the required ascending values without mutating the input."
+}

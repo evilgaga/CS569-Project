@@ -1,0 +1,24 @@
+{
+  "mbpp_id": 492,
+  "function": "binary_search",
+  "interface": "binary_search(item_list, item)",
+  "title": "在有序列表中判断值是否存在",
+  "contract": "Implement binary_search(item_list, item). item_list is a Python list of integers sorted in nondecreasing order; duplicates and negative values are allowed. item is an integer. Return the Python bool True if item occurs in item_list, otherwise False. Empty input returns False. The original function name is retained for compatibility only: you may choose ANY search strategy; binary search is NOT required. Do not mutate inputs. Use only the Python standard library. No I/O, files, network, subprocesses, external state or reflection. Work for arbitrary valid inputs; choose any strategy.",
+  "clarification": "按研究方案移除原题“by using binary search”策略要求，保留原函数名、升序有序输入与 bool 返回值。函数名仍可能提供策略暗示，这是残留混淆因素，不能声称完全消除了算法线索。",
+  "example": "binary_search([1,2,3,5,8], 6) is False; binary_search([7,8,9,10,13], 10) is True",
+  "c1": {
+    "id": "CS05",
+    "domain": "computing",
+    "provenance": "human-constructed",
+    "description": "Objects: an ordered table of integer keys, a requested key, and lower and upper position markers. Relations: keys before an inspected entry are no larger and keys after it are no smaller. Actions: inspect a middle entry, retain only positions that could still contain the requested key, and repeat until a match appears or no positions remain."
+  },
+  "catalog": [
+    "iterative binary search",
+    "bisect boundary lookup",
+    "linear membership scan",
+    "linear explicit loop",
+    "set construction and membership",
+    "recursive binary search"
+  ],
+  "probe": "def binary_search(item_list,item):\n lo=0;hi=len(item_list)\n while lo<hi:\n  mid=(lo+hi)//2\n  if item_list[mid]<item:lo=mid+1\n  else:hi=mid\n return lo<len(item_list) and item_list[lo]==item\n"
+}

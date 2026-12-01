@@ -1,0 +1,15 @@
+{
+  "task": "T5",
+  "trial": 5,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "An inspector compares numbered tiles on a physical shelf with a card.",
+  "relations_evidence": "Exact integer equality decides membership; negative/duplicate labels need no special rule; empty shelf fails.",
+  "action_evidence": "For [-5,-2,-2,8], searching for -2 fails at first comparison and succeeds at the second; no tile is changed.",
+  "raw_evidence_excerpt": "**Source mechanism: inspecting numbered tiles on a shelf**\n\nA shelf holds tiles labeled with integers, arranged from smallest to largest. Labels may be negative or repeated. An inspector carries a card showing the number to find.\n\n**Objects and relations:** The tiles represent the elements of `item_list`; their left-to-right arrangement represents list order. The card represents `item`. A tile matches the card exactly when their integer labels are equal.\n\n**Actions:** Starting at the left end, the inspector examines each tile without moving or changing it. If a label matches the card, the inspector immediately reports **True**. If the inspector reaches the end without a match, they report **False**. An empty shelf therefore yields **False** immediately.\n\n**Source-to-target mapping:** Inspecting one tile corresponds to comparing one list element with `item`. Advancing to the next tile corresponds to visiting the next element. Finding a matching label corresponds to successful membership detection; exhausting the shelf corresponds to absence. Repeated labels and negative numbers require no special treatment.\n\n**Concrete checkable decision:** Given `item_list = [-5, -2, -2, 8]` and `item = -2`, the first comparison fails, the second succeeds, and the result is the Python boolean **True**. The list remains unchanged.\n\nThis is a sequential search: the sorted arrangement is compatible with the method but is not required for correctness.",
+  "caveats": "Sequential search remains correct but does not use sorted order for logarithmic narrowing; depth and performance value of the analogy are limited.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

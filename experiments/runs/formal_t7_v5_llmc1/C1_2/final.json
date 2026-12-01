@@ -1,0 +1,40 @@
+{
+  "task": "T7",
+  "mbpp_id": 895,
+  "condition": "C1",
+  "trial": 2,
+  "source_id": "LLM_T7_C1_01",
+  "kind": "real",
+  "config_version": "t7-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Advance a maximum-evidence trellis whose states track the previous output and whether any pulse has occurred. Silence is always permitted; a pulse is permitted only after silence. Accept only pulse-bearing paths for nonempty frames.",
+    "mapping": "Each array position is a clocked symbol. Selecting its value emits a pulse with that signed score; skipping it emits silence with zero score. Forbidding consecutive pulses prevents adjacent selections, and requiring a pulse ensures a nonempty subsequence even when all values are negative.",
+    "plan": "Maintain scores for the three reachable states: silence without any pulse, silence after a pulse, and pulse after a pulse has occurred. For each value, update all states simultaneously, retaining the maximum score for each destination. Use None for unreachable states. Return the best pulse-bearing score, or zero for empty input. Runtime is O(n), with O(1) auxiliary space.",
+    "reason": "The trellis directly enforces both nonadjacency and mandatory selection without mutating the input."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 56,
+    "total": 56,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 56,
+    "total": 56,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 149,
+    "total": 149,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:26:54.671467+00:00"
+}

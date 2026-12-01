@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoybPFzwF4XIPjPMWMFfzgyu8enbf",
+  "object": "chat.completion",
+  "created": 1795818063,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Compute the longest common subsequence between the input and its sorted distinct values using bit-parallel dynamic programming. Every common subsequence is strictly increasing, and every strictly increasing input subsequence is common to both sequences.\",\n      \"mechanism\": \"Replace the supplied tails, position-predecessor, and Fenwick mechanisms with an LCS bitset recurrence. Preserve input-order processing and nonmutation. Sorting distinct values excludes repeated values from the target, enforcing strictness. Each bit records an adjacent LCS-row increment; their final population count is the answer. Python integer operations process multiple target positions together.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    masks = {value: 1 << i for i, value in enumerate(sorted(set(arr)))}\\n    state = 0\\n    for value in arr:\\n        matches = state | masks[value]\\n        shifted = (state << 1) | 1\\n        state = matches & ~(matches - shifted)\\n    return state.bit_count()\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Returning one additional distinct family: bit-parallel LCS. The supplied mechanisms duplicate the frozen families; alternate implementations of LCS or prefix-maximum structures are not counted as additional discoveries.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2071,
+    "completion_tokens": 497,
+    "total_tokens": 2568,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2068,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 203,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

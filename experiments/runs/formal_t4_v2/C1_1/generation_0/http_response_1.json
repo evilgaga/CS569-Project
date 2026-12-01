@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eobvrv9sJmaTx4ndPQkVLsxMKVaSO",
+  "object": "chat.completion",
+  "created": 1795730919,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Mapping: Opening brackets represent started calls, and closing brackets represent completion events. A stack holds unfinished call records. Each completion must match the latest pending call’s type; mismatches are rejected. Acceptance requires no unfinished calls.\n\nPlan: Scan once, pushing opening brackets. For each closing bracket, reject if the stack is empty or its top has the wrong type; otherwise pop it. Return whether the stack is empty. This implements the source’s latest-pending-record comparison in O(n) time and O(n) worst-case space.\n\n```python\ndef check_expression(exp):\n    stack = []\n    matching = {')': '(', ']': '[', '}': '{'}\n\n    for bracket in exp:\n        if bracket in '([{':\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n\n    return not stack\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 426,
+    "completion_tokens": 180,
+    "total_tokens": 606,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

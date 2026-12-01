@@ -1,0 +1,41 @@
+{
+  "task": "T2",
+  "mbpp_id": 18,
+  "condition": "C2",
+  "trial": 1,
+  "source_id": "D05",
+  "kind": "real",
+  "config_version": "t2-v3-mandatory",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Binary search maintains two boundaries around a sorted section. Comparing its middle entry with the sought value either finds it or eliminates the half that cannot contain it, repeating until the section is empty.",
+    "mapping": "The directory becomes the sorted distinct Unicode characters in second_string. Each character in string is a sought entry. Binary search determines whether that character occurs in the directory; only absent characters survive. Python's character ordering and equality operate consistently on Unicode code points without normalization.",
+    "plan": "Sort the distinct characters of second_string. For each character in string, use bisect_left to perform binary search and check the returned position for equality. Join absent characters in their original traversal order, preserving all surviving repetitions. Return string directly when either input is empty.",
+    "reason": "Binary-search membership directly decides which characters survive, preserving both the mandatory mechanism and the filtering contract."
+  },
+  "outcome": "code_correct_pending_mechanism_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "mechanism_adherence": null,
+  "utc": "2026-11-26T22:36:25.942151+00:00"
+}

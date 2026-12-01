@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eof1xjIZ0YEaK7wd7WRcP5MYklJO6",
+  "object": "chat.completion",
+  "created": 1795742829,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"candidates\": [\n    {\n      \"source_domain\": \"computing: network protocol parsing\",\n      \"title\": \"Failure-Link State in a Streaming Frame Recognizer\",\n      \"description\": \"Objects: A protocol recognizer maintains a received symbol sequence and a table of fallback states. Relations: Each state records the longest proper prefix that also ends the sequence processed so far. Actions: Extend matching states, follow fallback links after mismatches, and use the final overlap to propose a repeating frame width, accepting it only when whole frames fit.\",\n      \"core_mechanism\": \"Build prefix-overlap information incrementally using failure links. Subtract the final longest proper overlap from the sequence length to obtain a proposed period. Accept that period only if it divides the total length; otherwise retain the whole sequence length. Handle an empty sequence separately.\",\n      \"mapping_rationale\": \"A restoring rotation corresponds to an exact repeating unit whose length divides the string length. Prefix-overlap state identifies a candidate without independently testing every shift. Symbols must be Unicode code points, with exact equality and no normalization.\"\n    },\n    {\n      \"source_domain\": \"computing: storage deduplication\",\n      \"title\": \"Divisor-Restricted Repeated-Extent Verification\",\n      \"description\": \"Objects: A storage deduplicator examines an extent, possible block widths, and references into its original contents. Relations: An extent composed entirely of identical blocks must have a block width dividing its total size. Actions: Enumerate eligible widths in increasing order, compare each position with its corresponding position in the first block, and stop at the first complete verification.\",\n      \"core_mechanism\": \"Enumerate divisors of the sequence length in ascending order. For each divisor, verify exact repetition against the initial block, stopping verification immediately upon a mismatch. The first passing width is minimal. The full length always passes for a nonempty sequence.\",\n      \"mapping_rationale\": \"Any restoring shift induces repetition with a fundamental width dividing the length, so the smallest restoring distance can be found among divisors. This mechanism chooses arithmetic candidate filtering followed by direct verification rather than maintaining overlap states. Comparisons operate on code points rather than encoded bytes.\"\n    },\n    {\n      \"source_domain\": \"computing: bitmap query processing\",\n      \"title\": \"Intersecting Bitmap Constraints Over Circular Offsets\",\n      \"description\": \"Objects: A bitmap query engine stores one occurrence bitmap per distinct symbol and a bitmap of surviving circular offsets. Relations: An offset survives a position constraint only when the shifted position contains the required symbol. Actions: Translate occurrence bitmaps into allowed offset masks, intersect those masks across positions, then select the smallest surviving positive offset, representing a full cycle separately.\",\n      \"core_mechanism\": \"Represent positions and possible circular shifts as integer bitmaps. For each sequence position, circularly align its symbol's occurrence bitmap so set bits identify compatible shifts, then intersect with surviving shifts. Among the final nonzero shifts choose the smallest; if none exist, return the full length. Empty input is separate.\",\n      \"mapping_rationale\": \"Each position imposes an exact equality constraint on every possible restoring shift. Bitmap intersection enforces all constraints simultaneously instead of checking candidates serially. Zero denotes the identity shift and is excluded from selection. Unicode symbols serve as exact dictionary keys. Large alphabets can make the bitmap representation costly.\"\n    }\n  ]\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 416,
+    "completion_tokens": 817,
+    "total_tokens": 1233,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 114,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

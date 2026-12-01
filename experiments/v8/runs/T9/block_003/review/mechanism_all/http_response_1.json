@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozWLeN28uHcSNC9RY92anUTyHfS0",
+  "object": "chat.completion",
+  "created": 1795821593,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"source_ids\": [\"S_POSTINGS\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": null,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, character-keyed masks realize positional membership indexing and per-character probes. Bitwise updates substitute for descending posting visits and endpoint searches; the supplied rolling-row mechanism is absent.\",\n      \"execution_example\": \"For indexed prefix 'aba', masks associate 'a' with bits 0 and 2; a scanned 'a' retrieves that mask.\",\n      \"ambiguity\": \"Input roles are exchanged. Membership transfer is visible; correspondence between bitwise ordering and the supplied positional-chain decisions remains unresolved.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"source_ids\": [\"S_POSTINGS\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": null,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, masks retain exact character-to-position membership, and get probes retrieve indexed matches. Scalar dependency preservation and backward-list endpoint updates are not implemented.\",\n      \"execution_example\": \"With indexed prefix 'aba', scanning 'b' retrieves a mask containing only position 1 before the bitwise state update.\",\n      \"ambiguity\": \"Rejecting posting-list traversal does not remove the visible membership-index transfer. The replacement ordering mechanism is outside the supplied derivation.\"\n    },\n    {\n      \"id\": \"B003\",\n      \"source_ids\": [\"S_POSTINGS\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": null,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, integer masks implement the supplied key-to-position membership relation and indexed probing actions. Frontier subtraction replaces, rather than implements, descending visits and minimal-endpoint searches.\",\n      \"execution_example\": \"Building masks for 'aba' records both 'a' positions together; a later 'a' probe retrieves those positions in one integer.\",\n      \"ambiguity\": \"The declared membership transfer is source-visible. Equivalence of frontier operations to the supplied ordering decisions is not established by this audit.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"source_ids\": [\"S_LINE\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, one mutable row retains upper entries while left and diagonal scalars preserve live dependencies. Upper is saved before overwrite, traversal is left-to-right, and replacement uses strict left-greater comparison.\",\n      \"execution_example\": \"At each column, upper receives row[j] before replacement; diagonal then receives that saved upper for the next column.\",\n      \"ambiguity\": \"Labels concern the visible storage-lifetime transfer, not correctness outcomes. Image arithmetic and hardware behavior are not imported.\"\n    },\n    {\n      \"id\": \"B005\",\n      \"source_ids\": [\"S_LINE\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, the code realizes one-row dependency retention: above is saved, row[j-1] supplies current left, and diagonal carries the displaced predecessor. Swapping inputs selects the shorter row width.\",\n      \"execution_example\": \"Before row[j] changes, above captures its old value; after the update, diagonal becomes above for the next iteration.\",\n      \"ambiguity\": \"Reversed input orientation preserves the mapped storage roles. These labels describe implementation structure only.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"source_ids\": [\"S_LINE\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally, upper, left, and diagonal explicitly represent the mapped dependency window. Each old entry is read before overwrite; diagonal and left advance afterward. Input swapping reduces retained row width.\",\n      \"execution_example\": \"Each iteration reads upper, assigns row[j], then advances diagonal to upper and left to the assigned value.\",\n      \"ambiguity\": \"The postings mechanism is explicitly rejected and absent. Positive labels apply only to the visible rolling-row storage-lifetime mechanism.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4672,
+    "completion_tokens": 1024,
+    "total_tokens": 5696,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 4669,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 82,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

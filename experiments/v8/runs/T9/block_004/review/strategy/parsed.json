@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Empty-prefix early return",
+        "Shorter prefix indexed by character positions",
+        "Reverse matching-position traversal",
+        "Binary-search endpoint updates"
+      ],
+      "evidence": "`postings.setdefault(character, []).append(j)` indexes matches; `reversed(postings.get(character, ()))` and `bisect_left(endpoints, position)` maintain subsequence endpoints; `return len(endpoints)`."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Empty-prefix early return",
+        "Shorter prefix used for row width",
+        "Disjoint-alphabet early return",
+        "Single in-place row with saved diagonal"
+      ],
+      "evidence": "`row = [0] * (n + 1)`; `upper = row[j]`; `row[j] = diagonal + 1`; `row[j] = row[j - 1]`; `diagonal = upper`."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Empty-prefix early return",
+        "Shorter prefix used for bit positions",
+        "Disjoint-alphabet early return",
+        "Character bitmasks",
+        "Population count via binary-string counting"
+      ],
+      "evidence": "`masks[ch] = masks.get(ch, 0) | 1 << j`; `state = combined & ~(combined - (state << 1 | 1))`; `return bin(state).count('1')`."
+    },
+    {
+      "id": "B004",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Empty-prefix early return",
+        "Shorter prefix used for row width",
+        "Disjoint-alphabet early return",
+        "Single in-place row with saved diagonal and left values"
+      ],
+      "evidence": "`row = [0] * (len(b) + 1)`; `upper = row[j]`; `value = diagonal + 1`; `row[j] = value`; `diagonal = upper`; `left = value`."
+    },
+    {
+      "id": "B005",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Empty-prefix early return",
+        "Shorter prefix indexed by character positions",
+        "Reverse matching-position traversal",
+        "Binary-search endpoint updates",
+        "Prefix access without slicing"
+      ],
+      "evidence": "`positions[char].append(j)` records matches; `reversed(positions.get(X[i], ()))` traverses them; `bisect_left(endpoints, position)` selects endpoint updates; `return len(endpoints)`."
+    },
+    {
+      "id": "B006",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Empty-prefix early return",
+        "Shorter prefix used for row width",
+        "Disjoint-alphabet early return",
+        "Single in-place row with saved diagonal and left values"
+      ],
+      "evidence": "`row = [0] * (n + 1)`; `value = diagonal + 1`; `value = above if above > left else left`; `row[j] = value`."
+    }
+  ]
+}

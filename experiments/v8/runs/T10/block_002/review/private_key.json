@@ -1,0 +1,26 @@
+[
+  {
+    "arm": "A",
+    "candidate": 1,
+    "source_id": "tails",
+    "code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        index = bisect_left(tails, value)\n        if index == len(tails):\n            tails.append(value)\n        else:\n            tails[index] = value\n    return len(tails)\n",
+    "mechanism": "S_PATHS retained: smaller tails dominate larger tails at equal lengths; different lengths remain separate. Retain lower-bound replacement and append actions. Equality replaces rather than extends. Reject database cost tolerances and richer comparison rules because only subsequence length and tail determine future extension usefulness.",
+    "blind_id": "B001"
+  },
+  {
+    "arm": "D",
+    "candidate": 1,
+    "source_id": "binary_search_tails",
+    "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        position = bisect_left(tails, value)\n        if position == len(tails):\n            tails.append(value)\n        else:\n            tails[position] = value\n    return len(tails)\n",
+    "mechanism": "Retain bisect_left, replacement of the first tail greater than or equal to the value, and append when no such tail exists. These actions enforce strict increase, including duplicates. Retain separate storage to avoid input mutation. Reject quadratic scans and coordinate compression as unnecessary work.",
+    "blind_id": "B002"
+  },
+  {
+    "arm": "M",
+    "candidate": 1,
+    "source_id": "tails_bisect",
+    "code": "from bisect import bisect_left\n\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        i = bisect_left(tails, x)\n        if i == len(tails):\n            tails.append(x)\n        else:\n            tails[i] = x\n    return len(tails)\n",
+    "mechanism": "Retain S_PATHS: process input order, preserve minimum tails by length, and replace the first tail >= x. Equality replaces rather than extends. No mechanism changes are needed; separate frontier storage preserves the input.",
+    "blind_id": "B003"
+  }
+]

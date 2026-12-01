@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozbrKIshj5YRCPKLMnn1TCENf2Rf",
+  "object": "chat.completion",
+  "created": 1795821935,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"A\",\n      \"strategy\": \"Maintain the smallest possible tail for each strictly increasing subsequence length.\",\n      \"mechanism\": \"Retain plan A's separate tails list and bisect_left replacement relation: equal values replace rather than extend. Reject quadratic predecessor scanning because its work is unnecessary on both public sizes. Input is never modified.\",\n      \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for value in arr:\\n        index = bisect_left(tails, value)\\n        if index == len(tails):\\n            tails.append(value)\\n        else:\\n            tails[index] = value\\n    return len(tails)\\n\"\n    },\n    {\n      \"id\": \"B\",\n      \"strategy\": \"Maintain minimum tails with a first-tail replacement fast path for decreasing values.\",\n      \"mechanism\": \"Retain plan B's minimum-tail invariant and value <= tails[0] replacement action. Initialize on the first iteration; otherwise retain bisect_left for remaining values. This avoids binary-search calls on decreasing inputs while preserving strictness and leaving the input untouched.\",\n      \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for value in arr:\\n        if not tails:\\n            tails.append(value)\\n        elif value <= tails[0]:\\n            tails[0] = value\\n        else:\\n            index = bisect_left(tails, value)\\n            if index == len(tails):\\n                tails.append(value)\\n            else:\\n                tails[index] = value\\n    return len(tails)\\n\"\n    }\n  ],\n  \"selected_id\": \"A\",\n  \"comparisons\": [\n    {\n      \"id\": \"A\",\n      \"reason\": \"On decreasing lengths 100 and 3000, performs one bounded-size tails operation per element: O(n) time and O(1) auxiliary space. Generally O(n log n) time and O(n) space. Its simpler control flow avoids additional fast-path branches.\"\n    },\n    {\n      \"id\": \"B\",\n      \"reason\": \"Also O(n) time and O(1) space for decreasing lengths 100 and 3000. Replaces binary-search calls with explicit branches and first-tail assignments. This may alter constants, but no measured superiority is claimed.\"\n    }\n  ],\n  \"selection_reason\": \"Commit A before tests or timing. Both equally weighted decreasing sizes keep tails at length one, yielding linear work and constant auxiliary storage. Retain the simpler standard-library mechanism; B's additional branches have no established constant-factor advantage.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 887,
+    "completion_tokens": 577,
+    "total_tokens": 1464,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

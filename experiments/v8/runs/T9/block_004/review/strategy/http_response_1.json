@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozSYJtdN5L0KTxl6XaKOq1ALFVMX",
+  "object": "chat.completion",
+  "created": 1795821358,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"Empty-prefix early return\", \"Shorter prefix indexed by character positions\", \"Reverse matching-position traversal\", \"Binary-search endpoint updates\"],\n      \"evidence\": \"`postings.setdefault(character, []).append(j)` indexes matches; `reversed(postings.get(character, ()))` and `bisect_left(endpoints, position)` maintain subsequence endpoints; `return len(endpoints)`.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"Empty-prefix early return\", \"Shorter prefix used for row width\", \"Disjoint-alphabet early return\", \"Single in-place row with saved diagonal\"],\n      \"evidence\": \"`row = [0] * (n + 1)`; `upper = row[j]`; `row[j] = diagonal + 1`; `row[j] = row[j - 1]`; `diagonal = upper`.\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"Empty-prefix early return\", \"Shorter prefix used for bit positions\", \"Disjoint-alphabet early return\", \"Character bitmasks\", \"Population count via binary-string counting\"],\n      \"evidence\": \"`masks[ch] = masks.get(ch, 0) | 1 << j`; `state = combined & ~(combined - (state << 1 | 1))`; `return bin(state).count('1')`.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"Empty-prefix early return\", \"Shorter prefix used for row width\", \"Disjoint-alphabet early return\", \"Single in-place row with saved diagonal and left values\"],\n      \"evidence\": \"`row = [0] * (len(b) + 1)`; `upper = row[j]`; `value = diagonal + 1`; `row[j] = value`; `diagonal = upper`; `left = value`.\"\n    },\n    {\n      \"id\": \"B005\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"Empty-prefix early return\", \"Shorter prefix indexed by character positions\", \"Reverse matching-position traversal\", \"Binary-search endpoint updates\", \"Prefix access without slicing\"],\n      \"evidence\": \"`positions[char].append(j)` records matches; `reversed(positions.get(X[i], ()))` traverses them; `bisect_left(endpoints, position)` selects endpoint updates; `return len(endpoints)`.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"Empty-prefix early return\", \"Shorter prefix used for row width\", \"Disjoint-alphabet early return\", \"Single in-place row with saved diagonal and left values\"],\n      \"evidence\": \"`row = [0] * (n + 1)`; `value = diagonal + 1`; `value = above if above > left else left`; `row[j] = value`.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1518,
+    "completion_tokens": 689,
+    "total_tokens": 2207,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1515,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

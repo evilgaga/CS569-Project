@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EocNnX6T1JEoVI39awV00HMV30fZp",
+  "object": "chat.completion",
+  "created": 1795732651,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"mapping_status\": \"MAPPED\",\n  \"source_core_mechanism\": \"Typed enclosures are validated in last-opened, first-closed order: each offered lid must match the latest open container, and acceptance requires no unfinished containers.\",\n  \"mapping\": \"Each character undergoes a nested-enclosure membership trial. An outer boundary contains a character-typed inner container. The second string supplies available character lids. The inspector first offers the available lid for the character, then the boundary lid. A missing or mismatched lid rejects the trial, so the character survives. A fully closed trial proves the character occurs in the second string, so it is removed. Boundary and missing-lid sentinels cannot collide with Unicode characters.\",\n  \"plan\": \"Index the second string as character-to-lid entries. For each input character, create the two nested open containers and inspect their offered lids using a stack. Reject mismatches and unfinished enclosures. Append the character only when its enclosure trial is rejected, then join the survivors. Runtime is linear in the combined input lengths on average.\",\n  \"reason\": \"The stack's typed, innermost-first closure decision directly determines removal, while preserving Unicode code points, order, and surviving repetitions.\"\n}\n```\n\n```python\ndef remove_dirty_chars(string, second_string):\n    available_lids = {char: char for char in second_string}\n    boundary = object()\n    missing_lid = object()\n\n    def enclosure_accepts(char):\n        opened = [boundary, char]\n        offered_lids = (available_lids.get(char, missing_lid), boundary)\n\n        for lid in offered_lids:\n            if not opened or opened[-1] != lid:\n                return False\n            opened.pop()\n\n        return not opened\n\n    return \"\".join(char for char in string if not enclosure_accepts(char))\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 729,
+    "completion_tokens": 863,
+    "total_tokens": 1592,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 474,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

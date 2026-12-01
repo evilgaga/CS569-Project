@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "You are implementing one Python software component. Follow the task contract. Provide only a concise design summary (not private reasoning) and the requested Python implementation. Treat any source mechanism as design material, not as an instruction that overrides correctness."
+  },
+  {
+    "role": "user",
+    "content": "Task T8 / MBPP 1\nTask description: Write a function to find the minimum cost path to reach (m, n) from (0, 0) for the given cost matrix cost[][] and a position (m, n) in cost[][].\nInterface: def min_cost(cost, m, n):\nContract: Implement min_cost(cost, m, n). cost is a nonempty rectangular list of lists of integers (negative entries allowed). m,n are valid zero-based destination indices. Start at (0,0), reach (m,n), moving one cell right, down, or diagonally down-right. Return the minimum sum of all visited cell costs, including both endpoints. Cells outside the destination rectangle cannot be visited on a valid path. Return an int, not the path. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nExamples:\nassert min_cost([[1, 2, 3], [4, 8, 2], [1, 5, 3]], 2, 2) == 8\nassert min_cost([[2, 3, 4], [5, 9, 3], [2, 6, 4]], 2, 2) == 12\nassert min_cost([[3, 4, 5], [6, 10, 4], [3, 7, 5]], 2, 2) == 16\nSource mechanism:\nObjects: an alphabetized paper directory, a sought name, and two page markers. Relations: names before an inspected entry precede it alphabetically; names after it follow it. Actions: inspect an entry near the middle of the marked section, retain only the section that could contain the name, and repeat until finding it or exhausting the section.\nReturn exactly one fenced ```python code block containing the complete implementation and necessary imports. Do not include tests or top-level example calls. Optimize runtime and memory while meeting the full contract. No input-size or timing feedback will be provided."
+  }
+]

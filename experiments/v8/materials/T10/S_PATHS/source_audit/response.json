@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozTU0CiDG5yeziMrGdXzhCYAAQoc",
+  "object": "chat.completion",
+  "created": 1795821416,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"source_id\": \"S_PATHS\",\n  \"source_sufficiency\": \"grounded\",\n  \"independent_goal\": true,\n  \"mechanism_coherent\": true,\n  \"evidence\": \"The supplied card identifies a concrete query-optimization problem and a coherent dominance-pruning mechanism: compare alternatives by relevant properties, discard dominated plans, and retain useful incomparable plans. Its specific source location and explicit comparison boundaries provisionally support independent grounding.\",\n  \"limitations\": \"Assessment relies on the supplied researcher paraphrase and provenance; the linked source was not independently verified. No target was supplied, so target independence cannot be conclusively established. Safe transfer requires a target-specific proof that pruning preserves future-useful alternatives.\",\n  \"human_reviewed\": false\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 407,
+    "completion_tokens": 158,
+    "total_tokens": 565,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

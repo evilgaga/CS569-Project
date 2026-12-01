@@ -1,0 +1,50 @@
+[
+  {
+    "arm": "A",
+    "candidate": 1,
+    "source_id": "bitset",
+    "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n    masks = {}\n    bit = 1\n    for i in range(m):\n        ch = X[i]\n        masks[ch] = masks.get(ch, 0) | bit\n        bit <<= 1\n    state = 0\n    for j in range(n):\n        matches = masks.get(Y[j], 0)\n        union = state | matches\n        state = union & ~(union - ((state << 1) | 1))\n    return state.bit_count()\n",
+    "mechanism": "Use established bit-parallel LCS rather than either supplied mapping. Retain exact character-position membership from S_POSTINGS, but replace posting traversal and endpoint searches with integer operations. State bits encode adjacent DP-length differences; neither database execution nor image filtering transfers.",
+    "blind_id": "B001"
+  },
+  {
+    "arm": "M",
+    "candidate": 2,
+    "source_id": "rolling_row",
+    "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if n > m:\n        X, Y = Y, X\n        m, n = n, m\n\n    row = [0] * (n + 1)\n    for i in range(m):\n        c = X[i]\n        diagonal = 0\n        left = 0\n        for j in range(1, n + 1):\n            upper = row[j]\n            if c == Y[j - 1]:\n                value = diagonal + 1\n            elif left > upper:\n                value = left\n            else:\n                value = upper\n            row[j] = value\n            diagonal = upper\n            left = value\n    return row[n]\n",
+    "mechanism": "Retain S_LINE's equality/diagonal relation, mismatch maximum, saved upper value, and strict left-greater comparison. Change orientation to minimize row storage. Reject S_POSTINGS traversal because dense matching pairs offer no predictable benefit for the stated alphabet.",
+    "blind_id": "B002"
+  },
+  {
+    "arm": "D",
+    "candidate": 1,
+    "source_id": "bitset",
+    "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(m):\n        ch = X[i]\n        masks[ch] = masks.get(ch, 0) | bit\n        bit <<= 1\n\n    state = 0\n    for j in range(n):\n        matches = masks.get(Y[j], 0)\n        combined = state | matches\n        state = combined & ~(combined - ((state << 1) | 1))\n    return state.bit_count()\n",
+    "mechanism": "Retain character-keyed masks, the standard bit-parallel recurrence, and final population count. Retain shorter-prefix orientation to limit integer width. Reject sparse-match enumeration because the supplied small alphabet implies many matching pairs.",
+    "blind_id": "B003"
+  },
+  {
+    "arm": "M",
+    "candidate": 1,
+    "source_id": "bitset",
+    "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    masks = {}\n    bit = 1\n    for i in range(m):\n        c = X[i]\n        masks[c] = masks.get(c, 0) | bit\n        bit <<= 1\n\n    frontier = 0\n    for j in range(n):\n        matches = masks.get(Y[j], 0)\n        combined = frontier | matches\n        shifted = (frontier << 1) | 1\n        frontier = combined & ~(combined - shifted)\n    return frontier.bit_count()\n",
+    "mechanism": "Replace S_LINE cell updates with an established bit-vector recurrence encoding adjacent LCS-length increments. Reject S_POSTINGS match-by-match traversal because a shared small alphabet can produce dense matches. Retain exact equality, prefix bounds, local state, and length-only output.",
+    "blind_id": "B004"
+  },
+  {
+    "arm": "D",
+    "candidate": 2,
+    "source_id": "rolling_dp",
+    "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n\n    row = [0] * (m + 1)\n    for j in range(n):\n        ch = Y[j]\n        diagonal = 0\n        left = 0\n        for i in range(1, m + 1):\n            above = row[i]\n            if X[i - 1] == ch:\n                value = diagonal + 1\n            else:\n                value = above if above >= left else left\n            row[i] = value\n            diagonal = above\n            left = value\n    return row[m]\n",
+    "mechanism": "Retain equal-character diagonal extension and unequal-character maximum relations. Retain one-row storage and early empty-prefix handling. Reject bit packing in this baseline to keep each DP transition directly explicit.",
+    "blind_id": "B005"
+  },
+  {
+    "arm": "A",
+    "candidate": 2,
+    "source_id": "rolling_dp",
+    "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    if m > n:\n        X, Y = Y, X\n        m, n = n, m\n    row = [0] * (m + 1)\n    for j in range(n):\n        diagonal = 0\n        ch = Y[j]\n        for i in range(1, m + 1):\n            upper = row[i]\n            if X[i - 1] == ch:\n                row[i] = diagonal + 1\n            elif row[i - 1] > upper:\n                row[i] = row[i - 1]\n            diagonal = upper\n    return row[m]\n",
+    "mechanism": "Retain S_LINE's storage-lifetime relation and upper, left, diagonal dependencies. Equality extends the diagonal; otherwise select left only when strictly larger than upper. Change retained image samples to DP lengths. Reject convolution arithmetic and hardware throughput claims because they do not describe LCS.",
+    "blind_id": "B006"
+  }
+]

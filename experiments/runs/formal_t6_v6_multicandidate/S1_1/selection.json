@@ -1,0 +1,23 @@
+{
+  "status": "SELECTED",
+  "selected_id": "T6_B1_A1",
+  "evaluations": [
+    {
+      "id": "T6_B1_A1",
+      "mechanism": "Build prefix-function failure links, derive a candidate period from the longest proper border, and accept it only if it divides the string length.",
+      "fit_reason": "A restoring left rotation corresponds exactly to a repeating block whose length divides the input length. The longest-border construction yields the minimum candidate period. Python string indexing compares Unicode code points exactly without normalization.",
+      "time_complexity": "O(n) worst-case time through amortized failure-link traversal; O(1) for empty input.",
+      "space_complexity": "O(n) auxiliary space for prefix lengths.",
+      "python_cost": "Predictable Python-level indexing, comparisons, integer operations, and list storage. Unicode indexing may create temporary one-character strings. No substring copies or external libraries are required. Costs are predictions, not measurements.",
+      "applicable_regimes": "Applies to lengths 100 and 10000, repeated-block strings, and strings without a short restoring period. Exact case-sensitive Unicode matching is preserved.",
+      "rejection_or_advantage": "Provides deterministic linear work across both workload families. It builds the entire prefix table even for obvious repetitions or early apparent mismatches, but avoids repeated rotation construction and potentially quadratic comparisons."
+    }
+  ],
+  "ranking": [
+    "T6_B1_A1"
+  ],
+  "selection_reason": "The sole supplied source directly matches the required minimum restoring rotation through the equivalence between restoring shifts and exact repeating periods. Its failure-link core provides linear worst-case time for both repeated-block and nonperiodic inputs at both public lengths. The auxiliary prefix table and Python-loop overhead are acceptable predicted costs; no benchmark claims are needed.",
+  "selected_core": "Compute the prefix function using failure links. For nonempty length n, let p be n minus the final prefix-function value. Return p when n is divisible by p; otherwise return n. Return zero for empty input.",
+  "mapping": "The payload is the input Unicode string. Symbols are code points accessed by indexing. Prefix lengths record longest proper prefix/suffix matches. Failure links reuse earlier matches after mismatches. The final border determines the candidate block length, and divisibility establishes whether repeating that block covers the entire string and thus restores it under left rotation.",
+  "plan": "Implement find_Rotations with the required parameter name. Handle empty input first. Allocate a prefix-length list, scan from the second character, follow previously computed failure links on mismatches, and extend on equality. Derive the candidate period and apply the divisibility check. Return an integer without modifying the input or performing I/O."
+}

@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "T6_B4_A1",
+  "evaluations": [
+    {
+      "id": "T6_B4_A3",
+      "mechanism": "Build symbol occurrence bitmaps, translate them into cyclic-offset constraints, intersect eligible offsets, and select the smallest positive survivor.",
+      "fit_reason": "Exact code-point occurrence masks can characterize every restoring rotation. Offset zero must map to the full length, and empty input needs explicit handling.",
+      "time_complexity": "Worst-case O(n * ceil(n / w)) bitmap-word operations, with additional bitmap construction costs; w is the bigint digit width.",
+      "space_complexity": "Up to O(k*n) bits for k distinct-symbol masks, plus O(n) bits for temporary masks.",
+      "python_cost": "Bigint operations execute in C, but repeated shifts, masks, immutable bigint allocation, and dictionary lookups add overhead. Unicode diversity increases storage.",
+      "applicable_regimes": "Handles both lengths and both periodic and non-short-period strings. Candidate elimination can terminate early, but highly repetitive strings may retain many alignments.",
+      "rejection_or_advantage": "Reject: computes and maintains sets of alignments when only the smallest period is needed; weaker worst-case costs and more intricate cyclic bookkeeping."
+    },
+    {
+      "id": "T6_B4_A2",
+      "mechanism": "Enumerate divisors of the length in increasing order and validate each candidate width by comparing consecutive chunks against the initial chunk.",
+      "fit_reason": "A restoring minimum rotation is exactly a repeating chunk width dividing the length. Exact substring equality preserves Unicode semantics; empty input needs explicit handling.",
+      "time_complexity": "O(sqrt(n) + n*tau(n)) worst-case upper bound using divisor enumeration; tau(n) is the divisor count.",
+      "space_complexity": "O(n + tau(n)) with temporary chunk slices and a divisor list.",
+      "python_cost": "Substring comparisons run largely in C, potentially favorable at these lengths. Slicing allocates copies; failed widths incur repeated scanning and allocation.",
+      "applicable_regimes": "Works for both lengths and families. Small repeating blocks can succeed quickly; non-short-period strings can reject candidates early, although late mismatches cause redundant scans.",
+      "rejection_or_advantage": "Competitive predicted practical costs, but data-dependent repeated validation lacks the selected method's linear worst-case guarantee."
+    },
+    {
+      "id": "T6_B4_A1",
+      "mechanism": "Compute prefix failure links, derive a candidate period from the final longest proper border, and accept it only if it divides the length.",
+      "fit_reason": "The final border yields the shortest possible repeating width; divisibility distinguishes a complete repetition from a partial overlap. Exact code-point comparisons satisfy the contract.",
+      "time_complexity": "O(n) worst-case time.",
+      "space_complexity": "O(n) auxiliary space for prefix lengths.",
+      "python_cost": "A Python-level scan performs indexing, integer-list access, and comparisons. These overheads may exceed C-level chunk checks on favorable inputs, but total fallback work remains linear.",
+      "applicable_regimes": "Uniformly applicable to lengths 100 and 10000, repeated blocks, and strings without a short restoring period, including arbitrary Unicode.",
+      "rejection_or_advantage": "Select: predictable linear work, straightforward correctness mapping, and no alignment enumeration or repeated whole-string validation."
+    }
+  ],
+  "ranking": [
+    "T6_B4_A1",
+    "T6_B4_A2",
+    "T6_B4_A3"
+  ],
+  "selection_reason": "Commit to T6_B4_A1. Its failure-link core directly identifies the minimum repeating unit in linear worst-case time, with modest linear storage at both public lengths. Chunk validation may benefit from CPython's C-level comparisons but can revisit substantial input across candidate divisors. Bitmap constraints introduce larger storage and alignment-processing costs without a contract-specific benefit. These are complexity and overhead predictions, not benchmark results.",
+  "selected_core": "Construct the prefix-function table by extending the current matching prefix and following previously computed failure links on mismatches. For nonempty input, let p be the length minus the final prefix value. Return p when it divides the length; otherwise return the full length.",
+  "mapping": "Stream symbols correspond to Python Unicode code points. Recognized prefixes and fallback links become prefix-function entries. The final overlap proposes a repeating frame width. A width restoring the string must tile its length exactly; the shortest valid tiling width is also the smallest positive restoring left rotation. Empty input maps to zero.",
+  "plan": "Implement find_Rotations with the required parameter and no external effects. Return zero immediately for empty input. Allocate a prefix-length table, scan the remaining positions using failure-link recovery, derive the candidate period, and apply the divisibility check. Return an integer without changing the input. Use only this selected core, with no alternative algorithm or fallback implementation."
+}

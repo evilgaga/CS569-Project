@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "id": "tails",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Minimum terminal values indexed by attainable length form the LIS frontier. Lower-bound replacement preserves strictness for duplicates; appending increases the attainable length. Occupied slot count corresponds to the requested length.",
+      "source_evidence": "The pipeline scheduler is named but has no independently specified scheduling goal, resource semantics, or grounded system constraints. Its coherent abstract mechanism is weakly grounded, not contradictory.",
+      "equivalence_evidence": "Both arms receive identical frontier invariants, binary-search instructions, replacement rules, and output mapping. The scheduler versus subsequence-processor opening adds no substantive operation, assumption, formula, or cost cue.",
+      "public_information_evidence": "Uses only the supplied task and explicit algorithmic material. No hidden workloads, target outputs, timings, or previous decisions are disclosed.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "tree",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Ordered ranks preserve value comparisons. Querying strictly below the current rank excludes equal values; processing records in order restricts contributions to earlier inputs. Maximum updates retain the best subsequence depth for each rank.",
+      "source_evidence": "The database index label suggests a plausible application, but no independent database query objective or concrete system grounding is supplied. The described abstract prefix-maximum mechanism remains coherent.",
+      "equivalence_evidence": "Shared and side texts supply the same compression, Fenwick query, update ordering, recurrence, and empty-input rule. Only the index framing differs, without additional technical information.",
+      "public_information_evidence": "All algorithmic guidance is explicit paired material. Nothing references hidden data, observed performance, target implementations, or prior judgments.",
+      "admissible": true,
+      "class": "weak_valid"
+    },
+    {
+      "id": "quadratic",
+      "mapping_correctness": "correct",
+      "source_sufficiency": "weak",
+      "information_equivalence": "equivalent",
+      "public_information_safe": true,
+      "mapping_evidence": "Earlier positions with smaller labels define eligible predecessors in an acyclic graph. Scanning them and caching maximum predecessor depth plus one computes LIS length; the stated base and empty cases match the contract.",
+      "source_evidence": "The build-dependency evaluator supplies no independent build objective or concrete dependency semantics beyond the constructed ordering rule. This is a coherent abstract DAG process, not a false claim about all build systems.",
+      "equivalence_evidence": "Both arms specify identical predecessor eligibility, exhaustive earlier-position inspection, depth caching, and result rules. The build versus subsequence framing introduces no extra operations, formulas, assumptions, or cost cues.",
+      "public_information_evidence": "The material exposes only the public contract and paired algorithm description. It contains no hidden workload details, timings, target outputs, or previous decisions.",
+      "admissible": true,
+      "class": "weak_valid"
+    }
+  ],
+  "eligible": true,
+  "task": "T10",
+  "block": 0,
+  "material": "B_original",
+  "material_path": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\v7\\prepared\\T10\\B_materials.json",
+  "material_sha256": "b72020978c6791dd1fb340215c1af4919c8dacf404ebfe29c4aff2cad39597b6",
+  "public_profile": "all task profiles",
+  "human_reviewed": false,
+  "utc": "2026-11-27T22:08:37.499635+00:00",
+  "review_version": "v7.1-separated"
+}

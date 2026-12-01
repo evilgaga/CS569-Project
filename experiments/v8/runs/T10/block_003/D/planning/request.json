@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Controlled planning pilot. Use only supplied context. No hidden tests or timings. Concise design justifications, not private reasoning. You may retain known good strategies, optimize constants/storage, or change strategy. Do not invent novelty or force an invalid mapping."
+    },
+    {
+      "role": "user",
+      "content": "Task contract: Implement longest_increasing_subsequence(arr). arr is a Python list of integers. Return the length of a longest strictly increasing subsequence, preserving input order without requiring contiguity. Equal values cannot extend a subsequence. Empty list gives 0. Return an int, not a subsequence. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nInterface: longest_increasing_subsequence(arr)\nPublic examples: [\"assert longest_increasing_subsequence([10, 22, 9, 33, 21, 50, 41, 60]) == 5\", \"assert longest_increasing_subsequence([3, 10, 2, 1, 20]) == 3\", \"assert longest_increasing_subsequence([50, 3, 10, 7, 40, 80]) == 4 \"]\nPublic workload profile: Random integers with duplicates, lengths 100 and 3000 matter equally.\nPlan up to three candidate approaches for these public workload families and BOTH sizes. Return JSON {plans:[{id,strategy,fit,cost_prediction,mechanism_choice}],selection_criteria:string}. Each field <=45 words. Discuss known efficient options and avoid unnecessary novelty. No target code, test feedback or measured claims."
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

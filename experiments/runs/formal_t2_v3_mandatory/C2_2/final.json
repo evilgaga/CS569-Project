@@ -1,0 +1,41 @@
+{
+  "task": "T2",
+  "mbpp_id": 18,
+  "condition": "C2",
+  "trial": 2,
+  "source_id": "D06",
+  "kind": "real",
+  "config_version": "t2-v3-mandatory",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "A circular arrangement is shifted uniformly through positive distances in increasing order; the first shift restoring the entire arrangement is reported.",
+    "mapping": "For each distinct candidate character, construct a circular binary ribbon: an initial zero followed by one mark per character in second_string, indicating equality with the candidate. The initial zero ensures that the ribbon is constant exactly when the candidate is absent. Its first restoring rotation is therefore one exactly when the candidate should survive; otherwise it is greater than one.",
+    "plan": "Double each ribbon to represent circular rotations. Use bytes.find starting at offset one to locate the earliest positive offset whose full window equals the original ribbon. This searches possible restoring offsets in increasing order. Cache the resulting survival decision for each distinct input character, and append every surviving occurrence in original order.",
+    "reason": "The first restoring rotation directly determines survival. The zero sentinel prevents an all-matching second string from being confused with absence. Character comparisons remain case-sensitive Unicode code-point comparisons."
+  },
+  "outcome": "code_correct_pending_mechanism_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "mechanism_adherence": null,
+  "utc": "2026-11-26T22:37:05.499563+00:00"
+}

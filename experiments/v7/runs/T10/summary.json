@@ -1,0 +1,226 @@
+{
+  "task": "T10",
+  "counts": {
+    "initial": {
+      "submitted": 30,
+      "correct": 30,
+      "blocks_success": 0,
+      "blocks_pending": 0,
+      "added_near_blocks": 0
+    },
+    "A0": {
+      "submitted": 14,
+      "correct": 10,
+      "blocks_success": 0,
+      "blocks_pending": 3,
+      "added_near_blocks": 3
+    },
+    "A1": {
+      "submitted": 0,
+      "correct": 0,
+      "blocks_success": 0,
+      "blocks_pending": 0,
+      "added_near_blocks": 0
+    },
+    "A2": {
+      "submitted": 0,
+      "correct": 0,
+      "blocks_success": 0,
+      "blocks_pending": 0,
+      "added_near_blocks": 0
+    }
+  },
+  "contexts": {
+    "initial": {
+      "planned_blocks": 10,
+      "committed": 10,
+      "zero_candidate_exhaustion": 0,
+      "failures": []
+    },
+    "A0": {
+      "planned_blocks": 10,
+      "committed": 10,
+      "zero_candidate_exhaustion": 0,
+      "failures": []
+    },
+    "A1": {
+      "planned_blocks": 10,
+      "committed": 0,
+      "zero_candidate_exhaustion": 0,
+      "failures": [
+        {
+          "block": 1,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 2,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 3,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 4,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 5,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 6,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 7,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 8,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 9,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 10,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        }
+      ]
+    },
+    "A2": {
+      "planned_blocks": 10,
+      "committed": 0,
+      "zero_candidate_exhaustion": 0,
+      "failures": [
+        {
+          "block": 1,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 2,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 3,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 4,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 5,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 6,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 7,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 8,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 9,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        },
+        {
+          "block": 10,
+          "status": "source_unavailable",
+          "included_in_denominator": true
+        }
+      ]
+    }
+  },
+  "accepted_material_blocks": [],
+  "accepted_subset_descriptive": {
+    "A0": {
+      "denominator": 0,
+      "discovery": 0,
+      "pending": 0,
+      "added_near": 0
+    },
+    "A1": {
+      "denominator": 0,
+      "discovery": 0,
+      "pending": 0,
+      "added_near": 0
+    },
+    "A2": {
+      "denominator": 0,
+      "discovery": 0,
+      "pending": 0,
+      "added_near": 0
+    }
+  },
+  "A_effects": [
+    {
+      "contrast": "A1-A2",
+      "pairs": 10,
+      "unit": "paired block",
+      "interval": "percentile bootstrap; exploratory at n=10",
+      "discordant_positive": 0,
+      "discordant_negative": 0,
+      "target_comparison_observed": false,
+      "material_eligible_blocks": 0,
+      "inference_scope": "planned-block protocol availability/discovery; includes material failure, not a pure target-model analogy effect",
+      "planned_pipeline_difference": 0.0,
+      "status": "not_estimable_no_target_observations"
+    }
+  ],
+  "B_paired_logloss_effect": {
+    "pairs": 10,
+    "mean_difference": 0.0,
+    "bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "unit": "paired block",
+    "interval": "percentile bootstrap; exploratory at n=10",
+    "exact_p": 1.0,
+    "test": "paired sign-flip randomization, exchangeability under the null"
+  },
+  "B_paired_nearfast_effect": {
+    "pairs": 10,
+    "mean_difference": 0.0,
+    "bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "unit": "paired block",
+    "interval": "percentile bootstrap; exploratory at n=10",
+    "discordant_positive": 0,
+    "discordant_negative": 0,
+    "exact_p": 1.0
+  },
+  "B_same_choice_pairs": 10,
+  "initial_near_blocks": 10,
+  "human_reviewed": false,
+  "exploratory_material_review": true
+}

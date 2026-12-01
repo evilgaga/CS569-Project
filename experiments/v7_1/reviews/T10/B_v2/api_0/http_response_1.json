@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyPKVJ2pS1ka7QDeu3zYxQAq5VBo",
+  "object": "chat.completion",
+  "created": 1795817314,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"candidates\":[{\"id\":\"tails\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"weak\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Progress depth maps to subsequence length and threshold to terminal value. Smaller terminals preserve all future extensions; first-at-least replacement and equality handling correctly maintain strictly increasing subsequence summaries.\",\"source_evidence\":\"Dominance-pruning search supplies a coherent abstract mechanism, but no independently grounded real-system setting or source goal beyond maintaining these summaries. This is weak grounding, not a contradiction.\",\"equivalence_evidence\":\"Shared core and both presentations supply the same dominance rationale, ordered processing, binary search boundary, replacement/appending rules, equality treatment, and result interpretation. Source terminology adds no substantive operation or cost cue.\",\"public_information_evidence\":\"Uses only the supplied task semantics and an algorithmic explanation. No hidden workloads, target outputs, timings, or prior decisions are disclosed.\"},{\"id\":\"tree\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"grounded\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Records correspond to input items, ordered key ranks to compressed values, and aggregate scores to ending lengths. Querying ranks strictly below the current rank before maximum updates enforces earlier-position and strict-value eligibility.\",\"source_evidence\":\"An online database index provides concrete records, keys, prefix aggregates, queries, and published updates. Its independently described indexing function supports the mapping; using the same Fenwick mechanism is not a defect.\",\"equivalence_evidence\":\"Both total inputs specify rank compression, Fenwick prefix maxima, strict lower-rank queries, incrementing, maximum updates, and retaining the greatest score. Empty-input handling is shared. Database framing introduces no additional computational requirement.\",\"public_information_evidence\":\"All algorithmic details concern the public task. No private evaluation information, measured performance, target outputs, or previous decisions appear.\"},{\"id\":\"quadratic\",\"mapping_correctness\":\"correct\",\"source_sufficiency\":\"grounded\",\"information_equivalence\":\"equivalent\",\"public_information_safe\":true,\"mapping_evidence\":\"Artifacts map to positions, eligible dependencies to earlier smaller values, and dependency depth to ending subsequence length. Positional evaluation and maximum predecessor depth plus one reproduce the LIS recurrence, including singleton and empty cases.\",\"source_evidence\":\"Build-system critical dependency depth supplies a concrete source objective and artifact/dependency structure. Forward edges with increasing compatibility labels define a coherent constructed acyclic build process, not a claim about all build systems.\",\"equivalence_evidence\":\"Both presentations specify positional topological order, inspection of every earlier item, identical eligibility, cached maximum-plus-one recurrence, base cases, and no explicit edge storage. Build terminology adds no substantive operation or assumption.\",\"public_information_evidence\":\"The material contains only public task semantics and the proposed graph-based strategy. It provides no hidden test data, timings, target outputs, or prior adjudication.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2307,
+    "completion_tokens": 625,
+    "total_tokens": 2932,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2304,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 22,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

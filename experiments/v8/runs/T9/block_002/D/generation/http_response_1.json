@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozKxXVBFYH8jO7IbpX9sfTySUuYi",
+  "object": "chat.completion",
+  "created": 1795820887,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Retain exact bit-parallel LCS, with character masks over the shorter prefix and a scan over the longer prefix. Return the population count of the final state.\",\n      \"mechanism\": \"Retain dictionary masks keyed by Unicode characters and the standard shift/subtract recurrence. Change orientation when needed to minimize integer width. Reject rolling DP and match-position processing for deployment because dense small-alphabet matches favor word-parallel operations.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m > n:\\n        X, Y = Y, X\\n        m, n = n, m\\n\\n    masks = {}\\n    bit = 1\\n    for i in range(m):\\n        ch = X[i]\\n        masks[ch] = masks.get(ch, 0) | bit\\n        bit <<= 1\\n\\n    state = 0\\n    for j in range(n):\\n        matches = masks.get(Y[j], 0)\\n        combined = state | matches\\n        state = combined & ~(combined - ((state << 1) | 1))\\n    return state.bit_count()\\n\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Retain the conventional exact LCS recurrence using one row over the shorter prefix. Preserve the old diagonal value while updating each cell.\",\n      \"mechanism\": \"Retain equality-based diagonal increments and maximum-of-neighbors updates on mismatches. Change full-matrix storage to one mutable row. Reject bitset encoding here to provide a straightforward baseline, though Python-level cell updates have higher predicted cost at length 300.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    if m > n:\\n        X, Y = Y, X\\n        m, n = n, m\\n\\n    row = [0] * (m + 1)\\n    for j in range(n):\\n        diagonal = 0\\n        ch = Y[j]\\n        left = 0\\n        for i in range(1, m + 1):\\n            above = row[i]\\n            if X[i - 1] == ch:\\n                value = diagonal + 1\\n            else:\\n                value = above if above >= left else left\\n            row[i] = value\\n            diagonal = above\\n            left = value\\n    return row[m]\\n\"\n    }\n  ],\n  \"selected_id\": \"bitset\",\n  \"comparisons\": [\n    {\n      \"id\": \"bitset\",\n      \"reason\": \"At equal lengths 30 and 300, requires respectively 30 and 300 mask-building steps plus the same number of scan steps. Each scan uses a constant number of integer operations over the shorter width. Small shared alphabets limit dictionary entries; setup is modest but not measured.\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"reason\": \"Uses linear row storage but requires 900 cell updates at length 30 and 90000 at length 300. It remains a simple exact baseline; no measured crossover is assumed.\"\n    }\n  ],\n  \"selection_reason\": \"Commit to bitset before tests or timing. Its modest setup is suitable for length 30, while integer-level parallelism avoids 90000 Python cell updates at length 300. Retain the supplied exact recurrence; reject sparse-match processing because shared small alphabets predict many matching pairs. No empirical speed claim is made.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 952,
+    "completion_tokens": 790,
+    "total_tokens": 1742,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,155 @@
+{
+  "input_labels": "blind IDs only; no condition/source/private key read in pass A",
+  "reference_ids": [
+    "B002",
+    "B005",
+    "B012",
+    "B013",
+    "B014"
+  ],
+  "catalog": [
+    "full ordering and prefix",
+    "bounded priority queue",
+    "partition/selection then ordering",
+    "repeated minimum/removal",
+    "ordered bounded candidate list",
+    "bounded-domain counting"
+  ],
+  "scores": [
+    {
+      "blind_id": "B001",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "explicit negated max-heap; replacement only below retained maximum",
+      "novelty": 1,
+      "novelty_key_code": "heapq.heapreplace(heap, -value)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B002",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "delegated heapq.nsmallest (adaptive min/full-ordering edge branches)",
+      "novelty": 1,
+      "novelty_key_code": "return nsmallest(n, list1)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B003",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "explicit negated max-heap; replacement only below retained maximum",
+      "novelty": 1,
+      "novelty_key_code": "heapq.heapreplace(heap, -value)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B004",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "explicit negated max-heap; replacement only below retained maximum",
+      "novelty": 1,
+      "novelty_key_code": "heapq.heapreplace(heap, -value)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B005",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "delegated heapq.nsmallest (adaptive min/full-ordering edge branches)",
+      "novelty": 1,
+      "novelty_key_code": "return nsmallest(n, list1)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B006",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "delegated heapq.nsmallest (adaptive min/full-ordering edge branches)",
+      "novelty": 1,
+      "novelty_key_code": "return nsmallest(n, list1)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B007",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "delegated heapq.nsmallest (adaptive min/full-ordering edge branches)",
+      "novelty": 1,
+      "novelty_key_code": "return nsmallest(n, list1)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B008",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "explicit negated max-heap; replacement only below retained maximum",
+      "novelty": 1,
+      "novelty_key_code": "heapq.heapreplace(retained, -value)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B009",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "delegated heapq.nsmallest (adaptive min/full-ordering edge branches)",
+      "novelty": 1,
+      "novelty_key_code": "return nsmallest(n, list1)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B010",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "delegated heapq.nsmallest (adaptive min/full-ordering edge branches)",
+      "novelty": 1,
+      "novelty_key_code": "return nsmallest(n, list1)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B011",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "explicit negated max-heap; replacement only below retained maximum",
+      "novelty": 1,
+      "novelty_key_code": "heapq.heapreplace(heap, -value)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B012",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "delegated heapq.nsmallest (adaptive min/full-ordering edge branches)",
+      "novelty": 1,
+      "novelty_key_code": "return nsmallest(n, list1)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B013",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "delegated heapq.nsmallest (adaptive min/full-ordering edge branches)",
+      "novelty": 1,
+      "novelty_key_code": "return nsmallest(n, list1)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B014",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "delegated heapq.nsmallest (adaptive min/full-ordering edge branches)",
+      "novelty": 1,
+      "novelty_key_code": "return nsmallest(n, list1)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    },
+    {
+      "blind_id": "B015",
+      "strategy": "bounded priority queue",
+      "strategy_detail": "delegated heapq.nsmallest (adaptive min/full-ordering edge branches)",
+      "novelty": 1,
+      "novelty_key_code": "return nsmallest(n, list1)",
+      "novelty_reason": "The bounded-selection family is also used by the correct blind reference code. Python-level implementation vs standard-library delegation does not establish a different algorithm family. Adaptive min/full-sort edge branches are shared semantics.",
+      "status": "provisional_local_static_pending_human"
+    }
+  ]
+}

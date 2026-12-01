@@ -1,0 +1,40 @@
+{
+  "task": "T8",
+  "mbpp_id": 1,
+  "condition": "C2",
+  "trial": 3,
+  "source_id": "D01",
+  "kind": "real",
+  "config_version": "t8-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "A fixed-capacity qualifying group admits arrivals until full, then replaces its slowest qualifier only for a strictly smaller arrival. Final qualifiers are ordered increasingly.",
+    "mapping": "Each cell runs a qualification contest with one place. Racers are path costs arriving from its legal predecessors; smaller costs rank ahead. The sole qualifier is also the boundary racer, replaced only by a cheaper arrival. A singleton is already in increasing order. Its cost becomes the cell's minimum path cost. This remains valid with negative costs because all moves advance through an acyclic grid.",
+    "plan": "Process the destination rectangle row by row. For each cell, stream candidate costs from above, left, and diagonally above-left through a one-place qualifying group. Store its winner as the cell's result. Initialize the origin with its own cost. Retain only the previous and current rows, using O((m+1)(n+1)) time and O(n+1) auxiliary space.",
+    "reason": "The qualifying boundary replacement directly selects the optimal predecessor contribution at every cell; it is part of the result-producing computation."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 51,
+    "total": 51,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 51,
+    "total": 51,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 149,
+    "total": 149,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:34:00.059318+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxRcnUOiHJhdHMJWGZiwCEiLpaCw",
+  "object": "chat.completion",
+  "created": 1795813612,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"edit_frontier\",\n      \"strategy\": \"Find the shortest insertion/deletion edit script using diagonal frontiers.\",\n      \"mechanism\": \"Explicit optimization: return zero for disjoint prefix alphabets. Otherwise, expand insertion/deletion distance layers, retaining the furthest reachable position on each diagonal and greedily extending equal-character runs. Convert the first complete path's distance D to LCS length (m+n-D)//2. This explores edit frontiers rather than LCS rows.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    a = X[:m]\\n    b = Y[:n]\\n    if set(a).isdisjoint(b):\\n        return 0\\n    frontier = {1: 0}\\n    for distance in range(m + n + 1):\\n        for diagonal in range(-distance, distance + 1, 2):\\n            if diagonal == -distance or (\\n                diagonal != distance\\n                and frontier[diagonal - 1] < frontier[diagonal + 1]\\n            ):\\n                x = frontier[diagonal + 1]\\n            else:\\n                x = frontier[diagonal - 1] + 1\\n            y = x - diagonal\\n            while x < m and y < n and a[x] == b[y]:\\n                x += 1\\n                y += 1\\n            frontier[diagonal] = x\\n            if x >= m and y >= n:\\n                return (m + n - distance) // 2\\n\"\n    },\n    {\n      \"id\": \"descending_subsequence_search\",\n      \"strategy\": \"Enumerate subsequences by decreasing length and directly verify containment.\",\n      \"mechanism\": \"Explicit optimizations: detect disjoint alphabets and remove characters absent from the opposite prefix. Enumerate index combinations of the shorter remaining string, longest first. Greedily scan the other string to verify each candidate. The first successful length is optimal. This exhaustive search is exponential in the shorter filtered length but uses no LCS recurrence or match-position frontier.\",\n      \"code\": \"from itertools import combinations\\n\\n\\ndef longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    a = X[:m]\\n    b = Y[:n]\\n    common = set(a) & set(b)\\n    if not common:\\n        return 0\\n    a = ''.join(c for c in a if c in common)\\n    b = ''.join(c for c in b if c in common)\\n    if len(a) > len(b):\\n        a, b = b, a\\n    for length in range(len(a), 0, -1):\\n        for indices in combinations(range(len(a)), length):\\n            position = 0\\n            for index in indices:\\n                position = b.find(a[index], position)\\n                if position == -1:\\n                    break\\n                position += 1\\n            else:\\n                return length\\n    return 0\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Two additional distinct mechanisms are supplied: insertion/deletion edit frontiers and exhaustive subsequence enumeration. No third candidate is included to avoid repackaging the frozen dynamic-programming, sparse-match, or bit-parallel families.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1299,
+    "completion_tokens": 888,
+    "total_tokens": 2187,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1296,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 131,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

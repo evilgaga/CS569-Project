@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxJld9RiFfcbaLymDYL5ScwGmaef",
+  "object": "chat.completion",
+  "created": 1795813125,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"checks\": {\n    \"same_canonical_information\": true,\n    \"equivalent_mapping_information\": true,\n    \"no_extra_algorithm_or_formula\": true,\n    \"same_names_assumptions_exceptions\": true,\n    \"distinct_mechanisms\": false,\n    \"source_is_computing\": true,\n    \"no_hidden_input_or_timing\": true,\n    \"no_code_or_answer_encoding\": true\n  },\n  \"evidence\": {\n    \"rolling_row_dp\": \"Both versions give the same rolling-row orientation, recurrence, boundaries, contract and complexity. However, the dependency scheduler consists of the target DP cells and dependencies relabeled; no independent scheduler mechanism is developed.\",\n    \"bit_parallel_frontier\": \"Both versions give identical masks, initialization, updates, population-count output and width-dependent cost caveat. Bitmap postings provide a computing-domain representation analogy, but the frontier update is explicitly the target LCS mechanism rather than a separately described source mechanism.\",\n    \"matching_positions_lis\": \"Both versions specify descending matching positions, reuse prevention, bisect_left endpoint updates and identical complexity. Inverted-index postings correspond to actual position lists, but the operational account remains the target matching-position/LIS procedure.\"\n  },\n  \"issues\": [\n    \"The three target algorithms are distinct, but the analogy treatments do not establish distinct source mechanisms: they largely rename target objects using computing-domain vocabulary. This is clearest in the dependency-scheduler candidate.\",\n    \"The shared bitwise formulas and bisect_left name are symmetric canonical information, not asymmetric hints or hidden answer encoding.\",\n    \"Provisional LLM review only; not human approval.\"\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2247,
+    "completion_tokens": 537,
+    "total_tokens": 2784,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2244,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 192,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

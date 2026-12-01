@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozSIXUbJNwsukvWajp04Jfy6T8BH",
+  "object": "chat.completion",
+  "created": 1795821342,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"source_ids\": [\"S_POSTINGS\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": null,\n      \"primary\": true,\n      \"evidence\": \"Provisionally preserves exact character-to-position membership through bit masks and probes those masks for successive characters. Posting traversal and endpoint searches are replaced by integer operations.\",\n      \"execution_example\": \"For indexed prefix 'aba', the mask for 'a' contains positions zero and two; probing an absent character supplies zero.\",\n      \"ambiguity\": \"Bit masks substitute for positional lists. The supplied sources do not establish the bit-vector recurrence or its dependency interpretation.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"source_ids\": [\"S_LINE\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally realizes dependency-lifetime transfer: reads upper before overwriting, carries it as diagonal, retains current left, and allocates one row along the shorter prefix.\",\n      \"execution_example\": \"Each column saves row[j] as upper, writes value, then assigns diagonal = upper and left = value.\",\n      \"ambiguity\": \"S_POSTINGS traversal is not implemented. Source attribution concerns retained dependency lifetimes, not image arithmetic or hardware behavior.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"source_ids\": [\"S_POSTINGS\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": null,\n      \"primary\": true,\n      \"evidence\": \"Despite rejecting posting traversal, code provisionally realizes indexed membership: character masks retain occurrence positions, and each scanned character retrieves only its corresponding mask.\",\n      \"execution_example\": \"Indexing 'aba' sets two bits for 'a'; masks.get for an absent character returns zero before the frontier update.\",\n      \"ambiguity\": \"The declaration understates retained membership indexing. Neither descending posting traversal nor saved-diagonal storage is visible; the replacement recurrence is independently supplied.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"source_ids\": [\"S_LINE\"],\n      \"relations_preserved\": true,\n      \"actions_preserved\": true,\n      \"decisions_preserved\": true,\n      \"primary\": true,\n      \"evidence\": \"Provisionally preserves live predecessors using one mutable row, saved upper and diagonal values, and left-to-right updates. Swapping inputs selects the shorter retained dimension.\",\n      \"execution_example\": \"On mismatch, row[i] remains upper unless current left is strictly greater; saved upper becomes the next diagonal.\",\n      \"ambiguity\": \"Leaving an entry unchanged implements upper retention without explicit assignment. Image-specific operations and posting-list mechanisms are absent.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4202,
+    "completion_tokens": 603,
+    "total_tokens": 4805,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 4199,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

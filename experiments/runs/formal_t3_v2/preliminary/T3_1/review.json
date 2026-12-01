@@ -1,0 +1,15 @@
+{
+  "task": "T3",
+  "trial": 1,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "A physical clerk handles word-label tickets on a conveyor and ledger rows.",
+  "relations_evidence": "Exact labels including blank/case-distinct labels share one tally; equal tallies use first arrival positions; up to four rows reported.",
+  "action_evidence": "Pear and blank both count two; Pear ranks first because its first arrival precedes blank; pear remains separate.",
+  "raw_evidence_excerpt": "Imagine a clerk counting **word-label tickets** as they arrive along a conveyor belt.\n\n**Objects and relations:** Each ticket bears one exact label. Capitalization matters, and a blank label is a legitimate label. The clerk keeps a ledger with one row per distinct label, recording its tally and the arrival position of its first ticket.\n\n**Actions:** Starting with an empty ledger, the clerk examines tickets in order without altering them. For a label not yet recorded, the clerk creates a row with tally one and the current arrival position. Otherwise, the clerk increases that label’s tally. After all tickets pass, the clerk ranks ledger rows by largest tally first; equal tallies are ranked by earliest recorded arrival. The clerk copies the first four rows—or all rows if fewer exist—onto a results slip, retaining only each label and tally. No tickets means an empty slip.\n\n**Source-to-target mapping:**\n- Conveyor tickets → strings in `words`, in list order.\n- Exact ticket label → case-sensitive string value, including `\"\"`.\n- Ledger tally → occurrence count.\n- First-arrival position → tie-breaking list index.\n- Results slip → a Python list of up to four `(word, count)` tuples.\n\n**Checkable decision:** For `[\"Pear\", \"\", \"pear\", \"\", \"Pear\"]`, `\"Pear\"` and `\"\"` each occur twice. `\"Pear\"` ranks first because it first appeared at position 0, before the blank label at position 1. The result is `[(\"Pear\", 2), (\"\", 2), (\"pear\", 1)]`.",
+  "caveats": "Physical narrative may largely restate the target operation; passing minimal criteria does not establish novel domain knowledge or performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

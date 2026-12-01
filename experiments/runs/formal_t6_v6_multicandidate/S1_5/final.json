@@ -1,0 +1,55 @@
+{
+  "task": "T6",
+  "condition": "S1",
+  "trial": 5,
+  "correct": true,
+  "outcome": "code_correct",
+  "code_generated": true,
+  "selected_id": "T6_B5_A2",
+  "source_id": "T6_B5_A2",
+  "selection": {
+    "status": "SELECTED",
+    "selected_id": "T6_B5_A2",
+    "evaluations": [
+      {
+        "id": "T6_B5_A2",
+        "mechanism": "Enumerate block widths dividing the string length in increasing order. Verify each width by comparing subsequent code points with their corresponding positions in the first block; return the first successful width.",
+        "fit_reason": "The smallest restoring rotation equals the shortest repeated-block width, which divides the length. Exact indexed Unicode comparisons preserve case and code-point identity. Empty input receives the required explicit zero result.",
+        "time_complexity": "O(n + n*d(n)) worst-case upper bound, where d(n) counts divisors. Enumeration scans at most n widths; verification stops at its first mismatch. A successful width requires at most n comparisons.",
+        "space_complexity": "O(1) auxiliary space using ascending width enumeration and indexed comparisons, without divisor lists or string copies.",
+        "python_cost": "Predicted costs are Python integer remainder operations, indexed character access, and loop dispatch. Indexed comparisons avoid bulk allocations but have higher per-character overhead than native string operations. No measurements are claimed.",
+        "applicable_regimes": "Applies to both lengths 100 and 10000. Short repeated blocks permit early success. Strings without short restoring periods reject most candidate widths quickly, although adversarial near-matches can require substantial scanning.",
+        "rejection_or_advantage": "The sole supplied candidate fits directly. Divisibility filtering avoids verifying impossible widths, and immediate mismatch termination avoids unnecessary comparisons. Scanning nondivisor widths still incurs remainder checks; worst-case verification is not guaranteed linear."
+      }
+    ],
+    "ranking": [
+      "T6_B5_A2"
+    ],
+    "selection_reason": "Select the supplied divisor-restricted verification core because it directly characterizes the required minimum positive restoring distance and supports exact Unicode matching with constant auxiliary storage. Predicted performance is suitable for the stated lengths, particularly when short repeated blocks succeed early or incorrect widths mismatch quickly. Its explicit drawback is repeated Python-level verification for adversarial near-periodic strings.",
+    "selected_core": "For nonempty input, consider widths in increasing order, retaining only divisors of the total length. For each proper divisor, compare every subsequent position against the corresponding position in the initial block, stopping on mismatch. Return the first verified width; the full length is always valid.",
+    "mapping": "The extent is the input Unicode string, its size is the code-point length, and candidate block widths are positive divisors. Position i corresponds to position i modulo the width in the initial block. Identical blocks imply a restoring rotation. Conversely, a restoring distance induces a period equal to its greatest common divisor with the length, so the minimum restoring distance is a divisor.",
+    "plan": "Handle the empty string by returning zero. Scan positive widths in ascending order, skipping nondivisors. Verify each proper divisor through direct indexed equality against the initial block, abandoning verification immediately upon mismatch. Return the first passing width, or the full length when reached. Use no mutation, copies, external state, or unrelated fallback algorithm."
+  },
+  "code_repair": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 57,
+    "total": 57,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 151,
+    "total": 151,
+    "failures": []
+  },
+  "kind": "real",
+  "config_version": "v6-multicandidate",
+  "utc": "2026-11-27T01:31:10.551081+00:00"
+}

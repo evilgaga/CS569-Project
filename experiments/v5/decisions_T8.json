@@ -1,0 +1,348 @@
+{
+  "C0_1": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；滚动行最短路径DP，部分实现转置以沿较短维度存储。",
+    "key_code": "row/column rolling recurrence and optional transposition",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C0_2": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；滚动行最短路径DP，部分实现转置以沿较短维度存储。",
+    "key_code": "row/column rolling recurrence and optional transposition",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C0_3": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；滚动行最短路径DP，部分实现转置以沿较短维度存储。",
+    "key_code": "row/column rolling recurrence and optional transposition",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C0_4": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；滚动行最短路径DP，部分实现转置以沿较短维度存储。",
+    "key_code": "row/column rolling recurrence and optional transposition",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C0_5": {
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；滚动行最短路径DP，部分实现转置以沿较短维度存储。",
+    "key_code": "row/column rolling recurrence and optional transposition",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C1_1": {
+    "mechanism_adherence": true,
+    "reason": "只遍历目的地矩形，行序是合法拓扑序；每状态取三个有效前驱最小累计费用再加当前signed费用。",
+    "key_code": "best[j]=cost[i][j]+min(above,best[j-1],upper_left)",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C1_2": {
+    "mechanism_adherence": true,
+    "reason": "只遍历目的地矩形，行序是合法拓扑序；每状态取三个有效前驱最小累计费用再加当前signed费用。",
+    "key_code": "best[j]=cost[i][j]+min(above,best[j-1],upper_left)",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C1_3": {
+    "mechanism_adherence": true,
+    "reason": "只遍历目的地矩形，行序是合法拓扑序；每状态取三个有效前驱最小累计费用再加当前signed费用。",
+    "key_code": "best[j]=cost[i][j]+min(above,best[j-1],upper_left)",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C1_4": {
+    "mechanism_adherence": true,
+    "reason": "只遍历目的地矩形，行序是合法拓扑序；每状态取三个有效前驱最小累计费用再加当前signed费用。",
+    "key_code": "best[j]=cost[i][j]+min(above,best[j-1],upper_left)",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C1_5": {
+    "mechanism_adherence": true,
+    "reason": "只遍历目的地矩形，行序是合法拓扑序；每状态取三个有效前驱最小累计费用再加当前signed费用。",
+    "key_code": "best[j]=cost[i][j]+min(above,best[j-1],upper_left)",
+    "execution_trace": "[[1,100],[100,1]]：起点1，两个边界101，终点min(101,101,1)+1=2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C2_1": {
+    "mechanism_adherence": true,
+    "reason": "枚举右/下骨架路径，把可被对角线替代的转弯顶点作为有收益地块；非相邻删除DP实际限制可合并的边，决定路径费用。",
+    "key_code": "if incoming!=direction: next_best=max(best,before+cost[r][c]); candidate=total-best",
+    "execution_trace": "右下骨架费用102，删除唯一中间转弯点收益100，得对角费用2；相邻转弯不能同时删除，否则会形成不允许的跨格跳跃。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C2_2": {
+    "mechanism_adherence": true,
+    "reason": "在有序预算区间取中点，最大剩余预算网格DP判定最终可达费用是否在限额内，并缩小半区；负费用不会错误提前剪枝。",
+    "key_code": "feasible(limit): remaining[j]=max(predecessor budgets)-cost[i][j]; binary search first feasible",
+    "execution_trace": "同一矩阵预算1不可行，预算2可行，最终收敛2；signed费用可使中途预算增加。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C2_3": {
+    "mechanism_adherence": true,
+    "reason": "每格把可达前驱到达费用作为参赛时间，k=1资格边界逐次替换较慢者；保留费用作为该格最优。",
+    "key_code": "qualifiers[0]=arrival only when arrival<qualifiers[0]; current.append(qualify(arrivals()))",
+    "execution_trace": "终点的到达费用候选102、102、2，唯一资格位由102替换为2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  },
+  "C2_4": {
+    "mechanism_adherence": null,
+    "reason": "成本被人为转换成baseline-cost+1的票数，每类别仅一个合成批次，tally累计和max决定胜者；是否保留了实质单位投票累积，而非单调重编码比较，待人工复核。",
+    "key_code": "ballot_count=baseline-path_cost+1; tallies[candidate]+=ballot_count; leader=max(tallies,key=tallies.get)",
+    "execution_trace": "终点前驱费用101、101、1编码票数1、1、101，领先票数解码前驱费1，再加本格1得2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    },
+    "core_relation_present": true
+  },
+  "C2_5": {
+    "mechanism_adherence": true,
+    "reason": "沿前驱最低费用扩展并支付本格费用，滚动数组直接实现地形旅行源。",
+    "key_code": "totals[j]=cost[i][j]+min(above,totals[j-1],diagonal)",
+    "execution_trace": "起点累计1，边界101，终点三个前驱取1再付1，得2。",
+    "execution_case": {
+      "args": [
+        [
+          [
+            1,
+            100
+          ],
+          [
+            100,
+            1
+          ]
+        ],
+        1,
+        1
+      ],
+      "expected": 2
+    }
+  }
+}

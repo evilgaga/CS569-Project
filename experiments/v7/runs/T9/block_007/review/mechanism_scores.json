@@ -1,0 +1,86 @@
+{
+  "human_reviewed": false,
+  "status": "provisional",
+  "items": [
+    {
+      "id": "B002",
+      "source_ids": [
+        "alphabet_gate_rolling_dp"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": true,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": [
+        "Prefix scope: \"a, b = (X[:m], Y[:n])\".",
+        "Empty-prefix decision: \"if m == 0 or n == 0: return 0\".",
+        "Disjoint-alphabet decision: \"if set(a).isdisjoint(b): return 0\".",
+        "Replacement mechanism: \"for indices in combinations(range(len(a)), length)\" followed by \"position = b.find(a[index], position)\".",
+        "No rolling-row recurrence, packed-bit update, or indexed-match tails maintenance is implemented."
+      ],
+      "execution_example": "For X='ab', Y='ac', m=n=2, the gate passes; length-two enumeration fails and candidate 'a' succeeds, returning 1.",
+      "ambiguity": "Provisional AI review based on code, without measured performance. Exact prefix comparison and the alphabet-gate decisions are preserved, but the exponential enumeration does not preserve A5's fallback time bound. Shorter-prefix selection alone does not realize rolling-row DP. Attribution is to the implemented alphabet gate, not to the other sources' absent mechanisms."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "alphabet_gate_rolling_dp"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": true,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": [
+        "Prefix scope: \"a, b = (X[:m], Y[:n])\".",
+        "Gate decisions: \"if m == 0 or n == 0: return 0\" and \"if set(a).isdisjoint(b): return 0\".",
+        "Replacement state: \"frontier = {1: 0}\" and \"for diagonal in range(-distance, distance + 1, 2)\".",
+        "Exact-match extension: \"while x < m and y < n and (a[x] == b[y])\".",
+        "Replacement output computation: \"return (m + n - distance) // 2\"."
+      ],
+      "execution_example": "For X='ab', Y='ac', m=n=2, the gate passes; the edit frontier reaches the endpoint at distance 2 and returns 1.",
+      "ambiguity": "Provisional AI review based on code, without measured performance. Prefix equality and gate decisions survive, but edit-diagonal dictionaries replace the specified actions. Their storage is not bounded by O(min(m,n)) row storage, so the full A5 relation is not preserved. Neither packed-bit nor sparse-match-chain actions are implemented."
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "alphabet_gate_rolling_dp"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": true,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": [
+        "Prefix scope: \"a, b = (X[:m], Y[:n])\".",
+        "Gate decisions: \"if m == 0 or n == 0: return 0\" and \"if set(a).isdisjoint(b): return 0\".",
+        "Replacement mechanism: \"for distance in range(m + n + 1)\" with \"next_frontier[diagonal] = x\".",
+        "Exact-match extension: \"while x < m and y < n and (a[x] == b[y])\".",
+        "Replacement output computation: \"return (m + n - distance) // 2\"."
+      ],
+      "execution_example": "For X='ab', Y='ac', m=n=2, the frontier reaches the endpoint at edit distance 2 and returns 1.",
+      "ambiguity": "Provisional AI review based on code, without measured performance. The additional terminal return does not change mechanism attribution. Gate decisions are realized, but rolling-row actions and their storage relation are not. The other two sources' distinctive mechanisms are absent."
+    },
+    {
+      "id": "B005",
+      "source_ids": [
+        "alphabet_gate_rolling_dp"
+      ],
+      "relations_preserved": false,
+      "actions_preserved": false,
+      "decisions_preserved": true,
+      "committed_core_realized": false,
+      "primary": false,
+      "evidence": [
+        "Prefix scope: \"a, b = (X[:m], Y[:n])\".",
+        "Gate decisions: \"if m == 0 or n == 0: return 0\" and \"if set(a).isdisjoint(b): return 0\".",
+        "Replacement enumeration: \"for indices in combinations(range(len(a)), length)\".",
+        "Greedy embedding: \"while position < len(b) and b[position] != target: position += 1\".",
+        "Successful enumeration returns through \"else: return length\", not a DP row, bit population count, or tails count."
+      ],
+      "execution_example": "For X='ab', Y='ac', m=n=2, the length-two candidate fails; the length-one candidate 'a' embeds successfully and returns 1.",
+      "ambiguity": "Provisional AI review based on code, without measured performance. Exact prefix comparison and gate decisions are preserved, but exponential combination enumeration violates A5's fallback time relation. Input preservation and local standard-library computation do not establish realization of any supplied complete mechanism."
+    }
+  ]
+}

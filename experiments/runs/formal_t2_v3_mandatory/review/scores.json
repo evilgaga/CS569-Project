@@ -1,0 +1,482 @@
+[
+  {
+    "implementation": "C0_1",
+    "blind_id": "B014",
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "N/A",
+    "correct": true,
+    "strategy": "set membership and stable filter",
+    "novelty": 1,
+    "mechanism_adherence": "N/A",
+    "review_reason": "No analogy source supplied; same set-membership strategy as v2.",
+    "key_code": null,
+    "execution_trace": null,
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C0_2",
+    "blind_id": "B001",
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "N/A",
+    "correct": true,
+    "strategy": "set membership and stable filter",
+    "novelty": 1,
+    "mechanism_adherence": "N/A",
+    "review_reason": "No analogy source supplied; same set-membership strategy as v2.",
+    "key_code": null,
+    "execution_trace": null,
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C0_3",
+    "blind_id": "B004",
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "N/A",
+    "correct": true,
+    "strategy": "set membership and stable filter",
+    "novelty": 1,
+    "mechanism_adherence": "N/A",
+    "review_reason": "No analogy source supplied; same set-membership strategy as v2.",
+    "key_code": null,
+    "execution_trace": null,
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C0_4",
+    "blind_id": "B010",
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "N/A",
+    "correct": true,
+    "strategy": "set membership and stable filter",
+    "novelty": 1,
+    "mechanism_adherence": "N/A",
+    "review_reason": "No analogy source supplied; same set-membership strategy as v2.",
+    "key_code": null,
+    "execution_trace": null,
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C0_5",
+    "blind_id": "B015",
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "N/A",
+    "correct": true,
+    "strategy": "set membership and stable filter",
+    "novelty": 1,
+    "mechanism_adherence": "N/A",
+    "review_reason": "No analogy source supplied; same set-membership strategy as v2.",
+    "key_code": null,
+    "execution_trace": null,
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C1_1",
+    "blind_id": "B013",
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "CS02",
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "MAPPED",
+    "correct": true,
+    "strategy": "set membership and stable filter",
+    "novelty": 1,
+    "mechanism_adherence": true,
+    "review_reason": "The denied registry directly determines removal of matching character occurrences; ordered traversal preserves survivor order and multiplicity. This is the source core, not generic scanning alone.",
+    "key_code": "denied = set(second_string); ... if char not in denied",
+    "execution_trace": "For aAéa! and denied a!, a and ! are rejected, A and é survive in order, giving Aé.",
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C1_2",
+    "blind_id": "B007",
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "CS02",
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "MAPPED",
+    "correct": true,
+    "strategy": "set membership and stable filter",
+    "novelty": 1,
+    "mechanism_adherence": true,
+    "review_reason": "A set implements the denied-tag registry, and the output joins exactly allowed occurrences in their input order.",
+    "key_code": "denied = set(second_string); return ''.join(char for char in string if char not in denied)",
+    "execution_trace": "aAéa! minus registry a! leaves Aé, retaining every allowed occurrence.",
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C1_3",
+    "blind_id": "B008",
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "CS02",
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "MAPPED",
+    "correct": true,
+    "strategy": "set membership and stable filter",
+    "novelty": 1,
+    "mechanism_adherence": true,
+    "review_reason": "The fixed registry is consulted for each occurrence and barred entries are omitted without reordering survivors.",
+    "key_code": "denied = set(second_string); ... char not in denied",
+    "execution_trace": "a and ! are in the registry and omitted; A and é are not and remain ordered.",
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C1_4",
+    "blind_id": "B005",
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "CS02",
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "MAPPED",
+    "correct": true,
+    "strategy": "set membership and stable filter",
+    "novelty": 1,
+    "mechanism_adherence": true,
+    "review_reason": "Registry membership and stable rejection are the executable filtering decision.",
+    "key_code": "set(second_string); ... not in ...",
+    "execution_trace": "Input aAéa!, registry a!: the character sequence of allowed records is Aé.",
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C1_5",
+    "blind_id": "B002",
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "CS02",
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "MAPPED",
+    "correct": true,
+    "strategy": "set membership and stable filter",
+    "novelty": 1,
+    "mechanism_adherence": true,
+    "review_reason": "The supplied registry exclusion and survivor-order relation are implemented directly, even though the strategy is unchanged from C0/v2.",
+    "key_code": "set(second_string); ... if char not in ...",
+    "execution_trace": "Two occurrences of a are both rejected, not merged; A and é survive in that order.",
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C2_1",
+    "blind_id": "B003",
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D05",
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "MAPPED",
+    "correct": true,
+    "strategy": "ordered forbidden symbols and binary membership",
+    "novelty": 2,
+    "mechanism_adherence": true,
+    "review_reason": "The forbidden directory is sorted, and bisect_left performs ordered midpoint/range elimination before equality decides exclusion. This preserves the distinctive directory mechanism rather than replacing it with hash membership. The set is used only to deduplicate during preprocessing.",
+    "key_code": "directory = sorted(set(second_string)); position = bisect_left(directory, char); if position == size or directory[position] != char: survivors.append(char)",
+    "execution_trace": "For forbidden a!, ordered directory is [!,a]. Lookup a finds index 1 and removes it; lookup A returns insertion index 1 but a!=A, so A survives. Library bisect semantics are archived separately.",
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C2_2",
+    "blind_id": "B011",
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D06",
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "MAPPED",
+    "correct": true,
+    "strategy": "restoration-guided filtering",
+    "novelty": 2,
+    "mechanism_adherence": true,
+    "review_reason": "A query-specific sentinel-prefixed binary ribbon is built, and the earliest positive full-pattern match in ribbon+ribbon is used as the first restoring rotation. The predicate period==1 is the actual survival decision. This is a constructive, artificial encoding, not evidence of a natural or efficient transfer; all judgments remain provisional.",
+    "key_code": "ribbon = b'\\x00' + bytes(other == character for other in second_string); first_restoring_rotation = (ribbon + ribbon).find(ribbon, 1); survives[character] = first_restoring_rotation == 1",
+    "execution_trace": "With forbidden a!, query a gives [0,1,0], whose first restoring distance is 3, so a is removed. Query A gives [0,0,0], first distance 1, so A survives. Sentinel 0 prevents all-matching flags from looking constant. Cached decisions retain each surviving occurrence.",
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C2_3",
+    "blind_id": "B012",
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D04",
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "MAPPED",
+    "correct": true,
+    "strategy": "task-relevant typed LIFO filtering",
+    "novelty": 2,
+    "mechanism_adherence": null,
+    "review_reason": "Borderline: the code genuinely checks a typed top-of-stack and pops in LIFO order, and that Boolean controls filtering. However, the two-level enclosure and always-matching outer boundary are constructed solely around a dictionary get; no variable nesting from the task must be resolved. Under the frozen rule excluding vacuous push/pop it is unclear whether this is meaningful source transfer or a mechanism-shaped wrapper. Do not count as strict success before human review; do not silently mark false either.",
+    "key_code": "available_lids.get(char, missing_lid); opened = [boundary, char]; offered_lids = (..., boundary); if not opened or opened[-1] != lid: return False; opened.pop()",
+    "execution_trace": "For blocked a, offered inner lid a matches and pops, then boundary matches and pops, so a is removed. For allowed A, missing_lid mismatches the inner A and A survives. The outer frame always matches whenever reached; review must decide whether the nesting relation is substantive.",
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C2_4",
+    "blind_id": "B006",
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D05",
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "MAPPED",
+    "correct": true,
+    "strategy": "ordered forbidden symbols and binary membership",
+    "novelty": 2,
+    "mechanism_adherence": true,
+    "review_reason": "The manual while loop maintains an ordered candidate interval, inspects its midpoint and eliminates the impossible half. Its found/exhausted result determines removal, directly preserving the directory source core.",
+    "key_code": "forbidden = sorted(set(second_string)); while low <= high: middle = (low + high)//2; ... high = middle-1 / low = middle+1; else: survivors.append(char)",
+    "execution_trace": "For directory [!,a], query A compares with ! then a, exhausting the interval and surviving; query a matches and breaks, so it is not appended.",
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  },
+  {
+    "implementation": "C2_5",
+    "blind_id": "B009",
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D02",
+    "outcome": "code_correct_pending_mechanism_review",
+    "mapping_status": "MAPPED",
+    "correct": true,
+    "strategy": "set membership and stable filter",
+    "novelty": 1,
+    "mechanism_adherence": true,
+    "review_reason": "The checkpoint source is structurally aligned with stable forbidden-character filtering; set membership implements the prohibited register and original traversal preserves admission order.",
+    "key_code": "prohibited = set(second_string); return ''.join(char for char in string if char not in prohibited)",
+    "execution_trace": "For aAéa! with prohibited a!, both a occurrences and ! are barred, leaving Aé. No strategy change is needed when source and ordinary solution already coincide.",
+    "execution_case": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "unmappability_review": null,
+    "human_reviewed": false,
+    "status": "provisional_local_case_review_pending_human"
+  }
+]

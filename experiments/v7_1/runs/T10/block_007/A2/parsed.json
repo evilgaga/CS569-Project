@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "bit_parallel_lcs",
+      "strategy": "Reduce strict LIS to the longest common subsequence between the input and its sorted distinct values. Compute the LCS length using integer bitsets, processing many dynamic-programming columns per operation. This is a different family from tails search, endpoint comparisons, and Fenwick prefix maxima.",
+      "mechanism": "Preserve the interface, strictness, input immutability, and operational restrictions. Replace the supplied algorithms' recurrences and data structures with bit-parallel LCS. Sorted distinct reference values prevent duplicate extension. Each input value updates a bitset encoding adjacent LCS-row differences; its final population count is the answer. Integer operations scale with bitset width.",
+      "code": "def longest_increasing_subsequence(arr):\n    values = sorted(set(arr))\n    masks = {value: 1 << index for index, value in enumerate(values)}\n    state = 0\n    for value in arr:\n        matches = state | masks[value]\n        shifted = (state << 1) | 1\n        state = matches & ~(matches - shifted)\n    return state.bit_count()\n"
+    }
+  ],
+  "exhaustion_reason": "One additional distinct strategy is provided. LCS against sorted distinct values enforces both original order and strict increase. Alternative search or prefix-maximum data structures risk duplicating the frozen families; no claim of exhaustive algorithm discovery is made."
+}

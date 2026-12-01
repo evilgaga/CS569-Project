@@ -1,0 +1,15 @@
+{
+  "task": "T5",
+  "trial": 2,
+  "outside_computing": true,
+  "relations_fit": true,
+  "inspectable_action": true,
+  "source_evidence": "Numbered painted stones on a physical shelf and a caretaker.",
+  "relations_evidence": "Distinct stone positions may have equal or negative labels; membership and empty-shelf behavior match the Boolean contract.",
+  "action_evidence": "Searching [-5,-2,-2,8] for -2 succeeds at the second stone and stops without repainting or moving stones.",
+  "raw_evidence_excerpt": "**Source mechanism: inspecting numbered stones on a shelf**\n\nImagine a shelf of stones, each painted with an integer. Numbers increase or stay equal from left to right. A caretaker receives a requested number and inspects the stones one by one.\n\n- **Objects:** The shelf, its stones, their painted numbers, and the requested number.\n- **Relations:** Stones occupy distinct positions; different stones may bear the same number. Negative numbers are ordinary labels.\n- **Actions:** Starting at the left, the caretaker compares each stone’s number with the request. On an exact match, the caretaker announces success and stops. If every stone is inspected without a match—or the shelf is empty—the caretaker announces failure. No stones are moved or repainted.\n\n**Source-to-target mapping:** The shelf represents `item_list`; each stone represents one list element; the requested number represents `item`. Inspecting a stone corresponds to reading an element, and comparing labels corresponds to integer equality. Success maps to the Python bool `True`; failure maps to the Python bool `False`.\n\n**Concrete checkable decision:** With the shelf labeled `[-5, -2, -2, 8]` and a request for `-2`, the caretaker rejects `-5`, matches the next stone, and returns `True` without changing the list.\n\nThis sequential inspection works regardless of duplicates, negative values, or list length; it does not rely on the shelf’s sorted order.",
+  "caveats": "The mechanism does not exploit sortedness. It remains a correct linear membership strategy and does not establish performance benefit.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "review_method": "Local assistant read all five raw responses, then explicitly recorded individual decisions; no remote scoring calls."
+}

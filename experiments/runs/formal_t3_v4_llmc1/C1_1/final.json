@@ -1,0 +1,40 @@
+{
+  "task": "T3",
+  "mbpp_id": 13,
+  "condition": "C1",
+  "trial": 1,
+  "source_id": "LLM_T3_C1_01",
+  "kind": "real",
+  "config_version": "t3-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Each arrival increments its exact label's counter; the first-arrival ordinal is recorded only when that label is discovered and never changes. Reporting ranks by descending counter, then ascending first-arrival ordinal.",
+    "mapping": "The input list is the read-only packet trace, strings are opaque flow labels, and a dictionary stores each word's count and first occurrence index. Exact string equality preserves case and empty-token distinctions.",
+    "plan": "Scan words once, creating an accounting entry upon discovery and incrementing only the count on subsequent occurrences. Use heapq.nsmallest to select up to four entries by negative count and first occurrence index, then return their word/count pairs.",
+    "reason": "The accounting state and discovery-order invariant directly produce the required frequencies and tie ordering without mutating the input."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 79,
+    "total": 79,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:17:02.563716+00:00"
+}

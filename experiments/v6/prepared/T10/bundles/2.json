@@ -1,0 +1,40 @@
+{
+  "task": "T10",
+  "bundle": 2,
+  "candidates": [
+    {
+      "source_domain": "computing",
+      "title": "Minimal Endpoint Frontier for Ordered Stream Chains",
+      "description": "Objects: Stream events carry integer priorities, and frontier slots record the smallest terminal priority attainable for each chain length. Relations: Slots are ordered by length and terminal priority; smaller endpoints leave more future extension opportunities. Actions: Process events in arrival order, locate the first slot not smaller than the current priority, and replace it or append a slot.",
+      "core_mechanism": "Maintain a compact dominance frontier with one minimal endpoint per attainable chain length. Binary search finds the first endpoint greater than or equal to each incoming value. Replacing that endpoint preserves future possibilities; appending increases the maximum attainable length. Equal values replace rather than extend.",
+      "mapping_rationale": "Arrival order enforces subsequence order. A slot represents the best endpoint for a particular strictly increasing subsequence length, not a concrete subsequence. The number of occupied slots gives the answer, with no slots for empty input. This mechanism uses O(n log n) time and O(n) auxiliary space without modifying the input.",
+      "id": "T10_B2_A1",
+      "word_count": 58,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Rank-Indexed Prefix Maximum Aggregation",
+      "description": "Objects: A database index assigns ordered ranks to distinct keys, while aggregate nodes store maximum chain scores. Relations: Lower ranks represent strictly smaller keys, and index nodes summarize contiguous rank ranges. Actions: Read records in original order, query the maximum score below each record's rank, add one, and propagate that score through the index using maximum updates.",
+      "core_mechanism": "Coordinate-compress distinct values, then use a Fenwick tree or segment tree supporting prefix maximum queries and maximum updates. Query only ranks strictly below the current rank before updating its rank. Maintain the greatest score produced during processing.",
+      "mapping_rationale": "Each record's score is the longest increasing subsequence ending at that occurrence. Processing input order restricts dependencies to earlier occurrences; querying lower ranks excludes equal values. A zero default handles missing predecessors and empty input. Sorting distinct values plus indexed aggregation takes O(n log n) time and O(n) auxiliary space.",
+      "id": "T10_B2_A2",
+      "word_count": 57,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Longest Dependency Depth in a Forward Acyclic Graph",
+      "description": "Objects: Instructions become vertices carrying positions and integer labels, with a depth value attached to each vertex. Relations: A dependency edge may connect an earlier instruction to a later instruction only when its label is smaller. Actions: Visit vertices in positional order, inspect eligible predecessors, assign one plus their maximum depth, and retain the greatest depth encountered.",
+      "core_mechanism": "Treat positions as an implicit directed acyclic graph. For each vertex, scan earlier vertices and compute its longest incoming path depth, defaulting to one when no predecessor qualifies. Store one depth per position; explicit edge storage is unnecessary.",
+      "mapping_rationale": "Paths correspond exactly to strictly increasing subsequences because every edge advances both position and value. The largest vertex depth is the required length, with zero for an empty graph. This direct dynamic program takes O(n²) time and O(n) auxiliary space, making it a simpler but potentially costly choice for length 10000.",
+      "id": "T10_B2_A3",
+      "word_count": 57,
+      "provenance": "independent_LLM_generated_candidate"
+    }
+  ],
+  "request_path": "runs\\formal_t10_v6_multicandidate\\source_generation\\bundle_2\\attempt_1\\request.json",
+  "response_path": "runs\\formal_t10_v6_multicandidate\\source_generation\\bundle_2\\attempt_1\\response.json",
+  "response_sha256": "c88687db60ec5274f4a36bbc5dff0edc290be8902bb1b224c446368fc832d676",
+  "format_repair": 1
+}

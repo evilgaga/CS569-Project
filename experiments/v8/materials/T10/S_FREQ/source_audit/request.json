@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Independent source-only reviewer. No target task/code or results are supplied. Do not claim you browsed links; distinguish supplied provenance/evidence from externally verified facts. All judgments provisional."
+    },
+    {
+      "role": "user",
+      "content": "Assess whether this source describes a genuine independent computing problem and a coherent grounded mechanism, not a renamed unknown target. Return JSON {source_id,source_sufficiency:grounded|weak|invalid|uncertain,independent_goal:boolean,mechanism_coherent:boolean,evidence:string,limitations:string,human_reviewed:false}. Evidence <=45 words. Card: {\"id\": \"S_FREQ\", \"provenance\": \"https://www.cs.auckland.ac.nz/~peter-f/FTPfiles/TechRep88.pdf\", \"document\": \"Peter Fenwick, Technical Report 88, 28 May 1993, A New Data Structure for Cumulative Probability Tables\", \"evidence_location\": \"Summary/introduction and binary indexed tree cumulative-frequency construction\", \"independent_problem\": \"Maintain changing symbol frequencies and cumulative totals efficiently for adaptive arithmetic compression.\", \"objects\": \"An ordered symbol alphabet, individual frequencies, and partial cumulative-frequency blocks stored in an indexed array.\", \"relations\": \"A prefix can be decomposed into binary-indexed blocks rather than summing every individual frequency.\", \"actions\": \"Answer a cumulative query by combining the relevant stored blocks; propagate a changed frequency to blocks containing that position, following binary index structure.\", \"invariant\": \"Stored blocks represent their designated frequency intervals and combine to the requested prefix total.\", \"boundary\": \"The source aggregates sums for coding, not maximum subsequence lengths. Substituting max requires an associative aggregate with identity zero for nonnegative scores and monotone maximum updates; subtraction, inverse cumulative search and arbitrary decreases do not transfer. Strict eligibility and coordinate ranks are separate target derivations.\", \"evidence_kind\": \"researcher paraphrase of author-hosted original technical report; not verbatim, not LLM invented\"}"
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

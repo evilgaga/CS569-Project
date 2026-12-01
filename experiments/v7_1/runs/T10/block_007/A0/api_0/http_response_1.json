@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxiRAvgrCFSgajXkkrm80lfAA4HL",
+  "object": "chat.completion",
+  "created": 1795814655,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Compute the longest common subsequence between the input and its sorted distinct values using bit-parallel dynamic programming. This is a different formulation from the frozen strategies. Python integer operations process many DP positions together; storage is O(m²) bits for masks in the worst case, where m counts distinct values.\",\n      \"mechanism\": \"Each distinct value receives a bit position in sorted order. A bitset LCS recurrence processes input values without modifying the input. Its final population count is the LCS length. Because the comparison sequence is strictly increasing, its common subsequences are exactly the input's strictly increasing subsequences.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    masks = {value: 1 << index for index, value in enumerate(values)}\\n    state = 0\\n    for value in arr:\\n        matches = masks[value]\\n        combined = state | matches\\n        shifted = (state << 1) | 1\\n        state = combined & ~(combined - shifted)\\n    return state.bit_count()\\n\"\n    },\n    {\n      \"id\": \"branch_and_bound_subsequence_search\",\n      \"strategy\": \"Search the space of increasing subsequences directly, pruning branches that cannot improve the best known length. Worst-case time is exponential and auxiliary space is O(n). This is a correctness-oriented alternative, not a recommended choice for the listed workload sizes.\",\n      \"mechanism\": \"An explicit depth-first stack considers skipping or taking each element. Taking is allowed only when it strictly exceeds the last selected value. A branch is discarded when its selected length plus remaining elements cannot beat the incumbent. Exploring take branches first can establish useful pruning bounds.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    n = len(arr)\\n    best = 0\\n    stack = [(0, None, 0)]\\n    while stack:\\n        index, last, length = stack.pop()\\n        if length > best:\\n            best = length\\n        if length + n - index <= best:\\n            continue\\n        value = arr[index]\\n        stack.append((index + 1, last, length))\\n        if last is None or value > last:\\n            stack.append((index + 1, value, length + 1))\\n    return best\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Two additional strategy families are provided. Further close variants of tails maintenance, endpoint dynamic programming, prefix-maximum trees, or LCS were omitted to avoid counting implementation variations as discoveries.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1122,
+    "completion_tokens": 853,
+    "total_tokens": 1975,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1119,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 280,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

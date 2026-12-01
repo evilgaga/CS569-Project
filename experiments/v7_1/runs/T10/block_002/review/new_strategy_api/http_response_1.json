@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoynyZbNc2ukZrhnOAPmfl9dIw5Xp",
+  "object": "chat.completion",
+  "created": 1795818842,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B002\",\n      \"families\": [\"exhaustive subsequences\"],\n      \"features\": [\n        \"explicit stack for include-or-skip exploration\",\n        \"strict increase required for inclusion\",\n        \"remaining-length upper-bound pruning\",\n        \"empty and nonincreasing input early returns\"\n      ],\n      \"evidence\": \"Stack states track the next index, last selected value and selected length. Each state branches into skipping or legally including the next value; branches unable to improve best are pruned. Classification is provisional pending human review.\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"longest common subsequence dynamic programming against sorted distinct values\",\n        \"rolling rows\",\n        \"empty and nonincreasing input early returns\"\n      ],\n      \"evidence\": \"Each input value updates a row indexed by sorted distinct targets, using a diagonal increment on equality and the maximum of the previous-row and current-row neighbors otherwise. This is not endpoint dynamic programming or a tree mechanism. Classification is provisional pending human review.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"families\": [\"other_pending\"],\n      \"features\": [\n        \"longest common subsequence dynamic programming against sorted distinct values\",\n        \"rolling rows\",\n        \"empty and nonincreasing input early returns\"\n      ],\n      \"evidence\": \"The executed updates compute common-subsequence lengths against sorted distinct input values using diagonal matches and neighboring-cell maxima, retaining only two rows. No endpoint state or tree is maintained. Classification is provisional pending human review.\"\n    },\n    {\n      \"id\": \"B007\",\n      \"families\": [\"exhaustive subsequences\"],\n      \"features\": [\n        \"index combinations enumerated by descending length\",\n        \"strict adjacent-value checks within each candidate\",\n        \"first valid candidate early return\",\n        \"empty and nonincreasing input early returns\"\n      ],\n      \"evidence\": \"The code enumerates index combinations for each candidate length from largest to smallest and returns when every successive selected value strictly increases. Classification is provisional pending human review.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 945,
+    "completion_tokens": 454,
+    "total_tokens": 1399,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

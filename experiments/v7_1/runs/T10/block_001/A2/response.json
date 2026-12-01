@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoybAxdv88JnqNlVapQ6LS2PUWIP3",
+  "object": "chat.completion",
+  "created": 1795818048,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Compute the longest common subsequence of the input and its sorted distinct values using bit-parallel LCS. Their common subsequences are exactly the strictly increasing subsequences of the input. Python integers pack the LCS row differences into bits.\",\n      \"mechanism\": \"Replace the supplied endpoint, tails, and Fenwick relationships with an LCS relationship. Preserve original-order processing and input immutability. Build one bit per sorted distinct value; update the packed LCS row using integer bit operations. Distinct reference values prevent equal inputs from extending a subsequence. Return the packed row's population count.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    masks = {value: 1 << index for index, value in enumerate(values)}\\n    row = 0\\n    for value in arr:\\n        matches = row | masks[value]\\n        shifted = (row << 1) | 1\\n        row = matches & ~(matches - shifted)\\n    return row.bit_count()\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"One additional algorithm family is proposed. All three supplied mechanisms already occur in the frozen set; variations of their searches, storage, or presentation would not constitute additional discoveries. Scalar and bit-parallel LCS are not listed separately because they share the same underlying strategy.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2141,
+    "completion_tokens": 567,
+    "total_tokens": 2708,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2138,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 251,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

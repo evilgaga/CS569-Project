@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Each arriving ballot adds one mark to its named candidate. Candidates rank by descending tally, with first appearance breaking ties; a fixed number of leaders is announced.",
+  "mapping": "At each LCS dynamic-programming cell, candidates are the valid recurrence alternatives: skip either character, or extend a diagonal subsequence when characters match. An alternative of length k receives k+1 consecutive unit ballots. The extra ballot ensures even zero-length alternatives have a first appearance. Electing one leader selects the largest recurrence value; insertion order resolves equal tallies. Subtracting the common extra mark recovers the LCS length.",
+  "plan": "Maintain one DP row over the shorter prefix. For each cell, generate the recurrence alternatives in a fixed order, process their unit ballots into candidate tally sheets, and elect the first candidate with the greatest tally. Store its tally minus one. Return the final cell. Space is O(min(m,n)); explicit ballot processing takes O(m*n*(min(m,n)+1)) time.",
+  "reason": "The tally election directly computes every DP recurrence maximum, so the source mechanism contributes to the required result rather than serving as unrelated preprocessing."
+}

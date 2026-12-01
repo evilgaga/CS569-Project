@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Advance a probe head around a circular sequence one slot at a time; stop at the first positive displacement whose complete traversal matches the original head's traversal exactly.",
+  "mapping": "Each Unicode code point is an immutable descriptor, and the string is the circular queue. Index zero is the original read head. A probe at displacement d is equivalent precisely when str[i] equals str[(i + d) modulo n] for every position i. The first equivalent positive displacement is the required rotation distance.",
+  "plan": "Return zero for an empty string. Advance the probe through displacements 1 through n in order. At each displacement, compare the two circular traversals, rejecting the candidate immediately upon a mismatch. Return the first displacement with a complete matching lap. Use constant auxiliary space and O(n squared) worst-case time.",
+  "reason": "The implementation directly preserves ordered probe advancement and exact full-lap observational equivalence, including the full-length rotation."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozaQGrNMCZfqwIfzuIrNiHxn4aqu",
+  "object": "chat.completion",
+  "created": 1795821846,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"tails_bisect\",\n      \"strategy\": \"Maintain minimum tails by subsequence length. Use standard-library bisect_left to replace the first tail greater than or equal to each value, appending if none exists. Return the frontier length.\",\n      \"fit\": \"Strong default for random integers with duplicates at both lengths 100 and 3000. Equality replaces rather than extends. Separate frontier storage preserves the input; empty input returns integer zero.\",\n      \"cost_prediction\": \"O(n log L) time and O(L) auxiliary space, where L is the LIS length. Standard-library binary search limits Python-level work; likely preferable to quadratic scanning, especially at 3000 elements.\",\n      \"mechanism_choice\": \"Use S_PATHS directly. Minimal tails preserve future extension opportunities; retain representatives for every achievable length, not a single candidate subsequence.\"\n    },\n    {\n      \"id\": \"quadratic_dp\",\n      \"strategy\": \"Store the best increasing subsequence length ending at each position. Examine earlier positions with strictly smaller values, extend their best lengths, and return the maximum, defaulting to zero.\",\n      \"fit\": \"Simple alternative for length 100, including duplicates. Correct at length 3000 but less attractive because every earlier position is examined regardless of value.\",\n      \"cost_prediction\": \"O(n²) time and O(n) auxiliary space. About 4,950 index pairs at length 100 versus 4,498,500 at length 3000; Python-level comparisons and loops make the larger workload unfavorable.\",\n      \"mechanism_choice\": \"Use conventional positional dynamic programming rather than either supplied mechanism. Explicit strict comparisons enforce duplicate handling; keep all scores in separate storage.\"\n    },\n    {\n      \"id\": \"fenwick_max\",\n      \"strategy\": \"Coordinate-compress distinct values. For each value in input order, query the maximum score below its rank, add one, and apply a maximum update at its rank. Track the overall maximum.\",\n      \"fit\": \"Correct for both sizes and duplicate-heavy inputs. Usually less compelling than tails for this length-only task because compression and Python-level tree operations add complexity.\",\n      \"cost_prediction\": \"O(n log n) preparation and O(n log m) processing, with O(m) auxiliary storage for m distinct values. Duplicates reduce tree size, but compression overhead remains relevant at length 100.\",\n      \"mechanism_choice\": \"Use S_FREQ without modification. Equal values share a rank; querying only smaller ranks prevents equal-value extension. Maximum-only updates preserve Fenwick block summaries.\"\n    }\n  ],\n  \"selection_criteria\": \"Select tails_bisect for both equally weighted sizes: efficient asymptotics, compact storage, and standard-library search suit the length-only contract. Keep quadratic DP as a simplicity baseline and Fenwick maximum as a valid but unnecessarily elaborate alternative. No measurements assumed.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 746,
+    "completion_tokens": 598,
+    "total_tokens": 1344,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

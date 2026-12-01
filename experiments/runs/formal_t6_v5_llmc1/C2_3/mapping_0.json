@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Try positive uniform circular shifts in increasing order; stop at the first shift that restores the entire original arrangement.",
+  "mapping": "The ribbon is the input string, its marks are Unicode code points, and the viewing window shows the full string. A turn by distance d corresponds to the left rotation str[d:] + str[:d]. Exact equality means every visible mark has returned to its original appearance.",
+  "plan": "Return 0 for empty input. Test distances from 1 through the string length in increasing order, comparing each complete left rotation with the original. Return the first matching distance. The full-length rotation guarantees a match. Runtime is O(n²) in the worst case, with O(n) temporary space.",
+  "reason": "The implementation directly preserves increasing positive turns, uniform displacement of all marks, and the first full-arrangement match."
+}

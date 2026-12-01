@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EodQiRGc6bmyrz0oso5Z31Nvd0LlQ",
+  "object": "chat.completion",
+  "created": 1795736676,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Use a stack to track opening brackets. Each closing bracket must match the most recent opening bracket; otherwise, return `False`. Return `True` only if the stack is empty after processing the expression. Runtime is O(n), with O(n) worst-case auxiliary space.\n\n```python\ndef check_expression(exp):\n    stack = []\n    matching = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n\n    for bracket in exp:\n        if bracket in matching:\n            if not stack or stack.pop() != matching[bracket]:\n                return False\n        else:\n            stack.append(bracket)\n\n    return not stack\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 304,
+    "completion_tokens": 131,
+    "total_tokens": 435,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozSraje3ukcCRSPw4oHVidH189Gs",
+  "object": "chat.completion",
+  "created": 1795821377,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B001\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"Empty-prefix guard\", \"Disjoint-character early return\", \"Shorter-prefix row\", \"In-place updates with saved diagonal\"],\n      \"evidence\": \"Uses 'row = [0] * (len(b) + 1)', 'row[j] = diagonal + 1', and 'diagonal = upper'.\"\n    },\n    {\n      \"id\": \"B002\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"Empty-prefix guard\", \"Disjoint-character early return\", \"Shorter-prefix row\", \"In-place updates with saved diagonal\"],\n      \"evidence\": \"Uses 'row = [0] * (len(a) + 1)', 'row[j] = diagonal + 1', and 'diagonal = above'.\"\n    },\n    {\n      \"id\": \"B003\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"Empty-prefix guard\", \"Indexes shorter prefix\", \"Character-position postings\", \"Reverse-order matching positions\", \"Binary-search endpoint updates\"],\n      \"evidence\": \"Builds 'postings.setdefault(Y[j], []).append(j)', iterates 'reversed(postings.get(X[i], ()))', and computes 'k = bisect_left(endpoints, p)'.\"\n    },\n    {\n      \"id\": \"B004\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"Empty-prefix guard\", \"Shorter-prefix bit positions\", \"Per-character integer masks\", \"Skips absent-character updates\", \"Population-count result\"],\n      \"evidence\": \"Builds 'masks[char] = masks.get(char, 0) | 1 << i'; updates 'state = merged & ~(merged - (state << 1 | 1))'; returns 'state.bit_count()'.\"\n    },\n    {\n      \"id\": \"B005\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"Empty-prefix guard\", \"Disjoint-character early return via membership scan\", \"Shorter-prefix row\", \"In-place updates with saved diagonal\"],\n      \"evidence\": \"Builds 'alphabet = {Y[j] for j in range(n)}'; uses 'row = [0] * (n + 1)' and 'row[j] = diagonal + 1'.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"Empty-prefix guard\", \"Indexes shorter prefix\", \"Character-position postings\", \"Skips characters without matches\", \"Reverse-order matching positions\", \"Binary-search endpoint updates\"],\n      \"evidence\": \"Builds 'positions.setdefault(Y[j], []).append(j)', iterates 'reversed(matches)', and computes 'k = bisect_left(endpoints, p)'.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1439,
+    "completion_tokens": 621,
+    "total_tokens": 2060,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1436,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

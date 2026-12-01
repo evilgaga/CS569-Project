@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "The row recurrence compares skipping a plot with planting it plus the best solution ending before its neighbor: DP[i, j] = max(DP[i-1, j], value[i] + DP[i-2, j-1]).",
+  "mapping": "Each distinct word becomes a plot whose harvest is its frequency, with zero-harvest separator plots between words. Thus any subset of words can coexist while adjacent plots still cannot both be planted. A planting budget selects exactly min(4, distinct words) plots. Scores maximize total frequency, then minimize summed first-occurrence positions. Because word frequencies are positive, an optimum never needs a separator. Maximizing frequency selects the highest-frequency words; the secondary score resolves boundary ties by first occurrence.",
+  "plan": "Count tokens and record first-occurrence order without changing the input. Process the interleaved word and separator plots using two rolling dynamic-programming rows, indexed by planting count. Each state stores its score and selected word indices. Compare skipping against planting using the row two positions back, preserving the neighbor exclusion. Sort the selected words by decreasing frequency and first occurrence, then return their counts.",
+  "reason": "The neighbor-excluding planting recurrence directly computes the optimal subset used in the result. Separators make every word subset feasible without removing that recurrence."
+}

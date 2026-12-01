@@ -1,0 +1,28 @@
+{
+  "status": "provisional_rejected",
+  "human_reviewed": false,
+  "review_method": "independent_LLM_plus_schema",
+  "raw_response_sha256": "857a9b5b980317c7d6c7d608cc202a121a00967a9ebaaa4a0dbf5b7227f9fd98",
+  "checks": {
+    "same_canonical_information": true,
+    "equivalent_mapping_information": true,
+    "no_extra_algorithm_or_formula": true,
+    "same_names_assumptions_exceptions": true,
+    "distinct_mechanisms": true,
+    "source_is_computing": true,
+    "no_hidden_input_or_timing": true,
+    "no_code_or_answer_encoding": false
+  },
+  "evidence": {
+    "rolling_rows_with_disjoint_guard": "Both versions specify the same guard, shorter-column choice, recurrence, row reuse, and output. However, 'streaming processor,' 'stations,' and 'checkpoints' merely relabel the target DP computation rather than supply an independently described source mechanism.",
+    "bit_parallel_frontier": "Bitmap keys and posting positions provide a computing-domain mapping. Both versions and the shared core contain the identical masks, initialization, absent-key behavior, update formulas, and population-count output; these shared formulas are not asymmetric information.",
+    "sparse_matches_increasing_frontier": "Indexed-join keys and postings map to character matches and positions. Both versions specify descending visits, an empty tails list, bisect_left replacement or append, reuse prevention, and length output. Its sparse increasing-frontier mechanism differs from rolling DP and bit-parallel updates."
+  },
+  "issues": [
+    "Reject the set: rolling_rows_with_disjoint_guard uses a merely renamed target computation as its analogy. This is the basis for no_code_or_answer_encoding=false, not the presence of formulas in the identical shared core.",
+    "The bit-parallel and sparse analogies offer substantive indexing correspondences, but their frontier-update descriptions largely restate the target algorithms rather than explain those updates through independently established source behavior.",
+    "The alignment note's reference to a 'public workload' is unsupported by the supplied task contract; no hidden workload or measured timing is actually disclosed.",
+    "This is provisional LLM review, not human approval."
+  ],
+  "utc": "2026-11-27T20:59:25.722467+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "bit_parallel_lcs",
+      "strategy": "Reduce strictly increasing subsequence length to longest common subsequence length against the sorted distinct input values. Compute that LCS using integer bitsets rather than position-ending lengths, minimum tails, or ranked prefix maxima.",
+      "mechanism": "Replace C2's ending-position states and predecessor comparisons with an LCS row against sorted distinct values. Encode row differences as bits and update using integer subtraction and masking. Retain left-to-right processing, local state, and input preservation. Unique sorted reference values enforce strict increase; the final population count gives the length.",
+      "code": "def longest_increasing_subsequence(arr):\n    values = sorted(set(arr))\n    masks = {value: 1 << index for index, value in enumerate(values)}\n    row = 0\n    for value in arr:\n        matches = row | masks[value]\n        shifted = (row << 1) | 1\n        row = matches & ~(matches - shifted)\n    return row.bit_count()\n"
+    }
+  ],
+  "exhaustion_reason": "Provided one additional distinct family: bit-parallel LCS. A common subsequence with the sorted distinct reference is strictly increasing, and every increasing input subsequence appears in that reference. Additional variants of tails, position-ending DP, or ranked prefix maxima would duplicate frozen families; no such variants are included."
+}

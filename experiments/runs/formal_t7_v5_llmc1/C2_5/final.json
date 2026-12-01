@@ -1,0 +1,40 @@
+{
+  "task": "T7",
+  "mbpp_id": 895,
+  "condition": "C2",
+  "trial": 5,
+  "source_id": "D01",
+  "kind": "real",
+  "config_version": "t7-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Fill a fixed-size qualifying group, then replace its slowest member only when a strictly faster arrival appears. Report qualifiers in increasing time order.",
+    "mapping": "Each candidate subsequence sum is a racer whose finish time is the negated sum. Each dynamic-programming state has one qualifying place: the smallest finish time identifies the largest valid sum. The first candidate fills the place; subsequent candidates replace its boundary only if strictly faster. With one place, the final qualifier is already in increasing time order.",
+    "plan": "Track optimal nonempty sums for the preceding two prefixes. At each element, qualifying candidates are the previous prefix optimum, the element alone, and the element appended to the optimum ending within the prefix two positions earlier. Use the one-place admission-and-replacement mechanism to select each new optimum. Handle empty input separately. Runtime is O(n), with O(1) auxiliary space.",
+    "reason": "Every transition uses the required qualifying-boundary mechanism to select among valid subsequences. Nonempty candidates preserve correctness for all-negative inputs."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 56,
+    "total": 56,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 56,
+    "total": 56,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 149,
+    "total": 149,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:27:07.978067+00:00"
+}

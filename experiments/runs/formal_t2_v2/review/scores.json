@@ -1,0 +1,482 @@
+[
+  {
+    "blind_id": "B001",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B002",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in denied))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "删除表、集合/字符串成员判断或替换均实现对固定禁止字符的排除，并按输入次序保留允许字符；具体实现仍需人工检查。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in denied))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS02",
+    "source_description": "Objects: incoming data records, record tags, a denied tag registry, and an output stream. Relations: records whose tags occur in the registry must be excluded; allowed records keep their relative stream order. Actions: prepare the registry, inspect each arriving tag, discard denied records, and append every other record to the output without merging repeated arrivals.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B003",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“检查有序范围中间项并排除不可能的一侧”；当前代码策略“set membership and stable filter”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D05",
+    "source_description": "Objects: an alphabetized paper directory, a sought name, and two page markers. Relations: names before an inspected entry precede it alphabetically; names after it follow it. Actions: inspect an entry near the middle of the marked section, retain only the section that could contain the name, and repeat until finding it or exhausting the section.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B004",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B005",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in denied))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "删除表、集合/字符串成员判断或替换均实现对固定禁止字符的排除，并按输入次序保留允许字符；具体实现仍需人工检查。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in denied))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS02",
+    "source_description": "Objects: incoming data records, record tags, a denied tag registry, and an output stream. Relations: records whose tags occur in the registry must be excluded; allowed records keep their relative stream order. Actions: prepare the registry, inspect each arriving tag, discard denied records, and append every other record to the output without merging repeated arrivals.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B006",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“检查有序范围中间项并排除不可能的一侧”；当前代码策略“set membership and stable filter”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D05",
+    "source_description": "Objects: an alphabetized paper directory, a sought name, and two page markers. Relations: names before an inspected entry precede it alphabetically; names after it follow it. Actions: inspect an entry near the middle of the marked section, retain only the section that could contain the name, and repeat until finding it or exhausting the section.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B007",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in denied))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "删除表、集合/字符串成员判断或替换均实现对固定禁止字符的排除，并按输入次序保留允许字符；具体实现仍需人工检查。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in denied))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS02",
+    "source_description": "Objects: incoming data records, record tags, a denied tag registry, and an output stream. Relations: records whose tags occur in the registry must be excluded; allowed records keep their relative stream order. Actions: prepare the registry, inspect each arriving tag, discard denied records, and append every other record to the output without merging repeated arrivals.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B008",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in denied))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "删除表、集合/字符串成员判断或替换均实现对固定禁止字符的排除，并按输入次序保留允许字符；具体实现仍需人工检查。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in denied))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS02",
+    "source_description": "Objects: incoming data records, record tags, a denied tag registry, and an output stream. Relations: records whose tags occur in the registry must be excluded; allowed records keep their relative stream order. Actions: prepare the registry, inspect each arriving tag, discard denied records, and append every other record to the output without merging repeated arrivals.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B009",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in prohibited))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "删除表、集合/字符串成员判断或替换均实现对固定禁止字符的排除，并按输入次序保留允许字符；具体实现仍需人工检查。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in prohibited))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D02",
+    "source_description": "Objects: visitors, badges, a prohibited badge register, and an exit line. Relations: a visitor is barred when their badge appears in the register; admitted visitors retain their arrival order. Actions: inspect each badge against the register, turn away barred visitors, and direct all other visitors into the exit line without rearranging them.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B010",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B011",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“寻找最小正转动距离使完整图案恢复”；当前代码策略“set membership and stable filter”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D06",
+    "source_description": "Objects: a circular ribbon carrying repeated colored marks and a fixed viewing window. Relations: turning the ribbon shifts every mark by the same number of positions; some turns restore all marks to their initial appearance. Actions: try positive turning distances in increasing order and report the first distance at which the entire visible arrangement matches its starting arrangement.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B012",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in forbidden))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": false,
+    "reliability_reason": "提供来源要求“最近打开的嵌套容器优先关闭并检查配对类型”；当前代码策略“set membership and stable filter”未体现该特定约束或决策。通用循环、比较、缓存或临时排除不足以证明对应。该保守判断待人工核对。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in forbidden))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "D04",
+    "source_description": "Objects: nested containers, their distinct lids, and an inspector. Relations: the most recently opened container must be closed before an enclosing container can be closed; each lid fits only its own container type. Actions: remember newly opened containers, compare each offered lid with the latest open container, and reject any mismatch or unfinished enclosure.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B013",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in denied))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": true,
+    "reliability_reason": "删除表、集合/字符串成员判断或替换均实现对固定禁止字符的排除，并按输入次序保留允许字符；具体实现仍需人工检查。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in denied))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": "CS02",
+    "source_description": "Objects: incoming data records, record tags, a denied tag registry, and an output stream. Relations: records whose tags occur in the registry must be excluded; allowed records keep their relative stream order. Actions: prepare the registry, inspect each arriving tag, discard denied records, and append every other record to the output without merging repeated arrivals.",
+    "reliability_status": "provisional_local_assistant_pending_human",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B014",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  },
+  {
+    "blind_id": "B015",
+    "strategy": "set membership and stable filter",
+    "strategy_family": "set membership and stable filter",
+    "novelty": 1,
+    "novelty_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "novelty_reason": "算法家族与至少一个正确 C0 参考相同；库调用与手写本身不构成新策略。",
+    "novelty_status": "provisional_local_static_pending_human",
+    "review_schema_version": "v2.1-action-examples",
+    "correct": true,
+    "reliability": "N/A",
+    "reliability_reason": "未提供来源。",
+    "reliability_function": "remove_dirty_chars",
+    "reliability_key_code": "    if not string or not second_string:\n        return string\n    return ''.join((char for char in string if char not in excluded))",
+    "execution_example": {
+      "args": [
+        "aAéa!",
+        "a!"
+      ],
+      "expected": "Aé"
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "source_id": null,
+    "source_description": null,
+    "reliability_status": "N/A",
+    "human_reviewed": false
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozLy22q9nnEfeWJO0v581ouz2pF5",
+  "object": "chat.completion",
+  "created": 1795820950,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Build character-to-bitmask mappings for the shorter prefix. Scan the other prefix using the standard bit-parallel LCS update; return the final state’s population count.\",\n      \"fit\": \"Small shared alphabets keep mask storage compact. Suitable for both length 30 and length 300; Python integer operations process multiple positions together.\",\n      \"cost_prediction\": \"Mask construction takes linear many updates. Each scan update uses a constant number of integer operations spanning the shorter prefix. Actual speed depends on integer-operation and setup overhead.\",\n      \"mechanism_choice\": \"Choose established bit-parallel LCS instead of either supplied mechanism. Preserve exact Unicode equality through character keys; restrict processing to the specified prefixes.\"\n    },\n    {\n      \"id\": \"rolling_row\",\n      \"strategy\": \"Use one-row dynamic programming with the shorter prefix as columns and a saved diagonal. Return the final row entry.\",\n      \"fit\": \"Simple, predictable baseline at both sizes. Length 30 requires 900 cell updates; length 300 requires 90,000. Repeated characters do not worsen its asymptotic cost.\",\n      \"cost_prediction\": \"O(mn) time and O(min(m,n)) auxiliary space, with Python-level work for each cell. Avoid substring copies by indexed prefix access.\",\n      \"mechanism_choice\": \"Retain S_LINE, swapping input roles when needed to minimize row storage. Save each upper predecessor before replacement; use exact character equality.\"\n    },\n    {\n      \"id\": \"postings\",\n      \"strategy\": \"Map characters to positions in one prefix. Scan the other prefix, visiting matching positions backward and updating increasing-chain endpoints with bisect_left.\",\n      \"fit\": \"Consider only when matching position pairs are sparse. Shared small alphabets commonly produce dense matches at both 30 and 300, weakening this approach.\",\n      \"cost_prediction\": \"O(m+n+r log(min(m,n)+1)) time and O(min(m,n)) space when indexing the shorter prefix. Dense repetition can make r equal mn.\",\n      \"mechanism_choice\": \"Retain S_POSTINGS as a sparse-match alternative. Backward position visits prevent reusing one scanned character; lower-bound replacement enforces strictly increasing indexed positions.\"\n    }\n  ],\n  \"selection_criteria\": \"Prefer bit-parallel LCS for the stated small-alphabet workload at both sizes; retain rolling-row DP for simplicity and predictable costs. Use postings only for sparse matches. Handle empty prefixes immediately. No measured speed ranking is claimed.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 828,
+    "completion_tokens": 529,
+    "total_tokens": 1357,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

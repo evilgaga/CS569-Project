@@ -1,0 +1,131 @@
+{
+  "candidates": [
+    {
+      "id": "grid_dynamic_programming",
+      "shared_core": [
+        {
+          "id": "G1",
+          "kind": "relation",
+          "text": "Inputs are Unicode strings X,Y and valid integer prefix lengths m,n. Compare code points case-sensitively; subsequences preserve order but may skip positions."
+        },
+        {
+          "id": "G2",
+          "kind": "action",
+          "text": "Use a table whose cell (i,j) stores the LCS length for X[:i] and Y[:j]. Initialize row zero and column zero to zero."
+        },
+        {
+          "id": "G3",
+          "kind": "decision",
+          "text": "Fill in increasing prefix order. Equal ending code points give diagonal plus one; otherwise take the maximum of the upper and left cells."
+        },
+        {
+          "id": "G4",
+          "kind": "action",
+          "text": "Return table[m,n] as an integer, including zero for an empty prefix. Do not mutate inputs; use only standard-library-compatible local computation without I/O, external state, or reflection."
+        }
+      ],
+      "analogy": "Think of a spreadsheet dependency engine: cells map to prefix pairs, and stored values map to LCS lengths. For Unicode strings X,Y and valid integer prefix lengths m,n, compare code points case-sensitively; ordered selections may skip positions. Seed row zero and column zero with zero. Evaluate cells in increasing prefix order: equal ending code points select diagonal plus one; otherwise select the maximum of upper and left values. Return cell (m,n) as an integer; empty prefixes yield zero. Keep inputs unchanged and use only standard-library-compatible local computation, with no I/O, external state, or reflection.",
+      "direct": "Use a dynamic-programming table: cells represent prefix pairs, and stored values represent their LCS lengths. For Unicode strings X,Y and valid integer prefix lengths m,n, compare code points case-sensitively; subsequences preserve order but may skip positions. Initialize row zero and column zero with zero. Fill cells in increasing prefix order: equal ending code points give diagonal plus one; otherwise take the maximum of upper and left values. Return cell (m,n) as an integer; empty prefixes yield zero. Keep inputs unchanged and use only standard-library-compatible local computation, with no I/O, external state, or reflection.",
+      "analogy_clause_ids": [
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "direct_clause_ids": [
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "information_alignment": "Spreadsheet cells, dependencies, and evaluation map respectively to prefix states, recurrence dependencies, and table filling. Both presentations specify the same recurrence, initialization, return value, and operational restrictions. The spreadsheet framing adds no scheduling or caching requirement."
+    },
+    {
+      "id": "bit_parallel_frontier",
+      "shared_core": [
+        {
+          "id": "B1",
+          "kind": "relation",
+          "text": "Inputs are Unicode strings X,Y and valid integer prefix lengths m,n. Equality is case-sensitive code point equality; subsequences are ordered and may skip positions."
+        },
+        {
+          "id": "B2",
+          "kind": "action",
+          "text": "Build a mask for each code point in Y[:n], with bit j marking position j. Initialize S=0; S encodes positions where the current LCS row increases."
+        },
+        {
+          "id": "B3",
+          "kind": "action",
+          "text": "For each code point in X[:m], use its mask M, defaulting to zero, and update U=S|M, V=(S<<1)|1, S=U&~(U-V)."
+        },
+        {
+          "id": "B4",
+          "kind": "action",
+          "text": "Return the integer population count of S; an empty prefix yields zero. Do not mutate inputs; use only standard-library-compatible local computation without I/O, external state, or reflection."
+        }
+      ],
+      "analogy": "Use a packed-register engine: register lanes map to Y positions, and set frontier bits map to LCS-row increases. Inputs are Unicode X,Y with valid integer prefix lengths m,n; equality is case-sensitive by code point, and ordered selections allow skips. Build code-point masks over Y[:n], bit j marking position j. Start S=0. For each X[:m] code point, fetch mask M, default zero; compute U=S|M, V=(S<<1)|1, S=U&~(U-V). Return S's population count as an integer; empty prefixes yield zero. Preserve inputs; use only standard-library-compatible local computation without I/O, external state, or reflection.",
+      "direct": "Use a bit-parallel LCS representation: bit positions represent Y positions, and set frontier bits represent LCS-row increases. Inputs are Unicode X,Y with valid integer prefix lengths m,n; equality is case-sensitive by code point, and subsequences preserve order with skips. Build code-point masks over Y[:n], bit j marking position j. Start S=0. For each X[:m] code point, obtain mask M, default zero; compute U=S|M, V=(S<<1)|1, S=U&~(U-V). Return S's population count as an integer; empty prefixes yield zero. Preserve inputs; use only standard-library-compatible local computation without I/O, external state, or reflection.",
+      "analogy_clause_ids": [
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "direct_clause_ids": [
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "information_alignment": "Packed-register lanes correspond to Y positions, register contents to frontier state, and register operations to identical Python integer operations. Both texts contain identical formulas and mask defaults. Neither assumes hardware SIMD, a fixed register width, or measured speed."
+    },
+    {
+      "id": "indexed_match_chains",
+      "shared_core": [
+        {
+          "id": "S1",
+          "kind": "relation",
+          "text": "Inputs are Unicode strings X,Y and valid integer prefix lengths m,n. Use case-sensitive code point equality; subsequences preserve order and permit skips."
+        },
+        {
+          "id": "S2",
+          "kind": "action",
+          "text": "Index the positions of each code point in Y[:n]. Start an empty tails list and scan X[:m] in order."
+        },
+        {
+          "id": "S3",
+          "kind": "action",
+          "text": "For each scanned code point, process its indexed Y positions in descending order. For each position, replace the first tails entry greater than or equal to it, or append if none exists, using binary search."
+        },
+        {
+          "id": "S4",
+          "kind": "relation",
+          "text": "Tails stores minimum ending Y positions for strictly increasing match chains of each length. Descending processing prevents reusing a single X position."
+        },
+        {
+          "id": "S5",
+          "kind": "action",
+          "text": "Return the integer tails length, zero for an empty prefix. Preserve inputs; use only standard-library-compatible local computation without I/O, external state, or reflection."
+        }
+      ],
+      "analogy": "Use an inverted-index engine: postings map to matching Y positions, and chain summaries map to minimum endings per increasing-chain length. Unicode X,Y have valid integer prefix lengths m,n; equality is case-sensitive by code point, with ordered selections allowing skips. Index Y[:n]; scan X[:m] with empty tails. For each code point, process postings descending, preventing X-position reuse. Binary-search tails: replace the first entry greater than or equal to the position, or append if absent. Return integer tails length, zero for empty prefixes. Preserve inputs; use only standard-library-compatible local computation without I/O, external state, or reflection.",
+      "direct": "Use indexed matching positions: lists contain matching Y positions, and tails stores minimum endings per strictly increasing match-chain length. Unicode X,Y have valid integer prefix lengths m,n; equality is case-sensitive by code point, with subsequences preserving order and allowing skips. Index Y[:n]; scan X[:m] with empty tails. For each code point, process matching positions descending, preventing X-position reuse. Binary-search tails: replace the first entry greater than or equal to the position, or append if absent. Return integer tails length, zero for empty prefixes. Preserve inputs; use only standard-library-compatible local computation without I/O, external state, or reflection.",
+      "analogy_clause_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "direct_clause_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "information_alignment": "Inverted-index postings correspond to per-code-point position lists; chain summaries correspond to tails. Both specify descending match processing, the same binary-search replacement rule, and the same reuse safeguard. The indexing metaphor implies no persistence, ranking, or external search service."
+    }
+  ]
+}

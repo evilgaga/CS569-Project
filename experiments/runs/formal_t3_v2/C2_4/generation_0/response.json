@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobtCFa099x2Lh5xzk9Vue29ifFc8",
+  "object": "chat.completion",
+  "created": 1795730754,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "**Source-to-target mapping:** Recipe steps map to input tokens, and their ordering maps to first-occurrence order for frequency ties. The source action of comparing steps and extending a match becomes matching each token to its existing counter and incrementing it. Sequence omission and branching are not applicable because every token must be counted.\n\n**Implementation plan:** Use `Counter` to count exact, case-sensitive tokens without modifying the input. Return its four most common entries; ties retain first-occurrence order. Counting takes linear time, and selecting four entries requires only constant-sized selection storage beyond the distinct-token counts.\n\n```python\nfrom collections import Counter\n\n\ndef count_common(words):\n    return Counter(words).most_common(4)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 589,
+    "completion_tokens": 233,
+    "total_tokens": 822,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 82,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

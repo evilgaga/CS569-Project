@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxgvnXZgjpfX2llRNKnfSWggLlZ2",
+  "object": "chat.completion",
+  "created": 1795814561,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"tails_binary_search\",\n      \"strategy\": \"Maintain minimum possible ending values for increasing subsequences of each length. O(n log n) time and O(n) space in general.\",\n      \"mechanism\": \"Use bisect_left so equal values replace rather than extend tails. Explicit optimization: append immediately when a value exceeds the largest tail, avoiding binary search on strictly increasing inputs. This gives O(n) time for the stated workload.\",\n      \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for value in arr:\\n        if not tails or value > tails[-1]:\\n            tails.append(value)\\n        else:\\n            tails[bisect_left(tails, value)] = value\\n    return len(tails)\\n\"\n    },\n    {\n      \"id\": \"ending_at_index_dp\",\n      \"strategy\": \"Compute the longest increasing subsequence ending at each input position. O(n²) time and O(n) space.\",\n      \"mechanism\": \"Initialize each position's length to one. For every earlier strictly smaller value, consider extending its best subsequence. Track the maximum computed length; an empty input leaves the result at zero.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    n = len(arr)\\n    lengths = [1] * n\\n    result = 0\\n    for i in range(n):\\n        best = 1\\n        for j in range(i):\\n            if arr[j] < arr[i]:\\n                best = max(best, lengths[j] + 1)\\n        lengths[i] = best\\n        result = max(result, best)\\n    return result\\n\"\n    },\n    {\n      \"id\": \"compressed_fenwick_max\",\n      \"strategy\": \"Use coordinate compression and a Fenwick tree of prefix maxima. O(n log n) time and O(n) space.\",\n      \"mechanism\": \"Assign sorted distinct values one-based ranks. Process values in input order, querying the maximum subsequence length among strictly smaller ranks, then update the current rank with that maximum plus one. Excluding the current rank prevents equal values from extending subsequences.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    ranks = {value: i + 1 for i, value in enumerate(values)}\\n    size = len(values)\\n    tree = [0] * (size + 1)\\n    result = 0\\n    for value in arr:\\n        rank = ranks[value]\\n        index = rank - 1\\n        best = 0\\n        while index > 0:\\n            best = max(best, tree[index])\\n            index -= index & -index\\n        length = best + 1\\n        result = max(result, length)\\n        index = rank\\n        while index <= size:\\n            tree[index] = max(tree[index], length)\\n            index += index & -index\\n    return result\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Reached the three-candidate limit with distinct tails, index-based dynamic programming, and value-indexed prefix-maximum strategies.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 374,
+    "completion_tokens": 737,
+    "total_tokens": 1111,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 37,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

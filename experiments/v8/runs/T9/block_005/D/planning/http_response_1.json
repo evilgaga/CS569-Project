@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EozO3kapFvCT0mvmvoqOL269VeD6h",
+  "object": "chat.completion",
+  "created": 1795821079,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"alphabet_guard\",\n      \"strategy\": \"Return 0 for an empty prefix or disjoint prefix character sets; otherwise use rolling-row dynamic programming.\",\n      \"fit\": \"Best match for disjoint alphabets at both lengths 30 and 300. The guard resolves the public workload without quadratic processing, while the fallback preserves correctness for arbitrary Unicode inputs.\",\n      \"cost_prediction\": \"Disjoint case: expected O(m+n) time and O(u+v) set storage, where u and v count distinct prefix characters. Fallback: O(mn) time and O(min(m,n)) additional storage.\",\n      \"mechanism_choice\": \"Use standard Python sets for exact code point overlap detection. Build sets from only the specified prefixes and use isdisjoint; retain conventional rolling-row LCS as the general fallback.\"\n    },\n    {\n      \"id\": \"bit_parallel\",\n      \"strategy\": \"Encode character positions in the shorter prefix as integer masks, then apply the standard bit-parallel LCS recurrence across the longer prefix.\",\n      \"fit\": \"Handles both sizes compactly and remains useful for overlapping alphabets. Disjoint inputs need no state updates when characters without masks are skipped, though mask construction adds work compared with a direct alphabet guard.\",\n      \"cost_prediction\": \"Expected linear dictionary processing on disjoint inputs, plus integer-mask construction costs. General processing uses O(max(m,n) ceil(min(m,n)/w)) word operations, with implementation-dependent integer word width w.\",\n      \"mechanism_choice\": \"Use Unicode characters as dictionary keys, Python integers as position masks, and bit_count for the final length. Skip characters absent from the mask dictionary.\"\n    },\n    {\n      \"id\": \"rolling_row\",\n      \"strategy\": \"Compute the standard LCS dynamic program with one row indexed by the shorter prefix.\",\n      \"fit\": \"Simple, reliable baseline for lengths 30 and 300, but processes every prefix pair even when alphabets are disjoint. Offers predictable storage without character dictionaries or bit-level bookkeeping.\",\n      \"cost_prediction\": \"O(mn) time and O(min(m,n)) auxiliary storage. Equal lengths require 900 cell updates at 30 and 90,000 at 300; these are operation counts, not measured timings.\",\n      \"mechanism_choice\": \"Maintain the previous diagonal value while updating one integer row. Compare original-string characters within the supplied prefix bounds, preserving exact case-sensitive Unicode equality.\"\n    }\n  ],\n  \"selection_criteria\": \"Select alphabet_guard for the stated disjoint workload, weighting both sizes equally. Prefer rolling_row for minimal implementation complexity; consider bit_parallel for broader overlapping workloads. All options return an integer and preserve inputs; no measured performance claims are assumed.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 364,
+    "completion_tokens": 565,
+    "total_tokens": 929,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

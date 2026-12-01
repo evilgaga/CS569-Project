@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eobp7IjXpZ3BepeBtGarswxxs0N4v",
+  "object": "chat.completion",
+  "created": 1795730501,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Build a set of characters from `second_string` for efficient membership checks, then join the characters from `string` that are not in that set. This preserves order, repetitions, and exact Unicode code points.\n\n```python\ndef remove_dirty_chars(string, second_string):\n    if not string or not second_string:\n        return string\n\n    excluded = set(second_string)\n    return \"\".join(char for char in string if char not in excluded)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 325,
+    "completion_tokens": 93,
+    "total_tokens": 418,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

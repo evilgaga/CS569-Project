@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Visitors whose badges occur in a prohibited register are rejected; all others enter an exit line in their original arrival order.",
+  "mapping": "Visitors are positive rotation distances arriving in increasing order, and their badges are those distances. The prohibited register contains distances whose rotated string differs from the input. Filtering by register membership preserves increasing order, so the first admitted distance is the smallest restoring rotation.",
+  "plan": "Return 0 for empty input. Double the string so each rotation is a contiguous window. Register every distance whose window does not match the original. Form a lazy, order-preserving exit line of distances absent from that register and return its first entry. The full-length rotation always qualifies.",
+  "reason": "The register-membership rejection and stable admission directly determine the minimum valid rotation. Matching uses exact Python Unicode string comparison."
+}

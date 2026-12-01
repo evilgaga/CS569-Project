@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Independent source-only reviewer. No target task/code or results are supplied. Do not claim you browsed links; distinguish supplied provenance/evidence from externally verified facts. All judgments provisional."
+    },
+    {
+      "role": "user",
+      "content": "Assess whether this source describes a genuine independent computing problem and a coherent grounded mechanism, not a renamed unknown target. Return JSON {source_id,source_sufficiency:grounded|weak|invalid|uncertain,independent_goal:boolean,mechanism_coherent:boolean,evidence:string,limitations:string,human_reviewed:false}. Evidence <=45 words. Card: {\"id\": \"S_POSTINGS\", \"provenance\": \"https://www.postgresql.org/docs/18/gin.html\", \"document\": \"PostgreSQL 18 GIN Indexes, Introduction\", \"evidence_location\": \"GIN definition: key and posting-list pairs, row identifiers where key occurs\", \"independent_problem\": \"Retrieve database rows containing requested keys without checking every item of every row.\", \"objects\": \"Extracted keys, indexed database rows, and posting lists of matching row identifiers.\", \"relations\": \"A key's posting list contains exactly the identifiers of indexed rows in which that key occurs.\", \"actions\": \"Build a key-to-identifiers index and probe it using requested keys; inspect only indexed matches when useful.\", \"invariant\": \"The posting list preserves occurrence membership; a missing key has no indexed matches.\", \"boundary\": \"GIN membership does not solve ordered subsequences. Positional identifiers, monotone sequence constraints and handling multiple matches from one occurrence must be derived separately. An empty intersection can imply no shared key, but a nonempty intersection does not determine ordered-match length. Dense postings can erase the advantage.\", \"evidence_kind\": \"researcher paraphrase of official documentation; not verbatim, not LLM invented\"}"
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

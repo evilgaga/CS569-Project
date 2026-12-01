@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "id": "B002",
+      "source_ids": [
+        "S_LINE",
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Provisionally realizes S_POSTINGS membership indexing: character masks encode prefix positions and are probed per X character. Scalar rolling-row updates, descending posting visits, and endpoint searches are absent.",
+      "execution_example": "Building a mask for Y='aba' records 'a' at bits 0 and 2; an X character probes that mask.",
+      "ambiguity": "Partial transfer concerns S_POSTINGS only. Bit-vector frontier substitution does not establish S_LINE's mapped lifetime mechanism; density-based selection is not visible."
+    },
+    {
+      "id": "B003",
+      "source_ids": [
+        "S_LINE",
+        "S_POSTINGS"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": null,
+      "primary": true,
+      "evidence": "Provisionally realizes S_POSTINGS's key-to-position membership through integer masks and character probes. Ordering uses frontier arithmetic rather than descending occurrence traversal or minimal-endpoint searches; S_LINE's scalar update mechanism is absent.",
+      "execution_example": "For Y='aba', masks['a'] contains bits 0 and 2; each scanned 'a' retrieves those indexed positions together.",
+      "ambiguity": "Membership indexing is a partial transfer, not the supplied increasing-chain implementation. No runtime selectivity decision is visible."
+    },
+    {
+      "id": "B004",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes S_LINE's live-dependency mechanism: one row, saved upper value, carried diagonal, and current left value. Traversal is left-to-right; prefix roles swap to limit row width.",
+      "execution_example": "At each column, upper reads row[j] before replacement; diagonal receives that saved value for the following column.",
+      "ambiguity": "Transfer is limited to dependency lifetime and storage reuse; image arithmetic and hardware properties are not represented."
+    },
+    {
+      "id": "B006",
+      "source_ids": [
+        "S_LINE"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": true,
+      "decisions_preserved": true,
+      "primary": true,
+      "evidence": "Provisionally realizes S_LINE's retained-dependency mechanism through one mutable row and explicit upper, left, and diagonal scalars. It saves upper before overwrite and optionally exchanges prefix roles.",
+      "execution_example": "Each iteration saves row[j] as upper, writes value, then carries upper into diagonal and value into left.",
+      "ambiguity": "S_POSTINGS rejection adds no implemented transfer. The visible S_LINE correspondence concerns storage lifetime, not image-filter computation."
+    }
+  ]
+}

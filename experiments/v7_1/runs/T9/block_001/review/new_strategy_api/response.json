@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyYI7dQah9dWIvuLBbth5nWU1W7V",
+  "object": "chat.completion",
+  "created": 1795817870,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"items\":[{\"id\":\"B001\",\"families\":[\"other_pending\"],\"features\":[\"insertion/deletion edit-distance frontier\",\"furthest-reaching position per diagonal\",\"separate frontier dictionary for each edit layer\",\"greedy extension across equal code points\",\"empty-prefix early return\",\"provisional pending human review\"],\"evidence\":\"Iterates edit distances and diagonals, selects x from adjacent diagonals, and extends x and y while characters match. Stores reached positions in next_frontier and derives the LCS length as (m + n - distance) // 2 upon reaching both prefix endpoints.\"},{\"id\":\"B004\",\"families\":[\"other_pending\"],\"features\":[\"insertion/deletion edit-distance frontier\",\"furthest-reaching position per diagonal\",\"in-place frontier dictionary updates\",\"greedy extension across equal code points\",\"empty-prefix early return\",\"provisional pending human review\"],\"evidence\":\"Iterates edit counts and diagonals, selects x from adjacent diagonals, and extends x and y while characters match. Updates frontier[diagonal] directly and derives the LCS length as (m + n - edits) // 2 upon reaching both prefix endpoints.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 729,
+    "completion_tokens": 237,
+    "total_tokens": 966,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

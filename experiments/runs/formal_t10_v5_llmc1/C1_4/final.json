@@ -1,0 +1,41 @@
+{
+  "task": "T10",
+  "mbpp_id": 548,
+  "condition": "C1",
+  "trial": 4,
+  "source_id": "LLM_T10_C1_01",
+  "kind": "real",
+  "config_version": "t10-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Maintain ordered pile tops. For each incoming key, binary-search the leftmost top greater than or equal to it, replacing that top or appending a new pile if none qualifies.",
+    "mapping": "Process array values in input order as arriving keys. Each pile top represents the smallest achievable ending value for an increasing subsequence of its corresponding length. Replacing the leftmost top greater than or equal to a value preserves ordered tops and makes each conceptual pile nonincreasing. Equal values replace rather than extend, enforcing strict increase. The number of piles is the longest increasing subsequence length.",
+    "plan": "Maintain a local list of pile tops. Use bisect_left to locate each value's replacement position. Append when the position equals the pile count; otherwise replace the existing top. Return the pile count. This takes O(n log n) time and O(n) auxiliary space without mutating the input.",
+    "reason": "The required pile-placement transition directly computes the length of a strictly increasing subsequence, including zero for empty input."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 55,
+    "total": 55,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 152,
+    "total": 152,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:50:11.336573+00:00",
+  "evaluator_version": "v5.1-safe-getitem"
+}

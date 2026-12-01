@@ -1,0 +1,40 @@
+{
+  "task": "T6",
+  "bundle": 2,
+  "candidates": [
+    {
+      "source_domain": "computing",
+      "title": "Failure Links for Reusing Partial Matches",
+      "description": "Objects: A token stream, prefix states, and failure links represent a scanner's accumulated matching history. Relations: Each state links to the longest shorter prefix that also ends the consumed stream. Actions: Extend a matching prefix when possible, follow failure links on disagreement, and use the final overlap to propose a repeat width, accepting it only when it tiles the stream.",
+      "core_mechanism": "Build a prefix-overlap table using failure-link fallback. The longest proper prefix that is also a suffix suggests a block width equal to the total length minus that overlap. Check divisibility before treating that width as a complete repetition; otherwise use the full length. Handle an empty sequence separately.",
+      "mapping_rationale": "A restoring rotation corresponds to a repeating block that tiles the string. Prefix-overlap state supplies a candidate period without independently testing every shift. Comparisons must operate on exact Unicode code points, not normalized text or encoded bytes.",
+      "id": "T6_B2_A1",
+      "word_count": 60,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Exact Verification of Repeated Storage Extents",
+      "description": "Objects: A logical volume contains fixed width extents and a directory of admissible extent widths. Relations: A volume can consist entirely of copies of its first extent only when that width divides its total size. Actions: Enumerate admissible widths in ascending order, compare later positions with their corresponding first extent positions, reject on disagreement, and retain the first verified layout.",
+      "core_mechanism": "Enumerate divisors of the sequence length and examine them in increasing order. For each divisor, verify that every position equals the position with the same offset in the first block. Stop at the first exact tiling. Full length is always admissible for nonempty input; empty input needs its own result.",
+      "mapping_rationale": "The minimum restoring rotation must divide the string length because repeated rotations partition positions into cycles. Exact block verification therefore permits restricting the search to divisor widths. This mechanism uses explicit candidate testing rather than a prefix-state recurrence.",
+      "id": "T6_B2_A2",
+      "word_count": 60,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Bit-Parallel Elimination of Circular Alignments",
+      "description": "Objects: Symbol occurrence masks describe positions on a circular register, while a candidate mask describes surviving alignments. Relations: Each observed symbol permits only alignments placing an identical symbol beneath its position. Actions: Rotate the appropriate occurrence mask, intersect it with surviving candidates, and repeat until all constraints are applied; select the smallest positive surviving alignment, treating zero as a full revolution.",
+      "core_mechanism": "Represent each distinct symbol's positions as an integer bitset. Maintain a bitset of possible circular shifts. Each source position imposes an equality constraint, implemented by a width-limited circular rotation of its symbol's occurrence mask and intersection with the candidates. Extract the smallest positive surviving shift, with identity represented by full length.",
+      "mapping_rationale": "Every restoring rotation must satisfy all positionwise equality constraints. Bitsets encode many candidate shifts simultaneously, while symbol-specific masks preserve exact Unicode equality. This is constraint elimination over alignments, not prefix matching or divisor-by-divisor block verification. Empty input is handled separately; performance depends on mask sizes and alphabet diversity.",
+      "id": "T6_B2_A3",
+      "word_count": 61,
+      "provenance": "independent_LLM_generated_candidate"
+    }
+  ],
+  "request_path": "runs\\formal_t6_v6_multicandidate\\source_generation\\bundle_2\\attempt_1\\request.json",
+  "response_path": "runs\\formal_t6_v6_multicandidate\\source_generation\\bundle_2\\attempt_1\\response.json",
+  "response_sha256": "5ba167cb802c6eee139aa5e42a5cfd2da73407561384e7d2b0d40f9138b4bba7",
+  "format_repair": 1
+}

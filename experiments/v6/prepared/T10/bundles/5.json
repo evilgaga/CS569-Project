@@ -1,0 +1,40 @@
+{
+  "task": "T10",
+  "bundle": 5,
+  "candidates": [
+    {
+      "source_domain": "computing",
+      "title": "Minimum terminal requirement per pipeline depth",
+      "description": "Objects: Incoming jobs have ordered requirements, and pipeline depths have representative terminal requirements. Relations: A smaller terminal requirement leaves more future jobs eligible to extend that depth. Actions: Process jobs in arrival order, locate the first representative not smaller than the new requirement, and replace it; append only when every representative is smaller.",
+      "core_mechanism": "Maintain an ordered frontier containing the smallest achievable terminal requirement for each attainable pipeline depth. Binary search selects the representative to replace. Replacements improve future extensibility without increasing depth; appending increases maximum depth. The frontier summarizes possibilities rather than recording one actual pipeline.",
+      "mapping_rationale": "Treat list values as job requirements and arrival order as input order. A representative at each depth summarizes the smallest possible ending value for a subsequence of that length. Searching for the first representative greater than or equal to the current value prevents duplicates from extending the depth. The frontier size is the requested length. This uses O(n log n) time.",
+      "id": "T10_B5_A1",
+      "word_count": 53,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Coordinate-indexed prefix maximum summaries",
+      "description": "Objects: Distinct keys occupy ordered index positions, and index nodes store maximum scores over key ranges. Relations: Each arriving record depends only on earlier records with smaller keys. Actions: Compress keys into ranks, query the maximum score strictly below the current rank, add one, and publish that score through a prefix aggregation index.",
+      "core_mechanism": "Use coordinate compression and a Fenwick tree configured for prefix maximum queries and monotone maximum updates. Each record receives one plus the best score among previously indexed smaller keys. Updating its rank makes that result available to later records. Equal keys share a rank and are excluded by querying only lower ranks.",
+      "mapping_rationale": "List values become database keys, while processing order ensures only earlier positions contribute. A record's score is the longest increasing subsequence ending there. Querying ranks below its own enforces strict increase. The largest published score is the answer, with zero for no records. Compression and indexed operations require O(n log n) time and O(n) space.",
+      "id": "T10_B5_A2",
+      "word_count": 53,
+      "provenance": "independent_LLM_generated_candidate"
+    },
+    {
+      "source_domain": "computing",
+      "title": "Longest dependency chain in an implicit acyclic build graph",
+      "description": "Objects: Build stages have sequence positions, numeric compatibility levels, and cached dependency depths. Relations: An earlier stage can precede a later stage only when its compatibility level is strictly smaller. Actions: Evaluate stages in position order, inspect compatible predecessors, cache one plus their greatest depth, and retain the greatest depth across all stages.",
+      "core_mechanism": "Model possible extensions as edges of an implicit directed acyclic graph. Position order supplies a topological ordering. Dynamic programming assigns each vertex the length of its longest incoming chain, using one when no compatible predecessor exists. Enumerate predecessor pairs directly rather than materializing graph edges.",
+      "mapping_rationale": "Each input position is a vertex, and an edge connects earlier to later positions exactly when values strictly increase. Dependency-chain length therefore equals subsequence length. Per-position cached depths preserve alternative histories explicitly, unlike a compact terminal frontier or value-indexed aggregate. This straightforward mechanism takes O(n squared) time and O(n) space, which may be costly at length 10000.",
+      "id": "T10_B5_A3",
+      "word_count": 53,
+      "provenance": "independent_LLM_generated_candidate"
+    }
+  ],
+  "request_path": "runs\\formal_t10_v6_multicandidate\\source_generation\\bundle_5\\attempt_1\\request.json",
+  "response_path": "runs\\formal_t10_v6_multicandidate\\source_generation\\bundle_5\\attempt_1\\response.json",
+  "response_sha256": "74008800cbb53956344d1944ccea5b62be7023d2effa3d958a262842c57b4f28",
+  "format_repair": 1
+}

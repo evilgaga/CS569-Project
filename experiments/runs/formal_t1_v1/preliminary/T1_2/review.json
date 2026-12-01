@@ -1,0 +1,16 @@
+{
+  "kind": "real",
+  "task": "T1",
+  "trial": 2,
+  "outside_computing": true,
+  "outside_evidence": "Imagine a tray of stones, each marked with an integer weight. Negative markings are allowed, and distinct stones can have identical markings. You want to display up to **n** stones, lightest first.",
+  "relations_fit": true,
+  "relations_evidence": "The source preserves separate physical occurrences, integer-label order, a fixed count cap, and leaving originals unchanged. The explicit mapping preserves duplicates and ascending output.",
+  "inspectable_action": true,
+  "action_evidence": "**Checkable decision:** If the ordered markings are `[-3, -3, 2, 8]` and the capacity is `2`, select both `-3` tokens\u2014not one token per distinct marking. The result must contain exactly **min(n, len(list1))** entries.",
+  "caveats": "These physical arrangements mostly restate copying, ordering and taking a prefix; passing these three checks does not establish independently useful domain knowledge, novelty, or performance benefit. Signed thickness/weight are artificial labels, not physically negative magnitudes.",
+  "status": "provisional_local_assistant_pending_human",
+  "human_reviewed": false,
+  "reviewer": "local assistant evidence review; no external scoring API",
+  "collection_order": "Collected after formal T1 code generation/measurement in a separate context; not used to choose or change main source bank."
+}

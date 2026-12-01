@@ -1,0 +1,22 @@
+{
+  "candidates": [
+    {
+      "id": "tails_bisect",
+      "strategy": "Maintain minimum possible tails for increasing subsequences of each length. Binary-search the replacement position for each input value. Runs in O(n log L) time and O(L) auxiliary space, where L is the LIS length.",
+      "mechanism": "Retain S_PATHS: process left to right, keep minimum tails by length, and replace the first tail >= x or append if absent. Equality replaces rather than extends. No relations or actions changed; separate storage preserves the input. Reject S_FREQ here because compression and tree updates are unnecessary.",
+      "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        i = bisect_left(tails, x)\n        if i == len(tails):\n            tails.append(x)\n        else:\n            tails[i] = x\n    return len(tails)\n"
+    }
+  ],
+  "selected_id": "tails_bisect",
+  "comparisons": [
+    {
+      "id": "quadratic_dp",
+      "reason": "Correct but not included: examining all earlier positions requires 4,950 pairs at length 100 and 4,498,500 at length 3000. The larger workload favors binary-search tails over Python-level quadratic loops."
+    },
+    {
+      "id": "fenwick_max",
+      "reason": "Correct but not included: S_FREQ requires coordinate compression and Python-level maximum queries and updates. Tails avoids these costs and uses only O(L) storage for this length-only task."
+    }
+  ],
+  "selection_reason": "Commit to tails_bisect before testing or timing. At length 100, compact code and standard-library search limit overhead; at length 3000, O(n log L) processing avoids quadratic growth. Duplicate values replace tails, empty input returns zero, and the input remains unchanged. These are predicted advantages, not measured results."
+}

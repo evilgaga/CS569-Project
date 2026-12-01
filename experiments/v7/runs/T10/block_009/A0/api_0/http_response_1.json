@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxjCefbZqBgdlQELxoFWxYcMa0SN",
+  "object": "chat.completion",
+  "created": 1795814702,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel_lcs\",\n      \"strategy\": \"Compute the longest common subsequence between the input and its sorted distinct values using bit-parallel dynamic programming. That common subsequence is necessarily strictly increasing.\",\n      \"mechanism\": \"Assign each distinct value a bit position in sorted order. Update a packed LCS frontier using integer shifts, subtraction, and bitwise operations. The frontier's population count gives the answer. Distinct reference values prevent duplicates from extending the result. Python integers provide the packed representation without external libraries.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    ranks = {value: index for index, value in enumerate(values)}\\n    frontier = 0\\n    for value in arr:\\n        matches = 1 << ranks[value]\\n        combined = frontier | matches\\n        shifted = (frontier << 1) | 1\\n        frontier = combined & ~(combined - shifted)\\n    return frontier.bit_count()\\n\"\n    },\n    {\n      \"id\": \"include_exclude_branch_bound\",\n      \"strategy\": \"Explore subsequences with explicit include/exclude search and an admissible length bound. This uses O(n) auxiliary space but has exponential worst-case time. Include-first traversal makes strictly increasing inputs a favorable case.\",\n      \"mechanism\": \"Each stack entry records the next index, last selected value, and selected length. Include a value only when strictly larger than the last. Prune whenever even selecting every remaining element cannot improve the incumbent. Explicitly prioritize inclusion; strictly increasing inputs reach length n first, allowing remaining branches to be pruned.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    n = len(arr)\\n    best = 0\\n    stack = [(0, None, 0)]\\n    while stack:\\n        index, last, length = stack.pop()\\n        if length > best:\\n            best = length\\n        if length + n - index <= best:\\n            continue\\n        value = arr[index]\\n        stack.append((index + 1, last, length))\\n        if last is None or value > last:\\n            stack.append((index + 1, value, length + 1))\\n    return best\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Two additional distinct mechanisms are supplied: packed LCS computation and bounded combinatorial search. No third candidate is added merely by changing the data structure or traversal of a frozen strategy.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1084,
+    "completion_tokens": 788,
+    "total_tokens": 1872,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1081,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 242,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

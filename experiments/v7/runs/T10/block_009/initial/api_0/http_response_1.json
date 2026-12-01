@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoxizqEQXIdP9ZTPzLCDinazIiMIF",
+  "object": "chat.completion",
+  "created": 1795814689,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"tails_binary_search\",\n      \"strategy\": \"Maintain minimum possible ending values for increasing subsequences of each length. O(n log n) time and O(n) space.\",\n      \"mechanism\": \"Use bisect_left to locate each value's position in the tails array, replacing an existing tail or appending a new one. Equal values replace rather than extend. The final array length is the LIS length.\",\n      \"code\": \"from bisect import bisect_left\\n\\ndef longest_increasing_subsequence(arr):\\n    tails = []\\n    for value in arr:\\n        position = bisect_left(tails, value)\\n        if position == len(tails):\\n            tails.append(value)\\n        else:\\n            tails[position] = value\\n    return len(tails)\\n\"\n    },\n    {\n      \"id\": \"ending_position_dp\",\n      \"strategy\": \"Compute the longest increasing subsequence ending at every input position. O(n²) time and O(n) space; simple, but less suitable for the larger workload than binary-search tails.\",\n      \"mechanism\": \"Initialize each position's length to one. For every earlier position with a strictly smaller value, consider extending its subsequence. Track the largest resulting length, returning zero for empty input.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    lengths = [1] * len(arr)\\n    best = 0\\n    for i, value in enumerate(arr):\\n        current = 1\\n        for j in range(i):\\n            if arr[j] < value:\\n                current = max(current, lengths[j] + 1)\\n        lengths[i] = current\\n        best = max(best, current)\\n    return best\\n\"\n    },\n    {\n      \"id\": \"compressed_fenwick_max\",\n      \"strategy\": \"Use coordinate compression and a Fenwick tree of prefix maximum subsequence lengths. O(n log n) time and O(n) space.\",\n      \"mechanism\": \"Assign sorted distinct values one-based ranks. Process inputs in order, querying the maximum length among strictly smaller ranks and updating the current rank with that length plus one. Excluding the current rank prevents equal values from extending subsequences.\",\n      \"code\": \"def longest_increasing_subsequence(arr):\\n    values = sorted(set(arr))\\n    ranks = {value: index + 1 for index, value in enumerate(values)}\\n    size = len(values)\\n    tree = [0] * (size + 1)\\n    best = 0\\n    for value in arr:\\n        rank = ranks[value]\\n        index = rank - 1\\n        previous = 0\\n        while index > 0:\\n            previous = max(previous, tree[index])\\n            index -= index & -index\\n        current = previous + 1\\n        best = max(best, current)\\n        index = rank\\n        while index <= size:\\n            tree[index] = max(tree[index], current)\\n            index += index & -index\\n    return best\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"Reached the three-candidate limit with distinct mechanisms: minimum-tail search, position-based dynamic programming, and value-ranked prefix maxima.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 374,
+    "completion_tokens": 748,
+    "total_tokens": 1122,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 44,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

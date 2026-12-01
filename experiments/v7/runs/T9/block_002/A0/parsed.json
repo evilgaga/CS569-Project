@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "id": "myers_edit_frontier",
+      "strategy": "Find the shortest insertion/deletion edit path using Myers's diagonal-frontier algorithm, then convert its length to the LCS length.",
+      "mechanism": "For each edit budget, retain the furthest reachable position on each edit-graph diagonal, extending through equal code points without cost. If the minimum insertion/deletion distance is D, return (m+n-D)//2. This uses O((m+n)(D+1)) time and O(D+1) auxiliary space; it does not use substitutions.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n\n    frontier = {1: 0}\n    for distance in range(m + n + 1):\n        next_frontier = {}\n        for diagonal in range(-distance, distance + 1, 2):\n            if diagonal == -distance or (\n                diagonal != distance\n                and frontier[diagonal - 1] < frontier[diagonal + 1]\n            ):\n                x = frontier[diagonal + 1]\n            else:\n                x = frontier[diagonal - 1] + 1\n            y = x - diagonal\n\n            while x < m and y < n and X[x] == Y[y]:\n                x += 1\n                y += 1\n\n            if x >= m and y >= n:\n                return (m + n - distance) // 2\n            next_frontier[diagonal] = x\n        frontier = next_frontier\n\n    return 0\n"
+    }
+  ],
+  "exhaustion_reason": "One additional distinct family is proposed: edit-budget diagonal frontiers. Scalar LCS dynamic programming, bit-parallel row updates, and matching-position increasing subsequences are excluded because they already appear in the frozen set. No additional nonduplicate candidate is claimed."
+}

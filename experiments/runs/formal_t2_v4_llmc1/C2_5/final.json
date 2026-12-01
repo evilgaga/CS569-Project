@@ -1,0 +1,40 @@
+{
+  "task": "T2",
+  "mbpp_id": 18,
+  "condition": "C2",
+  "trial": 5,
+  "source_id": "D02",
+  "kind": "real",
+  "config_version": "t2-v4-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "A visitor is barred exactly when their badge belongs to the prohibited register; all other visitors enter the exit line in arrival order.",
+    "mapping": "Each character occurrence in string is a visitor, its Unicode code point is its badge, and the distinct characters in second_string form the prohibited register. The output is the exit line, preserving the order and multiplicity of admitted occurrences.",
+    "plan": "Build a set from second_string. Traverse string in order, retaining each character exactly when it is absent from that set, and join the retained characters. Membership is case-sensitive and performs no normalization.",
+    "reason": "Register membership directly determines exclusion, while ordered traversal preserves every surviving occurrence without mutating either input."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 81,
+    "total": 81,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 308,
+    "total": 308,
+    "failures": []
+  },
+  "utc": "2026-11-26T23:13:37.246948+00:00"
+}

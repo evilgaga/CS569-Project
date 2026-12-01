@@ -1,0 +1,10 @@
+{
+ "retrieved_date":"2026-11-27",
+ "verification":"Research assistant consulted primary/official web sources before material mapping. LLM source reviewers receive curated cards with provenance, not a browsing tool. Source-card boundary fields contain general target-transfer cautions; source reviewer receives no target contract, target code, test cases or results, and is not strictly blind to every target-related word.",
+ "entries":[
+  {"source_id":"S_LINE","url":"https://docs.amd.com/r/2024.2-English/Vitis-Tutorials-Vitis-Hardware-Acceleration/Window2D-Line-and-Window-Buffers","version":"XD099 2024.2","verified_fact":"Line storage depends on filter height rather than full image height; a separate window holds the local filter neighborhood.","transfer_scope":"Dependency lifetime and storage reuse; target recurrence is separately derived."},
+  {"source_id":"S_POSTINGS","url":"https://www.postgresql.org/docs/18/gin.html","version":"PostgreSQL 18","verified_fact":"Keys are associated with posting lists of row identifiers containing each key.","transfer_scope":"Keyed occurrence membership/probing; ordering and chain construction are target derivations."},
+  {"source_id":"S_PATHS","url":"https://doxygen.postgresql.org/pathnode_8c_source.html","version":"Retrieved master source 2026-11-27, add_path commentary lines 408-412; mutable upstream URL","verified_fact":"Dominance includes cost, ordering, rows, required outer relations and parallel safety; not cost alone. Implementation also uses fuzzy cost comparisons.","transfer_scope":"Justified pruning of future-dominated states, excluding PostgreSQL-specific tolerance and properties."},
+  {"source_id":"S_FREQ","url":"https://www.cs.auckland.ac.nz/~peter-f/FTPfiles/TechRep88.pdf","version":"Peter Fenwick, Technical Report 88, 28 May 1993","verified_fact":"Binary-indexed partial frequencies support dynamic cumulative totals for adaptive arithmetic compression.","transfer_scope":"Prefix block decomposition and update propagation; replacing sum with monotone max needs a separate proof and forbids inverse/decrease operations."}
+ ]
+}

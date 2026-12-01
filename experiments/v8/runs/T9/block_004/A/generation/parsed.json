@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    {
+      "id": "alphabet_guard_dp",
+      "strategy": "Check whether the requested prefixes have disjoint alphabets and return zero immediately if so. Otherwise compute LCS using one mutable row indexed by the shorter prefix.",
+      "mechanism": "Retain S_LINE's upper, left, and saved-diagonal dependencies and overwrite discipline. Change retained image lines into one prefix-length row; reject convolution arithmetic and hardware claims. Add an alphabet-disjointness guard because no shared code point implies no nonempty common subsequence.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if len(a) < len(b):\n        a, b = b, a\n    alphabet = set(b)\n    if alphabet.isdisjoint(a):\n        return 0\n    del alphabet\n    row = [0] * (len(b) + 1)\n    for x in a:\n        diagonal = 0\n        left = 0\n        for j, y in enumerate(b, 1):\n            upper = row[j]\n            if x == y:\n                value = diagonal + 1\n            elif left > upper:\n                value = left\n            else:\n                value = upper\n            row[j] = value\n            diagonal = upper\n            left = value\n    return row[-1]"
+    },
+    {
+      "id": "postings_chains",
+      "strategy": "Index character positions in the shorter prefix. Scan the other prefix, processing each matching position list backward and updating minimal strictly increasing chain endpoints with binary search.",
+      "mechanism": "Retain S_POSTINGS character-to-position membership and candidate-only visits. Replace database execution with descending position visits and lower-bound endpoint replacement: these enforce subsequence order and prevent position reuse. Reject database storage assumptions because they provide no sequence-order guarantee.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n\n    if m == 0 or n == 0:\n        return 0\n    a, b = X[:m], Y[:n]\n    if len(a) < len(b):\n        a, b = b, a\n    postings = {}\n    for j, character in enumerate(b):\n        postings.setdefault(character, []).append(j)\n    endpoints = []\n    for character in a:\n        for position in reversed(postings.get(character, ())):\n            k = bisect_left(endpoints, position)\n            if k == len(endpoints):\n                endpoints.append(position)\n            else:\n                endpoints[k] = position\n    return len(endpoints)"
+    }
+  ],
+  "selected_id": "alphabet_guard_dp",
+  "comparisons": [
+    {
+      "id": "alphabet_guard_dp",
+      "reason": "For disjoint prefixes of lengths 30 and 300, the guard performs linear work rather than approximately 900 or 90,000 DP updates. General fallback costs O(mn) time. Including prefix copies, auxiliary space is O(m+n). No measured constant-factor advantage is assumed."
+    },
+    {
+      "id": "postings_chains",
+      "reason": "Also linear on both disjoint workloads, with zero chain updates, but constructs position lists that the selected guard does not need. Sparse matches remain attractive; general cost is O(m+n+r log(min(m,n)+1)), where r is the number of matching position pairs."
+    }
+  ],
+  "selection_reason": "Commit alphabet_guard_dp before testing or timing. At both public sizes, disjointness is resolved in O(m+n) time without pairwise updates or position lists. The rolling-row fallback provides predictable O(mn) general-case time. This selection uses predicted work and storage, not empirical speed claims."
+}

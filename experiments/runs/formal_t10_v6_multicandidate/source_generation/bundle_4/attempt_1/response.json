@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EofNlFfzM7uOjueLBixFGBwJNGVTr",
+  "object": "chat.completion",
+  "created": 1795744181,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"candidates\": [\n    {\n      \"source_domain\": \"computing\",\n      \"title\": \"Minimum-Footprint Pipeline Frontiers\",\n      \"description\": \"Objects: Ordered jobs carry integer resource requirements; a frontier table stores the smallest terminal requirement achievable for each pipeline depth. Relations: Jobs enter pipelines in arrival order, and successive requirements must strictly increase. Actions: For each arrival, locate the first frontier requirement at least as large, replace it, or append when none exists. Report the number of occupied depths.\",\n      \"core_mechanism\": \"Maintain an ordered frontier with one minimum terminal requirement per achievable depth. Binary search finds the replacement position for each arrival. Replacement preserves future extension opportunities without retaining complete pipelines; appending establishes a new depth. Equal requirements replace rather than extend.\",\n      \"mapping_rationale\": \"Treat input values as arriving job requirements and subsequence length as pipeline depth. The frontier summarizes sufficient extension possibilities without storing subsequences. Its final size gives the requested length. Processing a separate frontier leaves the input unchanged. This mechanism uses O(n log n) time and O(n) auxiliary space.\"\n    },\n    {\n      \"source_domain\": \"computing\",\n      \"title\": \"Rank-Indexed Prefix Maximum Aggregation\",\n      \"description\": \"Objects: Incoming records contain numeric keys; a compressed key directory indexes aggregate scores in a prefix tree. Relations: Each record may inherit only from earlier records with strictly smaller keys. Actions: Query the maximum score over lower ranks, add one, and publish that score at the current rank using maximum updates. Retain the greatest published score as the result.\",\n      \"core_mechanism\": \"Sort distinct keys to assign order-preserving ranks. A Fenwick tree storing maxima supports strict-prefix queries and monotone point updates. Process records in original order, assigning each one a score one greater than its lower-rank maximum. Empty prefixes contribute zero.\",\n      \"mapping_rationale\": \"A record's score represents the longest increasing subsequence ending there. Querying ranks below its own excludes equal values, while online updates enforce input order. Coordinate compression handles negative and widely spaced integers. Sorting and tree operations take O(n log n) time, with O(n) auxiliary space and no input mutation.\"\n    },\n    {\n      \"source_domain\": \"computing\",\n      \"title\": \"Longest Dependency Depth in an Implicit Build Graph\",\n      \"description\": \"Objects: Build artifacts have arrival positions, integer compatibility levels, and cached dependency depths. Relations: An earlier artifact can precede a later artifact only when its compatibility level is strictly lower, forming an acyclic graph. Actions: Visit artifacts in arrival order, inspect eligible predecessors, and cache one plus their maximum depth. Return the greatest depth, or zero when no artifacts exist.\",\n      \"core_mechanism\": \"Use arrival order as a topological ordering of an implicit directed acyclic graph. Compute a longest-path depth for each vertex by scanning earlier vertices and taking the largest eligible cached depth plus one. Vertices without eligible predecessors receive depth one. No explicit edge storage is necessary.\",\n      \"mapping_rationale\": \"Each input position becomes a vertex, and valid increasing transitions become dependency edges. Path length counts selected elements while permitting skipped positions. Strict comparisons exclude duplicates. This direct dynamic program uses O(n²) time and O(n) auxiliary space; it is plausible but may be costly at length 10000.\"\n    }\n  ]\n}\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1216,
+    "completion_tokens": 735,
+    "total_tokens": 1951,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1213,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 23,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

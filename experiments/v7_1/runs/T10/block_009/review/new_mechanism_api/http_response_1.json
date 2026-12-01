@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyqJ0bLB7aqnIkEuEgKQHaIks2O0",
+  "object": "chat.completion",
+  "created": 1795818987,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B004\",\n      \"source_ids\": [\"fenwick_prefix_maximum\"],\n      \"relations_preserved\": false,\n      \"actions_preserved\": false,\n      \"decisions_preserved\": null,\n      \"committed_core_realized\": false,\n      \"primary\": false,\n      \"evidence\": {\n        \"relations\": [\n          \"\\\"frontier = merged & ~(merged - shifted)\\\" maintains a bitset frontier, not F2's Fenwick prefix-maximum summaries. Sequential processing retains the ordering aspect of F4, but no strict-prefix rank query is realized.\"\n        ],\n        \"actions\": [\n          \"\\\"values = sorted(set(arr))\\\" retains F1's sorted-distinct preprocessing, and \\\"enumerate(values)\\\" assigns ascending bit positions.\",\n          \"\\\"matches = masks[value]\\\", \\\"merged = frontier | matches\\\", and \\\"shifted = frontier << 1 | 1\\\" replace F3's prefix query, addition, and maximum update.\",\n          \"\\\"return bin(frontier).count('1')\\\" counts frontier bits rather than returning a Fenwick-maintained maximum.\"\n        ],\n        \"decisions\": []\n      },\n      \"execution_example\": \"Illustratively, for [2, 2], both iterations use the same value mask; the code updates a bitset rather than querying ranks strictly below the rank of 2.\",\n      \"ambiguity\": \"Provisional source-only audit, without execution or measured outcomes. The source contains no separately typed decision clause. Some preprocessing and ordering features remain, but the distinctive state relation and update actions are replaced. The source's complexity bounds are not established by this arbitrary-width bitset implementation.\"\n    },\n    {\n      \"id\": \"B006\",\n      \"source_ids\": [\"quadratic_dynamic_programming\"],\n      \"relations_preserved\": false,\n      \"actions_preserved\": false,\n      \"decisions_preserved\": false,\n      \"committed_core_realized\": false,\n      \"primary\": false,\n      \"evidence\": {\n        \"relations\": [\n          \"\\\"row = 0\\\" and \\\"row = matches & ~(matches - shifted)\\\" represent a bitset frontier, not D1's array of subsequence lengths ending at individual input positions.\"\n        ],\n        \"actions\": [\n          \"\\\"for value in arr:\\\" retains left-to-right processing, but there is no initialization of each position's ending length to one.\",\n          \"\\\"values = sorted(set(arr))\\\" and \\\"masks = {value: 1 << index for index, value in enumerate(values)}\\\" introduce a sorted-distinct reference representation absent from the committed recurrence.\",\n          \"\\\"return row.bit_count()\\\" replaces the maximum over ending-position lengths.\"\n        ],\n        \"decisions\": [\n          \"\\\"matches = row | masks[value]\\\" and the subsequent subtraction-and-mask update do not implement D3's examination of every earlier j satisfying arr[j] < arr[i], followed by maximization against its ending length plus one.\"\n        ]\n      },\n      \"execution_example\": \"Illustratively, for [3, 1, 2], the loop updates one integer row for each value; it does not create three ending-length entries or inspect earlier-position predecessors.\",\n      \"ambiguity\": \"Provisional source-only audit, without execution or measured outcomes. Input-order processing remains, and sorted distinct masks provide a different strictness mechanism, but neither realizes the source-specific ending-position relation or recurrence.\"\n    },\n    {\n      \"id\": \"B007\",\n      \"source_ids\": [\"quadratic_dynamic_programming\"],\n      \"relations_preserved\": false,\n      \"actions_preserved\": false,\n      \"decisions_preserved\": false,\n      \"committed_core_realized\": false,\n      \"primary\": false,\n      \"evidence\": {\n        \"relations\": [\n          \"\\\"for candidate in combinations(arr, length):\\\" retains positional order and permits gaps, but there is no D1 ending-position dynamic-programming array or D4 dependency between ending-length states.\"\n        ],\n        \"actions\": [\n          \"\\\"for length in range(len(arr), 0, -1):\\\" searches candidate lengths in descending order instead of processing positions and initializing ending lengths.\",\n          \"\\\"return length\\\" accepts the first qualifying candidate length; \\\"return 0\\\" supplies the empty-input fallback.\"\n        ],\n        \"decisions\": [\n          \"\\\"all((candidate[index - 1] < candidate[index] for index in range(1, length)))\\\" checks adjacent values within a complete candidate. It does not implement D3's eligible-predecessor test and maximum recurrence.\"\n        ]\n      },\n      \"execution_example\": \"Illustratively, for [3, 1, 2], the code considers the length-three combination before length-two combinations and checks each candidate's adjacent inequalities; it builds no ending-position states.\",\n      \"ambiguity\": \"Provisional source-only audit, without execution or measured outcomes. Strict comparisons and order-preserving selection remain, but their roles differ from the committed recurrence. Exhaustive combination enumeration also replaces the source's quadratic-time mechanism.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2741,
+    "completion_tokens": 1167,
+    "total_tokens": 3908,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2738,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 121,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "arm": "D",
+    "candidate": 2,
+    "source_id": "adaptive_tails",
+    "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for value in arr:\n        if not tails or value > tails[-1]:\n            tails.append(value)\n        else:\n            tails[bisect_left(tails, value)] = value\n    return len(tails)\n",
+    "mechanism": "Retain the strict greater-than append relation and bisect_left replacement for equal or smaller values. Reject the preliminary monotonic scan to avoid rereading arbitrary inputs, at the cost of storing tails even for increasing inputs.",
+    "blind_id": "B001"
+  },
+  {
+    "arm": "D",
+    "candidate": 1,
+    "source_id": "monotonic_fast_path",
+    "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    n = len(arr)\n    if n < 2:\n        return n\n    previous = arr[0]\n    for i in range(1, n):\n        value = arr[i]\n        if value <= previous:\n            break\n        previous = value\n    else:\n        return n\n\n    tails = []\n    for value in arr:\n        position = bisect_left(tails, value)\n        if position == len(tails):\n            tails.append(value)\n        else:\n            tails[position] = value\n    return len(tails)\n",
+    "mechanism": "Retain adjacent strict comparisons and the early length return for constant-space increasing inputs. Retain bisect_left replacement in fallback so equals never extend a subsequence. Reject input modification.",
+    "blind_id": "B002"
+  },
+  {
+    "arm": "M",
+    "candidate": 1,
+    "source_id": "tails_fast_append",
+    "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        if not tails or x > tails[-1]:\n            tails.append(x)\n        else:\n            tails[bisect_left(tails, x)] = x\n    return len(tails)\n",
+    "mechanism": "Retain S_PATHS left-to-right processing, minimum-tail representatives, and lower-bound replacement, including replacement on equality. Change the search action by checking for append first. Reject S_FREQ coordinate compression and tree updates because they add unnecessary machinery for this length-only workload.",
+    "blind_id": "B003"
+  },
+  {
+    "arm": "A",
+    "candidate": 1,
+    "source_id": "tails_fast_append",
+    "code": "from bisect import bisect_left\n\ndef longest_increasing_subsequence(arr):\n    tails = []\n    for x in arr:\n        if not tails or x > tails[-1]:\n            tails.append(x)\n        else:\n            tails[bisect_left(tails, x)] = x\n    return len(tails)\n",
+    "mechanism": "Retain S_PATHS equal-length dominance and separate representatives for different lengths. Retain lower-bound replacement so equality cannot extend. Change the update by checking for append first, avoiding searches on increasing inputs. Reject database-specific tolerances because they do not preserve the exact integer ordering required here.",
+    "blind_id": "B004"
+  }
+]

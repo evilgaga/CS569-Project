@@ -1,0 +1,282 @@
+[
+  {
+    "task": "T10",
+    "block": 1,
+    "stage": "B0",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C3, weighting lengths 100 and 3000 equally. It provides efficient scaling with a compact representation and standard-library binary search. It supports empty input and strict increases without mutating the input. Its predicted overhead is lower than C1’s, while avoiding C2’s quadratic predecessor scans."
+  },
+  {
+    "task": "T10",
+    "block": 1,
+    "stage": "B1",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C3 before timings or implementations. It combines favorable predicted costs at both equally weighted sizes with a compact structure, strict-increase handling, and no need to mutate the input."
+  },
+  {
+    "task": "T10",
+    "block": 2,
+    "stage": "B0",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C3 with both public sizes weighted equally. Its summary remains length one throughout decreasing inputs, predicting the least work at both 100 and 3000. It also supports the full contract, returning zero for empty input and an integer length otherwise."
+  },
+  {
+    "task": "T10",
+    "block": 2,
+    "stage": "B1",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C3. Giving lengths 100 and 3000 equal importance, its single-slot behavior predicts low overhead and linear work at each size. It also satisfies the full contract without mutating inputs."
+  },
+  {
+    "task": "T10",
+    "block": 3,
+    "stage": "B0",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C2, weighting both sizes equally. It avoids compression and quadratic predecessor scans, supports strictness directly through bisect_left, and needs only compact terminal summaries. Its predicted overhead and scaling make it the strongest choice across both public sizes."
+  },
+  {
+    "task": "T10",
+    "block": 3,
+    "stage": "B1",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C2 with both public sizes weighted equally. It avoids C1’s compression and index-maintenance overhead and C3’s quadratic inspection count. Its strict lower-bound replacement rule handles duplicates correctly, and its compact state directly supports the length-only contract."
+  },
+  {
+    "task": "T10",
+    "block": 4,
+    "stage": "B0",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C3. Giving lengths 100 and 3000 equal importance, it combines simple state and predicted low overhead with scalable search, avoiding C1’s quadratic inspections and C2’s compression and Fenwick machinery. It supports empty input, duplicates, and input preservation."
+  },
+  {
+    "task": "T10",
+    "block": 4,
+    "stage": "B1",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C3 with lengths 100 and 3000 weighted equally. It avoids C1’s quadratic scans and C2’s compression and Fenwick bookkeeping. Standard-library binary search supports a compact, non-mutating implementation. This selection is based on predicted costs, not measured timings."
+  },
+  {
+    "task": "T10",
+    "block": 5,
+    "stage": "B0",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C1 with both public sizes weighted equally. Its one-slot summary exploits decreasing order at either size, predicting linear processing and constant auxiliary space. All candidates can satisfy strictness, empty-input handling, and nonmutation; C1 has the best workload-specific cost prediction without unnecessary indexing or predecessor scans."
+  },
+  {
+    "task": "T10",
+    "block": 5,
+    "stage": "B1",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C1. Giving lengths 100 and 3000 equal importance, its constant-sized representative state offers the strongest predicted fit at each size. It preserves input order, can avoid input mutation, handles duplicates strictly, and returns zero for empty input."
+  },
+  {
+    "task": "T10",
+    "block": 6,
+    "stage": "B0",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C2 before timings or implementations. Giving lengths 100 and 3000 equal importance, it offers efficient scaling with little setup. Its lower-bound replacement rule handles duplicates correctly, preserves input order, avoids mutation, and naturally returns zero for empty input."
+  },
+  {
+    "task": "T10",
+    "block": 6,
+    "stage": "B1",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C2 before timing or implementation inspection. It combines favorable scaling with low overhead for both equally weighted sizes. Local tail storage leaves the input unchanged, handles empty input naturally, and yields an integer length."
+  },
+  {
+    "task": "T10",
+    "block": 7,
+    "stage": "B0",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C1 with both public sizes weighted equally. Its compact summaries and binary searches avoid C2’s quadratic work and C3’s compression and tree-maintenance overhead. Equal values replace rather than extend, and an empty summary naturally yields zero."
+  },
+  {
+    "task": "T10",
+    "block": 7,
+    "stage": "B1",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C1 before timings or implementations. It combines favorable scaling with low expected overhead at both equally weighted sizes, handles duplicates naturally, and needs neither coordinate compression nor pairwise predecessor scans."
+  },
+  {
+    "task": "T10",
+    "block": 8,
+    "stage": "B0",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C3 before timing or implementations. Its summary remains size one throughout the specified workload, supporting the strongest cost prediction at both sizes. It also satisfies the general contract using separate storage and standard-library binary search, returning zero for empty input without mutating the input."
+  },
+  {
+    "task": "T10",
+    "block": 8,
+    "stage": "B1",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C3 before timing or implementations. Weighting both public sizes equally, its single-slot behavior predicts the lowest overhead at each size while satisfying strictness, order preservation, empty-input behavior, and input immutability."
+  },
+  {
+    "task": "T10",
+    "block": 9,
+    "stage": "B0",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C3, weighting lengths 100 and 3000 equally. Its compact summaries and standard-library binary search predict lower overhead than C1 at both sizes, while avoiding C2’s quadratic predecessor scans. No timing measurements are claimed."
+  },
+  {
+    "task": "T10",
+    "block": 9,
+    "stage": "B1",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C3, weighting lengths 100 and 3000 equally. It combines efficient scaling with a compact update procedure and is predicted to outperform the alternatives across both public sizes. These are cost predictions, not measured timings."
+  },
+  {
+    "task": "T10",
+    "block": 10,
+    "stage": "B0",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C2 before timings or implementations. It combines correctness with low predicted overhead at length 100 and strong scaling at length 3000. Both sizes receive equal consideration; neither requires Fenwick machinery or quadratic predecessor scanning."
+  },
+  {
+    "task": "T10",
+    "block": 10,
+    "stage": "B1",
+    "status": "pass",
+    "family": "tails",
+    "losses": [
+      1.0,
+      1.0
+    ],
+    "combined_loss": 1.0,
+    "near_fastest": true,
+    "reason": "Commit to C2. Giving both public sizes equal importance, its low setup overhead and logarithmic search offer the strongest predicted performance balance. It handles strictness, duplicates, empty input, and nonmutation directly, using only the standard library."
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "status": "SELECTED",
+  "selected_id": "T6_B5_A1",
+  "evaluations": [
+    {
+      "id": "T6_B5_A2",
+      "mechanism": "Enumerate positive divisors of the length in ascending order and verify that every code point equals the corresponding code point in the first block.",
+      "fit_reason": "A restoring rotation has a smallest distance dividing the string length. Exact indexed comparisons verify each candidate without normalization; empty input needs a separate return.",
+      "time_complexity": "O(n tau(n)) upper bound with straightforward divisor enumeration, where tau(n) counts divisors; failed candidates may terminate early.",
+      "space_complexity": "O(1) auxiliary space when scanning widths directly and skipping nondivisors.",
+      "python_cost": "Modulo checks and verification loops execute in Python. Rejected candidates often fail quickly, but long matching prefixes can cause repeated Unicode indexing and comparisons.",
+      "applicable_regimes": "Works at lengths 100 and 10000 for repeated blocks and strings without short periods. Particularly attractive when a tiny divisor succeeds immediately.",
+      "rejection_or_advantage": "Low space and potentially excellent early exits, but repeatedly verifies overlapping content and lacks the selected approach's linear worst-case guarantee."
+    },
+    {
+      "id": "T6_B5_A1",
+      "mechanism": "Build prefix-function failure links recording the longest proper prefix matching each processed suffix, then derive a candidate period from the final overlap.",
+      "fit_reason": "For nonempty length n and final overlap b, n-b is the minimum period when it divides n; otherwise only the full-length minimum restoring rotation qualifies. Unicode code-point equality directly implements the contract.",
+      "time_complexity": "O(n) worst-case time through amortized failure-link traversal.",
+      "space_complexity": "O(n) auxiliary storage for prefix lengths.",
+      "python_cost": "Uses Python loops, Unicode indexing, integer comparisons, and a list of prefix lengths. Allocation is modest at the specified lengths, with no repeated whole-string candidate verification.",
+      "applicable_regimes": "Uniformly applicable to lengths 100 and 10000, including tiny repeated blocks, long repeating blocks, and strings with no short restoring period.",
+      "rejection_or_advantage": "Selected for predictable linear work across both workload families. It processes the whole input even when a very short period could be verified more cheaply."
+    },
+    {
+      "id": "T6_B5_A3",
+      "mechanism": "Build occurrence bitmaps by code point, intersect circularly shifted symbol constraints over possible rotation offsets, and select the least surviving positive offset.",
+      "fit_reason": "Each surviving offset satisfies exact equality at every circular position. Full-length rotation can be represented separately; empty input requires a special case.",
+      "time_complexity": "Approximately O(n ceil(n/w)) bitmap-limb work in the worst case, including construction and constraint processing, where w is the bigint limb width.",
+      "space_complexity": "O(k n) bits worst-case for k distinct-symbol bitmaps, plus dictionary and temporary bigint overhead.",
+      "python_cost": "Bigint operations use native loops but shifts and intersections allocate temporaries. Dictionary lookups and potentially many sparse, wide occurrence integers add overhead.",
+      "applicable_regimes": "Works for both lengths and both period families. Small alphabets reduce bitmap storage; diverse Unicode strings can make it disproportionately expensive.",
+      "rejection_or_advantage": "Parallel offset filtering is coherent but performs unnecessary all-offset work and risks quadratic bitmap storage growth with distinct Unicode symbols."
+    }
+  ],
+  "ranking": [
+    "T6_B5_A1",
+    "T6_B5_A2",
+    "T6_B5_A3"
+  ],
+  "selection_reason": "Commit to T6_B5_A1. Its failure-link state directly yields the minimum restoring period with deterministic linear time and manageable linear space at both specified lengths. Divisor verification may win on easy tiny-period inputs but can repeat substantial comparison work. Bitmap filtering adds allocation and alphabet-sensitive storage without a needed contract benefit. These are analytical cost predictions, not measured results.",
+  "selected_core": "Construct the prefix-function table using fallback links after mismatches. Let p equal the input length minus the final prefix-function value. Return p when the length is divisible by p; otherwise return the full length. Return zero for empty input.",
+  "mapping": "Protocol symbols map to Python Unicode code points. Recognizer states map to prefix lengths, and fallback links map to previously computed prefix-function entries. The final prefix/suffix overlap proposes the repeating frame width. Whole-frame divisibility distinguishes a restoring circular rotation from a nondividing linear period.",
+  "plan": "Implement find_Rotations with the required parameter name. Handle empty input before table access. Allocate one prefix-length table, update each entry through equality checks and failure-link fallback, and apply the final divisibility rule. Use only local state and exact string indexing, with no normalization, mutation, I/O, external dependencies, or alternative algorithm."
+}

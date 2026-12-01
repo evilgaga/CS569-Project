@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EobQjoKO0mgC6H5WLhqGqLC9VKisC",
+  "object": "chat.completion",
+  "created": 1795728989,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Plan: Use the standard library’s `heapq.nsmallest` to select values in ascending order while preserving duplicates and leaving the input unchanged. It handles empty inputs, zero selections, and requests exceeding the input length.\n\n```python\nfrom heapq import nsmallest\n\n\ndef small_nnum(list1, n):\n    return nsmallest(n, list1)\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 422,
+    "completion_tokens": 78,
+    "total_tokens": 500,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

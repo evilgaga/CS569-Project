@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyR6yCmrUwsX6BsP0qbZgdW0eqCB",
+  "object": "chat.completion",
+  "created": 1795817424,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"myers_edit_frontier\",\n      \"strategy\": \"Find the minimum insertion/deletion distance using Myers diagonal frontiers, then convert that distance to the LCS length.\",\n      \"mechanism\": \"Preserve prefix boundaries, exact Unicode equality, integer output, and input immutability. Preserve C2's empty/disjoint-prefix decisions. Replace all supplied DP-row, bitmap, and matching-position updates with edit-distance diagonal frontiers and greedy equal-character extensions. If D is the minimum insertion/deletion distance, return (m+n-D)//2; substitutions are not allowed.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if m == 0 or n == 0:\\n        return 0\\n    alphabet = set(Y[:n])\\n    if not any(X[i] in alphabet for i in range(m)):\\n        return 0\\n\\n    frontier = {1: 0}\\n    for distance in range(m + n + 1):\\n        next_frontier = {}\\n        for diagonal in range(-distance, distance + 1, 2):\\n            if diagonal == -distance:\\n                x = frontier[diagonal + 1]\\n            elif diagonal == distance:\\n                x = frontier[diagonal - 1] + 1\\n            elif frontier[diagonal - 1] < frontier[diagonal + 1]:\\n                x = frontier[diagonal + 1]\\n            else:\\n                x = frontier[diagonal - 1] + 1\\n            y = x - diagonal\\n            while x < m and y < n and X[x] == Y[y]:\\n                x += 1\\n                y += 1\\n            if x >= m and y >= n:\\n                return (m + n - distance) // 2\\n            next_frontier[diagonal] = x\\n        frontier = next_frontier\\n\"\n    }\n  ],\n  \"exhaustion_reason\": \"One additional algorithm family is proposed: insertion/deletion edit-distance frontiers. The supplied C1–C3 mechanisms belong to the frozen families and are not repeated as discoveries. This does not assert that all possible strategies are exhausted.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2499,
+    "completion_tokens": 645,
+    "total_tokens": 3144,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2496,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 153,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

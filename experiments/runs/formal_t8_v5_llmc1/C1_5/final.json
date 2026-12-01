@@ -1,0 +1,40 @@
+{
+  "task": "T8",
+  "mbpp_id": 1,
+  "condition": "C1",
+  "trial": 5,
+  "source_id": "LLM_T8_C1_01",
+  "kind": "real",
+  "config_version": "t8-v5-llmc1",
+  "mapping_status": "MAPPED",
+  "mapping_metadata": {
+    "mapping_status": "MAPPED",
+    "source_core_mechanism": "Trim states that cannot participate in an accepting run, then process the remaining acyclic graph topologically. Each state's accumulated charge equals its own signed charge plus the cheapest accumulated charge of an incoming predecessor; initialization includes the initial state's charge.",
+    "mapping": "Each matrix cell is a state charged by its cost. Right, down, and down-right moves are directed transitions. The initial state is (0,0), and the accepting state is (m,n). Restricting computation to rows 0 through m and columns 0 through n trims exactly the states irrelevant to acceptance. Row-major order is topological, so predecessor charges are finalized before each state is processed.",
+    "plan": "Use a rolling array of minimum accumulated charges across the destination rectangle. Initialize the first row with cumulative charges. For subsequent rows, preserve the previous diagonal value before overwriting each array entry, then add the current cost to the minimum of the upper, left, and diagonal accumulated charges. Return the accepting state's charge. Time is O((m+1)(n+1)); auxiliary space is O(n+1).",
+    "reason": "The state-charge recurrence directly computes minimum accepting-run cost, supports negative charges because transitions are acyclic, and does not mutate the input."
+  },
+  "outcome": "code_correct_pending_review",
+  "correct": true,
+  "code_generated": true,
+  "selected_generation": 0,
+  "initial_dev": {
+    "status": "pass",
+    "passed": 51,
+    "total": 51,
+    "failures": []
+  },
+  "final_dev": {
+    "status": "pass",
+    "passed": 51,
+    "total": 51,
+    "failures": []
+  },
+  "heldout": {
+    "status": "pass",
+    "passed": 149,
+    "total": 149,
+    "failures": []
+  },
+  "utc": "2026-11-27T00:31:33.992256+00:00"
+}

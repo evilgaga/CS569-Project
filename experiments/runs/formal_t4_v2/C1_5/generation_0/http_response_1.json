@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eobvv0wqB5qd2qqKjJHk9lUCPoo3s",
+  "object": "chat.completion",
+  "created": 1795730923,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Mapping: Opening brackets represent started calls, and a stack holds pending return records. Closing brackets represent completion events. The latest unfinished call must complete first, with the matching type. Concretely, the code rejects any closing bracket that does not match the stack’s top.\n\nPlan: Scan once, pushing opening brackets and checking and removing the latest opening for each closing bracket. Return `True` only if the stack is empty afterward. Time is O(n); auxiliary space is O(n) worst-case.\n\n```python\ndef check_expression(exp):\n    stack = []\n    matching = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n\n    for bracket in exp:\n        if bracket in \"([{\":\n            stack.append(bracket)\n        elif not stack or stack.pop() != matching[bracket]:\n            return False\n\n    return not stack\n```",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 426,
+    "completion_tokens": 175,
+    "total_tokens": 601,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

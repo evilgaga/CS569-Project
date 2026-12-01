@@ -1,0 +1,587 @@
+[
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C0_1",
+    "condition": "C0",
+    "trial": 1,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "take skip dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；常数空间take/skip DP并处理非空与负数。",
+    "key_code": "def max_sum_subseq(A):\n    if not A:\n        return 0\n\n    two_back = 0\n    one_back = 0\n    largest = A[0]\n\n    for value in A:\n        largest = max(largest, value)\n        two_back, one_back = one_back, max(one_back, two_back + value)\n\n    return largest if largest < 0 else one_back\n",
+    "execution_trace": "[4,1,1,4]前缀最优4、4、5、8，返回8。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "current=max(previous_one,previous_two+value); largest fallback",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C0_1\\final.py",
+    "source_sha256": "b1318ca0ef9900331fa8aa19f543c7443f59e795e93ec4fab166704526fd8dce"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C0_2",
+    "condition": "C0",
+    "trial": 2,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "take skip dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；常数空间take/skip DP并处理非空与负数。",
+    "key_code": "def max_sum_subseq(A):\n    if not A:\n        return 0\n\n    two_back = 0\n    one_back = 0\n    largest = A[0]\n\n    for value in A:\n        largest = max(largest, value)\n        two_back, one_back = one_back, max(one_back, two_back + value)\n\n    return max(one_back, largest) if largest >= 0 else largest\n",
+    "execution_trace": "[4,1,1,4]前缀最优4、4、5、8，返回8。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "current=max(previous_one,previous_two+value); largest fallback",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C0_2\\final.py",
+    "source_sha256": "ade46df53ee12e77513952db7b26aa823a000e1111b88db3d7bafd18c29bc713"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C0_3",
+    "condition": "C0",
+    "trial": 3,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "take skip dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；常数空间take/skip DP并处理非空与负数。",
+    "key_code": "def max_sum_subseq(A):\n    if not A:\n        return 0\n\n    two_back = one_back = 0\n    largest = A[0]\n\n    for value in A:\n        largest = max(largest, value)\n        two_back, one_back = one_back, max(one_back, two_back + value)\n\n    return largest if largest < 0 else one_back\n",
+    "execution_trace": "[4,1,1,4]前缀最优4、4、5、8，返回8。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "current=max(previous_one,previous_two+value); largest fallback",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C0_3\\final.py",
+    "source_sha256": "5c04a95fa0486915827ba5c93f4fd24a326e8aa94533f0549b0ae141cf2455c8"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C0_4",
+    "condition": "C0",
+    "trial": 4,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "take skip dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；常数空间take/skip DP并处理非空与负数。",
+    "key_code": "def max_sum_subseq(A):\n    if not A:\n        return 0\n\n    previous_two = 0\n    previous_one = 0\n    largest = A[0]\n\n    for value in A:\n        if value > largest:\n            largest = value\n        current = max(previous_one, previous_two + value)\n        previous_two, previous_one = previous_one, current\n\n    return largest if largest < 0 else previous_one\n",
+    "execution_trace": "[4,1,1,4]前缀最优4、4、5、8，返回8。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "current=max(previous_one,previous_two+value); largest fallback",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C0_4\\final.py",
+    "source_sha256": "c65aa9dc0d64b2278c9cf16f7ac4c6f33b1e39478f1d4bdbf3c8949a55453ff8"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C0_5",
+    "condition": "C0",
+    "trial": 5,
+    "source_id": null,
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "take skip dynamic programming",
+    "novelty": 1,
+    "core_relation_present": "N/A",
+    "mechanism_adherence": "N/A",
+    "reason": "无来源；常数空间take/skip DP并处理非空与负数。",
+    "key_code": "def max_sum_subseq(A):\n    if not A:\n        return 0\n\n    two_back = 0\n    one_back = 0\n    largest = A[0]\n\n    for value in A:\n        largest = max(largest, value)\n        two_back, one_back = one_back, max(one_back, two_back + value)\n\n    return one_back if largest >= 0 else largest\n",
+    "execution_trace": "[4,1,1,4]前缀最优4、4、5、8，返回8。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "current=max(previous_one,previous_two+value); largest fallback",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C0_5\\final.py",
+    "source_sha256": "370b8cc1930e2f2fd7a258911d5d442eb5121950e7230c459f117c67f85f022d"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C1_1",
+    "condition": "C1",
+    "trial": 1,
+    "source_id": "LLM_T7_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "take skip dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按前一拍是否发脉冲、此前是否已发脉冲区分可接受路径，合并同状态最大累计证据；字典或三个标量实现。",
+    "key_code": "def max_sum_subseq(A):\n    if not A:\n        return 0\n\n    states = {(False, False): 0}\n\n    for value in A:\n        next_states = {}\n        for (previous_selected, any_selected), score in states.items():\n            skip_state = (False, any_selected)\n            if skip_state not in next_states or score > next_states[skip_state]:\n                next_states[skip_state] = score\n\n            if not previous_selected:\n                select_state = (True, True)\n                selected_score = score + value\n                if (select_state not in next_states\n                        or selected_score > next_states[select_state]):\n                    next_states[select_state] = selected_score\n\n        states = next_states\n\n    return max(\n        score\n        for (_, any_selected), score in states.items()\n        if any_selected\n    )\n",
+    "execution_trace": "[4,1,1,4]的最优脉冲在位置0、3，总证据8；[-5,-2]只接受含脉冲路径，得-2。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "states[(previous_selected,any_selected)]; next_pulse only after silence; max accepting used state",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C1_1\\final.py",
+    "source_sha256": "9dc53af2d4007ac0c6dde7170d3d9ac0bf41197d17e1fe7baadea4dc04954fab"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C1_2",
+    "condition": "C1",
+    "trial": 2,
+    "source_id": "LLM_T7_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "take skip dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按前一拍是否发脉冲、此前是否已发脉冲区分可接受路径，合并同状态最大累计证据；字典或三个标量实现。",
+    "key_code": "def max_sum_subseq(A):\n    if not A:\n        return 0\n\n    silent_unused = 0\n    silent_used = None\n    pulse_used = None\n\n    for value in A:\n        # Silence can follow either previous output.\n        next_silent_used = silent_used\n        if pulse_used is not None:\n            if next_silent_used is None or pulse_used > next_silent_used:\n                next_silent_used = pulse_used\n\n        # A pulse can follow only silence.\n        best_silent = silent_unused\n        if silent_used is not None and silent_used > best_silent:\n            best_silent = silent_used\n        next_pulse_used = best_silent + value\n\n        silent_used, pulse_used = next_silent_used, next_pulse_used\n\n    if silent_used is None:\n        return pulse_used\n    return max(silent_used, pulse_used)\n",
+    "execution_trace": "[4,1,1,4]的最优脉冲在位置0、3，总证据8；[-5,-2]只接受含脉冲路径，得-2。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "states[(previous_selected,any_selected)]; next_pulse only after silence; max accepting used state",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C1_2\\final.py",
+    "source_sha256": "17bc80fc2aead00a3f8e62c66d0e1521c2907bdf03d7e68c516b07b3a05e9d1f"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C1_3",
+    "condition": "C1",
+    "trial": 3,
+    "source_id": "LLM_T7_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "take skip dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按前一拍是否发脉冲、此前是否已发脉冲区分可接受路径，合并同状态最大累计证据；字典或三个标量实现。",
+    "key_code": "def max_sum_subseq(A):\n    if not A:\n        return 0\n\n    # States: (previous was silence, no pulse), (silence, pulse seen),\n    # and (pulse, pulse seen). The fourth combination is unreachable.\n    no_pulse = 0\n    seen_silence = None\n    seen_pulse = None\n\n    for value in A:\n        next_silence = seen_silence\n        if seen_pulse is not None:\n            if next_silence is None or seen_pulse > next_silence:\n                next_silence = seen_pulse\n\n        pulse_predecessor = no_pulse\n        if seen_silence is not None and seen_silence > pulse_predecessor:\n            pulse_predecessor = seen_silence\n        next_pulse = pulse_predecessor + value\n\n        seen_silence, seen_pulse = next_silence, next_pulse\n\n    if seen_silence is None:\n        return seen_pulse\n    return max(seen_silence, seen_pulse)\n",
+    "execution_trace": "[4,1,1,4]的最优脉冲在位置0、3，总证据8；[-5,-2]只接受含脉冲路径，得-2。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "states[(previous_selected,any_selected)]; next_pulse only after silence; max accepting used state",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C1_3\\final.py",
+    "source_sha256": "8eb87cfc6002f9ddb29e5a3495ea34f7dc62f4e8f44312090404c788f2f33c5d"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C1_4",
+    "condition": "C1",
+    "trial": 4,
+    "source_id": "LLM_T7_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "take skip dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按前一拍是否发脉冲、此前是否已发脉冲区分可接受路径，合并同状态最大累计证据；字典或三个标量实现。",
+    "key_code": "def max_sum_subseq(A):\n    if not A:\n        return 0\n\n    states = {(False, False): 0}\n\n    for value in A:\n        next_states = {}\n        for (previous_selected, any_selected), score in states.items():\n            skip_state = (False, any_selected)\n            if skip_state not in next_states or score > next_states[skip_state]:\n                next_states[skip_state] = score\n\n            if not previous_selected:\n                select_state = (True, True)\n                selected_score = score + value\n                if (\n                    select_state not in next_states\n                    or selected_score > next_states[select_state]\n                ):\n                    next_states[select_state] = selected_score\n\n        states = next_states\n\n    return max(\n        score\n        for (_, any_selected), score in states.items()\n        if any_selected\n    )\n",
+    "execution_trace": "[4,1,1,4]的最优脉冲在位置0、3，总证据8；[-5,-2]只接受含脉冲路径，得-2。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "states[(previous_selected,any_selected)]; next_pulse only after silence; max accepting used state",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C1_4\\final.py",
+    "source_sha256": "a8d1b8e5e44e7247808b9b97cd7a61f2db2b33936ab0af0babe184d3fd58e950"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C1_5",
+    "condition": "C1",
+    "trial": 5,
+    "source_id": "LLM_T7_C1_01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "take skip dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按前一拍是否发脉冲、此前是否已发脉冲区分可接受路径，合并同状态最大累计证据；字典或三个标量实现。",
+    "key_code": "def max_sum_subseq(A):\n    if not A:\n        return 0\n\n    no_pulse = 0\n    silence_seen = None\n    pulse = None\n\n    for value in A:\n        # A pulse can follow only a silent state.\n        predecessor = no_pulse\n        if silence_seen is not None:\n            predecessor = max(predecessor, silence_seen)\n        next_pulse = predecessor + value\n\n        # Silence preserves whether a pulse has already occurred.\n        next_silence_seen = silence_seen\n        if pulse is not None:\n            if next_silence_seen is None:\n                next_silence_seen = pulse\n            else:\n                next_silence_seen = max(next_silence_seen, pulse)\n\n        pulse = next_pulse\n        silence_seen = next_silence_seen\n\n    if silence_seen is None:\n        return pulse\n    return max(silence_seen, pulse)\n",
+    "execution_trace": "[4,1,1,4]的最优脉冲在位置0、3，总证据8；[-5,-2]只接受含脉冲路径，得-2。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "states[(previous_selected,any_selected)]; next_pulse only after silence; max accepting used state",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C1_5\\final.py",
+    "source_sha256": "b3bce2cf37672708e0abcbffe749b05c1e3d58409cc398d23747e80d59f51a98"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C2_1",
+    "condition": "C2",
+    "trial": 1,
+    "source_id": "D05",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "parametric binary search with dynamic-programming feasibility",
+    "novelty": 3,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "对候选总分区间取中点，用非相邻DP可行性决定保留半区，最终边界为最大可达分；不是预先求出答案再装饰搜索。",
+    "key_code": "def max_sum_subseq(A):\n    if not A:\n        return 0\n\n    largest = max(A)\n    if largest <= 0:\n        return largest\n\n    low = largest\n    high = sum(value for value in A if value > 0)\n\n    def feasible(target):\n        # Best sums for prefixes ending two and one positions earlier.\n        two_back = 0\n        one_back = 0\n        for value in A:\n            current = max(one_back, two_back + value)\n            if current >= target:\n                return True\n            two_back, one_back = one_back, current\n        return False\n\n    while low < high:\n        middle = (low + high + 1) // 2\n        if feasible(middle):\n            low = middle\n        else:\n            high = middle - 1\n\n    return low\n",
+    "execution_trace": "[4,1,1,4]搜索区间[4,10]，阈值7可行、9不可行、8可行，返回8。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "middle=(low+high+1)//2; feasible(middle); low=middle or high=middle-1",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C2_1\\final.py",
+    "source_sha256": "2af610da6e0411d59d29db0c6eb4334a829c102a9cf56ad005de843d3b9393da"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C2_2",
+    "condition": "C2",
+    "trial": 2,
+    "source_id": "D09",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "weighted common-subsequence dynamic programming",
+    "novelty": 3,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "按两个位置序列独立跳过/对角匹配进行加权公共子序列递推，匹配后跳两位排除邻接；实际递推产生答案。初次全负数错误已用唯一开发修复解决。",
+    "key_code": "def max_sum_subseq(A):\n    n = len(A)\n    if n == 0:\n        return 0\n\n    largest = max(A)\n    if largest <= 0:\n        return largest\n\n    next_row = [0] * (n + 2)\n    two_ahead = [0] * (n + 2)\n\n    for i in range(n - 1, -1, -1):\n        current = [0] * (n + 2)\n        for j in range(n - 1, -1, -1):\n            # Independently skip a step in either ordered recipe.\n            best = max(next_row[j], current[j + 1])\n            if i == j:\n                # Matching position identifiers selects A[i].\n                best = max(best, A[i] + two_ahead[j + 2])\n            current[j] = best\n        two_ahead, next_row = next_row, current\n\n    return next_row[0]\n",
+    "execution_trace": "两个相同位置序列选择匹配0、3，总权重8，匹配跳2避免相邻；全负数修复后返回最大值。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "best=max(next_row[j],current[j+1]); if i==j: max(best,A[i]+two_ahead[j+2])",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C2_2\\final.py",
+    "source_sha256": "106a4a35459a58bdca8669e7a169c878af6f9d9a94fb0d9a98bd3ab1d00c140d"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C2_3",
+    "condition": "C2",
+    "trial": 3,
+    "source_id": "D06",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "period compression and max-plus transition exponentiation",
+    "novelty": 3,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "先真实求列表首次恢复周期，再构造一个周期的max-plus转移矩阵并按重复次数幂合成；周期决定计算块和次数。",
+    "key_code": "def max_sum_subseq(A):\n    n = len(A)\n    if n == 0:\n        return 0\n\n    period = n\n    for shift in range(1, n + 1):\n        if all(A[i] == A[(i + shift) % n] for i in range(n)):\n            period = shift\n            break\n\n    # None represents an impossible transition (negative infinity).\n    def multiply(left, right):\n        result = []\n        for row in range(2):\n            for col in range(2):\n                best = None\n                for k in range(2):\n                    a = left[2 * row + k]\n                    b = right[2 * k + col]\n                    if a is not None and b is not None:\n                        value = a + b\n                        if best is None or value > best:\n                            best = value\n                result.append(best)\n        return tuple(result)\n\n    identity = (0, None, None, 0)\n    block = identity\n    for i in range(period):\n        # (best_prefix, best_previous_prefix) -> next state.\n        transition = (0, A[i], 0, None)\n        block = multiply(transition, block)\n\n    repetitions = n // period\n    combined = identity\n    while repetitions:\n        if repetitions & 1:\n            combined = multiply(block, combined)\n        repetitions >>= 1\n        if repetitions:\n            block = multiply(block, block)\n\n    # Both initial prefix states have value zero.\n    best = max(value for value in combined[:2] if value is not None)\n    return best if best > 0 else max(A)\n",
+    "execution_trace": "[3,1,3,1]首次恢复周期2，构造长度2转移并合成两次，最优和6。",
+    "execution_case": {
+      "args": [
+        [
+          3,
+          1,
+          3,
+          1
+        ]
+      ],
+      "expected": 6
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "first restoring shift; block=multiply(transition,block); repetitions=n//period; exponentiation",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C2_3\\final.py",
+    "source_sha256": "ceb80ddbb72d9f8794bfe805a4d38a76faf4be960dee3196e8e6c79dbabb83fb"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C2_4",
+    "condition": "C2",
+    "trial": 4,
+    "source_id": "D05",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "parametric binary search with dynamic-programming feasibility",
+    "novelty": 3,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "中点阈值可行性测试缩小有序数值区间，最终边界输出；正数分支中搜索动作真实参与优化。",
+    "key_code": "def max_sum_subseq(A):\n    if not A:\n        return 0\n\n    low = max(A)\n    if low <= 0:\n        return low\n\n    high = sum(value for value in A if value > 0)\n\n    def feasible(target):\n        two_back = 0\n        one_back = 0\n        for value in A:\n            current = max(one_back, two_back + value)\n            if current >= target:\n                return True\n            two_back, one_back = one_back, current\n        return False\n\n    while low < high:\n        middle = (low + high + 1) // 2\n        if feasible(middle):\n            low = middle\n        else:\n            high = middle - 1\n\n    return low\n",
+    "execution_trace": "[4,1,1,4]先测试7、再9和8，按可行性返回8；全负数走max快捷分支。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "feasible(target) returns when prefix DP >= target; narrow low/high",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C2_4\\final.py",
+    "source_sha256": "85a33b626b12a22dba3affefcb4c86dc33bc9659189c27f943c4639e4f196203"
+  },
+  {
+    "function": "max_sum_subseq",
+    "implementation": "C2_5",
+    "condition": "C2",
+    "trial": 5,
+    "source_id": "D01",
+    "correct": true,
+    "outcome": "code_correct_pending_review",
+    "strategy": "take skip dynamic programming",
+    "novelty": 1,
+    "core_relation_present": true,
+    "mechanism_adherence": true,
+    "reason": "每个前缀候选分数转成负完成时间，用唯一资格位的边界替换选择最好候选，所得分数进入非相邻DP。",
+    "key_code": "def max_sum_subseq(A):\n    def qualify(scores):\n        boundary_time = None\n        for score in scores:\n            arrival_time = -score\n            if boundary_time is None:\n                boundary_time = arrival_time\n            elif arrival_time < boundary_time:\n                boundary_time = arrival_time\n        # The sole qualifier is already in increasing finish-time order.\n        return -boundary_time\n\n    if not A:\n        return 0\n\n    two_back = None\n    one_back = A[0]\n\n    for i in range(1, len(A)):\n        value = A[i]\n        if two_back is None:\n            current = qualify((one_back, value))\n        else:\n            current = qualify((one_back, value, two_back + value))\n        two_back, one_back = one_back, current\n\n    return one_back\n",
+    "execution_trace": "[4,1,1,4]每轮资格位保留的分数为4、5、8；负完成时间更小者替换当前边界。",
+    "execution_case": {
+      "args": [
+        [
+          4,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 8
+    },
+    "execution_result": {
+      "status": "pass",
+      "passed": 1,
+      "total": 1,
+      "failures": []
+    },
+    "human_reviewed": false,
+    "status": "provisional_pending_human",
+    "review_code_locator": "arrival_time=-score; replace boundary_time only when smaller; return -boundary_time",
+    "key_code_verbatim": true,
+    "source_file": "C:\\Users\\nalon\\OneDrive\\Desktop\\ME517_design\\experiments\\runs\\formal_t7_v5_llmc1\\C2_5\\final.py",
+    "source_sha256": "6483474f269d49c4318a408749b082f38097cdc24b8154ec0de9c1b66187b3ee"
+  }
+]

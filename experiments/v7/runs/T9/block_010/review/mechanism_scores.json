@@ -1,0 +1,44 @@
+{
+  "human_reviewed": false,
+  "status": "provisional",
+  "items": [
+    {
+      "id": "B005",
+      "source_ids": [
+        "grid_dynamic_programming"
+      ],
+      "relations_preserved": true,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": null,
+      "evidence": [
+        "“while x < m and y < n and (X[x] == Y[y]):” uses case-sensitive code-point equality within the supplied prefixes.",
+        "“frontier = {1: 0}” and “frontier[diagonal] = x” store furthest-reaching diagonal positions, not prefix-pair LCS lengths.",
+        "“for distance in range(m + n + 1):” explores edit-distance layers rather than filling prefix cells.",
+        "“frontier[diagonal - 1] < frontier[diagonal + 1]” selects an edit-path predecessor, replacing the source's equality/upper-left recurrence decision.",
+        "“return (m + n - distance) // 2” replaces the table-cell return."
+      ],
+      "execution_example": "For X='a猫', Y='猫', m=2, n=1, distance 1 reaches the endpoint after matching '猫'; the return is (2+1-1)//2 = 1.",
+      "ambiguity": "Provisional AI review: the second displayed source is grid_dynamic_programming. Its input and subsequence relations are retained, but its distinctive actions and recurrence decision are replaced. Primary attribution is therefore ambiguous; neither other source mechanism is realized. No measured performance is available."
+    },
+    {
+      "id": "B006",
+      "source_ids": [],
+      "relations_preserved": true,
+      "actions_preserved": false,
+      "decisions_preserved": false,
+      "committed_core_realized": false,
+      "primary": null,
+      "evidence": [
+        "“if m == 0 or n == 0: return 0” retains the empty-prefix result.",
+        "“while x < m and y < n and (X[x] == Y[y]):” retains prefix-bounded, case-sensitive code-point matching.",
+        "“frontier = {1: 0}”, “y = x - diagonal”, and “frontier[diagonal] = x” implement edit-graph diagonal reachability.",
+        "“x = frontier[diagonal + 1]” versus “x = frontier[diagonal - 1] + 1” chooses edit-path extensions, not the grid source's recurrence.",
+        "“return (m + n - distance) // 2” uses edit distance rather than a table lookup, population count, or tails length."
+      ],
+      "execution_example": "For X='a猫', Y='猫', m=2, n=1, distance 1 reaches the endpoint and returns 1.",
+      "ambiguity": "Provisional AI review: shared input and subsequence relations are preserved, but no supplied distinctive mechanism is realized. There are no code-point masks/frontier-bit updates, prefix-LCS table, or indexed-position tails; the indexed source's tails-specific relation is also absent. The relations flag concerns the retained common semantic relations only. No unique source attribution or measured performance is established."
+    }
+  ]
+}

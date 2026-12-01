@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EoyYtEb7gv4KBdu5KpSFEnBNnWIXC",
+  "object": "chat.completion",
+  "created": 1795817907,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"items\":[{\"id\":\"B001\",\"families\":[\"other_pending\"],\"features\":[\"empty-prefix and disjoint-character early returns\",\"shorter prefix used for candidate enumeration\",\"enumerates index combinations in descending subsequence length\",\"greedy subsequence membership checks using str.find\"],\"evidence\":\"Enumerates candidate subsequences with combinations and returns the first length whose characters can be located in order in the other prefix; no recursive recurrence or DP state is maintained. Provisional pending human review.\"},{\"id\":\"B005\",\"families\":[\"other_pending\"],\"features\":[\"empty-prefix and disjoint-character early returns\",\"edit-distance diagonal frontier\",\"separate frontier dictionary for each distance\",\"greedy extension along equal-character diagonals\",\"converts insertion/deletion distance to LCS length\"],\"evidence\":\"For each distance d, computes the furthest x on each diagonal from neighboring frontier entries, extends through equal characters, and returns (m+n-d)//2 when both endpoints are reached. Provisional pending human review.\"},{\"id\":\"B006\",\"families\":[\"other_pending\"],\"features\":[\"empty-prefix and disjoint-character early returns\",\"edit-distance diagonal frontier\",\"in-place frontier dictionary updates\",\"greedy extension along equal-character diagonals\",\"converts insertion/deletion distance to LCS length\"],\"evidence\":\"Updates frontier[diagonal] with the furthest reachable x after choosing a neighboring diagonal and extending through equal characters; reaching both endpoints returns (m+n-distance)//2. Provisional pending human review.\"}]}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 971,
+    "completion_tokens": 306,
+    "total_tokens": 1277,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

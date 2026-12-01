@@ -1,0 +1,142 @@
+[
+  {
+    "task": "T3",
+    "condition": "C0",
+    "trial": 1,
+    "source": null
+  },
+  {
+    "task": "T3",
+    "condition": "C0",
+    "trial": 2,
+    "source": null
+  },
+  {
+    "task": "T3",
+    "condition": "C0",
+    "trial": 3,
+    "source": null
+  },
+  {
+    "task": "T3",
+    "condition": "C0",
+    "trial": 4,
+    "source": null
+  },
+  {
+    "task": "T3",
+    "condition": "C0",
+    "trial": 5,
+    "source": null
+  },
+  {
+    "task": "T3",
+    "condition": "C1",
+    "trial": 1,
+    "source": {
+      "id": "CS03",
+      "domain": "computing",
+      "provenance": "human-constructed",
+      "description": "Objects: event messages, event categories, counters, and first arrival positions. Relations: messages in the same category contribute to one shared total; larger totals rank earlier, with earlier category appearance resolving ties. Actions: process messages in order, update their category counters, retain first arrival positions, and report four leading categories together with their totals."
+    }
+  },
+  {
+    "task": "T3",
+    "condition": "C1",
+    "trial": 2,
+    "source": {
+      "id": "CS03",
+      "domain": "computing",
+      "provenance": "human-constructed",
+      "description": "Objects: event messages, event categories, counters, and first arrival positions. Relations: messages in the same category contribute to one shared total; larger totals rank earlier, with earlier category appearance resolving ties. Actions: process messages in order, update their category counters, retain first arrival positions, and report four leading categories together with their totals."
+    }
+  },
+  {
+    "task": "T3",
+    "condition": "C1",
+    "trial": 3,
+    "source": {
+      "id": "CS03",
+      "domain": "computing",
+      "provenance": "human-constructed",
+      "description": "Objects: event messages, event categories, counters, and first arrival positions. Relations: messages in the same category contribute to one shared total; larger totals rank earlier, with earlier category appearance resolving ties. Actions: process messages in order, update their category counters, retain first arrival positions, and report four leading categories together with their totals."
+    }
+  },
+  {
+    "task": "T3",
+    "condition": "C1",
+    "trial": 4,
+    "source": {
+      "id": "CS03",
+      "domain": "computing",
+      "provenance": "human-constructed",
+      "description": "Objects: event messages, event categories, counters, and first arrival positions. Relations: messages in the same category contribute to one shared total; larger totals rank earlier, with earlier category appearance resolving ties. Actions: process messages in order, update their category counters, retain first arrival positions, and report four leading categories together with their totals."
+    }
+  },
+  {
+    "task": "T3",
+    "condition": "C1",
+    "trial": 5,
+    "source": {
+      "id": "CS03",
+      "domain": "computing",
+      "provenance": "human-constructed",
+      "description": "Objects: event messages, event categories, counters, and first arrival positions. Relations: messages in the same category contribute to one shared total; larger totals rank earlier, with earlier category appearance resolving ties. Actions: process messages in order, update their category counters, retain first arrival positions, and report four leading categories together with their totals."
+    }
+  },
+  {
+    "task": "T3",
+    "condition": "C2",
+    "trial": 1,
+    "source": {
+      "id": "D07",
+      "domain": "agriculture",
+      "provenance": "human-constructed",
+      "description": "Objects: a row of planting plots and a harvest value for each plot. Relations: two neighboring plots cannot both be planted; separated plots contribute their values together. Actions: advance along the row, compare the best total obtained by leaving the current plot empty with the total obtained by planting it and leaving its neighbor empty, and retain the better total."
+    }
+  },
+  {
+    "task": "T3",
+    "condition": "C2",
+    "trial": 2,
+    "source": {
+      "id": "D06",
+      "domain": "decorative crafts",
+      "provenance": "human-constructed",
+      "description": "Objects: a circular ribbon carrying repeated colored marks and a fixed viewing window. Relations: turning the ribbon shifts every mark by the same number of positions; some turns restore all marks to their initial appearance. Actions: try positive turning distances in increasing order and report the first distance at which the entire visible arrangement matches its starting arrangement."
+    }
+  },
+  {
+    "task": "T3",
+    "condition": "C2",
+    "trial": 3,
+    "source": {
+      "id": "D04",
+      "domain": "packaging",
+      "provenance": "human-constructed",
+      "description": "Objects: nested containers, their distinct lids, and an inspector. Relations: the most recently opened container must be closed before an enclosing container can be closed; each lid fits only its own container type. Actions: remember newly opened containers, compare each offered lid with the latest open container, and reject any mismatch or unfinished enclosure."
+    }
+  },
+  {
+    "task": "T3",
+    "condition": "C2",
+    "trial": 4,
+    "source": {
+      "id": "D09",
+      "domain": "cooking",
+      "provenance": "human-constructed",
+      "description": "Objects: two printed recipes and their ordered steps. Relations: shared steps must occur in the same relative order in both recipes, although intervening steps may be omitted. Actions: compare the current steps, extend the shared sequence when they agree, and otherwise compare the possibilities obtained by moving past one recipe step at a time."
+    }
+  },
+  {
+    "task": "T3",
+    "condition": "C2",
+    "trial": 5,
+    "source": {
+      "id": "D03",
+      "domain": "elections",
+      "provenance": "human-constructed",
+      "description": "Objects: paper ballots, named candidates, and tally sheets. Relations: every ballot contributes one mark to its named candidate; larger tallies rank ahead of smaller ones, with earlier first appearances settling ties. Actions: read ballots in arrival order, add marks to the corresponding sheet, and announce a fixed number of leading candidates with their totals."
+    }
+  }
+]

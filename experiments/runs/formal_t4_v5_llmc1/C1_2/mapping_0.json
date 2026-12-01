@@ -1,0 +1,7 @@
+{
+  "mapping_status": "MAPPED",
+  "source_core_mechanism": "Entry pushes a frame recording its required return convention. A return can pop only the newest frame and faults if the stack is empty or the convention differs. Successful completion requires an empty stack.",
+  "mapping": "Opening brackets are procedure entries, and closing brackets are returns. Each frame records the closing bracket required by its opening bracket. Enforcing returns against only the newest frame preserves proper nesting and rejects crossing matches.",
+  "plan": "Scan the string once. Push the expected closing bracket for each opening bracket. For each closing bracket, return False if no frame exists or the newest frame expects a different closing bracket; otherwise pop that frame. Return whether the stack is empty after the scan.",
+  "reason": "The call-stack mechanism directly implements matching bracket types, nested return order, unmatched-return rejection, and the requirement that all entries eventually return."
+}

@@ -1,0 +1,71 @@
+{
+  "human_reviewed": false,
+  "status": "provisional",
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Exhaustive subsequence enumeration in descending length",
+        "Greedy subsequence verification using string searches",
+        "Enumerates the shorter prefix",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"for candidate in combinations(a, length)\" enumerates candidates; \"position = b.find(char, start)\" checks ordered matches; \"return length\" accepts the first successful length."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "Character-position integer masks",
+        "Bitset width follows the shorter prefix",
+        "Skips characters without matching positions",
+        "Population count gives the result"
+      ],
+      "evidence": "\"masks[char] = masks.get(char, 0) | 1 << j\" builds masks; \"state = merged & ~(merged - shifted)\" updates bitset state; \"return bin(state).count('1')\" extracts the length."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "Single in-place row with saved diagonal",
+        "Row width follows the shorter prefix",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"row = [0] * (len(b) + 1)\" stores one row; \"above = row[j]\" preserves the old cell; \"row[j] = diagonal + 1\" and \"row[j] = row[j - 1]\" implement LCS transitions."
+    },
+    {
+      "id": "B004",
+      "families": [
+        "other_pending"
+      ],
+      "features": [
+        "Edit-distance-layer diagonal frontier search",
+        "Tracks furthest reachable position per diagonal",
+        "Extends matching runs greedily",
+        "Converts insertion/deletion distance to LCS length",
+        "Empty-prefix and disjoint-character early returns"
+      ],
+      "evidence": "\"for d in range(m + n + 1)\" and \"for k in range(-d, d + 1, 2)\" expand distance layers; \"frontier[k] = x\" records reach after matching-run extension; \"return (m + n - d) // 2\" computes LCS length."
+    },
+    {
+      "id": "B005",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "Indexes character occurrence positions",
+        "Processes matching positions in reverse order",
+        "Maintains increasing-subsequence tails using binary search",
+        "Indexes the shorter prefix"
+      ],
+      "evidence": "\"positions.setdefault(char, []).append(j)\" indexes matches; \"for j in reversed(positions.get(char, ()))\" visits matching positions; \"k = bisect_left(tails, j)\" followed by append or replacement maintains tails; \"return len(tails)\" gives the result."
+    }
+  ]
+}

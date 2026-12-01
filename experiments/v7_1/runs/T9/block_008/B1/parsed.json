@@ -1,0 +1,24 @@
+{
+  "selected_id": "C2",
+  "comparisons": [
+    {
+      "id": "C1",
+      "fit": "Correct for Unicode code points and restricted prefixes, but a shared small alphabet produces dense matching-position batches.",
+      "cost_prediction": "O(m+n+r log(min(m,n))) time, where r counts matching pairs. Dense matches predict substantial Python-level work, especially at length 300.",
+      "tradeoff": "Attractive for sparse matches; less suitable for this dense-match workload."
+    },
+    {
+      "id": "C2",
+      "fit": "Directly supports exact code point matching, prefix restrictions, empty inputs, and an integer length result.",
+      "cost_prediction": "Predicts the best balanced performance at lengths 30 and 300: each arriving character requires a few integer operations over a short bitmap, avoiding Python-level cell or match-pair loops.",
+      "tradeoff": "Requires careful bitmap construction and the exact subtraction update. Integer operations grow with bitmap width, but both public sizes remain modest."
+    },
+    {
+      "id": "C3",
+      "fit": "Straightforward, correct dynamic programming for all specified inputs, independent of alphabet density.",
+      "cost_prediction": "O(mn) time and O(min(m,n)) auxiliary space with orientation chosen appropriately. Equal lengths require 900 or 90,000 Python-level cell updates.",
+      "tradeoff": "Simple and predictable, but likely slower than bitmap updates, particularly at length 300."
+    }
+  ],
+  "reason": "Commit to C2 before timing or implementations. Giving lengths 30 and 300 equal weight, its compact integer frontier is predicted to outperform dense match enumeration and scalar dynamic programming while satisfying the full contract."
+}
