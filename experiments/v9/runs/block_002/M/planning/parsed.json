@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "rolling_dp",
+      "strategy": "Use one-row dynamic programming over the shorter prefix, preserving the previous diagonal while updating LCS lengths.",
+      "fit": "Simple exact baseline for every family; quadratic time and linear auxiliary space, but does not exploit sparse matches."
+    },
+    {
+      "id": "hunt_szymanski",
+      "strategy": "Index matching positions in one prefix. Scan the other, processing each position list backward and maintaining minimal increasing-chain endpoints using binary search.",
+      "fit": "Exploits sparse and disjoint alphabets; dense repetition increases matching-pair processing substantially. Handles asymmetric prefixes naturally."
+    },
+    {
+      "id": "bit_parallel",
+      "strategy": "Encode character positions in integer masks over the shorter prefix. Update a bitset LCS frontier using shifts, subtraction, and Boolean operations; return its population count.",
+      "fit": "Supports every family with exact Unicode-keyed masks. Packs frontier updates into integer operations; absent-character rows can be skipped."
+    }
+  ],
+  "selection_criteria": "Select bit_parallel for the entire mixture: it avoids enumerating dense matches while exploiting packed integer operations. Compare candidates analytically by matching-pair count, prefix dimensions, preprocessing, and integer-operation costs; no measured ranking is claimed."
+}

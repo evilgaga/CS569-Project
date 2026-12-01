@@ -1,0 +1,142 @@
+{
+  "items": [
+    {
+      "id": "B037",
+      "families": [
+        "sparse matching subsequence algorithm",
+        "bitset LCS"
+      ],
+      "features": [
+        "match-count adaptive dispatch",
+        "shorter-prefix indexing",
+        "reverse-position LIS tails",
+        "zero-match fast path",
+        "full-length early exit",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "Sparse branch: 'k = bisect_left(tails, p)'; bitset branch: 'state = union & ~(union - (state << 1 | 1))'."
+    },
+    {
+      "id": "B038",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "shorter-prefix bit masks",
+        "incrementally shifted mask bit",
+        "skip absent characters",
+        "population-count result",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'masks[c] = masks.get(c, 0) | bit'; 'state = union & ~(union - (state << 1 | 1))'; 'return state.bit_count()'."
+    },
+    {
+      "id": "B039",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "shorter-prefix bit masks",
+        "incrementally shifted mask bit",
+        "skip absent characters",
+        "population-count result",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'masks[c] = masks.get(c, 0) | bit'; 'state = union & ~(union - (state << 1 | 1))'; 'return state.bit_count()'."
+    },
+    {
+      "id": "B040",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "shorter-prefix bit masks",
+        "indexed prefix traversal",
+        "skip absent characters",
+        "population-count result",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'masks[c] = masks.get(c, 0) | 1 << i'; 'state = union & ~(union - (state << 1 | 1))'."
+    },
+    {
+      "id": "B041",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "prefix slicing",
+        "shorter-prefix bit masks",
+        "skip absent characters",
+        "population-count result",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'for i, c in enumerate(a)'; 'state = union & ~(union - (state << 1 | 1))'; 'return state.bit_count()'."
+    },
+    {
+      "id": "B042",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "shorter-prefix position lists",
+        "reverse matching-position traversal",
+        "binary-search LIS tails",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'for p in reversed(positions.get(X[i], ()))'; 'k = bisect_left(tails, p)'; 'tails[k] = p'; 'return len(tails)'."
+    },
+    {
+      "id": "B043",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "shorter-prefix bit masks",
+        "incrementally shifted mask bit",
+        "skip absent characters",
+        "population-count result",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'matches = state | mask'; 'state = matches & ~(matches - (state << 1 | 1))'; 'return state.bit_count()'."
+    },
+    {
+      "id": "B044",
+      "families": [
+        "sparse matching subsequence algorithm",
+        "bitset LCS"
+      ],
+      "features": [
+        "match-count versus packed-work dispatch",
+        "shorter-prefix indexing",
+        "reverse-position LIS tails",
+        "zero-match fast path",
+        "prefix slicing",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'if 4 * pairs <= packed_work'; 'k = bisect_left(tails, p)'; 'state = merged & ~(merged - (state << 1 | 1))'."
+    },
+    {
+      "id": "B045",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "shorter-prefix bit masks",
+        "incrementally shifted mask bit",
+        "skip absent characters",
+        "population-count result",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'merged = frontier | matches'; 'frontier = merged & ~(merged - (frontier << 1 | 1))'; 'return frontier.bit_count()'."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "bit_parallel",
+      "strategy": "Build character-position integer masks for the shorter prefix. Update a bitset LCS frontier per longer-prefix character using shifts, subtraction, and bitwise operations; return its population count.",
+      "fit": "Handles every family exactly; compact frontiers suit both sizes and asymmetric inputs. Disjoint inputs can return zero after character-set intersection."
+    },
+    {
+      "id": "hunt_szymanski",
+      "strategy": "Index positions by character in one prefix. Traverse matching positions in descending order for each character of the other prefix, maintaining increasing-subsequence tails with binary search.",
+      "fit": "Targets sparse and asymmetric matching. Dense alphabets generate many match pairs, increasing work; disjoint prefixes terminate without frontier updates."
+    },
+    {
+      "id": "adaptive_match_density",
+      "strategy": "Count prefix characters and compute matching-pair count. Return zero when absent; otherwise choose Hunt–Szymanski or bit-parallel LCS using estimated match-update versus big-integer frontier costs.",
+      "fit": "Combines sparse-match processing with dense bit-parallel processing across the mixture. Dispatch overhead and crossover uncertainty matter particularly at size 100."
+    }
+  ],
+  "selection_criteria": "Select one implementation for all families using equal-weight geometric runtime if evaluation becomes available. Without measurements, prefer bit-parallel simplicity; consider adaptive dispatch only with a defensible cost model."
+}

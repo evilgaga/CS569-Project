@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "bitset",
+      "strategy": "Build character-position integer masks for the shorter prefix. Scan the other prefix using bit-parallel LCS row updates; return the final state's population count.",
+      "fit": "Handles every family exactly. Python integer operations process multiple positions together; mask construction adds overhead, especially when many characters are distinct."
+    },
+    {
+      "id": "postings",
+      "strategy": "Use Hunt–Szymanski: index character positions in one prefix, scan the other forward, visit matching positions backward, and maintain minimal increasing-chain endpoints using binary search.",
+      "fit": "Targets sparse and disjoint alphabets while supporting all inputs. Runtime depends on matching-position pairs; dense repetition can require quadratic pair processing."
+    },
+    {
+      "id": "rolling_dp",
+      "strategy": "Compute the standard LCS recurrence using one mutable row over the shorter prefix, preserving the previous diagonal before each overwrite.",
+      "fit": "Predictable quadratic time and linear auxiliary space across all families. Avoids match-index structures but performs a Python-level update for every prefix-position pair."
+    }
+  ],
+  "selection_criteria": "Select one implementation for the full mixture, prioritizing balanced algorithmic costs. Favor bitset overall; consider postings for sparse matches and rolling DP for simplicity. Return zero immediately for empty prefixes."
+}

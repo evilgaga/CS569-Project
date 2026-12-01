@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNh1eTGk2cc1AIxYMASYPfJE6zxS",
+  "object": "chat.completion",
+  "created": 1796152839,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel\",\n      \"strategy\": \"Use integer bit-parallel LCS with masks over the shorter prefix.\",\n      \"mechanism\": \"Changed from supplied mechanisms: replace scalar DP updates with bitwise updates encoding row increments. For state S and match mask M, use U=S|M and S=U&~(U-((S<<1)|1)). The population count equals the LCS length.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if not m or not n:\\n        return 0\\n    if n > m:\\n        X, Y, m, n = Y, X, n, m\\n    masks = {}\\n    for j in range(n):\\n        c = Y[j]\\n        masks[c] = masks.get(c, 0) | (1 << j)\\n    state = 0\\n    for i in range(m):\\n        mask = masks.get(X[i], 0)\\n        if mask:\\n            merged = state | mask\\n            state = merged & ~(merged - ((state << 1) | 1))\\n    return state.bit_count()\"\n    },\n    {\n      \"id\": \"hunt_szymanski\",\n      \"strategy\": \"Maintain minimal endpoints of increasing matching-position chains.\",\n      \"mechanism\": \"Retained S_POSTINGS, oriented over the shorter prefix. Process each matching position list backward; lower-bound replacement maintains minimal endpoints for strictly increasing chains and prevents reuse of either occurrence. Dense matches can require quadratic pair enumeration.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    from bisect import bisect_left\\n    if not m or not n:\\n        return 0\\n    if n > m:\\n        X, Y, m, n = Y, X, n, m\\n    positions = {}\\n    for j in range(n):\\n        positions.setdefault(Y[j], []).append(j)\\n    tails = []\\n    for i in range(m):\\n        for p in reversed(positions.get(X[i], ())):\\n            k = bisect_left(tails, p)\\n            if k == len(tails):\\n                tails.append(p)\\n            else:\\n                tails[k] = p\\n    return len(tails)\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Compute LCS using one mutable row over the shorter prefix.\",\n      \"mechanism\": \"Retained S_LINE with shorter-prefix orientation. Save the old upper entry as the next diagonal; equality extends the diagonal, otherwise retain the larger upper or left value. Time is O(mn), with O(min(m,n)) auxiliary space.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if not m or not n:\\n        return 0\\n    if n > m:\\n        X, Y, m, n = Y, X, n, m\\n    row = [0] * (n + 1)\\n    for i in range(m):\\n        diagonal = 0\\n        c = X[i]\\n        for j in range(1, n + 1):\\n            upper = row[j]\\n            if c == Y[j - 1]:\\n                row[j] = diagonal + 1\\n            elif row[j - 1] > upper:\\n                row[j] = row[j - 1]\\n            diagonal = upper\\n    return row[n]\"\n    }\n  ],\n  \"selected_id\": \"bit_parallel\",\n  \"selection_reason\": \"Committed for all ten cells without timings. Integer operations aggregate DP updates across the shorter prefix and avoid dense match enumeration. Missing-character masks skip updates for disjoint regions. S_POSTINGS and S_LINE remain valid alternatives but are rejected as the selected implementation.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1241,
+    "completion_tokens": 834,
+    "total_tokens": 2075,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1238,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

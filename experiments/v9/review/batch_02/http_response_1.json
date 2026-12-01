@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNk3tqy78Q6j7IyEmyfMzmnOYTGA",
+  "object": "chat.completion",
+  "created": 1796153027,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B010\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"single in-place row\", \"saved diagonal\", \"shorter-prefix columns\", \"empty-prefix fast path\"],\n      \"evidence\": \"Updates one row using 'upper = row[j]', 'row[j] = diagonal + 1', and 'diagonal = upper'. Provisional AI review; human_reviewed=false.\"\n    },\n    {\n      \"id\": \"B011\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"character position lists\", \"reverse match traversal\", \"binary-search tails\", \"indexes shorter prefix\"],\n      \"evidence\": \"Builds 'positions.setdefault(ch, []).append(i)', traverses 'reversed(positions.get(ch, ()))', and updates tails through 'bisect_left(tails, pos)'. Provisional AI review; human_reviewed=false.\"\n    },\n    {\n      \"id\": \"B012\",\n      \"families\": [\"sparse matching subsequence algorithm\", \"bitset LCS\"],\n      \"features\": [\"adaptive estimated-work dispatch\", \"matching-pair counting\", \"no-match fast path\", \"reverse postings and binary-search endpoints\", \"integer bit masks\"],\n      \"evidence\": \"Dispatches on 'search_work <= bit_work'; uses 'bisect_left(endpoints, position)' or 'state = union & ~(union - (state << 1 | 1))'. Provisional AI review; human_reviewed=false.\"\n    },\n    {\n      \"id\": \"B013\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"single in-place row\", \"saved diagonal\", \"shorter-prefix columns\", \"empty-prefix fast path\"],\n      \"evidence\": \"Maintains 'row = [0] * (n + 1)' and updates with 'row[j] = diagonal + 1' or 'row[j] = row[j - 1]'. Provisional AI review; human_reviewed=false.\"\n    },\n    {\n      \"id\": \"B014\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"per-character integer masks\", \"shorter-prefix bit width\", \"skips absent characters\", \"population-count result\"],\n      \"evidence\": \"Builds 'masks[c] = masks.get(c, 0) | bit'; updates 'frontier = merged & ~(merged - (frontier << 1 | 1))'; returns 'frontier.bit_count()'. Provisional AI review; human_reviewed=false.\"\n    },\n    {\n      \"id\": \"B015\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"single in-place row\", \"saved diagonal\", \"shorter-prefix columns\", \"empty-prefix fast path\"],\n      \"evidence\": \"Saves 'upper = row[j]', applies 'row[j] = diagonal + 1' on equality, propagates the left value otherwise, then assigns 'diagonal = upper'. Provisional AI review; human_reviewed=false.\"\n    },\n    {\n      \"id\": \"B016\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"character position lists\", \"reverse match traversal\", \"binary-search tails\", \"absent-character skipping\", \"indexes shorter prefix\"],\n      \"evidence\": \"Builds position lists, iterates 'for p in reversed(matches)', and uses 'bisect_left(tails, p)' to append or replace tails. Provisional AI review; human_reviewed=false.\"\n    },\n    {\n      \"id\": \"B017\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"per-character integer masks\", \"shorter-prefix bit width\", \"skips absent characters\", \"population-count result\"],\n      \"evidence\": \"Builds 'masks[ch] = masks.get(ch, 0) | 1 << i'; updates 'state = merged & ~(merged - (state << 1 | 1))'. Provisional AI review; human_reviewed=false.\"\n    },\n    {\n      \"id\": \"B018\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"character position lists\", \"reverse match traversal\", \"binary-search tails\", \"indexes shorter prefix\"],\n      \"evidence\": \"Builds 'positions.setdefault(c, []).append(j)', traverses 'reversed(positions.get(c, ()))', and appends or replaces using 'bisect_left(tails, j)'. Provisional AI review; human_reviewed=false.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2125,
+    "completion_tokens": 964,
+    "total_tokens": 3089,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2122,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

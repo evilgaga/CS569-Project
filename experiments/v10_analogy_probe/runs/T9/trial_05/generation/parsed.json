@@ -1,0 +1,49 @@
+{
+  "source_domain": "A constructed botanical research study pairing archived specimens",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Create as many comparable specimen pairs as possible between two field seasons, pairing only identical species labels while preserving collection order in both seasons.",
+  "source_objects": "Two chronological specimen trays, species labels, and threads connecting paired specimens.",
+  "source_relations": "Each specimen can support at most one thread. Threads must connect identical labels and must not cross when the trays are placed side by side in chronological order.",
+  "source_actions": "Pair two specimens, leave a specimen unpaired, or set aside the final specimen of either tray while examining the remaining specimens.",
+  "source_invariant": "Every retained thread represents one equal-label pair, and all threads preserve chronological order in both trays.",
+  "mappings": [
+    {
+      "source_relation": "Chronological positions within each tray",
+      "target_relation": "Positions within X[:m] and Y[:n]",
+      "justification": "Preserving order on both sides permits skipped positions but forbids reversing them."
+    },
+    {
+      "source_relation": "Identical specimen labels",
+      "target_relation": "Exact, case-sensitive Unicode code point equality",
+      "justification": "Compatibility is equality, not visual resemblance or biological similarity."
+    },
+    {
+      "source_relation": "Distinct specimens may carry duplicate labels",
+      "target_relation": "Repeated characters remain separate occurrences",
+      "justification": "Each position is usable once; equal values do not merge occurrences."
+    },
+    {
+      "source_relation": "Maximum number of noncrossing threads",
+      "target_relation": "Length of a longest common subsequence",
+      "justification": "Reading thread endpoints in order gives a common subsequence; any common subsequence supplies such threads."
+    }
+  ],
+  "checkable_target_action": "Associate each prefix pair with its best attainable count. If either prefix is empty, use 0. If their final characters match, use one plus the count for both shortened prefixes. Otherwise, use the larger count obtained by shortening either prefix alone.",
+  "target_only_deductions": "The equal-ending decision is safe: any optimal pairing can include the two final positions. If neither is used, adding them improves it; if one is used, redirect its pair to the other final position without crossing earlier pairs. Both cannot have separate partners without crossing. Removing this final pair leaves an optimal shortened-prefix pairing. With unequal endings, they cannot pair together or both have separate partners, so at least one is unused; the two shortened choices cover every possibility. Thus maximizing their counts preserves the contract. Return only the integer count, inspecting no positions beyond the requested prefixes and leaving both strings unchanged.",
+  "transfer_boundary": "The specimens and study are invented. Label equality is merely a study rule, not evidence that specimens share a historical event. Only order, equality, single use, and pair count transfer.",
+  "worked_example": {
+    "target_input": {
+      "X": "aba",
+      "Y": "aa",
+      "m": 3,
+      "n": 2
+    },
+    "steps": [
+      "The final 'a' characters match: count 1 plus the count for 'ab' and 'a'.",
+      "Their endings differ: compare 'a' versus 'a' (1) with 'ab' versus empty (0).",
+      "Total: 1 + 1."
+    ],
+    "expected_result": 2
+  },
+  "limitations": "This is a design explanation, not executable code. Unicode normalization, case folding, and grapheme equivalence are intentionally excluded."
+}

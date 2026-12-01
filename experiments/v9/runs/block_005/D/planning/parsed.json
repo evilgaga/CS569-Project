@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "bit_parallel",
+      "strategy": "Build character-position integer masks for the shorter prefix; update a bit-vector LCS frontier per character of the longer prefix. Return its population count.",
+      "fit": "Compact integer operations suit dense and medium alphabets and asymmetric inputs. Mask construction adds overhead for sparse inputs; disjoint alphabets can return zero immediately."
+    },
+    {
+      "id": "hunt_szymanski",
+      "strategy": "Index positions by character in one prefix. Visit matching positions in descending order for each character of the other, maintaining increasing-subsequence tails with binary search.",
+      "fit": "Targets sparse matching pairs and disjoint alphabets. Dense repeated characters produce many matching pairs, increasing work relative to bit-parallel processing."
+    },
+    {
+      "id": "adaptive_hybrid",
+      "strategy": "Count prefix characters and compute matching-pair count from frequency products. Return zero when disjoint; otherwise dispatch between Hunt–Szymanski and bit-parallel using estimated matching-pair and integer-width costs.",
+      "fit": "Select this implementation for the mixture: sparse cases favor match processing, while dense cases favor bit-parallel updates. Dispatch introduces counting overhead but avoids committing every family to one algorithm."
+    }
+  ],
+  "selection_criteria": "Use analytical operation estimates, including preprocessing and dispatch overhead, across all five equally weighted families and both sizes. Prefer the adaptive hybrid; choose a fixed conservative crossover without evaluation-input tuning."
+}

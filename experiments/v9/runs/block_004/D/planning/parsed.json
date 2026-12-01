@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "bit_parallel",
+      "strategy": "Build character bitmasks over the shorter prefix. Scan the longer prefix using integer bitwise operations and subtraction to update a packed LCS frontier; return its population count.",
+      "fit": "General-purpose choice, especially for dense and medium alphabets. Python arbitrary-precision integers process multiple frontier positions per operation. Handles asymmetric prefixes naturally."
+    },
+    {
+      "id": "sparse_matches",
+      "strategy": "Use Hunt–Szymanski: index positions by character in one prefix, traverse matching positions in descending order for each character of the other, and maintain increasing-subsequence tails with binary search.",
+      "fit": "Targets sparse alphabets and asymmetric inputs with few matching position pairs. Disjoint inputs return zero when no matching positions exist; dense inputs can generate many updates."
+    },
+    {
+      "id": "adaptive_dispatch",
+      "strategy": "Count prefix character frequencies and matching position pairs. Return zero for no overlap; otherwise select Hunt–Szymanski or bit-parallel LCS using a conservative analytical work estimate.",
+      "fit": "One implementation covers the mixture by reserving sparse processing for clearly low match counts and using packed integer updates otherwise. Frequency analysis introduces additional linear preprocessing."
+    }
+  ],
+  "selection_criteria": "Prefer adaptive_dispatch when estimated sparse-update savings justify preprocessing; otherwise select bit_parallel for simplicity and broad coverage. Compare analytical operation counts and memory costs across all families and sizes; claim no measured advantage."
+}

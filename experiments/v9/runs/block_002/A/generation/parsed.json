@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "id": "rolling_dp",
+      "strategy": "Compute LCS lengths with one mutable row along the shorter prefix.",
+      "mechanism": "Retained S_LINE: preserve upper and diagonal values before overwriting each cell. Rejected S_POSTINGS for this candidate; every prefix pair is examined. Time O(mn), auxiliary space O(min(m,n)).",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n    row = [0] * (n + 1)\n    for i in range(m):\n        diagonal = 0\n        left = 0\n        c = X[i]\n        for j in range(1, n + 1):\n            upper = row[j]\n            if c == Y[j - 1]:\n                value = diagonal + 1\n            else:\n                value = left if left > upper else upper\n            row[j] = value\n            diagonal = upper\n            left = value\n    return row[n]"
+    },
+    {
+      "id": "postings_lis",
+      "strategy": "Index matching positions and compute the length of a strictly increasing chain using binary search.",
+      "mechanism": "Retained S_POSTINGS: descending position visits prevent reuse of one scanned character; lower-bound replacement enforces strictly increasing indexed positions. Rejected S_LINE. With r matching pairs and k=min(m,n), time is O(m+n+r log(k+1)); auxiliary space is O(k).",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n    if not m or not n:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n    postings = {}\n    for j in range(n):\n        postings.setdefault(Y[j], []).append(j)\n    tails = []\n    for i in range(m):\n        positions = postings.get(X[i])\n        if positions is None:\n            continue\n        for p in reversed(positions):\n            k = bisect_left(tails, p)\n            if k == len(tails):\n                tails.append(p)\n            else:\n                tails[k] = p\n    return len(tails)"
+    },
+    {
+      "id": "bit_parallel",
+      "strategy": "Encode positions in the shorter prefix as integer masks and update a bit-parallel LCS frontier.",
+      "mechanism": "Changed S_POSTINGS: character keys map to bit masks rather than position lists. Rejected its binary-search chain update and S_LINE's scalar row. Frontier bits encode successive LCS-length increments; subtraction propagates dependencies, and population count returns the final length.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n    masks = {}\n    bit = 1\n    for j in range(n):\n        c = Y[j]\n        masks[c] = masks.get(c, 0) | bit\n        bit <<= 1\n    frontier = 0\n    for i in range(m):\n        matches = masks.get(X[i], 0)\n        if matches:\n            merged = frontier | matches\n            frontier = merged & ~(merged - ((frontier << 1) | 1))\n    return frontier.bit_count()"
+    }
+  ],
+  "selected_id": "bit_parallel",
+  "selection_reason": "Commit bit_parallel across all ten cells. Integer operations handle dense and medium matches without enumerating matching pairs; absent characters skip frontier updates. Shorter-axis masks accommodate asymmetric inputs. This selection uses algorithmic structure, not measured timings."
+}

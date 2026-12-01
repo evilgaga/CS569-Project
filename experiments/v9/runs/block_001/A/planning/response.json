@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNdD5kvD8WkyqDUm9wbVScYDGAAu",
+  "object": "chat.completion",
+  "created": 1796152603,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Compute prefix-pair LCS lengths using one mutable row over the shorter prefix, preserving the old diagonal before each overwrite.\",\n      \"fit\": \"Handles every family with predictable quadratic time and linear auxiliary space; avoids alphabet-dependent structures but examines all prefix pairs.\"\n    },\n    {\n      \"id\": \"bit_parallel\",\n      \"strategy\": \"Build character-position integer masks for the shorter prefix. Update a bitset encoding adjacent LCS-length differences using shifts, subtraction, and Boolean operations; return its population count.\",\n      \"fit\": \"Handles Unicode through dictionary keys. Packs dense and medium-alphabet updates into integer operations; mask construction adds overhead for sparse alphabets.\"\n    },\n    {\n      \"id\": \"adaptive_postings\",\n      \"strategy\": \"Count matching position pairs. Use descending-posting Hunt–Szymanski with lower-bound endpoint updates for sparse matches; otherwise dispatch to bit-parallel LCS. Return zero immediately when no characters match.\",\n      \"fit\": \"Targets sparse and disjoint families while retaining bit-parallel handling for dense, medium, and asymmetric inputs; incurs counting and dispatch overhead.\"\n    }\n  ],\n  \"selection_criteria\": \"Prefer adaptive postings using a deterministic estimated-work threshold between matching-pair searches and integer-mask updates. Compare against unconditional bit-parallel simplicity and rolling-DP overhead; no measured performance claims.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 890,
+    "completion_tokens": 296,
+    "total_tokens": 1186,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNeCYdJv4Y3yONaACvob7xkzcW3o",
+  "object": "chat.completion",
+  "created": 1796152664,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Compute prefix LCS lengths using one mutable row, preserving the old diagonal before overwriting. Place the shorter prefix on the row axis.\",\n      \"fit\": \"Predictable quadratic time and linear auxiliary space; handles every family, but examines all prefix pairs even for sparse or disjoint alphabets.\"\n    },\n    {\n      \"id\": \"postings_lis\",\n      \"strategy\": \"Index character positions in one prefix. Scan the other prefix, visiting matching positions backward and updating strictly increasing chain endpoints using binary search.\",\n      \"fit\": \"Avoids unrelated character pairs, favoring sparse, disjoint, and asymmetric inputs. Dense repetition produces many matching pairs and increases work.\"\n    },\n    {\n      \"id\": \"bit_parallel\",\n      \"strategy\": \"Encode character positions as integer masks. Update a bitset LCS frontier per scanned character using shifts, subtraction, and Boolean operations; return its population count.\",\n      \"fit\": \"Processes multiple positions through Python integer operations, favoring dense and medium alphabets. Supports Unicode through dictionary keys; mask construction adds overhead for many distinct characters.\"\n    }\n  ],\n  \"selection_criteria\": \"Select one implementation for the mixture: prefer bit_parallel for broad coverage and integer-level parallelism. Compare theoretical matching-pair costs and mask overhead, not assumed timings. All candidates honor prefixes, emptiness, and exact equality.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 890,
+    "completion_tokens": 301,
+    "total_tokens": 1191,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

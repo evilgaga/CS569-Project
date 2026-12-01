@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNcxnDLBA22I4C6krZWdSg11Np99",
+  "object": "chat.completion",
+  "created": 1796152587,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel\",\n      \"strategy\": \"Retained supplied bit-parallel mechanism; selected for all workload cells.\",\n      \"mechanism\": \"Index the shorter prefix with character-position integer masks. Maintain the LCS frontier using shifts, subtraction, and bitwise operations. Skip characters absent from the indexed prefix; the final population count is the LCS length.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if not m or not n:\\n        return 0\\n    if m > n:\\n        X, Y, m, n = Y, X, n, m\\n    masks = {}\\n    bit = 1\\n    for ch in X[:m]:\\n        masks[ch] = masks.get(ch, 0) | bit\\n        bit <<= 1\\n    state = 0\\n    for ch in Y[:n]:\\n        mask = masks.get(ch, 0)\\n        if mask:\\n            merged = state | mask\\n            state = merged & ~(merged - ((state << 1) | 1))\\n    return state.bit_count()\"\n    },\n    {\n      \"id\": \"hunt_szymanski\",\n      \"strategy\": \"Retained supplied sparse-match mechanism; not selected for aggregate use.\",\n      \"mechanism\": \"Index positions in the shorter prefix. Process each matching position list backwards and maintain increasing-subsequence tails by binary search. Reverse traversal prevents multiple positions from one character occurrence from extending the same subsequence.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    from bisect import bisect_left\\n    if not m or not n:\\n        return 0\\n    if m > n:\\n        X, Y, m, n = Y, X, n, m\\n    positions = {}\\n    for i, ch in enumerate(X[:m]):\\n        positions.setdefault(ch, []).append(i)\\n    tails = []\\n    for ch in Y[:n]:\\n        for pos in reversed(positions.get(ch, ())):\\n            k = bisect_left(tails, pos)\\n            if k == len(tails):\\n                tails.append(pos)\\n            else:\\n                tails[k] = pos\\n    return len(tails)\"\n    },\n    {\n      \"id\": \"rolling_dynamic_programming\",\n      \"strategy\": \"Retained supplied rolling-row recurrence; not selected for aggregate use.\",\n      \"mechanism\": \"Store one dynamic-programming row over the shorter prefix. Preserve each overwritten cell as the next diagonal value. Equal code points extend the diagonal; unequal code points take the maximum of the left and upper cells.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if not m or not n:\\n        return 0\\n    if m > n:\\n        X, Y, m, n = Y, X, n, m\\n    shorter = X[:m]\\n    row = [0] * (m + 1)\\n    for ch in Y[:n]:\\n        diagonal = 0\\n        left = 0\\n        for j, other in enumerate(shorter, 1):\\n            above = row[j]\\n            if ch == other:\\n                left = diagonal + 1\\n            elif above > left:\\n                left = above\\n            row[j] = left\\n            diagonal = above\\n    return row[m]\"\n    }\n  ],\n  \"selected_id\": \"bit_parallel\",\n  \"selection_reason\": \"Commit to bit_parallel across all ten cells. Integer operations batch frontier updates without enumerating dense matches or executing quadratic Python-level cell updates. Shorter-prefix indexing limits mask width, and absent-character skipping accommodates disjoint inputs. This selection is algorithmic, not based on measurements.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 761,
+    "completion_tokens": 907,
+    "total_tokens": 1668,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 78,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

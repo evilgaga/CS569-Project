@@ -1,0 +1,481 @@
+[
+  {
+    "id": "T1_trial_02",
+    "source": "A constructed buoyancy-based materials research study",
+    "status": "constructed_thought_experiment",
+    "action": "For k>0, identify a cutoff t such that the number of occurrences strictly below t is less than k, while the number at or below t is at least k. Copy every occurrence below t, then exactly k minus that count occurrences equal to t. Return those copies in ascending order. For k=0, return [].",
+    "example": {
+      "target_input": {
+        "values": [
+          4,
+          1,
+          2,
+          1
+        ],
+        "k": 3
+      },
+      "steps": [
+        "The two occurrences of 1 cross together and occupy two places.",
+        "The occurrence of 2 fills the last place; 4 is excluded.",
+        "Copy values in crossing order without changing the input."
+      ],
+      "expected_result": [
+        1,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": "T1_trial_04",
+    "source": "A thought-experiment study of particles occupying binding sites",
+    "status": "constructed_thought_experiment",
+    "action": "For k>0, select any k occurrence positions without modifying values. While a selected value exceeds an unselected value, exchange their selected status. Finally, emit the selected values in nondecreasing order.",
+    "example": {
+      "target_input": {
+        "values": [
+          4,
+          2,
+          2,
+          1
+        ],
+        "k": 3
+      },
+      "steps": [
+        "Select positions 0, 1, 2: values 4, 2, 2.",
+        "Exchange selected 4 for unselected 1.",
+        "The only unselected value is 4, so no improving exchange remains.",
+        "Emit selected values ascending; retain both occurrences of 2."
+      ],
+      "expected_result": [
+        1,
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "id": "T1_trial_05",
+    "source": "Plant phenology research",
+    "status": "constructed_thought_experiment",
+    "action": "Keep the input unchanged and track which positions have been used separately. Until k entries have been produced, append the least value among unused positions and mark just one corresponding position used. If k is zero, return an empty list immediately.",
+    "example": {
+      "target_input": {
+        "values": [
+          4,
+          1,
+          1,
+          3
+        ],
+        "k": 3
+      },
+      "steps": [
+        "Choose the occurrence of 1 at the second position.",
+        "Choose the separate occurrence of 1 at the third position.",
+        "Choose 3; stop after three choices. The input remains unchanged."
+      ],
+      "expected_result": [
+        1,
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "id": "T10_trial_01",
+    "source": "A hypothetical laboratory study of staged acclimation",
+    "status": "constructed_thought_experiment",
+    "action": "Maintain ordered endpoint summaries. For each integer, find the first summary greater than or equal to it and replace that summary; if none exists, append it. Return the number of summaries as an integer. Read the input without modifying it.",
+    "example": {
+      "target_input": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "steps": [
+        "3 establishes summaries [3].",
+        "1 improves the same-length endpoint: [1].",
+        "The second 1 replaces an equal endpoint: [1], without extension.",
+        "2 extends the earlier 1: [1, 2]."
+      ],
+      "expected_result": 2
+    }
+  },
+  {
+    "id": "T10_trial_02",
+    "source": "A laboratory study of adjustable sensor rigs under variable ceiling clearances",
+    "status": "constructed_thought_experiment",
+    "action": "Read values in input order. Maintain a separate ordered list whose position k records the smallest ending achieved for a subsequence of length k+1. For each value, replace the first recorded ending greater than or equal to it; if none exists, append it. Return the number of entries as an integer.",
+    "example": {
+      "target_input": [
+        3,
+        1,
+        2,
+        2,
+        4
+      ],
+      "steps": [
+        "3: [3]",
+        "1: [1]",
+        "2: [1, 2]",
+        "2: [1, 2], unchanged length",
+        "4: [1, 2, 4]"
+      ],
+      "expected_result": 3
+    }
+  },
+  {
+    "id": "T10_trial_03",
+    "source": "A laboratory study of tiered display stability",
+    "status": "constructed_thought_experiment",
+    "action": "Maintain the smallest attainable ending value for each attainable length. For each integer, use the preceding prefix's records: start a length-one candidate and extend each recorded length whose endpoint is strictly smaller. Retain the smaller endpoint for each resulting length. Return the largest recorded length, or 0 when no records exist.",
+    "example": {
+      "target_input": [
+        2,
+        1,
+        1,
+        3
+      ],
+      "steps": [
+        "2: length 1 has endpoint 2.",
+        "1: improve length 1 to endpoint 1.",
+        "1: no extension; equality is insufficient.",
+        "3: extend length 1 to length 2."
+      ],
+      "expected_result": 2
+    }
+  },
+  {
+    "id": "T10_trial_04",
+    "source": "A constructed research study of staged exposure in laboratory cultures",
+    "status": "constructed_thought_experiment",
+    "action": "Maintain an ordered list of minimum final values. For each input value, replace the first entry greater than or equal to it; if none exists, append it. The preceding entry, when present, is strictly smaller, so the new endpoint is achievable. Replacement preserves length rather than extending it, including for duplicates. Return the number of entries as an integer; leave the input unchanged.",
+    "example": {
+      "target_input": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "steps": [
+        "3: summary [3].",
+        "1: replace 3, giving [1].",
+        "1: replace the equal endpoint, still [1].",
+        "2: append, giving [1, 2]."
+      ],
+      "expected_result": 2
+    }
+  },
+  {
+    "id": "T10_trial_05",
+    "source": "Planning a staged exposure study",
+    "status": "constructed_thought_experiment",
+    "action": "Maintain a separate ordered list of representative endings. For each input value, locate the first ending greater than or equal to it. Replace that ending, or append if none exists. Return the number of endings as an integer. Read but never modify the input.",
+    "example": {
+      "target_input": [
+        3,
+        1,
+        2,
+        2,
+        4
+      ],
+      "steps": [
+        "3: endings become [3].",
+        "1: replace 3, giving [1].",
+        "2: append, giving [1, 2].",
+        "2: replace the equal ending; length stays 2.",
+        "4: append, giving [1, 2, 4]."
+      ],
+      "expected_result": 3
+    }
+  },
+  {
+    "id": "T4_trial_01",
+    "source": "A research study of nested protective packaging for fragile specimens",
+    "status": "constructed_thought_experiment",
+    "action": "Read left to right, recording unmatched openings in their encounter order. For a closing bracket, return False if no opening remains or if the most recent one's type differs; otherwise remove that one opening. After reading everything, return True exactly when none remain.",
+    "example": {
+      "target_input": "([)]",
+      "steps": [
+        "Introduce a round-family capsule.",
+        "Introduce a square-family capsule inside it.",
+        "The round-family lid cannot fit the accessible square-family capsule: reject."
+      ],
+      "expected_result": false
+    }
+  },
+  {
+    "id": "T4_trial_02",
+    "source": "A constructed materials-research study of reversible layered coatings",
+    "status": "constructed_thought_experiment",
+    "action": "Read left to right, retaining unmatched openings in encounter order. For an opening, append it. For a closing, return False if none remain or if the last retained opening has the wrong type; otherwise remove that one opening. After reading everything, return the Python bool indicating that none remain.",
+    "example": {
+      "target_input": "([)]",
+      "steps": [
+        "( corresponds to applying A.",
+        "[ corresponds to applying B over A.",
+        ") requests peeling A, but B is exposed: reject."
+      ],
+      "expected_result": false
+    }
+  },
+  {
+    "id": "T4_trial_03",
+    "source": "A laboratory study of layered thermal insulation around a specimen",
+    "status": "constructed_thought_experiment",
+    "action": "Read exp left to right. Record opening brackets in order. For each closing bracket, return False if there is no recorded opening or if the latest recorded opening has the wrong type; otherwise remove that opening from the record. At the end, return True exactly when the record is empty.",
+    "example": {
+      "target_input": "([)]",
+      "steps": [
+        "( installs one layer.",
+        "[ installs another outside it.",
+        ") requests removal of the first type, but the exposed layer represents [; reject."
+      ],
+      "expected_result": false
+    }
+  },
+  {
+    "id": "T4_trial_04",
+    "source": "A laboratory study of reversible protective coatings on a fragile specimen",
+    "status": "constructed_thought_experiment",
+    "action": "Read left to right, retaining unmatched openings in occurrence order. For each closing, return False if none remain or if the newest remaining opening has a different type; otherwise discharge exactly that occurrence. After all characters, return whether none remain.",
+    "example": {
+      "target_input": "([)]",
+      "steps": [
+        "( applies amber.",
+        "[ applies blue over amber.",
+        ") requests amber removal, but blue is exposed: reject."
+      ],
+      "expected_result": false
+    }
+  },
+  {
+    "id": "T4_trial_05",
+    "source": "A laboratory study of reversible protective wrapping around fragile specimens",
+    "status": "constructed_thought_experiment",
+    "action": "Read exp from left to right while recording unmatched openings in order. For an opening, append it. For a closing, return False if no opening remains or if the last recorded opening has the wrong type; otherwise discard that last opening. At the end, return the Python bool indicating whether no openings remain. Do not change exp.",
+    "example": {
+      "target_input": "([)]",
+      "steps": [
+        "( applies felt.",
+        "[ applies foil outside felt.",
+        ") requests felt removal while foil is exposed, so reject immediately."
+      ],
+      "expected_result": false
+    }
+  },
+  {
+    "id": "T7_trial_01",
+    "source": "A constructed laboratory study of peak water levels during simulated storm surges",
+    "status": "constructed_thought_experiment",
+    "action": "For the explicitly selected target contractâ€”retain the first value and every later strict new highâ€”compare each later value with the greatest earlier value. Retain it and replace that reference only when it is greater.",
+    "example": {
+      "target_input": [
+        3,
+        1,
+        3,
+        5,
+        4,
+        6
+      ],
+      "steps": [
+        "Keep 3; reference becomes 3.",
+        "Reject 1 and the repeated 3.",
+        "Keep 5; reference becomes 5.",
+        "Reject 4.",
+        "Keep 6."
+      ],
+      "expected_result": [
+        3,
+        5,
+        6
+      ]
+    }
+  },
+  {
+    "id": "T7_trial_02",
+    "source": null,
+    "status": "constructed_thought_experiment",
+    "action": null,
+    "example": {
+      "target_input": null,
+      "steps": [],
+      "expected_result": null
+    }
+  },
+  {
+    "id": "T7_contract_corrected_trial_01",
+    "source": "Planning a hypothetical field study along a shoreline",
+    "status": "constructed_thought_experiment",
+    "action": "For empty input return 0. Otherwise initialize selected to the first integer and omitted to impossible. For each later value x, compute both replacements from the old states: new selected is the greater of x alone and old omitted plus x, with the latter unavailable when omitted is impossible; new omitted is the greatest available old state. Return the greatest available final state.",
+    "example": {
+      "target_input": [
+        -4,
+        -2,
+        -2
+      ],
+      "steps": [
+        "First position: selected=-4, omitted=impossible.",
+        "Second: selected=-2, omitted=-4.",
+        "Third: selected=max(-2,-4-2)=-2, omitted=max(-2,-4)=-2."
+      ],
+      "expected_result": -2
+    }
+  },
+  {
+    "id": "T7_contract_corrected_trial_02",
+    "source": "Planning harvests in an experimental orchard",
+    "status": "constructed_thought_experiment",
+    "action": "For empty input return 0. Otherwise initialize selected to the first integer and omitted to unavailable. For each subsequent integer x, simultaneously replace selected with the maximum of x and old omitted plus x, excluding the latter if unavailable; replace omitted with the maximum available old value. Return the maximum available final value.",
+    "example": {
+      "target_input": [
+        -2,
+        4,
+        4
+      ],
+      "steps": [
+        "First position: selected=-2; omitted=unavailable.",
+        "Second: selected=4; omitted=-2.",
+        "Third: selected=max(4,-2+4)=4; omitted=max(4,-2)=4."
+      ],
+      "expected_result": 4
+    }
+  },
+  {
+    "id": "T7_contract_corrected_trial_03",
+    "source": "Planning specimen collection in a hypothetical ecological field study",
+    "status": "constructed_thought_experiment",
+    "action": "For empty A, return 0. Otherwise initialize the best nonempty prefix sum to A[0]. At each later position, compare that previous best with the current value alone and, when a prefix ending two positions earlier exists, its best nonempty sum plus the current value. Preserve the older prefix sums before updating them. Return the final best.",
+    "example": {
+      "target_input": [
+        -4,
+        -2,
+        -4
+      ],
+      "steps": [
+        "First prefix: best nonempty sum is -4.",
+        "Second prefix: compare -4 and -2; retain -2.",
+        "Third prefix: compare -2, -4, and -4 + -4; retain -2."
+      ],
+      "expected_result": -2
+    }
+  },
+  {
+    "id": "T7_contract_corrected_trial_04",
+    "source": "Research-study planning with neighboring field plots",
+    "status": "constructed_thought_experiment",
+    "action": "For nonempty input, initialize the best nonempty prefix sum to A[0]. At each later position i with value x, compare the previous prefix best, x alone, and x plus the best nonempty prefix sum through i-2 when that prefix exists. Retain their maximum. Keep the two needed prefix results before advancing. For empty input, return 0.",
+    "example": {
+      "target_input": [
+        -4,
+        -2,
+        -2
+      ],
+      "steps": [
+        "Position 0: best nonempty sum is -4.",
+        "Position 1: compare -4 and -2; retain -2.",
+        "Position 2: compare previous best -2, this value alone -2, and -4 + -2 = -6; retain -2."
+      ],
+      "expected_result": -2
+    }
+  },
+  {
+    "id": "T7_contract_corrected_trial_05",
+    "source": "Research-study design for collecting sediment samples along a riverbank",
+    "status": "constructed_thought_experiment",
+    "action": "For empty A return 0. Otherwise start with both nonempty boundary conditions impossible. For each integer x, compute new-including as the greater of x alone and old-excluding plus x, when old-excluding exists. Compute new-excluding as the greatest existing old nonempty condition. Replace both conditions simultaneously. Return the greatest existing final condition. Read A without modifying it.",
+    "example": {
+      "target_input": [
+        -2,
+        4,
+        4
+      ],
+      "steps": [
+        "After -2: including = -2; excluding = impossible.",
+        "After the first 4: including = 4; excluding = -2.",
+        "After the second 4: including = 4; excluding = 4. The two 4s cannot both be selected."
+      ],
+      "expected_result": 4
+    }
+  },
+  {
+    "id": "T9_trial_01",
+    "source": "A constructed longitudinal microscopy study",
+    "status": "constructed_thought_experiment",
+    "action": "Maintain integer counts C(i,j) for prefix lengths. Set C(0,j) and C(i,0) to 0. For positive i,j, take the maximum of C(i-1,j) and C(i,j-1); if X[i-1] equals Y[j-1], also consider C(i-1,j-1)+1. Evaluate smaller prefixes before larger ones and return C(m,n). This can be implemented using only local standard Python values, without mutation of the inputs or external effects.",
+    "example": {
+      "target_input": {
+        "X": "ABA",
+        "Y": "AA",
+        "m": 3,
+        "n": 2
+      },
+      "steps": [
+        "The count rows for successive X prefixes, across Y prefix lengths 0, 1, 2, are [0,0,0], [0,1,1], [0,1,1], [0,1,2].",
+        "The two A occurrences can both contribute; B is skipped."
+      ],
+      "expected_result": 2
+    }
+  },
+  {
+    "id": "T9_trial_03",
+    "source": "A proposed laboratory study using paired control samples",
+    "status": "constructed_thought_experiment",
+    "action": "For prefixes of lengths i and j, compare the best result after omitting X's last occurrence, after omitting Y's last occurrence, and, only if those occurrences are equal, after pairing them and adding one to the best result for lengths iâˆ’1 and jâˆ’1. Keep the largest value. An empty prefix has value zero.",
+    "example": {
+      "target_input": {
+        "X": "aAa",
+        "Y": "aa",
+        "m": 3,
+        "n": 2
+      },
+      "steps": [
+        "For X prefix lengths 0, 1, 2, 3, the best lengths against Y[:1] are 0, 1, 1, 1.",
+        "Against Y[:2], they are 0, 1, 1, 2.",
+        "The final pairing uses X positions 1 and 3 with Y positions 1 and 2; uppercase A does not match lowercase a."
+      ],
+      "expected_result": 2
+    }
+  },
+  {
+    "id": "T9_trial_04",
+    "source": "A hypothetical materials-research study of reinforcement between two layered strips",
+    "status": "constructed_thought_experiment",
+    "action": "For each pair of prefix lengths, record the greatest count. If either length is zero, record 0. If the final characters agree, record one plus the count for both shortened prefixes. Otherwise, record the larger count obtained by shortening either prefix individually.",
+    "example": {
+      "target_input": {
+        "X": "aba",
+        "Y": "aa",
+        "m": 3,
+        "n": 2
+      },
+      "steps": [
+        "The final characters agree, contributing one match.",
+        "The remaining prefixes are 'ab' and 'a', whose maximum count is 1.",
+        "The two 'a' occurrences use distinct positions and preserve order."
+      ],
+      "expected_result": 2
+    }
+  },
+  {
+    "id": "T9_trial_05",
+    "source": "A constructed botanical research study pairing archived specimens",
+    "status": "constructed_thought_experiment",
+    "action": "Associate each prefix pair with its best attainable count. If either prefix is empty, use 0. If their final characters match, use one plus the count for both shortened prefixes. Otherwise, use the larger count obtained by shortening either prefix alone.",
+    "example": {
+      "target_input": {
+        "X": "aba",
+        "Y": "aa",
+        "m": 3,
+        "n": 2
+      },
+      "steps": [
+        "The final 'a' characters match: count 1 plus the count for 'ab' and 'a'.",
+        "Their endings differ: compare 'a' versus 'a' (1) with 'ab' versus empty (0).",
+        "Total: 1 + 1."
+      ],
+      "expected_result": 2
+    }
+  }
+]

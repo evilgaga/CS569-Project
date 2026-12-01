@@ -1,0 +1,56 @@
+{
+  "source_domain": "A laboratory study of layered thermal insulation around a specimen",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Perform a prescribed sequence of insulation changes without cutting through any jacket, then return the specimen to its bare baseline condition.",
+  "source_objects": [
+    "A specimen",
+    "Expandable insulating jackets made from three distinguishable materials",
+    "A written sequence of jacket-installation and jacket-removal instructions"
+  ],
+  "source_relations": [
+    "Each newly installed jacket completely surrounds all jackets already present.",
+    "Only the outermost jacket is accessible for removal.",
+    "Different jackets may use the same material while remaining distinct physical layers."
+  ],
+  "source_actions": [
+    "Install a fresh jacket of the prescribed material around the current assembly.",
+    "Remove the exposed jacket only if its material matches the removal instruction.",
+    "Reject an impossible instruction; otherwise finish successfully only when the specimen is bare."
+  ],
+  "source_invariant": "After each permitted action, the jackets still present are exactly the installed jackets not yet removed, in their original inside-to-outside order.",
+  "mappings": [
+    {
+      "source_relation": "Installing a jacket creates a new outermost layer.",
+      "target_relation": "An opening bracket creates a new unmatched opening inside all earlier unmatched openings.",
+      "justification": "The newest layer is the next one accessible for removal, just as the newest unmatched opening must be closed first."
+    },
+    {
+      "source_relation": "Removal requires the exposed jacket to have the specified material.",
+      "target_relation": "A closing bracket must match the type of the most recent unmatched opening.",
+      "justification": "Matching a buried layer would require bypassing an intervening layer, corresponding to a forbidden crossing."
+    },
+    {
+      "source_relation": "The specimen must finish bare.",
+      "target_relation": "No opening brackets may remain unmatched.",
+      "justification": "A remaining jacket represents an opening that never received a closing bracket."
+    }
+  ],
+  "checkable_target_action": "Read exp left to right. Record opening brackets in order. For each closing bracket, return False if there is no recorded opening or if the latest recorded opening has the wrong type; otherwise remove that opening from the record. At the end, return True exactly when the record is empty.",
+  "target_only_deductions": [
+    "Use the fixed pairs (), [], and {}. Repeated bracket types remain separate occurrences, so counts alone are insufficient.",
+    "Every accepted closing bracket matches the latest unmatched opening, ensuring both type agreement and noncrossing order. Conversely, a properly nested expression always permits that exact match, so none is wrongly rejected.",
+    "The empty string returns True. Returning to an empty record between segments permits adjacent balanced expressions.",
+    "Reading the string without modifying it preserves the input; the result is a Python bool."
+  ],
+  "transfer_boundary": "The transfer concerns accessibility, order, and completion—not thermal behavior. Unlimited expandable jackets are stipulated for this thought experiment; an implementation must not impose a fixed nesting limit.",
+  "worked_example": {
+    "target_input": "([)]",
+    "steps": [
+      "( installs one layer.",
+      "[ installs another outside it.",
+      ") requests removal of the first type, but the exposed layer represents [; reject."
+    ],
+    "expected_result": false
+  },
+  "limitations": "This is a constructed study, not a claim about a verified laboratory procedure. Characters outside ()[]{} are outside the specified domain."
+}

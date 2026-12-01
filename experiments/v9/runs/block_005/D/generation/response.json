@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNilR1Ux7DYNVN1Oi5fM9SKlGHZt",
+  "object": "chat.completion",
+  "created": 1796152947,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bit_parallel\",\n      \"strategy\": \"Retained: bit-parallel LCS with the shorter prefix as the bit-vector dimension.\",\n      \"mechanism\": \"Character masks encode matching positions. Integer subtraction and Boolean operations update the LCS frontier; its population count is the answer. Missing characters leave the frontier unchanged.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if not m or not n:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if m > n:\\n        a, b = b, a\\n    masks = {}\\n    for i, c in enumerate(a):\\n        masks[c] = masks.get(c, 0) | (1 << i)\\n    state = 0\\n    for c in b:\\n        mask = masks.get(c, 0)\\n        if mask:\\n            union = state | mask\\n            state = union & ~(union - ((state << 1) | 1))\\n    return state.bit_count()\\n\"\n    },\n    {\n      \"id\": \"hunt_szymanski\",\n      \"strategy\": \"Retained: Hunt–Szymanski matching-position processing.\",\n      \"mechanism\": \"Index positions in the shorter prefix. Process each character's matching positions in descending order, updating strictly increasing subsequence tails by binary search. Descending order prevents using one character more than once.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    from bisect import bisect_left\\n\\n    if not m or not n:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if m > n:\\n        a, b = b, a\\n    positions = {}\\n    for i, c in enumerate(a):\\n        positions.setdefault(c, []).append(i)\\n    tails = []\\n    for c in b:\\n        matches = positions.get(c)\\n        if matches:\\n            for p in reversed(matches):\\n                k = bisect_left(tails, p)\\n                if k == len(tails):\\n                    tails.append(p)\\n                else:\\n                    tails[k] = p\\n    return len(tails)\\n\"\n    },\n    {\n      \"id\": \"adaptive_hybrid\",\n      \"strategy\": \"Retained: adaptive sparse-match versus bit-parallel dispatch. Changed: use a fixed conservative matching-work threshold rather than a calibrated integer-width cost model.\",\n      \"mechanism\": \"Count exact matching pairs from indexed positions and frequencies. Return zero for disjoint prefixes. Select Hunt–Szymanski when pairs times the shorter length's bit length is at most three times total length; otherwise use bit-parallel updates.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    from bisect import bisect_left\\n    from collections import Counter\\n\\n    if not m or not n:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if m > n:\\n        a, b = b, a\\n    positions = {}\\n    for i, c in enumerate(a):\\n        positions.setdefault(c, []).append(i)\\n    frequencies = Counter(b)\\n    pairs = sum(len(ps) * frequencies.get(c, 0)\\n                for c, ps in positions.items())\\n    if not pairs:\\n        return 0\\n    if pairs * len(a).bit_length() <= 3 * (len(a) + len(b)):\\n        tails = []\\n        for c in b:\\n            matches = positions.get(c)\\n            if matches:\\n                for p in reversed(matches):\\n                    k = bisect_left(tails, p)\\n                    if k == len(tails):\\n                        tails.append(p)\\n                    else:\\n                        tails[k] = p\\n        return len(tails)\\n    masks = {}\\n    for c, ps in positions.items():\\n        if c in frequencies:\\n            mask = 0\\n            for p in ps:\\n                mask |= 1 << p\\n            masks[c] = mask\\n    state = 0\\n    for c in b:\\n        mask = masks.get(c, 0)\\n        if mask:\\n            union = state | mask\\n            state = union & ~(union - ((state << 1) | 1))\\n    return state.bit_count()\\n\"\n    }\n  ],\n  \"selected_id\": \"adaptive_hybrid\",\n  \"selection_reason\": \"Committed before timing: the hybrid accommodates all ten cells through disjoint detection, sparse matching-position processing, and compact bit-parallel updates for denser inputs. Its fixed analytical crossover accepts preprocessing overhead in exchange for avoiding dense match enumeration. No supplied algorithm family is rejected.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 784,
+    "completion_tokens": 1321,
+    "total_tokens": 2105,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 269,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

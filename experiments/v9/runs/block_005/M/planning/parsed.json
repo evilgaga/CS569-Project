@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "rolling_dp",
+      "strategy": "Use one-row dynamic programming over the shorter prefix, carrying the previous diagonal and updating lengths from equality, upper, and left predecessors.",
+      "fit": "Handles every family uniformly with quadratic time and linear auxiliary space; provides a simple baseline but does not exploit sparse matches."
+    },
+    {
+      "id": "sparse_postings",
+      "strategy": "Use Hunt–Szymanski: index character positions in one prefix, visit matching positions backward for each character of the other, and maintain increasing-chain endpoints using binary search.",
+      "fit": "Exploits sparse matches and detects disjoint inputs naturally; dense repeated alphabets can produce quadratically many matching pairs."
+    },
+    {
+      "id": "bit_parallel",
+      "strategy": "Encode character positions of the shorter prefix as integer masks. Update a bit-vector LCS frontier using shifts, subtraction, and Boolean operations; return its population count.",
+      "fit": "Processes multiple frontier positions through Python integer operations; supports Unicode equality, dense repetition, sparse alphabets, disjoint inputs, and asymmetric lengths without enumerating matching pairs."
+    }
+  ],
+  "selection_criteria": "Select bit_parallel for the entire mixture: it avoids dense match enumeration and Python-level cell updates. Assess mask construction, integer widths, and short-input overhead analytically; make no measured performance claim."
+}

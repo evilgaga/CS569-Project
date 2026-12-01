@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNdYEuYjIXYobXR4ZK5hCR1YoH5x",
+  "object": "chat.completion",
+  "created": 1796152624,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"criteria\": {\n    \"non_computing\": {\n      \"verdict\": true,\n      \"evidence\": \"The source describes physical wrapping and removal of enclosing covers, not computation. Its accessibility and enclosure rules supply substantive relations beyond ordinary task constraints.\"\n    },\n    \"source_coherent\": {\n      \"verdict\": true,\n      \"evidence\": \"Under the stated idealizations, fresh covers enclose existing covers, only the outermost cover is removable, and each application remains distinct. Repeated wrapping sequences and completion uncovered are consistent.\"\n    },\n    \"mapping_correct\": {\n      \"verdict\": true,\n      \"evidence\": \"Cover application maps to opening obligations; exposed-material removal maps to matching the latest unmatched opening. Distinct covers preserve duplicates. Inaccessible inner covers prohibit crossings; uncovered completion excludes leftover openings.\"\n    },\n    \"checkable_action\": {\n      \"verdict\": true,\n      \"evidence\": \"The proposed left-to-right procedure specifies recording, type checking, rejection, removal, and final emptiness testing. It is executable rather than merely restating correctness, leaves exp unchanged, and needs no prohibited facilities.\"\n    },\n    \"example_correct\": {\n      \"verdict\": true,\n      \"evidence\": \"Independently scanning ([)]: '(' and '[' remain unmatched when ')' arrives. The latest opening is '[', which requires ']'; therefore the input must return False.\"\n    }\n  },\n  \"source_sufficiency\": \"strong\",\n  \"source_sufficiency_reason\": \"Explicit enclosure, accessibility, material matching, distinct applications, and uncovered completion jointly justify the stack discipline and both unmatched-bracket failure conditions. Empty and adjacent balanced sequences follow directly. The construction supplies structural justification, not empirical provenance.\",\n  \"counterexample_or_check\": {\n    \"\": true,\n    \"()[]{}\": true,\n    \"((()))\": true,\n    \"{[()]}\": true,\n    \"([)]\": false,\n    \")(\": false,\n    \"(()\": false,\n    \"())\": false,\n    \"[}\": false\n  },\n  \"limitations\": [\n    \"All judgments are AI-provisional; no external provenance or experimental validation is established.\",\n    \"Physical feasibility depends on the explicitly idealized, unlimited supply of fully enclosing reusable covers.\",\n    \"The correspondence applies only to bracket-domain inputs; behavior for other characters is unspecified.\",\n    \"No implementation is supplied for execution testing, but the stated procedure supports arbitrary finite valid inputs without mutation, I/O, files, network, subprocesses, external state, or reflection.\"\n  ],\n  \"human_reviewed\": false\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1039,
+    "completion_tokens": 536,
+    "total_tokens": 1575,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1036,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

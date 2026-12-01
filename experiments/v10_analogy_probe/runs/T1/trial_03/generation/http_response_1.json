@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNcrMbPjh8pbi3baTHSBDgBUL4tR",
+  "object": "chat.completion",
+  "created": 1796152581,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"source_domain\": \"A constructed laboratory study of damage caused by an advancing frost front\",\n  \"source_status\": \"constructed_thought_experiment\",\n  \"source_goal\": \"Study early frost damage while destructively examining exactly k sacrificial capsules, conserving the remaining capsules.\",\n  \"source_objects\": \"A circular test plate, independently positioned capsules, an outward-moving circular frost front, and an observer's sample log.\",\n  \"source_relations\": \"Each capsule has a radial distance from the plate's center. The frost front reaches smaller radii before larger radii. Capsules at the same radius are reached simultaneously.\",\n  \"source_actions\": \"Advance the front continuously. At each newly reached radius, examine and log the capsules there, stopping after exactly k examinations. If a simultaneous group exceeds the remaining examination allowance, examine any needed members of that group and leave the others unexamined.\",\n  \"source_invariant\": \"After each examination, every capsule at a strictly smaller radius has already been examined; capsules still eligible at the current radius are tied with the latest examination.\",\n  \"mappings\": [\n    {\n      \"source_relation\": \"Radial distance determines exposure time because the front expands continuously outward.\",\n      \"target_relation\": \"A smaller value must appear before a larger value.\",\n      \"justification\": \"For a nonempty finite numeric input, represent each occurrence by its own capsule at radius 1 + value - minimum(values). This preserves both strict comparisons and equality without requiring the input to be rearranged.\"\n    },\n    {\n      \"source_relation\": \"Distinct capsules can occupy different angular positions at the same radius.\",\n      \"target_relation\": \"Equal values remain separate occurrences.\",\n      \"justification\": \"Equal radii do not merge capsules, so equal values are counted separately rather than discarded.\"\n    },\n    {\n      \"source_relation\": \"The examination budget can end partway through a simultaneous group.\",\n      \"target_relation\": \"Include only enough occurrences of the boundary value to reach k.\",\n      \"justification\": \"Choosing among equal-valued occurrences cannot change the returned values. Strictly larger values remain excluded.\"\n    }\n  ],\n  \"checkable_target_action\": \"Repeatedly append a smallest remaining occurrence to a new result list, removing that occurrence only from a separate working collection. Stop when the result contains k entries.\",\n  \"target_only_deductions\": \"Each appended value is no smaller than its predecessor, so the result is ascending. No omitted occurrence is strictly smaller than the final selected value, so the result contains the smallest k values. Occurrence-level handling preserves duplicates. Working on a separate collection preserves the input. For k=0, return [] immediately.\",\n  \"transfer_boundary\": \"The frost front explains the ordering decision, not how to find a smallest remaining value efficiently. The plate and idealized exposure control are conceptual apparatus, not a claimed laboratory technique.\",\n  \"worked_example\": {\n    \"target_input\": {\n      \"values\": [3, 1, 1, 2],\n      \"k\": 3\n    },\n    \"steps\": [\n      \"Capsule radii are [3, 1, 1, 2].\",\n      \"The two radius-1 capsules contribute [1, 1].\",\n      \"The radius-2 capsule contributes 2; the allowance is exhausted.\"\n    ],\n    \"expected_result\": [1, 1, 2]\n  },\n  \"limitations\": \"Assumes finite numeric values with an ordinary total ordering; ideal simultaneous exposure requires explicit budget control.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 247,
+    "completion_tokens": 1165,
+    "total_tokens": 1412,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 433,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "non_computing": {
+      "verdict": true,
+      "evidence": "The source describes a hypothetical microscopy pairing task using physical slides, exact labels, and sampling chronology, rather than a computing system."
+    },
+    "source_coherent": {
+      "verdict": true,
+      "evidence": "Eligible prefixes, repeatable labels, distinct slides, and strictly increasing partner positions define a coherent optimization problem. Exact morphology labels are stipulated, not claimed as empirical research practice."
+    },
+    "mapping_correct": {
+      "verdict": true,
+      "evidence": "Slide occurrences map to character indices; chronology maps to strict order; identical labels map to literal equality. Prefix eligibility, permitted gaps, duplicates, and nonreuse are preserved. The final-occurrence alternatives exhaust valid pairings."
+    },
+    "checkable_action": {
+      "verdict": true,
+      "evidence": "Explicit base cases, recurrence, dependency order, and return value specify executable dynamic programming, not merely the goal. Local integer tables require no input mutation, I/O, external state, reflection, or nonstandard libraries."
+    },
+    "example_correct": {
+      "verdict": true,
+      "evidence": "Independently, indices (0,0) and (2,1) match two A characters in increasing order. Length cannot exceed the two-character Y prefix, so the optimum is 2. Recomputed rows match those supplied."
+    }
+  },
+  "source_sufficiency": "strong",
+  "source_sufficiency_reason": "The constructed source provides explicit relational justification for eligibility, exact matching, multiplicity, order, and exhaustive final-pair case analysis. These support the recurrence across arbitrary permitted prefixes, including empty ones; empirical provenance is unnecessary for this structural claim.",
+  "counterexample_or_check": "For X='AB', Y='BA', m=n=2, both labels occur but their two matches cross, so only one pair is admissible. The recurrence returns 1. For X='AA', Y='A', it returns 1, preventing occurrence reuse. Setting either prefix length to zero returns 0. Literal code point comparison does not normalize visually equivalent text.",
+  "limitations": [
+    "All judgments are AI-provisional; no human review or external provenance verification was performed.",
+    "The study is explicitly constructed and supplies no evidence about actual microscopy practice or measured implementation performance.",
+    "Correctness depends on the stipulated exact labels and strict chronology; uncertain similarity or relaxed ordering would change the problem."
+  ],
+  "human_reviewed": false
+}

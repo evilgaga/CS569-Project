@@ -1,0 +1,62 @@
+{
+  "source_domain": "A hypothetical laboratory study of staged acclimation",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Keep promising experimental histories available for a later challenge test while limiting notebook summaries.",
+  "source_objects": [
+    "Organisms in an idealized acclimation model",
+    "Chronologically offered exposure doses",
+    "Recorded histories of accepted exposures"
+  ],
+  "source_relations": [
+    "The model permits a new exposure only when its dose exceeds the last accepted dose.",
+    "Among histories with equally many exposures, a lower final dose leaves at least as many future doses eligible.",
+    "A history can skip an offered exposure but cannot revisit an earlier offer."
+  ],
+  "source_actions": [
+    "Offer doses in chronological order.",
+    "Retain the lowest final dose achievable for each number of accepted exposures.",
+    "Use a new offer either to improve an existing summary or to establish a longer history."
+  ],
+  "source_invariant": "For each achievable exposure count, the notebook records the lowest possible final dose among histories using only offers already seen. Entries summarize separate histories, not necessarily one shared history.",
+  "mappings": [
+    {
+      "source_relation": "A lower final dose leaves more future challenges eligible.",
+      "target_relation": "For equal-length increasing subsequences, the smaller final value is never worse for future extension.",
+      "justification": "Every later integer greater than the larger endpoint is also greater than the smaller endpoint."
+    },
+    {
+      "source_relation": "Offers occur chronologically and cannot be revisited.",
+      "target_relation": "Process array elements from left to right, extending only histories from earlier positions.",
+      "justification": "This preserves input order while allowing skipped elements."
+    },
+    {
+      "source_relation": "A repeat dose is not an escalation.",
+      "target_relation": "An equal value cannot extend a strictly increasing subsequence.",
+      "justification": "Extension requires a strictly smaller predecessor, not an equal one."
+    }
+  ],
+  "checkable_target_action": "Maintain ordered endpoint summaries. For each integer, find the first summary greater than or equal to it and replace that summary; if none exists, append it. Return the number of summaries as an integer. Read the input without modifying it.",
+  "target_only_deductions": [
+    "Replacing an endpoint preserves its length: the preceding summary, if present, is strictly smaller and represents an earlier-position subsequence.",
+    "Replacement cannot lose a better future option because the replacement endpoint is no larger.",
+    "Appending establishes one additional achievable length. No longer length can newly appear without an eligible predecessor.",
+    "With no input elements, there are no summaries, so the result is 0."
+  ],
+  "transfer_boundary": "The research setting motivates endpoint dominance, not biological truth. Correctness depends on the stated mathematical extension rule; actual acclimation could depend on the entire exposure history.",
+  "worked_example": {
+    "target_input": [
+      3,
+      1,
+      1,
+      2
+    ],
+    "steps": [
+      "3 establishes summaries [3].",
+      "1 improves the same-length endpoint: [1].",
+      "The second 1 replaces an equal endpoint: [1], without extension.",
+      "2 extends the earlier 1: [1, 2]."
+    ],
+    "expected_result": 2
+  },
+  "limitations": "The summaries need not themselves form one subsequence. They establish the requested length, not a reconstruction."
+}

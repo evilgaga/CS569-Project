@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "bitset",
+      "strategy": "Map characters of the shorter prefix to integer position masks; scan the longer prefix using bitwise LCS updates, then count set bits.",
+      "fit": "Compact representation exploits Python integer operations for dense and medium matches; handles Unicode, asymmetric lengths, and disjoint inputs without changing equality semantics."
+    },
+    {
+      "id": "hunt_szymanski",
+      "strategy": "Index matching positions in one prefix; process each other-prefix character’s positions in descending order, maintaining increasing-subsequence tails with binary search.",
+      "fit": "Avoids enumerating nonmatches, favoring sparse and disjoint alphabets; repeated characters can create many match updates in dense cases."
+    },
+    {
+      "id": "adaptive",
+      "strategy": "Build character frequencies and estimate total matching pairs. Dispatch between Hunt–Szymanski and bitset LCS using a deterministic operation-cost heuristic; return zero immediately when no characters overlap.",
+      "fit": "Targets the full mixture by reserving match enumeration for sparse cases and bitset processing for dense cases; dispatch overhead and heuristic constants require consideration."
+    }
+  ],
+  "selection_criteria": "Select one implementation for all families and sizes. Prefer adaptive dispatch if its conservative operation-cost heuristic justifies preprocessing; otherwise prefer bitset simplicity. Assess geometric-runtime suitability analytically without claiming measured results."
+}

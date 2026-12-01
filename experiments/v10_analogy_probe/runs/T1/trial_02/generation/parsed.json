@@ -1,0 +1,51 @@
+{
+  "source_domain": "A constructed buoyancy-based materials research study",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Reserve limited aging-test chambers for the k least-dense specimens in a collection of equal-volume material samples.",
+  "source_objects": "Equal-volume specimens, individual tether-force sensors, a bath with adjustable fluid density, specimen labels, and k chamber reservations.",
+  "source_relations": "For specimen density d, bath density r, volume V, and gravitational acceleration g, net upward force is Vg(r-d). Thus a specimen reaches neutral buoyancy when r=d. Lower-density specimens cross this threshold earlier as bath density increases; equal-density specimens cross together.",
+  "source_actions": "Start below every specimen's density and slowly increase bath density. Record neutral-buoyancy crossings, rather than arrival at the surface. Reserve chambers in crossing order. If a simultaneous crossing group exceeds remaining capacity, reserve only enough members of that group to fill it. Stop after k reservations; reserve nothing when k=0.",
+  "source_invariant": "Every reserved specimen has density no greater than any specimen whose threshold has not yet been crossed. Within a simultaneous crossing group, specimens are interchangeable for the density-based study criterion.",
+  "mappings": [
+    {
+      "source_relation": "Specimen density determines its neutral-buoyancy threshold.",
+      "target_relation": "Each input value determines its position in ascending order.",
+      "justification": "An order-preserving encoding into positive densities makes smaller values cross earlier, without relying on differences in rising speed."
+    },
+    {
+      "source_relation": "Distinct specimens can have identical densities and cross simultaneously.",
+      "target_relation": "Duplicate values remain separate occurrences.",
+      "justification": "Each occurrence receives its own specimen label, so equal values are counted individually rather than collapsed."
+    },
+    {
+      "source_relation": "The final crossing group supplies only the remaining chamber reservations.",
+      "target_relation": "At the cutoff value, include exactly enough equal occurrences to reach k.",
+      "justification": "Strictly smaller values must all precede the cutoff. Equal values may fill remaining places, but larger values cannot displace them."
+    }
+  ],
+  "checkable_target_action": "For k>0, identify a cutoff t such that the number of occurrences strictly below t is less than k, while the number at or below t is at least k. Copy every occurrence below t, then exactly k minus that count occurrences equal to t. Return those copies in ascending order. For k=0, return [].",
+  "target_only_deductions": "The count condition guarantees exactly k outputs. Every excluded value is at least every selected cutoff value, so these are the smallest k occurrences. Ascending presentation supplies the required order; copying preserves the input.",
+  "transfer_boundary": "Buoyancy motivates the ordering and cutoff decision, not a literal implementation. Numerical encoding and ascending presentation remain target-side responsibilities.",
+  "worked_example": {
+    "target_input": {
+      "values": [
+        4,
+        1,
+        2,
+        1
+      ],
+      "k": 3
+    },
+    "steps": [
+      "The two occurrences of 1 cross together and occupy two places.",
+      "The occurrence of 2 fills the last place; 4 is excluded.",
+      "Copy values in crossing order without changing the input."
+    ],
+    "expected_result": [
+      1,
+      1,
+      2
+    ]
+  },
+  "limitations": "The thought experiment assumes ideal threshold sensing. Real measurement noise could obscure close densities or ties. The target requires values with a defined ascending order."
+}

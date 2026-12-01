@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNdywcfTpxoujNbPKB3cjXAY8jUD",
+  "object": "chat.completion",
+  "created": 1796152650,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"source_domain\": null,\n  \"source_status\": null,\n  \"source_goal\": null,\n  \"source_objects\": [],\n  \"source_relations\": [],\n  \"source_actions\": [],\n  \"source_invariant\": null,\n  \"mappings\": [],\n  \"checkable_target_action\": null,\n  \"target_only_deductions\": [],\n  \"transfer_boundary\": \"Cannot establish a transfer without the target contract.\",\n  \"worked_example\": {\n    \"target_input\": null,\n    \"steps\": [],\n    \"expected_result\": null\n  },\n  \"limitations\": [\n    \"PENDING_T7_USER_CONTRACT appears to be an unresolved placeholder. Please provide the target task, its input and required output, and any rules concerning ordering, duplicates, or strict comparisons. Without that information, an analogy and contract-preservation explanation would require inventing the target.\"\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 220,
+    "completion_tokens": 420,
+    "total_tokens": 640,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 230,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

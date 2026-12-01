@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "rolling_dp",
+      "strategy": "Compute prefix-pair LCS lengths using one mutable row over the shorter prefix, preserving the old diagonal before each overwrite.",
+      "fit": "Handles every family with predictable quadratic time and linear auxiliary space; avoids alphabet-dependent structures but examines all prefix pairs."
+    },
+    {
+      "id": "bit_parallel",
+      "strategy": "Build character-position integer masks for the shorter prefix. Update a bitset encoding adjacent LCS-length differences using shifts, subtraction, and Boolean operations; return its population count.",
+      "fit": "Handles Unicode through dictionary keys. Packs dense and medium-alphabet updates into integer operations; mask construction adds overhead for sparse alphabets."
+    },
+    {
+      "id": "adaptive_postings",
+      "strategy": "Count matching position pairs. Use descending-posting Hunt–Szymanski with lower-bound endpoint updates for sparse matches; otherwise dispatch to bit-parallel LCS. Return zero immediately when no characters match.",
+      "fit": "Targets sparse and disjoint families while retaining bit-parallel handling for dense, medium, and asymmetric inputs; incurs counting and dispatch overhead."
+    }
+  ],
+  "selection_criteria": "Prefer adaptive postings using a deterministic estimated-work threshold between matching-pair searches and integer-mask updates. Compare against unconditional bit-parallel simplicity and rolling-DP overhead; no measured performance claims."
+}

@@ -1,0 +1,124 @@
+{
+  "items": [
+    {
+      "id": "B010",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "single in-place row",
+        "saved diagonal",
+        "shorter-prefix columns",
+        "empty-prefix fast path"
+      ],
+      "evidence": "Updates one row using 'upper = row[j]', 'row[j] = diagonal + 1', and 'diagonal = upper'. Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B011",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "character position lists",
+        "reverse match traversal",
+        "binary-search tails",
+        "indexes shorter prefix"
+      ],
+      "evidence": "Builds 'positions.setdefault(ch, []).append(i)', traverses 'reversed(positions.get(ch, ()))', and updates tails through 'bisect_left(tails, pos)'. Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B012",
+      "families": [
+        "sparse matching subsequence algorithm",
+        "bitset LCS"
+      ],
+      "features": [
+        "adaptive estimated-work dispatch",
+        "matching-pair counting",
+        "no-match fast path",
+        "reverse postings and binary-search endpoints",
+        "integer bit masks"
+      ],
+      "evidence": "Dispatches on 'search_work <= bit_work'; uses 'bisect_left(endpoints, position)' or 'state = union & ~(union - (state << 1 | 1))'. Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B013",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "single in-place row",
+        "saved diagonal",
+        "shorter-prefix columns",
+        "empty-prefix fast path"
+      ],
+      "evidence": "Maintains 'row = [0] * (n + 1)' and updates with 'row[j] = diagonal + 1' or 'row[j] = row[j - 1]'. Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B014",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "per-character integer masks",
+        "shorter-prefix bit width",
+        "skips absent characters",
+        "population-count result"
+      ],
+      "evidence": "Builds 'masks[c] = masks.get(c, 0) | bit'; updates 'frontier = merged & ~(merged - (frontier << 1 | 1))'; returns 'frontier.bit_count()'. Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B015",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "single in-place row",
+        "saved diagonal",
+        "shorter-prefix columns",
+        "empty-prefix fast path"
+      ],
+      "evidence": "Saves 'upper = row[j]', applies 'row[j] = diagonal + 1' on equality, propagates the left value otherwise, then assigns 'diagonal = upper'. Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B016",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "character position lists",
+        "reverse match traversal",
+        "binary-search tails",
+        "absent-character skipping",
+        "indexes shorter prefix"
+      ],
+      "evidence": "Builds position lists, iterates 'for p in reversed(matches)', and uses 'bisect_left(tails, p)' to append or replace tails. Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B017",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "per-character integer masks",
+        "shorter-prefix bit width",
+        "skips absent characters",
+        "population-count result"
+      ],
+      "evidence": "Builds 'masks[ch] = masks.get(ch, 0) | 1 << i'; updates 'state = merged & ~(merged - (state << 1 | 1))'. Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B018",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "character position lists",
+        "reverse match traversal",
+        "binary-search tails",
+        "indexes shorter prefix"
+      ],
+      "evidence": "Builds 'positions.setdefault(c, []).append(j)', traverses 'reversed(positions.get(c, ()))', and appends or replaces using 'bisect_left(tails, j)'. Provisional AI review; human_reviewed=false."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNgLBjwLMQdnmUZc5ntT9hbXb5ZO",
+  "object": "chat.completion",
+  "created": 1796152797,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Map characters of the shorter prefix to integer position masks; scan the longer prefix using bitwise LCS updates, then count set bits.\",\n      \"fit\": \"Compact representation exploits Python integer operations for dense and medium matches; handles Unicode, asymmetric lengths, and disjoint inputs without changing equality semantics.\"\n    },\n    {\n      \"id\": \"hunt_szymanski\",\n      \"strategy\": \"Index matching positions in one prefix; process each other-prefix character’s positions in descending order, maintaining increasing-subsequence tails with binary search.\",\n      \"fit\": \"Avoids enumerating nonmatches, favoring sparse and disjoint alphabets; repeated characters can create many match updates in dense cases.\"\n    },\n    {\n      \"id\": \"adaptive\",\n      \"strategy\": \"Build character frequencies and estimate total matching pairs. Dispatch between Hunt–Szymanski and bitset LCS using a deterministic operation-cost heuristic; return zero immediately when no characters overlap.\",\n      \"fit\": \"Targets the full mixture by reserving match enumeration for sparse cases and bitset processing for dense cases; dispatch overhead and heuristic constants require consideration.\"\n    }\n  ],\n  \"selection_criteria\": \"Select one implementation for all families and sizes. Prefer adaptive dispatch if its conservative operation-cost heuristic justifies preprocessing; otherwise prefer bitset simplicity. Assess geometric-runtime suitability analytically without claiming measured results.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 433,
+    "completion_tokens": 297,
+    "total_tokens": 730,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,61 @@
+{
+  "source_domain": "A laboratory study of tiered display stability",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Determine the tallest tiered display buildable from plates delivered one at a time, while leaving a visible supporting rim beneath every added plate.",
+  "source_objects": [
+    "Centered circular plates of different diameters",
+    "A time-ordered delivery stream",
+    "Recorded candidate displays"
+  ],
+  "source_relations": [
+    "A plate can support a new plate only when the new plate has strictly smaller diameter.",
+    "Displays may omit deliveries but may not reverse delivery order.",
+    "Among equally tall displays, the one with the widest top can accept every next plate that a narrower top could accept."
+  ],
+  "source_actions": [
+    "Record a one-plate candidate from a delivery.",
+    "Extend a previously recorded display when the new plate fits.",
+    "For each height, retain only the candidate with the widest top."
+  ],
+  "source_invariant": "After each delivery, every attainable height is represented by its widest attainable top. This summary preserves all possibilities for future extension, although it need not preserve every display.",
+  "mappings": [
+    {
+      "source_relation": "Later plates must be strictly narrower.",
+      "target_relation": "Later selected integers must be strictly larger.",
+      "justification": "For a nonempty input, let M be its maximum and associate value x with diameter M + 1 - x. Diameters are positive, and increasing values correspond exactly to decreasing diameters."
+    },
+    {
+      "source_relation": "A wider top dominates a narrower top at the same height.",
+      "target_relation": "A smaller ending value dominates a larger ending value at the same subsequence length.",
+      "justification": "Any future integer strictly greater than the larger ending value is also strictly greater than the smaller one. Replacing the larger endpoint therefore loses no possible extension."
+    },
+    {
+      "source_relation": "Only earlier deliveries may support the current plate.",
+      "target_relation": "A subsequence uses increasing input positions.",
+      "justification": "Processing left to right and extending only candidates from the preceding prefix preserves order and prevents one occurrence from being reused."
+    }
+  ],
+  "checkable_target_action": "Maintain the smallest attainable ending value for each attainable length. For each integer, use the preceding prefix's records: start a length-one candidate and extend each recorded length whose endpoint is strictly smaller. Retain the smaller endpoint for each resulting length. Return the largest recorded length, or 0 when no records exist.",
+  "target_only_deductions": [
+    "Equal endpoints cannot extend one another because the comparison is strict.",
+    "The records can be maintained separately without changing the input list.",
+    "Only the greatest attainable length is returned, as an integer; reconstruction is unnecessary."
+  ],
+  "transfer_boundary": "The transfer concerns extension eligibility, not real structural engineering. Weight, bending, thickness, and balance are excluded from this idealized study.",
+  "worked_example": {
+    "target_input": [
+      2,
+      1,
+      1,
+      3
+    ],
+    "steps": [
+      "2: length 1 has endpoint 2.",
+      "1: improve length 1 to endpoint 1.",
+      "1: no extension; equality is insufficient.",
+      "3: extend length 1 to length 2."
+    ],
+    "expected_result": 2
+  },
+  "limitations": "This is a design explanation, not executable code or a claim of experimental verification."
+}

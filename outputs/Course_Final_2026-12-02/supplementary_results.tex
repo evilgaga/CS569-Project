@@ -1,0 +1,81 @@
+\section{Supplementary T9 Study and Analogy-Generation Probe}
+
+\label{sec:supplement}
+
+\subsection{Frozen Follow-Up Design}
+
+After the original v8 analysis, we froze a separate exploratory follow-up rather than replacing prior results. It remeasures all 30 existing T9 candidates, then conducts five fresh paired D/A/M solver runs with exactly three requested implementations per run. Known strategies and implementation variants are allowed; noncompliance is recorded without resampling. The same frozen v8 sources and paired mechanisms are reused. No measured extension results are supplied to any solver.
+
+All groups see an equal-weight mixture of dense (alphabet 4), medium (64), sparse nonzero (4096), disjoint, and asymmetric (64, length ratio 10:1) inputs. Sizes are 100 and 1000, with three fixed inputs per cell. The ten cells receive equal geometric weight. Inputs, seeds, sizes, weights, timeout, rubric, and prompts were fixed before evaluation. Original, development, and held-out tests remain, with independent row-DP expectations for extension inputs cross-checked against full-table DP on 100 small cases. Timing retains one warmup and five repeats; reference and candidate order is mixed. Selections precede testing; no code feedback or repair is allowed.
+
+The additional diagnostics distinguish correct strategy-family coverage, competitive coverage, pool-best measured runtime, and precommitted runtime. Competitive means within 1.10 times the fastest of three fixed same-epoch handwritten references in at least one cell, not global optimality. The pool oracle uses a single implementation over all ten cells and never replaces the committed primary selection. Family classifications hide conditions and sources and remain AI-provisional.
+
+\subsection{Results}
+
+\begin{table}[t]\centering\small
+
+\caption{Fixed-three T9 pilot; five solver runs per group. Pool and selected speedups each use the corresponding paired D endpoint.}
+
+\begin{tabular}{lrrrrr}\hline
+
+Group & Correct & Families & Pool/D & Selected/D & Loss\\\hline
+
+D & 15/15 & 2.20 & 1.000 & 1.000 & 1.124 \\
+
+A & 15/15 & 3.00 & 0.967 & 1.011 & 1.075 \\
+
+M & 15/15 & 2.80 & 0.927 & 1.042 & 1.000 \\
+
+\hline\end{tabular}\end{table}
+
+\begin{figure*}[t]\centering\includegraphics[width=.98\textwidth]{figures/workload_strategy_curves.pdf}
+
+\caption{Expanded evaluation of all 30 frozen v8 candidates. Left: size 1000 at different approximate matching densities; solid curves are strategy-family implementation medians, ribbons are implementation interquartile ranges, not treatment-effect confidence intervals. Small markers show individual implementations; dashed curves are fixed handwritten references. Right: all corresponding asymmetric-input implementation medians. No winning-only candidate filter is applied.}\label{fig:expanded}\end{figure*}
+
+\begin{figure*}[t]\centering\includegraphics[width=.98\textwidth]{figures/coverage_pool_selection.pdf}
+
+\caption{New fixed-three-candidate runs. Coverage counts correct algorithm families and competitive families. Runtime dots compare each run with its paired D endpoint; short lines are geometric means. Pool-best is a diagnostic oracle, crosses are precommitted choices, and loss is selected/pool runtime. Repeated timing samples are not independent solver runs.}\label{fig:pool}\end{figure*}
+
+For A, the mean family count is 3.00, pool-best speedup over D is 0.967, committed speedup is 1.011, and geometric selection loss is 1.075. These descriptive diagnostics distinguish candidate availability from selection; they are not confirmatory estimates.
+
+For M, the mean family count is 2.80, pool-best speedup over D is 0.927, committed speedup is 1.042, and geometric selection loss is 1.000. These descriptive diagnostics distinguish candidate availability from selection; they are not confirmatory estimates.
+
+All three groups cover the same three families when pooled over five runs. A retains a rolling-DP candidate in every run, whereas D does so once and otherwise allocates more candidates to bitset/sparse variants or adaptive combinations. Higher per-run coverage therefore does not establish discovery of a previously unknown algorithm.
+
+The extension exposes a real workload tradeoff: at sparse size 1000, the frozen sparse-family median is 0.295 ms versus 0.476 ms for bitset; fixed handwritten references show the same direction (0.283 versus 0.340 ms). At dense size 1000, sparse enumeration takes about 24.5 ms versus 0.455 ms for bitset. Thus the additional family is not intrinsically useless, but its value depends on the workload.
+
+In the new pilot, all groups average two competitive families despite different total coverage. A and M each beat the committed D implementation in only two of five blocks. D misses its own pool best in three runs, A in one, and M in none. The slight committed gains therefore coexist with inferior pool-best aggregates, separating selection from candidate quality rather than demonstrating analogy-specific discovery.
+
+For example, A block 1 commits adaptive postings: it constructs position lists, a Counter and a match-pair estimate before sparse/bitset dispatch. Its own pure-bitset candidate is faster over the mixture, yielding selection loss 1.435. D blocks 4/5 make similar adaptive choices, with losses 1.262/1.420. The selection explanations explicitly accept preprocessing costs, but measured aggregate gains do not offset them. This interpretation is supported by code and within-pool comparisons, not an isolated-operation causal ablation.
+
+Median selected worst-cell peak working sets for D/A/M are 20.49/20.45/20.42 MiB, including interpreter, input and output. These are not pure auxiliary-space measurements.
+
+The supplemental API-cost estimates are \$0.3239 for T9 generation/classification and \$0.4967 for the analogy probe, including its setup-invalid round. Lifetime known cost is \$6.6106, or \$6.7018 including conservative unsettled reservations, below the original \$10 cap. These are rate-based estimates, not provider bills.
+
+\subsection{Can the Model Generate Valid Analogies?}
+
+A separately frozen probe samples five fresh analogy contexts for each of T1, T4, T7, T9, and T10 (25 outputs). No example analogies or source bank are supplied. Each response must describe a non-computing source, its objects/relations/actions, a target mapping, transfer limits, and a checkable worked example. A separate-context reviewer scores source domain, source coherence, mapping correctness, checkable action, and example correctness; all five must pass. Codex separately checks the records and examples; neither stage is independent human review. Source grounding is reported separately from structural validity, and no output replaces the main study sources.
+
+\begin{table}[t]\centering\small\caption{Analogy probe: structurally effective outputs out of five; AI review and Codex checks are distinct, provisional assessments.}\begin{tabular}{lrrr}\hline Task & Generated & AI pass & Codex pass\\\hline
+
+T1 & 5/5 & 5/5 & 5/5 \\
+
+T4 & 5/5 & 5/5 & 5/5 \\
+
+T7 & 5/5 & 5/5 & 5/5 \\
+
+T9 & 5/5 & 5/5 & 5/5 \\
+
+T10 & 5/5 & 5/5 & 5/5 \\
+
+\hline\end{tabular}\end{table}
+
+Across the probe, independent-context AI review passes 25/25 and Codex checks pass 25/25. A legacy T7 contract placeholder was discovered during checking: all affected original records are retained as setup-invalid, and all five T7 trials were repeated under the previously approved nonempty-selection contract. Both rounds count toward budget. This is an input correction, not rejection sampling for analogy quality.
+
+Structural validity does not establish independently verified source provenance, causal use in code, or runtime benefit. In particular, a coherent constructed thought experiment can support a valid mapping while remaining weak evidence of an independently sourced mechanism. All reviewer disagreements, examples, and editable human-review records are retained.
+
+All 25 retained analogies self-identify as constructed thought experiments, and all 25 tiny example answers pass independent executable oracle checks. The separate-context reviewer labels source sufficiency strong in every case; Codex retains uncertainty about independently documented external grounding. The raw judgments are kept distinct rather than converting structural coherence into verified source provenance.
+
+\subsection{Interpretation and Limits}
+
+The follow-up tests a concrete transfer chain: candidate coverage, candidate-pool quality, and pre-test selection. A larger family count alone is not performance improvement; an oracle gain alone is not deployment gain; equal gains for A and M do not isolate a narrative-specific effect. The expanded workload is a post-hoc generalization test for v8 and a predeclared distribution for the new runs, not an independent confirmation of the original primary endpoint. Fixed sources, five solver runs, one task/model/host, finite sizes, and provisional labels still limit inference.

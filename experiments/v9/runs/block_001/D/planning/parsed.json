@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "bit_parallel",
+      "strategy": "Encode character positions in the shorter prefix as integer masks. Update a bit-vector LCS frontier using shifts, subtraction, and bitwise operations; return its population count.",
+      "fit": "Handles every family exactly; Python integer operations process multiple positions together. Mask construction adds overhead but supports Unicode through dictionary keys."
+    },
+    {
+      "id": "hunt_szymanski",
+      "strategy": "Index positions by character in one prefix. Traverse matching positions in descending order for each character of the other prefix, maintaining increasing-subsequence tails with binary search.",
+      "fit": "Targets sparse and asymmetric inputs; disjoint inputs terminate after indexing and lookup. Dense matching can generate quadratically many position updates."
+    },
+    {
+      "id": "rolling_dynamic_programming",
+      "strategy": "Apply the standard LCS recurrence using one row indexed by the shorter prefix, preserving the previous diagonal value during updates.",
+      "fit": "Predictable quadratic time and linear auxiliary space across all families; straightforward Unicode equality handling, but Python-level cell updates may outweigh simpler setup."
+    }
+  ],
+  "selection_criteria": "Select bit_parallel for the entire mixture: it avoids match enumeration and Python-level quadratic cell updates. Hunt–Szymanski favors sparsity; rolling dynamic programming favors simplicity. No measured performance ranking is asserted."
+}

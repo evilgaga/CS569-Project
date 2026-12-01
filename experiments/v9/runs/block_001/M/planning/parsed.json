@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "rolling_dp",
+      "strategy": "Use one-row dynamic programming over the shorter prefix, preserving the previous diagonal. Apply exact character equality and return the final length.",
+      "fit": "Predictable quadratic time and linear auxiliary space; handles every family, though it does not exploit sparse matches."
+    },
+    {
+      "id": "hunt_szymanski",
+      "strategy": "Map characters to positions in the shorter prefix. Scan the other prefix, processing matching positions backward and maintaining increasing-chain endpoints with binary search.",
+      "fit": "Exploits sparse matching pairs and detects disjoint alphabets naturally; dense repetition can require quadratic numbers of binary searches."
+    },
+    {
+      "id": "bit_parallel",
+      "strategy": "Encode shorter-prefix character positions as integer masks. Update a bitset LCS frontier using shifts, subtraction, and Boolean operations; return its population count.",
+      "fit": "Processes frontier positions through Python integer operations; supports all families, Unicode equality, and asymmetric lengths. Mask construction adds overhead when matches are sparse."
+    }
+  ],
+  "selection_criteria": "Select one implementation across the mixture using theoretical operation costs and implementation overhead, without measured claims. Prefer bit-parallel as the balanced default; Hunt–Szymanski favors sparsity, while rolling DP offers straightforward predictability."
+}

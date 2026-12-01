@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNY4eu2IrtkEZlgJQGUCASfxgW8T",
+  "object": "chat.completion",
+  "created": 1796152284,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"source_domain\": \"A constructed laboratory study of peak water levels during simulated storm surges\",\n  \"source_status\": \"constructed_thought_experiment\",\n  \"source_goal\": \"Measure which surge observations establish a new peak without continuously recording every water level.\",\n  \"source_objects\": [\n    \"A tank with a controlled water surface\",\n    \"A floating platform\",\n    \"A vertical marker that the platform can push upward\",\n    \"An ideal one-way brake that prevents the marker from descending\",\n    \"An observer sampling at designated times\"\n  ],\n  \"source_relations\": [\n    \"The platform follows the water surface.\",\n    \"The platform raises the marker only when it rises above the marker's existing height.\",\n    \"A falling or equally high surface leaves the marker unchanged.\"\n  ],\n  \"source_actions\": [\n    \"At the first observation, set the marker to the platform's height and record that observation.\",\n    \"At each later observation, record it only if the platform raises the marker.\"\n  ],\n  \"source_invariant\": \"After each observation, the marker indicates the greatest water height observed so far.\",\n  \"mappings\": [\n    {\n      \"source_relation\": \"Successive sampled water heights\",\n      \"target_relation\": \"Values in a finite, nonempty sequence, considered in their original order\",\n      \"justification\": \"Sampling order corresponds to sequence order; neither may be rearranged.\"\n    },\n    {\n      \"source_relation\": \"The retained marker height\",\n      \"target_relation\": \"The greatest previously encountered value\",\n      \"justification\": \"Both retain a peak despite subsequent decreases.\"\n    },\n    {\n      \"source_relation\": \"A sample raises the marker only by exceeding its height\",\n      \"target_relation\": \"Retain a later value only if it strictly exceeds every earlier value\",\n      \"justification\": \"Equality produces no upward movement, so duplicate peaks are excluded.\"\n    }\n  ],\n  \"checkable_target_action\": \"For the explicitly selected target contract—retain the first value and every later strict new high—compare each later value with the greatest earlier value. Retain it and replace that reference only when it is greater.\",\n  \"target_only_deductions\": [\n    \"The retained values are strictly increasing.\",\n    \"Their original relative order is preserved.\",\n    \"A repeated value cannot qualify after its first occurrence.\"\n  ],\n  \"transfer_boundary\": \"The mechanism motivates the decision, not its correctness by itself. Correctness follows because the retained reference equals the greatest earlier value: exceeding it is equivalent to exceeding every earlier value. Retaining the first value establishes this condition; retaining a larger value updates it; rejecting an equal or smaller value leaves it true.\",\n  \"worked_example\": {\n    \"target_input\": [3, 1, 3, 5, 4, 6],\n    \"steps\": [\n      \"Keep 3; reference becomes 3.\",\n      \"Reject 1 and the repeated 3.\",\n      \"Keep 5; reference becomes 5.\",\n      \"Reject 4.\",\n      \"Keep 6.\"\n    ],\n    \"expected_result\": [3, 5, 6]\n  },\n  \"limitations\": [\n    \"No target contract was supplied beyond its pending label, so this response explicitly selects one rather than claiming to address an unspecified target.\",\n    \"The apparatus is idealized; friction, measurement noise, and unsampled water peaks are outside the analogy.\",\n    \"The target assumes ordinary comparable numbers, not missing or unordered values.\"\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 220,
+    "completion_tokens": 1045,
+    "total_tokens": 1265,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 316,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

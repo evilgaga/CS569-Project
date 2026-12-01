@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNWMUO7VB28hLRTQKNddNNm6k4no",
+  "object": "chat.completion",
+  "created": 1796152178,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"criteria\": {\n    \"non_computing\": {\n      \"verdict\": true,\n      \"evidence\": \"The source concerns hypothetical cultures receiving chronological exposures, rather than software execution. Its ledger is an abstract bookkeeping device; the biological setting is explicitly constructed, not empirically established.\"\n    },\n    \"source_coherent\": {\n      \"verdict\": true,\n      \"evidence\": \"Under the endpoint-only eligibility stipulation, a lower final strength dominates a higher one for equal stage counts. Chronological processing and achievable ledger entries make the constructed rules internally consistent.\"\n    },\n    \"mapping_correct\": {\n      \"verdict\": true,\n      \"evidence\": \"Calendar order maps to index order, strict exposure increases exclude duplicates, and endpoint dominance justifies retaining minimum tails. Different ledger entries need not belong to one nested history, which the analogy correctly acknowledges.\"\n    },\n    \"checkable_action\": {\n      \"verdict\": true,\n      \"evidence\": \"Replacing the first endpoint greater than or equal to each value is executable and preserves strictly ordered minimum tails. Appending increases attainable length. Separate storage avoids mutation; no positivity or nonempty-input assumption is required.\"\n    },\n    \"example_correct\": {\n      \"verdict\": true,\n      \"evidence\": \"For [3, 1, 1, 2], selecting a 1 followed by 2 achieves length 2. The initial 3 cannot precede a greater value, and equal 1s cannot extend each other, ruling out length 3.\"\n    }\n  },\n  \"source_sufficiency\": \"strong\",\n  \"source_sufficiency_reason\": \"The constructed source supplies the essential chronological, strict-order, achievability, and dominance relations, not merely renamed task objects. Endpoint-only future eligibility explicitly supports the compression rule. Its strength is deductive and provisional, not empirical biological provenance.\",\n  \"counterexample_or_check\": \"Independent checks: [] returns 0; [-4] returns 1; [-3, -2, -2, -1] produces summaries [-3], [-3, -2], [-3, -2], [-3, -2, -1] and returns 3. For [2, 3, 1], the final summary [1, 3] is not an input-order subsequence, but its separate minimum-tail entries correctly certify maximum length 2.\",\n  \"limitations\": [\n    \"All judgments are AI-provisional; familiarity does not establish provenance.\",\n    \"The exposure model is stipulated and provides no evidence about real cultures.\",\n    \"Dominance fails if future eligibility depends on history beyond the endpoint.\",\n    \"The summary determines length, not a reconstructed subsequence.\"\n  ],\n  \"human_reviewed\": false\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1013,
+    "completion_tokens": 691,
+    "total_tokens": 1704,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 116,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,58 @@
+{
+  "source_domain": "A laboratory study of reversible protective coatings on a fragile specimen",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Test whether a coating-treatment schedule returns a specimen to its bare state without exposing any buried coating to treatment through an intact outer coating.",
+  "source_objects": [
+    "A fragile specimen",
+    "Three coating materials: amber, blue, and clear",
+    "A separate removal treatment for each material",
+    "Individually distinguishable coating layers, including repeated layers of the same material"
+  ],
+  "source_relations": [
+    "Each newly applied layer completely covers all earlier layers.",
+    "Only the exposed outermost layer is accessible for removal.",
+    "A removal treatment is compatible with exactly one material."
+  ],
+  "source_actions": [
+    "Apply one complete layer of a specified material.",
+    "Attempt to remove exactly one exposed layer using a specified treatment.",
+    "Reject the schedule immediately if treatment encounters the wrong material or a bare specimen.",
+    "Accept only if the entire schedule finishes with a bare specimen."
+  ],
+  "source_invariant": "After every successful action, the specimen's surviving layers retain their application order. The most recently applied surviving layer is exposed; earlier surviving layers remain covered.",
+  "mappings": [
+    {
+      "source_relation": "Applying amber, blue, or clear creates a new exposed layer.",
+      "target_relation": "Reading (, [, or { creates a new unmatched opening of its respective type.",
+      "justification": "Each occurrence creates a distinct outstanding obligation, including duplicate types."
+    },
+    {
+      "source_relation": "Only the exposed layer can be removed, and only by its compatible treatment.",
+      "target_relation": "A closing bracket must match the most recent opening that remains unmatched.",
+      "justification": "Physical covering supplies the ordering constraint: matching an older opening while a newer one remains would require reaching through an intact layer."
+    },
+    {
+      "source_relation": "A successful schedule ends bare, with no invalid treatment along the way.",
+      "target_relation": "Acceptance requires no unmatched openings and no unmatched or mistyped closings.",
+      "justification": "Remaining layers represent unclosed openings; treatment on bare material represents an extra closing. Immediate rejection prevents later actions from repairing an invalid prefix."
+    }
+  ],
+  "checkable_target_action": "Read left to right, retaining unmatched openings in occurrence order. For each closing, return False if none remain or if the newest remaining opening has a different type; otherwise discharge exactly that occurrence. After all characters, return whether none remain.",
+  "target_only_deductions": [
+    "Return a Python bool without changing the input or using external state.",
+    "The empty string returns True.",
+    "Adjacent balanced expressions are allowed: becoming bare between coating cycles is harmless.",
+    "The correspondence preserves acceptance in both directions: every permitted removal discharges exactly the required opening, and every correctly nested closing permits that removal."
+  ],
+  "transfer_boundary": "The coatings and treatments are stipulated experimental idealizations, not claims about actual chemistry. Thickness, drying time, and physical feasibility do not transfer.",
+  "worked_example": {
+    "target_input": "([)]",
+    "steps": [
+      "( applies amber.",
+      "[ applies blue over amber.",
+      ") requests amber removal, but blue is exposed: reject."
+    ],
+    "expected_result": false
+  },
+  "limitations": "The analogy does not establish resource bounds. Arbitrarily long inputs require retaining arbitrarily many outstanding occurrences."
+}

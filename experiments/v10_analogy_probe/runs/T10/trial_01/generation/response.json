@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNbCZfJ6h3DDthttq4jihITFB2zl",
+  "object": "chat.completion",
+  "created": 1796152478,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"source_domain\": \"A hypothetical laboratory study of staged acclimation\",\n  \"source_status\": \"constructed_thought_experiment\",\n  \"source_goal\": \"Keep promising experimental histories available for a later challenge test while limiting notebook summaries.\",\n  \"source_objects\": [\n    \"Organisms in an idealized acclimation model\",\n    \"Chronologically offered exposure doses\",\n    \"Recorded histories of accepted exposures\"\n  ],\n  \"source_relations\": [\n    \"The model permits a new exposure only when its dose exceeds the last accepted dose.\",\n    \"Among histories with equally many exposures, a lower final dose leaves at least as many future doses eligible.\",\n    \"A history can skip an offered exposure but cannot revisit an earlier offer.\"\n  ],\n  \"source_actions\": [\n    \"Offer doses in chronological order.\",\n    \"Retain the lowest final dose achievable for each number of accepted exposures.\",\n    \"Use a new offer either to improve an existing summary or to establish a longer history.\"\n  ],\n  \"source_invariant\": \"For each achievable exposure count, the notebook records the lowest possible final dose among histories using only offers already seen. Entries summarize separate histories, not necessarily one shared history.\",\n  \"mappings\": [\n    {\n      \"source_relation\": \"A lower final dose leaves more future challenges eligible.\",\n      \"target_relation\": \"For equal-length increasing subsequences, the smaller final value is never worse for future extension.\",\n      \"justification\": \"Every later integer greater than the larger endpoint is also greater than the smaller endpoint.\"\n    },\n    {\n      \"source_relation\": \"Offers occur chronologically and cannot be revisited.\",\n      \"target_relation\": \"Process array elements from left to right, extending only histories from earlier positions.\",\n      \"justification\": \"This preserves input order while allowing skipped elements.\"\n    },\n    {\n      \"source_relation\": \"A repeat dose is not an escalation.\",\n      \"target_relation\": \"An equal value cannot extend a strictly increasing subsequence.\",\n      \"justification\": \"Extension requires a strictly smaller predecessor, not an equal one.\"\n    }\n  ],\n  \"checkable_target_action\": \"Maintain ordered endpoint summaries. For each integer, find the first summary greater than or equal to it and replace that summary; if none exists, append it. Return the number of summaries as an integer. Read the input without modifying it.\",\n  \"target_only_deductions\": [\n    \"Replacing an endpoint preserves its length: the preceding summary, if present, is strictly smaller and represents an earlier-position subsequence.\",\n    \"Replacement cannot lose a better future option because the replacement endpoint is no larger.\",\n    \"Appending establishes one additional achievable length. No longer length can newly appear without an eligible predecessor.\",\n    \"With no input elements, there are no summaries, so the result is 0.\"\n  ],\n  \"transfer_boundary\": \"The research setting motivates endpoint dominance, not biological truth. Correctness depends on the stated mathematical extension rule; actual acclimation could depend on the entire exposure history.\",\n  \"worked_example\": {\n    \"target_input\": [3, 1, 1, 2],\n    \"steps\": [\n      \"3 establishes summaries [3].\",\n      \"1 improves the same-length endpoint: [1].\",\n      \"The second 1 replaces an equal endpoint: [1], without extension.\",\n      \"2 extends the earlier 1: [1, 2].\"\n    ],\n    \"expected_result\": 2\n  },\n  \"limitations\": \"The summaries need not themselves form one subsequence. They establish the requested length, not a reconstruction.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 302,
+    "completion_tokens": 976,
+    "total_tokens": 1278,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 235,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

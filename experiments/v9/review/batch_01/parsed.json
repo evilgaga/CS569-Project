@@ -1,0 +1,128 @@
+{
+  "items": [
+    {
+      "id": "B001",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "shorter-prefix position index",
+        "reverse match traversal",
+        "binary-search tails",
+        "empty-prefix fast path"
+      ],
+      "evidence": "Uses \"reversed(positions.get(X[i], ()))\", \"bisect_left(tails, p)\", and \"tails[k] = p\"; returns \"len(tails)\". Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B002",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "single in-place row",
+        "saved diagonal and left values",
+        "shorter-prefix row",
+        "empty-prefix fast path"
+      ],
+      "evidence": "Allocates \"row = [0] * (n + 1)\"; computes \"value = diagonal + 1\" or the left/upper maximum; writes \"row[j] = value\". Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B003",
+      "families": [
+        "sparse matching subsequence algorithm",
+        "bitset LCS"
+      ],
+      "features": [
+        "match-count adaptive dispatch",
+        "shorter-prefix indexing",
+        "binary-search tails branch",
+        "integer bitmask branch",
+        "no-match fast path"
+      ],
+      "evidence": "Dispatches on \"matches * len(a).bit_length() <= len(a) + len(b)\"; uses \"bisect_left(tails, pos)\" or \"state = merged & ~(merged - (state << 1 | 1))\". Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B004",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "per-character integer masks",
+        "shorter-prefix bit dimension",
+        "skips absent characters",
+        "population-count result"
+      ],
+      "evidence": "Builds \"masks[ch] = masks.get(ch, 0) | bit\"; updates \"frontier = combined & ~(combined - (frontier << 1 | 1))\"; returns \"frontier.bit_count()\". Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B005",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "single in-place row",
+        "saved diagonal",
+        "conditional left propagation",
+        "shorter-prefix row",
+        "empty-prefix fast path"
+      ],
+      "evidence": "Saves \"upper = row[j]\"; sets \"row[j] = diagonal + 1\" on equality or \"row[j] = row[j - 1]\" when larger. Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B006",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "prefix slicing",
+        "per-character integer masks",
+        "shorter-prefix bit dimension",
+        "skips absent characters",
+        "population-count result"
+      ],
+      "evidence": "Builds \"masks[c] = masks.get(c, 0) | 1 << j\"; updates \"state = merged & ~(merged - (state << 1 | 1))\"; returns \"state.bit_count()\". Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B007",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "prefix slicing",
+        "shorter-prefix position index",
+        "reverse match traversal",
+        "binary-search tails",
+        "empty-prefix fast path"
+      ],
+      "evidence": "Indexes positions in \"b\"; traverses \"reversed(positions.get(c, ()))\"; uses \"bisect_left(tails, p)\" to append or replace tails; returns \"len(tails)\". Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B008",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "shorter-prefix position index",
+        "reverse match traversal",
+        "binary-search tails",
+        "empty-prefix fast path"
+      ],
+      "evidence": "Builds \"positions.setdefault(Y[j], []).append(j)\"; traverses \"reversed(positions.get(X[i], ()))\"; updates tails using \"bisect_left(tails, p)\". Provisional AI review; human_reviewed=false."
+    },
+    {
+      "id": "B009",
+      "families": [
+        "sparse matching subsequence algorithm",
+        "bitset LCS"
+      ],
+      "features": [
+        "frequency-based match-pair count",
+        "adaptive dispatch",
+        "binary-search tails branch",
+        "integer bitmask branch",
+        "no-match fast path"
+      ],
+      "evidence": "Dispatches on \"pairs <= 2 * (m + n)\"; uses \"bisect_left(tails, p)\" or \"state = matches & ~(matches - (state << 1 | 1))\". Provisional AI review; human_reviewed=false."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "id": "rolling_dp",
+      "strategy": "Rolling-row dynamic programming, with the shorter prefix as the row dimension.",
+      "mechanism": "Retained S_LINE; S_POSTINGS is not used. Save the previous diagonal during left-to-right updates. Equality extends it; otherwise retain the larger upper or left value. Time O(mn), auxiliary space O(min(m,n)).",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n    row = [0] * (n + 1)\n    for i in range(m):\n        diagonal = 0\n        c = X[i]\n        for j in range(1, n + 1):\n            upper = row[j]\n            if c == Y[j - 1]:\n                row[j] = diagonal + 1\n            elif row[j - 1] > upper:\n                row[j] = row[j - 1]\n            diagonal = upper\n    return row[n]"
+    },
+    {
+      "id": "sparse_postings",
+      "strategy": "Hunt–Szymanski matching-position chains, indexing the shorter prefix.",
+      "mechanism": "Retained S_POSTINGS; S_LINE is not used. Reverse traversal prevents reuse of a scanned character. Lower-bound replacement maintains minimal endpoints of strictly increasing chains. With r matching pairs and k=min(m,n), time is O(m+n+r log(k+1)), space O(k).",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n    if not m or not n:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n    positions = {}\n    for j in range(n):\n        positions.setdefault(Y[j], []).append(j)\n    tails = []\n    for i in range(m):\n        for p in reversed(positions.get(X[i], ())):\n            k = bisect_left(tails, p)\n            if k == len(tails):\n                tails.append(p)\n            else:\n                tails[k] = p\n    return len(tails)"
+    },
+    {
+      "id": "bit_parallel",
+      "strategy": "Integer bit-parallel LCS using character masks over the shorter prefix.",
+      "mechanism": "Changed S_LINE's row representation to bits marking adjacent length increases; rejected S_POSTINGS match enumeration. Boolean operations and subtraction update the frontier in parallel. Its population count is the LCS length. Missing characters leave the frontier unchanged.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n    masks = {}\n    bit = 1\n    for j in range(n):\n        c = Y[j]\n        masks[c] = masks.get(c, 0) | bit\n        bit <<= 1\n    frontier = 0\n    for i in range(m):\n        mask = masks.get(X[i], 0)\n        if mask:\n            merged = frontier | mask\n            frontier = merged & ~(merged - ((frontier << 1) | 1))\n    return frontier.bit_count()"
+    }
+  ],
+  "selected_id": "bit_parallel",
+  "selection_reason": "Committed for all ten workload cells without timing feedback. It avoids Python-level quadratic cell updates and dense matching-pair enumeration, bounds integer widths by the shorter prefix, and skips absent characters. These structural advantages motivate the aggregate choice; no measured performance claim is made."
+}

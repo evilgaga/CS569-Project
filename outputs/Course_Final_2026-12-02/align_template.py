@@ -47,6 +47,20 @@ text+='''\\section{Contributions}
 The project provides a recoverable correctness-first workflow, a ten-task exploratory record, a controlled grounded-source follow-up, and code-based analysis separating mechanism correspondence from performance benefit. These are completed exploratory contributions, not a new optimization algorithm.
 \\section{Reproducibility and Conclusion}
 '''+conclusion+'\\section*{Assistance and Artifact Note}\n'+assistance+'\\bibliographystyle{IEEEtran}\n\\IEEEtriggeratref{15}\n\\bibliography{references}\n\\end{document}\n'
+supplement=HERE/'supplementary_results.tex'
+if supplement.exists():
+    text=text.replace('\\section{Contributions}',supplement.read_text(encoding='utf-8')+'\n\\section{Contributions}',1)
+    text=text.replace('No new model experiment was added during submission preparation.','The original v8 records remain unchanged; the separately frozen supplementary study is reported in Section~\\ref{sec:supplement}.')
+    text=text.replace('A planned cross-domain-generation pre-study is not used to support the final-pilot conclusions.','A separate five-task generation probe measures structural analogy validity, independently of final-pilot performance.')
+    text=text.replace('No new model experiment was added during submission preparation.','A separately frozen supplementary study was added after the original analysis.')
+    text=text.replace('The known cumulative API-cost estimate is \\$5.79, or \\$5.88 including unsettled reservations, within the original cumulative \\$10 project cap','The original v8 cumulative API-cost estimate was \\$5.79, or \\$5.88 including unsettled reservations, within the original cumulative \\$10 project cap')
+    text=text.replace('The known cumulative API-cost estimate is','Before supplementary experiments, the known cumulative API-cost estimate was')
+    text=text.replace('We retain these results and do not extend trials in response to borderline findings.','We retain the original endpoints; the separately frozen follow-up below tests candidate coverage rather than extending the v8 sample toward a significance threshold.')
+    text=text.replace('grounded structural analogies did not reliably outperform direct planning on the tested tasks.','the original grounded-source pilot did not establish a reliable advantage over direct planning; supplementary endpoints are reported separately.')
+    text=text.replace('This project provides an evaluated workflow and a defensible non-positive result:','This project provides an evaluated workflow and evidence separating structural validity, candidate coverage, and deployment performance:')
+    text=text.replace('These are completed exploratory contributions, not a new optimization algorithm.','The supplementary study adds workload-dependent strategy crossovers, fixed-candidate-pool diagnostics, and a five-task structural-analogy generation probe. These are completed exploratory contributions, not a new optimization algorithm.')
+    extra_abstract=HERE/'supplementary_abstract.txt'
+    if extra_abstract.exists():text=text.replace('\\end{abstract}',extra_abstract.read_text(encoding='utf-8')+'\\end{abstract}',1)
 (HERE/'main.tex').write_text(text,encoding='utf-8')
 additions=r'''
 @misc{linebuffer, author={{AMD}}, title={Window2D: Line and Window Buffers}, howpublished={Vitis Tutorials: Hardware Acceleration, XD099, version 2024.2}, url={https://docs.amd.com/r/2024.2-English/Vitis-Tutorials-Vitis-Hardware-Acceleration/Window2D-Line-and-Window-Buffers}}

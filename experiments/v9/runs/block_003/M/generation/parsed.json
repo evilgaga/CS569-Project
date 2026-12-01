@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "id": "bitset",
+      "strategy": "Bit-parallel LCS over the shorter prefix. S_LINE is replaced by its bit-parallel formulation; S_POSTINGS is rejected for this candidate.",
+      "mechanism": "Character masks identify matching columns. The subtraction recurrence updates a bit vector encoding adjacent DP-length increases; its population count is the LCS length. Python integers provide arbitrary-width bit operations and exact Unicode dictionary keys preserve character equality.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    masks = {}\n    bit = 1\n    for j in range(n):\n        c = Y[j]\n        masks[c] = masks.get(c, 0) | bit\n        bit <<= 1\n    state = 0\n    for i in range(m):\n        mask = masks.get(X[i], 0)\n        if mask:\n            matches = state | mask\n            state = matches & ~(matches - ((state << 1) | 1))\n    return state.bit_count()"
+    },
+    {
+      "id": "postings",
+      "strategy": "Hunt–Szymanski with indexed positions in the shorter prefix. S_POSTINGS is retained, with shorter-prefix orientation; S_LINE is rejected for this candidate.",
+      "mechanism": "For each scanned character, matching positions are visited backward. Binary search maintains minimal endpoints of strictly increasing position chains. Reverse visitation prevents reusing the current character, and the number of endpoints equals the LCS length.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n    if not m or not n:\n        return 0\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    positions = {}\n    for j in range(n):\n        positions.setdefault(Y[j], []).append(j)\n    tails = []\n    for i in range(m):\n        for p in reversed(positions.get(X[i], ())):\n            k = bisect_left(tails, p)\n            if k == len(tails):\n                tails.append(p)\n            else:\n                tails[k] = p\n    return len(tails)"
+    },
+    {
+      "id": "adaptive",
+      "strategy": "Dispatch between postings and bit-parallel LCS using the exact matching-pair count. S_POSTINGS is retained for sparse cases; S_LINE is replaced by bit-parallel DP for other cases.",
+      "mechanism": "Build shorter-prefix postings and count matching pairs. Return zero for disjoint prefixes. A fixed, unmeasured heuristic selects postings when matching pairs do not exceed twice the combined lengths; otherwise convert postings into masks and use bit-parallel DP.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n    if not m or not n:\n        return 0\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    positions = {}\n    for j in range(n):\n        positions.setdefault(Y[j], []).append(j)\n    frequencies = {}\n    for i in range(m):\n        c = X[i]\n        frequencies[c] = frequencies.get(c, 0) + 1\n    pairs = sum(count * len(positions.get(c, ()))\n                for c, count in frequencies.items())\n    if not pairs:\n        return 0\n    if pairs <= 2 * (m + n):\n        tails = []\n        for i in range(m):\n            for p in reversed(positions.get(X[i], ())):\n                k = bisect_left(tails, p)\n                if k == len(tails):\n                    tails.append(p)\n                else:\n                    tails[k] = p\n        return len(tails)\n    masks = {}\n    for c, locations in positions.items():\n        mask = 0\n        for p in locations:\n            mask |= 1 << p\n        masks[c] = mask\n    state = 0\n    for i in range(m):\n        mask = masks.get(X[i], 0)\n        if mask:\n            matches = state | mask\n            state = matches & ~(matches - ((state << 1) | 1))\n    return state.bit_count()"
+    }
+  ],
+  "selected_id": "bitset",
+  "selection_reason": "Committed before testing for the equal-weight aggregate across all ten cells. Bit parallelism avoids dense matching-pair enumeration, shorter-prefix orientation limits integer width, and missing characters skip updates. It also avoids adaptive preprocessing and an uncalibrated dispatch threshold; this is a design judgment, not a measured ranking."
+}

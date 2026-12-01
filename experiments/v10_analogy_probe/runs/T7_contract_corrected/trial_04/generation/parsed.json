@@ -1,0 +1,43 @@
+{
+  "source_domain": "Research-study planning with neighboring field plots",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Select at least one plot for a study while maximizing total scientific value, without selecting neighboring plots whose treatments could interfere.",
+  "source_objects": "A row of labeled plots, signed scientific-value scores, and provisional study plans. Negative scores represent plots whose costs exceed their expected benefits.",
+  "source_relations": "Plots have a fixed left-to-right order. Two plots interfere exactly when their labels are consecutive. Equal scores do not make plots interchangeable: location still determines interference.",
+  "source_actions": "Consider plots in order. For each newly considered plot, compare plans that omit it with plans that include it. Inclusion permits either starting a new study there or extending a nonempty plan ending within the region at least two positions earlier.",
+  "source_invariant": "After considering any nonempty initial region, retain the greatest score achievable by a nonempty, interference-free study entirely within that region.",
+  "mappings": [
+    {
+      "source_relation": "Consecutive plots interfere.",
+      "target_relation": "Selected input positions cannot be adjacent.",
+      "justification": "Both constraints depend on original positions, not score magnitude or equality. Skipping positions never changes which original positions were adjacent."
+    },
+    {
+      "source_relation": "Scientific values add across selected plots.",
+      "target_relation": "The result is the sum of selected integers.",
+      "justification": "Comparing total study value transfers directly to comparing subsequence sums; negative contributions remain negative."
+    },
+    {
+      "source_relation": "A plan including the newest plot must exclude its immediate predecessor.",
+      "target_relation": "At position i, inclusion can extend only a selection from positions through i-2.",
+      "justification": "Every legal nonempty selection either excludes i or includes it. In the latter case, removing i leaves either nothing or a legal nonempty selection through i-2. These cases exhaust the possibilities."
+    }
+  ],
+  "checkable_target_action": "For nonempty input, initialize the best nonempty prefix sum to A[0]. At each later position i with value x, compare the previous prefix best, x alone, and x plus the best nonempty prefix sum through i-2 when that prefix exists. Retain their maximum. Keep the two needed prefix results before advancing. For empty input, return 0.",
+  "target_only_deductions": "The case split proves that retaining the maximum preserves the invariant at each position. Starting with A[0], rather than zero, enforces nonemptiness even when all values are negative. Ties need no strict comparison: equal totals may be represented by either candidate because future compatibility depends only on the prefix boundary. Reading values without assignment preserves the input. Integer addition and comparison yield an int. Two retained prefix totals suffice.",
+  "transfer_boundary": "The study setting supplies the positional exclusion and additive-value analogy, not empirical evidence that real scientific utility is additive. It does not justify interference beyond immediate neighbors.",
+  "worked_example": {
+    "target_input": [
+      -4,
+      -2,
+      -2
+    ],
+    "steps": [
+      "Position 0: best nonempty sum is -4.",
+      "Position 1: compare -4 and -2; retain -2.",
+      "Position 2: compare previous best -2, this value alone -2, and -4 + -2 = -6; retain -2."
+    ],
+    "expected_result": -2
+  },
+  "limitations": "This design returns only the optimal sum, not selected positions. Circular adjacency, additional selection requirements, or nonadditive rewards require a different justification."
+}

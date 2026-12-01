@@ -1,0 +1,43 @@
+{
+  "source_domain": "Planning a hypothetical field study along a shoreline",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Choose at least one sampling station to maximize total scientific benefit after costs, while preventing interference between neighboring stations.",
+  "source_objects": "An ordered row of candidate stations, each assigned an integer net benefit that may be negative.",
+  "source_relations": "Only stations immediately next to each other interfere. Benefits add. Distinct stations may have equal benefits.",
+  "source_actions": "Survey stations from left to right. At each station, compare the best permissible plan that includes it with the best nonempty plan that omits it.",
+  "source_invariant": "After surveying a prefix, retain the greatest benefit of any nonempty valid plan ending with its last station selected, and the greatest benefit of any nonempty valid plan with its last station omitted. An unavailable plan is marked impossible, not assigned zero.",
+  "mappings": [
+    {
+      "source_relation": "Stations occupy fixed positions along the shoreline.",
+      "target_relation": "List entries retain their original indices and order.",
+      "justification": "Choosing stations corresponds to choosing input positions, not sorting values. Equal-valued entries remain separate choices."
+    },
+    {
+      "source_relation": "Immediately neighboring stations cannot both operate.",
+      "target_relation": "Selected input indices must differ by at least two.",
+      "justification": "Selecting the current position permits extension only from a plan that omitted the preceding position. Positions exactly two apart are allowed."
+    },
+    {
+      "source_relation": "Every feasible study either uses the current station or does not.",
+      "target_relation": "Every valid nonempty selection belongs to exactly one of two endpoint cases.",
+      "justification": "This exhaustive split preserves all candidates. Within either case, future compatibility depends only on whether the last position was selected, so retaining the greatest sum loses no better extension."
+    }
+  ],
+  "checkable_target_action": "For empty input return 0. Otherwise initialize selected to the first integer and omitted to impossible. For each later value x, compute both replacements from the old states: new selected is the greater of x alone and old omitted plus x, with the latter unavailable when omitted is impossible; new omitted is the greatest available old state. Return the greatest available final state.",
+  "target_only_deductions": "Starting anew with x permits every nonempty selection without admitting the empty selection. Therefore all-negative inputs return their largest element, never an artificial zero. Ties require no strict improvement: equal sums are interchangeable within a state. Read entries without changing the list. Keep possible sums as integers and impossibility as a separate marker; the result is an int. Only two retained sums are needed, with one pass and no external effects.",
+  "transfer_boundary": "The study is invented to expose compatibility and additive benefit. It provides no empirical evidence; correctness follows from the exhaustive endpoint split, not from research practice.",
+  "worked_example": {
+    "target_input": [
+      -4,
+      -2,
+      -2
+    ],
+    "steps": [
+      "First position: selected=-4, omitted=impossible.",
+      "Second: selected=-2, omitted=-4.",
+      "Third: selected=max(-2,-4-2)=-2, omitted=max(-2,-4)=-2."
+    ],
+    "expected_result": -2
+  },
+  "limitations": "The analogy assumes additive scores and interference only between immediate neighbors. Wider exclusion zones or interactions between benefits require different retained information."
+}

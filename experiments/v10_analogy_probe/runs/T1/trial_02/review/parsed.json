@@ -1,0 +1,38 @@
+{
+  "criteria": {
+    "non_computing": {
+      "verdict": true,
+      "evidence": "The source is a physical materials-selection thought experiment using buoyancy thresholds and chamber capacity, not a disguised software implementation."
+    },
+    "source_coherent": {
+      "verdict": true,
+      "evidence": "Under ideal sensing, Vg(r-d) reaches zero at r=d. Increasing bath density therefore orders crossings by specimen density; simultaneous crossings and capacity-limited reservations are consistent."
+    },
+    "mapping_correct": {
+      "verdict": true,
+      "evidence": "Threshold order preserves value order, specimen labels preserve duplicate occurrences, and partial reservation of the final tie group implements the cutoff. Sorting and nonmutation are explicitly assigned to target-side steps."
+    },
+    "checkable_action": {
+      "verdict": true,
+      "evidence": "The cutoff count inequalities are independently testable. Copying all smaller occurrences and the specified number of equal occurrences determines membership and cardinality; ascending presentation and copying address order and nonmutation."
+    },
+    "example_correct": {
+      "verdict": true,
+      "evidence": "Independently sorting [4,1,2,1] gives [1,1,2,4]. Taking its first three occurrences gives [1,1,2], matching the worked result while retaining both occurrences of 1."
+    }
+  },
+  "source_sufficiency": "strong",
+  "source_sufficiency_reason": "The supplied force law explains the ordering mechanism rather than merely naming a resemblance. Separate specimens, simultaneous crossings, and limited reservations substantiate duplicate handling and cutoff selection. The constructed source does not establish empirical provenance or implementation efficiency.",
+  "counterexample_or_check": {
+    "negative_values": "For values=[-2,-5,-2,0], k=3, cutoff t=-2 has one occurrence below it and three at or below it. The prescribed result is [-5,-2,-2]. Positive-density encoding must preserve this ordering, not use negative values directly as physical densities.",
+    "boundaries": "k=0 returns []; k=len(values) includes every occurrence and then sorts them. An empty input permits only k=0. A tie group larger than remaining capacity contributes exactly that capacity.",
+    "nesting_and_order": "No nested-list contract is supplied. Correctness assumes scalar values with a defined ascending order; arbitrary nested or incomparable objects are not covered."
+  },
+  "limitations": [
+    "All assessments are provisional AI judgments; familiarity is not verified provenance.",
+    "Ideal threshold sensing and controllable bath density are assumptions of the constructed source.",
+    "The order-preserving positive-density encoding is assumed rather than implemented.",
+    "The analogy supports membership selection but does not itself implement ascending output, copying, or an efficiency guarantee."
+  ],
+  "human_reviewed": false
+}

@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "id": "bit_parallel",
+      "strategy": "Retained supplied bit_parallel mechanism: pack the shorter prefix into integer character masks.",
+      "mechanism": "Each scanned character updates a packed LCS frontier using bitwise operations and subtraction. Its final population count is the LCS length. Python string iteration preserves exact Unicode code point equality.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    a, b = X[:m], Y[:n]\n    if len(a) < len(b):\n        a, b = b, a\n    masks = {}\n    for i, c in enumerate(b):\n        masks[c] = masks.get(c, 0) | (1 << i)\n    state = 0\n    for c in a:\n        mask = masks.get(c, 0)\n        if mask:\n            merged = state | mask\n            state = merged & ~(merged - ((state << 1) | 1))\n    return state.bit_count()"
+    },
+    {
+      "id": "sparse_matches",
+      "strategy": "Retained supplied sparse_matches mechanism: Hunt–Szymanski with binary-search tails.",
+      "mechanism": "Index positions in the shorter prefix. Process each character's matching positions in descending order so one scanned character cannot extend a subsequence more than once. Increasing-subsequence tails encode the attainable LCS lengths.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n    if not m or not n:\n        return 0\n    a, b = X[:m], Y[:n]\n    if len(a) < len(b):\n        a, b = b, a\n    positions = {}\n    for i, c in enumerate(b):\n        positions.setdefault(c, []).append(i)\n    tails = []\n    for c in a:\n        for p in reversed(positions.get(c, ())):\n            k = bisect_left(tails, p)\n            if k == len(tails):\n                tails.append(p)\n            else:\n                tails[k] = p\n    return len(tails)"
+    },
+    {
+      "id": "adaptive_dispatch",
+      "strategy": "Retained adaptive_dispatch; changed frequency counting to position-list lengths. Retained both supplied computational mechanisms.",
+      "mechanism": "Count matching pairs from indexed positions; return zero for disjoint prefixes. Select sparse updates only when four times the pair count does not exceed a packed-work proxy using 30-bit blocks. Otherwise use bit-parallel LCS. This is an analytical heuristic, not a measured crossover.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    a, b = X[:m], Y[:n]\n    if len(a) < len(b):\n        a, b = b, a\n    positions = {}\n    for i, c in enumerate(b):\n        positions.setdefault(c, []).append(i)\n    pairs = sum(len(positions.get(c, ())) for c in a)\n    if not pairs:\n        return 0\n    packed_work = len(a) * ((len(b) + 29) // 30)\n    if 4 * pairs <= packed_work:\n        from bisect import bisect_left\n        tails = []\n        for c in a:\n            for p in reversed(positions.get(c, ())):\n                k = bisect_left(tails, p)\n                if k == len(tails):\n                    tails.append(p)\n                else:\n                    tails[k] = p\n        return len(tails)\n    masks = {}\n    for c, indices in positions.items():\n        mask = 0\n        for i in indices:\n            mask |= 1 << i\n        masks[c] = mask\n    state = 0\n    for c in a:\n        mask = masks.get(c, 0)\n        if mask:\n            merged = state | mask\n            state = merged & ~(merged - ((state << 1) | 1))\n    return state.bit_count()"
+    }
+  ],
+  "selected_id": "adaptive_dispatch",
+  "selection_reason": "Committed before tests or timings for all ten equally weighted cells. It handles disjoint inputs directly, reserves sparse updates for low pair counts, and retains packed updates for denser inputs. The preprocessing cost is accepted for coverage of the mixed workload; no measured advantage is claimed."
+}

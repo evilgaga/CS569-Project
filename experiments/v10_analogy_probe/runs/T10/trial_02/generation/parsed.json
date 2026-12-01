@@ -1,0 +1,59 @@
+{
+  "source_domain": "A laboratory study of adjustable sensor rigs under variable ceiling clearances",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Keep compact representative rigs for testing which sensor-tray capacities can fit beneath future, not-yet-known ceilings.",
+  "source_objects": [
+    "Rigs carrying different numbers of sensor trays",
+    "An adjustable mast on each rig",
+    "Ceiling panels with adjustable heights"
+  ],
+  "source_relations": [
+    "Two rigs with the same tray capacity are equivalent for the study except for mast height.",
+    "A rig fits only when its mast is strictly below the ceiling.",
+    "For equal capacity, a shorter mast fits beneath every ceiling that admits a taller mast."
+  ],
+  "source_actions": [
+    "Measure candidate rigs.",
+    "For each tray capacity, retain the shortest measured representative.",
+    "Discard taller representatives of the same capacity when only future clearance matters."
+  ],
+  "source_invariant": "Discarding a taller equal-capacity rig never removes the ability to pass a future clearance test: its shorter representative can pass that test too.",
+  "mappings": [
+    {
+      "source_relation": "Tray capacity distinguishes classes of rigs.",
+      "target_relation": "Subsequence length distinguishes classes of partial solutions.",
+      "justification": "Alternatives within one class have achieved the same amount; only their ability to accommodate future additions needs comparison."
+    },
+    {
+      "source_relation": "A shorter mast weakly dominates a taller mast of equal capacity.",
+      "target_relation": "A smaller final value weakly dominates a larger final value among equally long increasing subsequences.",
+      "justification": "Every future integer strictly greater than the larger ending is also strictly greater than the smaller ending."
+    },
+    {
+      "source_relation": "A mast equal to the ceiling height fails the clearance test.",
+      "target_relation": "An equal value cannot extend a strictly increasing subsequence.",
+      "justification": "Both admission rules require a strict inequality, not equality."
+    }
+  ],
+  "checkable_target_action": "Read values in input order. Maintain a separate ordered list whose position k records the smallest ending achieved for a subsequence of length k+1. For each value, replace the first recorded ending greater than or equal to it; if none exists, append it. Return the number of entries as an integer.",
+  "target_only_deductions": "Processing left to right ensures every extension uses an earlier subsequence. At the replacement position, the preceding ending, if present, is strictly smaller, so the new ending is attainable. Replacing preserves that length while improving future extension opportunities; it does not invalidate longer lengths already witnessed. Equality replaces rather than appends, preventing duplicates from increasing the answer. Separate storage leaves the input unchanged; empty input produces length 0.",
+  "transfer_boundary": "The laboratory analogy supplies only equal-achievement dominance and strict clearance. Input chronology, placement rules, and the integer return value require the target-specific reasoning above.",
+  "worked_example": {
+    "target_input": [
+      3,
+      1,
+      2,
+      2,
+      4
+    ],
+    "steps": [
+      "3: [3]",
+      "1: [1]",
+      "2: [1, 2]",
+      "2: [1, 2], unchanged length",
+      "4: [1, 2, 4]"
+    ],
+    "expected_result": 3
+  },
+  "limitations": "The representatives need not collectively form an actual subsequence. They certify attainable lengths and minimal endings, not a reconstructed answer sequence."
+}

@@ -1,0 +1,55 @@
+{
+  "source_domain": "A constructed materials-research study of reversible layered coatings",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Measure how three coating materials adhere during repeated application and peeling, while ultimately recovering a bare specimen without damaging buried films.",
+  "source_objects": [
+    "A specimen",
+    "Three distinguishable coating materials: A, B, and C",
+    "Individually peelable films, including repeated films of the same material"
+  ],
+  "source_relations": [
+    "Each newly applied film covers every film already present.",
+    "Only the exposed film can be peeled without disturbing another film.",
+    "A requested peel names a material and must remove exactly one film of that material."
+  ],
+  "source_actions": [
+    "Apply one film of the specified material.",
+    "Attempt to peel one exposed film of the specified material.",
+    "After all instructions, inspect whether the specimen is bare."
+  ],
+  "source_invariant": "After every permissible instruction, the remaining films retain their application order from specimen outward. The exposed film is the most recently applied film not yet peeled.",
+  "mappings": [
+    {
+      "source_relation": "Applying A, B, or C adds a distinct outer film.",
+      "target_relation": "Reading (, [, or { creates a distinct unmatched opening bracket.",
+      "justification": "Repeated materials remain separate films, just as repeated opening brackets require separate closing brackets."
+    },
+    {
+      "source_relation": "A peel must match the exposed film's material.",
+      "target_relation": "A closing bracket must match the most recent unmatched opening bracket.",
+      "justification": "Reaching a buried film would disturb an intervening film; correspondingly, matching an earlier opening would cross an unfinished bracket pair."
+    },
+    {
+      "source_relation": "Peeling a bare specimen is impermissible; leaving any film fails complete recovery.",
+      "target_relation": "An unmatched closing bracket fails immediately; unmatched openings at the end also fail.",
+      "justification": "These checks exclude both kinds of unmatched bracket."
+    }
+  ],
+  "checkable_target_action": "Read left to right, retaining unmatched openings in encounter order. For an opening, append it. For a closing, return False if none remain or if the last retained opening has the wrong type; otherwise remove that one opening. After reading everything, return the Python bool indicating that none remain.",
+  "target_only_deductions": [
+    "This preserves the contract because each successful closing completes exactly the latest unfinished pair, enforcing type and nesting simultaneously. Immediate rejection prevents crossing matches.",
+    "The empty string returns True. Returning to no unmatched openings midway permits adjacent balanced expressions. Duplicate types still require one closing per opening.",
+    "The input string need not be changed; only a separate record is updated."
+  ],
+  "transfer_boundary": "Transfer only ordered exposure, exact material matching, and complete removal. Real coating chemistry, adhesion strength, tearing, and simultaneous removal are excluded by the thought experiment.",
+  "worked_example": {
+    "target_input": "([)]",
+    "steps": [
+      "( corresponds to applying A.",
+      "[ corresponds to applying B over A.",
+      ") requests peeling A, but B is exposed: reject."
+    ],
+    "expected_result": false
+  },
+  "limitations": "This is a designed study analogy, not a claim about a verified experiment. It addresses only the six permitted bracket characters."
+}

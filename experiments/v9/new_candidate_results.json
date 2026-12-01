@@ -1,0 +1,2934 @@
+[
+  {
+    "id": "B028",
+    "arm": "D",
+    "block": 1,
+    "candidate": "bit_parallel",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 34760.0,
+      "dense_1000": 410200.0,
+      "medium_100": 60820.0,
+      "medium_1000": 441900.0,
+      "sparse_100": 22600.0,
+      "sparse_1000": 309600.0,
+      "disjoint_100": 18980.0,
+      "disjoint_1000": 192100.0,
+      "asymmetric_100": 9940.0,
+      "asymmetric_1000": 201100.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.265625,
+      "dense_1000": 20.31640625,
+      "medium_100": 20.1328125,
+      "medium_1000": 20.29296875,
+      "sparse_100": 20.29296875,
+      "sparse_1000": 20.23828125,
+      "disjoint_100": 20.27734375,
+      "disjoint_1000": 20.18359375,
+      "asymmetric_100": 20.2109375,
+      "asymmetric_1000": 20.30078125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 84937.15812474443,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "9e58ef0498829ef12818faef29c5f3f388253dbe250f83529c40761823d7f04c",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "shorter-prefix bit masks",
+      "skip absent characters",
+      "population-count result",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "Character masks feed `state = merged & ~(merged - (state << 1 | 1))`; returns `state.bit_count()`.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B035",
+    "arm": "D",
+    "block": 1,
+    "candidate": "hunt_szymanski",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 197420.0,
+      "dense_1000": 24886500.0,
+      "medium_100": 37580.0,
+      "medium_1000": 1700100.0,
+      "sparse_100": 25920.0,
+      "sparse_1000": 273100.0,
+      "disjoint_100": 20640.0,
+      "disjoint_1000": 189000.0,
+      "asymmetric_100": 17940.0,
+      "asymmetric_1000": 276700.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.38671875,
+      "dense_1000": 20.3984375,
+      "medium_100": 20.24609375,
+      "medium_1000": 20.21875,
+      "sparse_100": 20.30859375,
+      "sparse_1000": 20.4609375,
+      "disjoint_100": 20.2578125,
+      "disjoint_1000": 20.3828125,
+      "asymmetric_100": 20.26953125,
+      "asymmetric_1000": 20.3359375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 183389.55662849278,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "7a7d271f61c4ccbbffee3ee03d9badc6b10dca95cb04566b10c359aba3fa2756",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "shorter-prefix postings",
+      "reverse match traversal",
+      "binary-search tails",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "Builds `positions.setdefault(ch, []).append(i)`; traverses reversed matching positions and appends or replaces tails via `bisect_left(tails, pos)`.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B023",
+    "arm": "D",
+    "block": 1,
+    "candidate": "rolling_dynamic_programming",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 575520.0,
+      "dense_1000": 66877400.0,
+      "medium_100": 519300.0,
+      "medium_1000": 56070300.0,
+      "sparse_100": 508080.0,
+      "sparse_1000": 58497500.0,
+      "disjoint_100": 544640.0,
+      "disjoint_1000": 56968000.0,
+      "asymmetric_100": 65620.0,
+      "asymmetric_1000": 5516200.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.29296875,
+      "dense_1000": 20.2109375,
+      "medium_100": 20.25390625,
+      "medium_1000": 20.2109375,
+      "sparse_100": 20.23046875,
+      "sparse_1000": 20.328125,
+      "disjoint_100": 20.19921875,
+      "disjoint_1000": 20.19921875,
+      "asymmetric_100": 20.25,
+      "asymmetric_1000": 20.2734375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 3608259.091934202,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "6ccdfa457e810af74f0862b35a3ec1d03a5a7e71c4bd81cab22cfe79873319cf",
+    "families": [
+      "rolling row dynamic programming"
+    ],
+    "features": [
+      "single in-place row",
+      "shorter-prefix row",
+      "saved diagonal and left values",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'row = [0] * (m + 1)'; saves 'above = row[j]'; computes 'left = diagonal + 1' or retains maximum; writes 'row[j] = left'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B027",
+    "arm": "A",
+    "block": 1,
+    "candidate": "rolling_dp",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 604020.0,
+      "dense_1000": 68371500.0,
+      "medium_100": 579100.0,
+      "medium_1000": 60913000.0,
+      "sparse_100": 567820.0,
+      "sparse_1000": 59721800.0,
+      "disjoint_100": 596880.0,
+      "disjoint_1000": 63895300.0,
+      "asymmetric_100": 69700.0,
+      "asymmetric_1000": 6037600.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.26171875,
+      "dense_1000": 20.26171875,
+      "medium_100": 20.32421875,
+      "medium_1000": 20.3515625,
+      "sparse_100": 20.3125,
+      "sparse_1000": 20.2421875,
+      "disjoint_100": 20.3203125,
+      "disjoint_1000": 20.27734375,
+      "asymmetric_100": 20.3515625,
+      "asymmetric_1000": 20.36328125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 3889722.8765013875,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "67a8ea75b2afbe3e03b836222483d1ce418898427b037732ebb94186cbab7619",
+    "families": [
+      "rolling row dynamic programming"
+    ],
+    "features": [
+      "single in-place row",
+      "shorter-prefix row",
+      "saved diagonal and left values",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'row = [0] * (n + 1)'; computes 'value = diagonal + 1' or 'value = left if left > upper else upper'; writes 'row[j] = value'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B031",
+    "arm": "A",
+    "block": 1,
+    "candidate": "bit_parallel",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 37640.0,
+      "dense_1000": 402500.0,
+      "medium_100": 35640.0,
+      "medium_1000": 461200.0,
+      "sparse_100": 22940.0,
+      "sparse_1000": 308300.0,
+      "disjoint_100": 19400.0,
+      "disjoint_1000": 190500.0,
+      "asymmetric_100": 11120.0,
+      "asymmetric_1000": 196700.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.3828125,
+      "dense_1000": 20.28125,
+      "medium_100": 20.2109375,
+      "medium_1000": 20.33984375,
+      "sparse_100": 20.140625,
+      "sparse_1000": 20.359375,
+      "disjoint_100": 20.33984375,
+      "disjoint_1000": 20.328125,
+      "asymmetric_100": 20.29296875,
+      "asymmetric_1000": 20.2421875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 82288.95153204697,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "d4187b39ab8810ce03ecec6638cabcdc65b2fecead4d7adc4bf31585b6f0633b",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "shorter-prefix bit masks",
+      "skip absent characters",
+      "population-count result",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "Builds masks with `1 << j`; updates `state = union & ~(union - (state << 1 | 1))`; returns `state.bit_count()`.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B012",
+    "arm": "A",
+    "block": 1,
+    "candidate": "adaptive_postings",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 52820.0,
+      "dense_1000": 512600.0,
+      "medium_100": 60880.0,
+      "medium_1000": 565700.0,
+      "sparse_100": 47380.0,
+      "sparse_1000": 420000.0,
+      "disjoint_100": 20180.0,
+      "disjoint_1000": 176800.0,
+      "asymmetric_100": 27820.0,
+      "asymmetric_1000": 285700.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.6796875,
+      "dense_1000": 20.64453125,
+      "medium_100": 20.49609375,
+      "medium_1000": 20.3828125,
+      "sparse_100": 20.359375,
+      "sparse_1000": 20.71875,
+      "disjoint_100": 20.6015625,
+      "disjoint_1000": 20.55078125,
+      "asymmetric_100": 20.50390625,
+      "asymmetric_1000": 20.5625
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 118063.402649743,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "37a87699578cc5c6d0b5c1b59cffd548cf183b31c05cbc398aee7d1ffb4009ca",
+    "families": [
+      "sparse matching subsequence algorithm",
+      "bitset LCS"
+    ],
+    "features": [
+      "adaptive estimated-work dispatch",
+      "matching-pair counting",
+      "no-match fast path",
+      "reverse postings and binary-search endpoints",
+      "integer bit masks"
+    ],
+    "evidence": "Dispatches on 'search_work <= bit_work'; uses 'bisect_left(endpoints, position)' or 'state = union & ~(union - (state << 1 | 1))'. Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B015",
+    "arm": "M",
+    "block": 1,
+    "candidate": "rolling_dp",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 727640.0,
+      "dense_1000": 83495900.0,
+      "medium_100": 661740.0,
+      "medium_1000": 74505100.0,
+      "sparse_100": 613000.0,
+      "sparse_1000": 72645800.0,
+      "disjoint_100": 657100.0,
+      "disjoint_1000": 74237500.0,
+      "asymmetric_100": 75060.0,
+      "asymmetric_1000": 6653300.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.265625,
+      "dense_1000": 20.3125,
+      "medium_100": 20.2890625,
+      "medium_1000": 20.28125,
+      "sparse_100": 20.26953125,
+      "sparse_1000": 20.30078125,
+      "disjoint_100": 20.2890625,
+      "disjoint_1000": 20.1796875,
+      "asymmetric_100": 20.25,
+      "asymmetric_1000": 20.26171875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 4479016.436635729,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "6e22b208449a0f815878bb4513a49bfdffbc52f3d803c09cf1c51c2ff842bc57",
+    "families": [
+      "rolling row dynamic programming"
+    ],
+    "features": [
+      "single in-place row",
+      "saved diagonal",
+      "shorter-prefix columns",
+      "empty-prefix fast path"
+    ],
+    "evidence": "Saves 'upper = row[j]', applies 'row[j] = diagonal + 1' on equality, propagates the left value otherwise, then assigns 'diagonal = upper'. Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B001",
+    "arm": "M",
+    "block": 1,
+    "candidate": "hunt_szymanski",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 193780.0,
+      "dense_1000": 25141200.0,
+      "medium_100": 39160.0,
+      "medium_1000": 1712300.0,
+      "sparse_100": 24700.0,
+      "sparse_1000": 308200.0,
+      "disjoint_100": 22560.0,
+      "disjoint_1000": 224500.0,
+      "asymmetric_100": 18400.0,
+      "asymmetric_1000": 303300.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.26171875,
+      "dense_1000": 20.3671875,
+      "medium_100": 20.328125,
+      "medium_1000": 20.203125,
+      "sparse_100": 20.3515625,
+      "sparse_1000": 20.390625,
+      "disjoint_100": 20.2109375,
+      "disjoint_1000": 20.23828125,
+      "asymmetric_100": 20.32421875,
+      "asymmetric_1000": 20.28125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 192614.6321335182,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "b9de6bb043c52ad9cbddd716ee225082d916c65a476a8995be091f458ab1ffde",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "shorter-prefix position index",
+      "reverse match traversal",
+      "binary-search tails",
+      "empty-prefix fast path"
+    ],
+    "evidence": "Uses \"reversed(positions.get(X[i], ()))\", \"bisect_left(tails, p)\", and \"tails[k] = p\"; returns \"len(tails)\". Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B004",
+    "arm": "M",
+    "block": 1,
+    "candidate": "bit_parallel",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 38900.0,
+      "dense_1000": 450900.0,
+      "medium_100": 38580.0,
+      "medium_1000": 488900.0,
+      "sparse_100": 25660.0,
+      "sparse_1000": 342200.0,
+      "disjoint_100": 22480.0,
+      "disjoint_1000": 213300.0,
+      "asymmetric_100": 11860.0,
+      "asymmetric_1000": 225100.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.22265625,
+      "dense_1000": 20.26953125,
+      "medium_100": 20.19921875,
+      "medium_1000": 20.1328125,
+      "sparse_100": 20.3359375,
+      "sparse_1000": 20.3828125,
+      "disjoint_100": 20.3203125,
+      "disjoint_1000": 20.30078125,
+      "asymmetric_100": 20.19140625,
+      "asymmetric_1000": 20.3046875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 90581.52125372546,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "82f7887f5e8c0cc948be09137ca1eabcf81d60cc0cca74caab549108dc8468b4",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "per-character integer masks",
+      "shorter-prefix bit dimension",
+      "skips absent characters",
+      "population-count result"
+    ],
+    "evidence": "Builds \"masks[ch] = masks.get(ch, 0) | bit\"; updates \"frontier = combined & ~(combined - (frontier << 1 | 1))\"; returns \"frontier.bit_count()\". Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B040",
+    "arm": "D",
+    "block": 2,
+    "candidate": "bit_parallel",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 38440.0,
+      "dense_1000": 444100.0,
+      "medium_100": 37820.0,
+      "medium_1000": 478000.0,
+      "sparse_100": 25500.0,
+      "sparse_1000": 327300.0,
+      "disjoint_100": 19240.0,
+      "disjoint_1000": 211000.0,
+      "asymmetric_100": 11940.0,
+      "asymmetric_1000": 235900.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.4375,
+      "dense_1000": 20.31640625,
+      "medium_100": 20.33203125,
+      "medium_1000": 20.296875,
+      "sparse_100": 20.3125,
+      "sparse_1000": 20.4375,
+      "disjoint_100": 20.2109375,
+      "disjoint_1000": 20.2421875,
+      "asymmetric_100": 20.19140625,
+      "asymmetric_1000": 20.35546875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 88493.61874947442,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "459a74c32afa16c7bbb0731ed7f571986cbd48f4ff6b4de1270d0da2fbfce557",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "shorter-prefix bit masks",
+      "indexed prefix traversal",
+      "skip absent characters",
+      "population-count result",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'masks[c] = masks.get(c, 0) | 1 << i'; 'state = union & ~(union - (state << 1 | 1))'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B025",
+    "arm": "D",
+    "block": 2,
+    "candidate": "hunt_szymanski",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 201600.0,
+      "dense_1000": 24434000.0,
+      "medium_100": 41960.0,
+      "medium_1000": 1755600.0,
+      "sparse_100": 28960.0,
+      "sparse_1000": 310600.0,
+      "disjoint_100": 24140.0,
+      "disjoint_1000": 217800.0,
+      "asymmetric_100": 19380.0,
+      "asymmetric_1000": 309400.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.328125,
+      "dense_1000": 20.296875,
+      "medium_100": 20.3046875,
+      "medium_1000": 20.2265625,
+      "sparse_100": 20.23828125,
+      "sparse_1000": 20.4765625,
+      "disjoint_100": 20.3203125,
+      "disjoint_1000": 20.32421875,
+      "asymmetric_100": 20.359375,
+      "asymmetric_1000": 20.30078125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 200097.4426304575,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "0793fb6e70db26c056f65e550ff3abf122dff8b4db317779efe89b34a663030e",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "shorter-prefix position index",
+      "reverse match traversal",
+      "binary-search tails",
+      "early return at shorter-prefix length",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'positions.setdefault(X[i], []).append(i)'; traverses reversed matching positions; uses 'bisect_left(tails, p)'; returns early with 'if len(tails) == m: return m'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B037",
+    "arm": "D",
+    "block": 2,
+    "candidate": "adaptive_match_density",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 56380.0,
+      "dense_1000": 539800.0,
+      "medium_100": 61460.0,
+      "medium_1000": 563400.0,
+      "sparse_100": 48620.0,
+      "sparse_1000": 443500.0,
+      "disjoint_100": 20040.0,
+      "disjoint_1000": 175800.0,
+      "asymmetric_100": 39560.0,
+      "asymmetric_1000": 294200.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.27734375,
+      "dense_1000": 20.5078125,
+      "medium_100": 20.51953125,
+      "medium_1000": 20.32421875,
+      "sparse_100": 20.484375,
+      "sparse_1000": 20.78515625,
+      "disjoint_100": 20.55078125,
+      "disjoint_1000": 20.53125,
+      "asymmetric_100": 20.54296875,
+      "asymmetric_1000": 20.48046875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 125005.50727655012,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "d038dfbddb0f9dfea7fbe72e0e23144cb933a10ec7d74e5a48497032ab0295de",
+    "families": [
+      "sparse matching subsequence algorithm",
+      "bitset LCS"
+    ],
+    "features": [
+      "match-count adaptive dispatch",
+      "shorter-prefix indexing",
+      "reverse-position LIS tails",
+      "zero-match fast path",
+      "full-length early exit",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "Sparse branch: 'k = bisect_left(tails, p)'; bitset branch: 'state = union & ~(union - (state << 1 | 1))'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B002",
+    "arm": "A",
+    "block": 2,
+    "candidate": "rolling_dp",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 708100.0,
+      "dense_1000": 82805200.0,
+      "medium_100": 652760.0,
+      "medium_1000": 71854900.0,
+      "sparse_100": 662020.0,
+      "sparse_1000": 71378100.0,
+      "disjoint_100": 694620.0,
+      "disjoint_1000": 74393600.0,
+      "asymmetric_100": 82520.0,
+      "asymmetric_1000": 6804400.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.26953125,
+      "dense_1000": 20.37109375,
+      "medium_100": 20.30859375,
+      "medium_1000": 20.296875,
+      "sparse_100": 20.24609375,
+      "sparse_1000": 20.26953125,
+      "disjoint_100": 20.30859375,
+      "disjoint_1000": 20.328125,
+      "asymmetric_100": 20.296875,
+      "asymmetric_1000": 20.328125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 4546142.174052481,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "6a4e63e39d071b4110ed15991c4152133368051544de6cc088f9cf06bbfb9e2a",
+    "families": [
+      "rolling row dynamic programming"
+    ],
+    "features": [
+      "single in-place row",
+      "saved diagonal and left values",
+      "shorter-prefix row",
+      "empty-prefix fast path"
+    ],
+    "evidence": "Allocates \"row = [0] * (n + 1)\"; computes \"value = diagonal + 1\" or the left/upper maximum; writes \"row[j] = value\". Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B029",
+    "arm": "A",
+    "block": 2,
+    "candidate": "postings_lis",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 204340.0,
+      "dense_1000": 24198500.0,
+      "medium_100": 38580.0,
+      "medium_1000": 1722500.0,
+      "sparse_100": 20860.0,
+      "sparse_1000": 267700.0,
+      "disjoint_100": 16640.0,
+      "disjoint_1000": 177300.0,
+      "asymmetric_100": 15880.0,
+      "asymmetric_1000": 293700.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.26953125,
+      "dense_1000": 20.421875,
+      "medium_100": 20.20703125,
+      "medium_1000": 20.26171875,
+      "sparse_100": 20.1875,
+      "sparse_1000": 20.53515625,
+      "disjoint_100": 20.265625,
+      "disjoint_1000": 20.3125,
+      "asymmetric_100": 20.3515625,
+      "asymmetric_1000": 20.24609375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 173869.83686620233,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "f0b993cdac651594ae2f35ea58b17852c8656ba97bb307ab4c200120871cc522",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "shorter-prefix postings",
+      "reverse match traversal",
+      "binary-search tails",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "Builds `postings.setdefault(Y[j], []).append(j)`; traverses `reversed(positions)` and updates tails using `bisect_left(tails, p)`.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B045",
+    "arm": "A",
+    "block": 2,
+    "candidate": "bit_parallel",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 39420.0,
+      "dense_1000": 429100.0,
+      "medium_100": 40160.0,
+      "medium_1000": 510600.0,
+      "sparse_100": 23640.0,
+      "sparse_1000": 366500.0,
+      "disjoint_100": 22740.0,
+      "disjoint_1000": 225200.0,
+      "asymmetric_100": 11220.0,
+      "asymmetric_1000": 224800.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.26953125,
+      "dense_1000": 20.3515625,
+      "medium_100": 20.1875,
+      "medium_1000": 20.37109375,
+      "sparse_100": 20.25390625,
+      "sparse_1000": 20.4140625,
+      "disjoint_100": 20.25390625,
+      "disjoint_1000": 20.28515625,
+      "asymmetric_100": 20.33203125,
+      "asymmetric_1000": 20.4453125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 90970.77845308663,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "4527390964c9b3fdd4cb4880a10528f4fc7e58d3bd597b15ccc40b700c5e3f32",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "shorter-prefix bit masks",
+      "incrementally shifted mask bit",
+      "skip absent characters",
+      "population-count result",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'merged = frontier | matches'; 'frontier = merged & ~(merged - (frontier << 1 | 1))'; 'return frontier.bit_count()'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B010",
+    "arm": "M",
+    "block": 2,
+    "candidate": "rolling_dp",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 722480.0,
+      "dense_1000": 86091700.0,
+      "medium_100": 682460.0,
+      "medium_1000": 77214300.0,
+      "sparse_100": 620640.0,
+      "sparse_1000": 71705100.0,
+      "disjoint_100": 649960.0,
+      "disjoint_1000": 76375000.0,
+      "asymmetric_100": 76060.0,
+      "asymmetric_1000": 6688100.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.33984375,
+      "dense_1000": 20.359375,
+      "medium_100": 20.21875,
+      "medium_1000": 20.1953125,
+      "sparse_100": 20.30859375,
+      "sparse_1000": 20.28125,
+      "disjoint_100": 20.2421875,
+      "disjoint_1000": 20.28125,
+      "asymmetric_100": 20.296875,
+      "asymmetric_1000": 20.34375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 4535496.95155563,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "424584224f7a2fa6d5fae94106c62b31228ba50f48bcba014d21699c53e4927c",
+    "families": [
+      "rolling row dynamic programming"
+    ],
+    "features": [
+      "single in-place row",
+      "saved diagonal",
+      "shorter-prefix columns",
+      "empty-prefix fast path"
+    ],
+    "evidence": "Updates one row using 'upper = row[j]', 'row[j] = diagonal + 1', and 'diagonal = upper'. Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B026",
+    "arm": "M",
+    "block": 2,
+    "candidate": "hunt_szymanski",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 200720.0,
+      "dense_1000": 24235100.0,
+      "medium_100": 40200.0,
+      "medium_1000": 1756700.0,
+      "sparse_100": 34660.0,
+      "sparse_1000": 295900.0,
+      "disjoint_100": 22080.0,
+      "disjoint_1000": 211600.0,
+      "asymmetric_100": 18000.0,
+      "asymmetric_1000": 298600.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.28515625,
+      "dense_1000": 20.41015625,
+      "medium_100": 20.32421875,
+      "medium_1000": 20.26171875,
+      "sparse_100": 20.26171875,
+      "sparse_1000": 20.390625,
+      "disjoint_100": 20.34765625,
+      "disjoint_1000": 20.36328125,
+      "asymmetric_100": 20.25,
+      "asymmetric_1000": 20.3359375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 197097.43311912622,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "c1561b9e706c6356fcb2c2acaf9afd681c6f1da8cc5aeeace1acd30d023ee27b",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "character-position index",
+      "reverse match traversal",
+      "binary-search tails",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'positions.setdefault(Y[j], []).append(j)'; traverses 'reversed(positions.get(X[i], ()))'; uses 'k = bisect_left(tails, p)' and appends or replaces tails.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B038",
+    "arm": "M",
+    "block": 2,
+    "candidate": "bit_parallel",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 45580.0,
+      "dense_1000": 477200.0,
+      "medium_100": 43500.0,
+      "medium_1000": 523900.0,
+      "sparse_100": 25780.0,
+      "sparse_1000": 340300.0,
+      "disjoint_100": 20240.0,
+      "disjoint_1000": 220800.0,
+      "asymmetric_100": 12640.0,
+      "asymmetric_1000": 226500.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.296875,
+      "dense_1000": 20.28515625,
+      "medium_100": 20.3046875,
+      "medium_1000": 20.2890625,
+      "sparse_100": 20.24609375,
+      "sparse_1000": 20.484375,
+      "disjoint_100": 20.32421875,
+      "disjoint_1000": 20.32421875,
+      "asymmetric_100": 20.3359375,
+      "asymmetric_1000": 20.30859375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 94305.75863963025,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "3319782353bdddf1aba5cf844f6f43a89a53fbc423dda3ea6a723c320e836cb6",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "shorter-prefix bit masks",
+      "incrementally shifted mask bit",
+      "skip absent characters",
+      "population-count result",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'masks[c] = masks.get(c, 0) | bit'; 'state = union & ~(union - (state << 1 | 1))'; 'return state.bit_count()'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B017",
+    "arm": "D",
+    "block": 3,
+    "candidate": "bitset",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 35220.0,
+      "dense_1000": 407600.0,
+      "medium_100": 36680.0,
+      "medium_1000": 441400.0,
+      "sparse_100": 24760.0,
+      "sparse_1000": 301900.0,
+      "disjoint_100": 21220.0,
+      "disjoint_1000": 204500.0,
+      "asymmetric_100": 9420.0,
+      "asymmetric_1000": 204600.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.40234375,
+      "dense_1000": 20.3515625,
+      "medium_100": 20.25,
+      "medium_1000": 20.28515625,
+      "sparse_100": 20.26953125,
+      "sparse_1000": 20.4921875,
+      "disjoint_100": 20.34765625,
+      "disjoint_1000": 20.35546875,
+      "asymmetric_100": 20.3203125,
+      "asymmetric_1000": 20.3203125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 82457.35809107522,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "c8736c7703bba20dd7d496f3fc53457e79433761b3ed23fd92656c6429cb3c98",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "per-character integer masks",
+      "shorter-prefix bit width",
+      "skips absent characters",
+      "population-count result"
+    ],
+    "evidence": "Builds 'masks[ch] = masks.get(ch, 0) | 1 << i'; updates 'state = merged & ~(merged - (state << 1 | 1))'. Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B011",
+    "arm": "D",
+    "block": 3,
+    "candidate": "hunt_szymanski",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 228400.0,
+      "dense_1000": 24928600.0,
+      "medium_100": 37300.0,
+      "medium_1000": 1712100.0,
+      "sparse_100": 24080.0,
+      "sparse_1000": 281200.0,
+      "disjoint_100": 20120.0,
+      "disjoint_1000": 194900.0,
+      "asymmetric_100": 17340.0,
+      "asymmetric_1000": 280200.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.2734375,
+      "dense_1000": 20.4140625,
+      "medium_100": 20.296875,
+      "medium_1000": 20.33984375,
+      "sparse_100": 20.32421875,
+      "sparse_1000": 20.50390625,
+      "disjoint_100": 20.30078125,
+      "disjoint_1000": 20.32421875,
+      "asymmetric_100": 20.29296875,
+      "asymmetric_1000": 20.2578125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 184980.55520829934,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "862ab1716af561cfd5de8e2b1a551b5ea8de3fbdec18a24577850d29adb91de1",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "character position lists",
+      "reverse match traversal",
+      "binary-search tails",
+      "indexes shorter prefix"
+    ],
+    "evidence": "Builds 'positions.setdefault(ch, []).append(i)', traverses 'reversed(positions.get(ch, ()))', and updates tails through 'bisect_left(tails, pos)'. Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B003",
+    "arm": "D",
+    "block": 3,
+    "candidate": "adaptive",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 49040.0,
+      "dense_1000": 543400.0,
+      "medium_100": 49940.0,
+      "medium_1000": 561400.0,
+      "sparse_100": 37120.0,
+      "sparse_1000": 467400.0,
+      "disjoint_100": 17860.0,
+      "disjoint_1000": 168900.0,
+      "asymmetric_100": 22580.0,
+      "asymmetric_1000": 276300.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.4765625,
+      "dense_1000": 20.5703125,
+      "medium_100": 20.55078125,
+      "medium_1000": 20.359375,
+      "sparse_100": 20.56640625,
+      "sparse_1000": 20.70703125,
+      "disjoint_100": 20.2578125,
+      "disjoint_1000": 20.52734375,
+      "asymmetric_100": 20.5546875,
+      "asymmetric_1000": 20.4375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 109327.73845440433,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "611208a27e82d43c951878e28716ee34d4a917a71a179ae9234d84a4b2079cb9",
+    "families": [
+      "sparse matching subsequence algorithm",
+      "bitset LCS"
+    ],
+    "features": [
+      "match-count adaptive dispatch",
+      "shorter-prefix indexing",
+      "binary-search tails branch",
+      "integer bitmask branch",
+      "no-match fast path"
+    ],
+    "evidence": "Dispatches on \"matches * len(a).bit_length() <= len(a) + len(b)\"; uses \"bisect_left(tails, pos)\" or \"state = merged & ~(merged - (state << 1 | 1))\". Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B039",
+    "arm": "A",
+    "block": 3,
+    "candidate": "bit_parallel",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 36300.0,
+      "dense_1000": 447600.0,
+      "medium_100": 37220.0,
+      "medium_1000": 485200.0,
+      "sparse_100": 26160.0,
+      "sparse_1000": 349300.0,
+      "disjoint_100": 22580.0,
+      "disjoint_1000": 217400.0,
+      "asymmetric_100": 11800.0,
+      "asymmetric_1000": 208900.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.3359375,
+      "dense_1000": 20.265625,
+      "medium_100": 20.28125,
+      "medium_1000": 20.3203125,
+      "sparse_100": 20.2734375,
+      "sparse_1000": 20.48046875,
+      "disjoint_100": 20.29296875,
+      "disjoint_1000": 20.296875,
+      "asymmetric_100": 20.28125,
+      "asymmetric_1000": 20.35546875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 89353.87914103307,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "9f22fe55057f8f34c0930dd69384dd5c54014acd693e40195ef24c46800d5e8c",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "shorter-prefix bit masks",
+      "incrementally shifted mask bit",
+      "skip absent characters",
+      "population-count result",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'masks[c] = masks.get(c, 0) | bit'; 'state = union & ~(union - (state << 1 | 1))'; 'return state.bit_count()'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B042",
+    "arm": "A",
+    "block": 3,
+    "candidate": "hunt_szymanski",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 197640.0,
+      "dense_1000": 25849100.0,
+      "medium_100": 40640.0,
+      "medium_1000": 1757900.0,
+      "sparse_100": 27920.0,
+      "sparse_1000": 294700.0,
+      "disjoint_100": 21800.0,
+      "disjoint_1000": 221400.0,
+      "asymmetric_100": 17520.0,
+      "asymmetric_1000": 292100.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.23046875,
+      "dense_1000": 20.21484375,
+      "medium_100": 20.22265625,
+      "medium_1000": 20.359375,
+      "sparse_100": 20.296875,
+      "sparse_1000": 20.453125,
+      "disjoint_100": 20.34765625,
+      "disjoint_1000": 20.23046875,
+      "asymmetric_100": 20.28125,
+      "asymmetric_1000": 20.2890625
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 193653.94366698794,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "8413edc561d23953d7f93483ee219d414049fe9800d56b413db2114452df4b76",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "shorter-prefix position lists",
+      "reverse matching-position traversal",
+      "binary-search LIS tails",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'for p in reversed(positions.get(X[i], ()))'; 'k = bisect_left(tails, p)'; 'tails[k] = p'; 'return len(tails)'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B032",
+    "arm": "A",
+    "block": 3,
+    "candidate": "rolling_dp",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 697200.0,
+      "dense_1000": 82650600.0,
+      "medium_100": 666140.0,
+      "medium_1000": 77363300.0,
+      "sparse_100": 667660.0,
+      "sparse_1000": 74301500.0,
+      "disjoint_100": 711400.0,
+      "disjoint_1000": 74699000.0,
+      "asymmetric_100": 77460.0,
+      "asymmetric_1000": 6882400.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.33984375,
+      "dense_1000": 20.3671875,
+      "medium_100": 20.23046875,
+      "medium_1000": 20.296875,
+      "sparse_100": 20.296875,
+      "sparse_1000": 20.30859375,
+      "disjoint_100": 20.31640625,
+      "disjoint_1000": 20.31640625,
+      "asymmetric_100": 20.41015625,
+      "asymmetric_1000": 20.27734375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 4592511.874840967,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "6e6351814bc41780b5ad961aa80a972a1f5b809befff60b17dc9b275f6354831",
+    "families": [
+      "rolling row dynamic programming"
+    ],
+    "features": [
+      "single in-place row",
+      "saved diagonal and left values",
+      "shorter-prefix row",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "Allocates `row = [0] * (n + 1)`; computes `diagonal + 1` or maximum of left and upper; overwrites `row[j]`.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B043",
+    "arm": "M",
+    "block": 3,
+    "candidate": "bitset",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 40700.0,
+      "dense_1000": 476100.0,
+      "medium_100": 38820.0,
+      "medium_1000": 500200.0,
+      "sparse_100": 25420.0,
+      "sparse_1000": 352800.0,
+      "disjoint_100": 22120.0,
+      "disjoint_1000": 220800.0,
+      "asymmetric_100": 11400.0,
+      "asymmetric_1000": 205400.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.31640625,
+      "dense_1000": 20.35546875,
+      "medium_100": 20.28125,
+      "medium_1000": 20.3046875,
+      "sparse_100": 20.24609375,
+      "sparse_1000": 20.41796875,
+      "disjoint_100": 20.328125,
+      "disjoint_1000": 20.28125,
+      "asymmetric_100": 20.24609375,
+      "asymmetric_1000": 20.265625
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 90917.72110817647,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "7e75b557ea305a0e241a4bd92ab438456fe36bb7ada9bd7ffa928b62c5f8b7d3",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "shorter-prefix bit masks",
+      "incrementally shifted mask bit",
+      "skip absent characters",
+      "population-count result",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'matches = state | mask'; 'state = matches & ~(matches - (state << 1 | 1))'; 'return state.bit_count()'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B021",
+    "arm": "M",
+    "block": 3,
+    "candidate": "postings",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 195940.0,
+      "dense_1000": 24113100.0,
+      "medium_100": 41080.0,
+      "medium_1000": 1801400.0,
+      "sparse_100": 27000.0,
+      "sparse_1000": 290600.0,
+      "disjoint_100": 22720.0,
+      "disjoint_1000": 231000.0,
+      "asymmetric_100": 18960.0,
+      "asymmetric_1000": 297100.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.3203125,
+      "dense_1000": 20.25390625,
+      "medium_100": 20.26171875,
+      "medium_1000": 20.26953125,
+      "sparse_100": 20.34765625,
+      "sparse_1000": 20.40625,
+      "disjoint_100": 20.34375,
+      "disjoint_1000": 20.31640625,
+      "asymmetric_100": 20.30078125,
+      "asymmetric_1000": 20.3515625
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 195390.63351669392,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "8413edc561d23953d7f93483ee219d414049fe9800d56b413db2114452df4b76",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "character-position index",
+      "reverse match traversal",
+      "binary-search tails",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'positions.setdefault(Y[j], []).append(j)'; traverses 'reversed(positions.get(X[i], ()))'; uses 'k = bisect_left(tails, p)' and appends or replaces tails.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B009",
+    "arm": "M",
+    "block": 3,
+    "candidate": "adaptive",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 52840.0,
+      "dense_1000": 547000.0,
+      "medium_100": 53880.0,
+      "medium_1000": 628300.0,
+      "sparse_100": 45240.0,
+      "sparse_1000": 466500.0,
+      "disjoint_100": 22660.0,
+      "disjoint_1000": 195800.0,
+      "asymmetric_100": 37660.0,
+      "asymmetric_1000": 386600.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.55078125,
+      "dense_1000": 20.58984375,
+      "medium_100": 20.6328125,
+      "medium_1000": 20.4921875,
+      "sparse_100": 20.34375,
+      "sparse_1000": 20.70703125,
+      "disjoint_100": 20.56640625,
+      "disjoint_1000": 20.3203125,
+      "asymmetric_100": 20.65234375,
+      "asymmetric_1000": 20.58203125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 129572.66118593494,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "d92f5646a44551017aab1c2f3353ea0951a8b8078733b750556e1d6fd1fbdc0f",
+    "families": [
+      "sparse matching subsequence algorithm",
+      "bitset LCS"
+    ],
+    "features": [
+      "frequency-based match-pair count",
+      "adaptive dispatch",
+      "binary-search tails branch",
+      "integer bitmask branch",
+      "no-match fast path"
+    ],
+    "evidence": "Dispatches on \"pairs <= 2 * (m + n)\"; uses \"bisect_left(tails, p)\" or \"state = matches & ~(matches - (state << 1 | 1))\". Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B019",
+    "arm": "D",
+    "block": 4,
+    "candidate": "bit_parallel",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 38840.0,
+      "dense_1000": 439300.0,
+      "medium_100": 44160.0,
+      "medium_1000": 457900.0,
+      "sparse_100": 22360.0,
+      "sparse_1000": 296100.0,
+      "disjoint_100": 20800.0,
+      "disjoint_1000": 192500.0,
+      "asymmetric_100": 10820.0,
+      "asymmetric_1000": 217500.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.27734375,
+      "dense_1000": 20.265625,
+      "medium_100": 20.28515625,
+      "medium_1000": 20.30859375,
+      "sparse_100": 20.2890625,
+      "sparse_1000": 20.40625,
+      "disjoint_100": 20.328125,
+      "disjoint_1000": 20.328125,
+      "asymmetric_100": 20.36328125,
+      "asymmetric_1000": 20.3125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 85761.64309662672,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "9bd5a7eda82b248c180b424b6251a80dc80d9a6de4e888aea9d6518f31e83281",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "shorter-prefix bit masks",
+      "skip absent characters",
+      "population-count result",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "Builds character masks with 'masks.get(c, 0) | 1 << i'; updates 'state = merged & ~(merged - (state << 1 | 1))'; returns 'state.bit_count()'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B007",
+    "arm": "D",
+    "block": 4,
+    "candidate": "sparse_matches",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 202280.0,
+      "dense_1000": 24617000.0,
+      "medium_100": 37020.0,
+      "medium_1000": 1698400.0,
+      "sparse_100": 23200.0,
+      "sparse_1000": 270900.0,
+      "disjoint_100": 29360.0,
+      "disjoint_1000": 198400.0,
+      "asymmetric_100": 17580.0,
+      "asymmetric_1000": 316200.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.140625,
+      "dense_1000": 20.453125,
+      "medium_100": 20.328125,
+      "medium_1000": 20.359375,
+      "sparse_100": 20.328125,
+      "sparse_1000": 20.54296875,
+      "disjoint_100": 20.34375,
+      "disjoint_1000": 20.3203125,
+      "asymmetric_100": 20.33203125,
+      "asymmetric_1000": 20.29296875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 190732.18813227964,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "f03a8c6b2a12c77cca4986db861630537d5c21ba80ca981d73f7c9be22213485",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "prefix slicing",
+      "shorter-prefix position index",
+      "reverse match traversal",
+      "binary-search tails",
+      "empty-prefix fast path"
+    ],
+    "evidence": "Indexes positions in \"b\"; traverses \"reversed(positions.get(c, ()))\"; uses \"bisect_left(tails, p)\" to append or replace tails; returns \"len(tails)\". Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B044",
+    "arm": "D",
+    "block": 4,
+    "candidate": "adaptive_dispatch",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 51400.0,
+      "dense_1000": 529100.0,
+      "medium_100": 52980.0,
+      "medium_1000": 564800.0,
+      "sparse_100": 34520.0,
+      "sparse_1000": 348300.0,
+      "disjoint_100": 18000.0,
+      "disjoint_1000": 177900.0,
+      "asymmetric_100": 25540.0,
+      "asymmetric_1000": 276300.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.54296875,
+      "dense_1000": 20.5546875,
+      "medium_100": 20.5859375,
+      "medium_1000": 20.52734375,
+      "sparse_100": 20.5703125,
+      "sparse_1000": 20.51953125,
+      "disjoint_100": 20.546875,
+      "disjoint_1000": 20.56640625,
+      "asymmetric_100": 20.36328125,
+      "asymmetric_1000": 20.5234375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 108257.55180783768,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "c43329044da12bd237dbd0fd61e63163f4ea2cb2c96ee2952f7cc2f3cefe0a82",
+    "families": [
+      "sparse matching subsequence algorithm",
+      "bitset LCS"
+    ],
+    "features": [
+      "match-count versus packed-work dispatch",
+      "shorter-prefix indexing",
+      "reverse-position LIS tails",
+      "zero-match fast path",
+      "prefix slicing",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'if 4 * pairs <= packed_work'; 'k = bisect_left(tails, p)'; 'state = merged & ~(merged - (state << 1 | 1))'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B006",
+    "arm": "A",
+    "block": 4,
+    "candidate": "bitset",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 38100.0,
+      "dense_1000": 407300.0,
+      "medium_100": 36820.0,
+      "medium_1000": 449000.0,
+      "sparse_100": 24180.0,
+      "sparse_1000": 324200.0,
+      "disjoint_100": 20300.0,
+      "disjoint_1000": 204000.0,
+      "asymmetric_100": 9760.0,
+      "asymmetric_1000": 206400.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.3125,
+      "dense_1000": 20.3046875,
+      "medium_100": 20.34765625,
+      "medium_1000": 20.36328125,
+      "sparse_100": 20.328125,
+      "sparse_1000": 20.41015625,
+      "disjoint_100": 20.3203125,
+      "disjoint_1000": 20.2265625,
+      "asymmetric_100": 20.28125,
+      "asymmetric_1000": 20.234375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 83651.25354160287,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "cf3cfccef5786ccc83494eb26a19ea3d9ceedc68ce291baa455f34c7cbeede7f",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "prefix slicing",
+      "per-character integer masks",
+      "shorter-prefix bit dimension",
+      "skips absent characters",
+      "population-count result"
+    ],
+    "evidence": "Builds \"masks[c] = masks.get(c, 0) | 1 << j\"; updates \"state = merged & ~(merged - (state << 1 | 1))\"; returns \"state.bit_count()\". Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B018",
+    "arm": "A",
+    "block": 4,
+    "candidate": "postings",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 194020.0,
+      "dense_1000": 24274500.0,
+      "medium_100": 40380.0,
+      "medium_1000": 1714900.0,
+      "sparse_100": 28520.0,
+      "sparse_1000": 286200.0,
+      "disjoint_100": 21960.0,
+      "disjoint_1000": 193400.0,
+      "asymmetric_100": 18380.0,
+      "asymmetric_1000": 273700.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.3125,
+      "dense_1000": 20.140625,
+      "medium_100": 20.3515625,
+      "medium_1000": 20.32421875,
+      "sparse_100": 20.2890625,
+      "sparse_1000": 20.48828125,
+      "disjoint_100": 20.32421875,
+      "disjoint_1000": 20.2578125,
+      "asymmetric_100": 20.34765625,
+      "asymmetric_1000": 20.296875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 188578.86472980623,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "df1e152f8e59210a039914278dd9f3a536c346778a1ac0ba35629b127290a136",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "character position lists",
+      "reverse match traversal",
+      "binary-search tails",
+      "indexes shorter prefix"
+    ],
+    "evidence": "Builds 'positions.setdefault(c, []).append(j)', traverses 'reversed(positions.get(c, ()))', and appends or replaces using 'bisect_left(tails, j)'. Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B024",
+    "arm": "A",
+    "block": 4,
+    "candidate": "rolling_dp",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 616480.0,
+      "dense_1000": 70097800.0,
+      "medium_100": 603120.0,
+      "medium_1000": 63176200.0,
+      "sparse_100": 578060.0,
+      "sparse_1000": 59774100.0,
+      "disjoint_100": 586340.0,
+      "disjoint_1000": 62650900.0,
+      "asymmetric_100": 71400.0,
+      "asymmetric_1000": 5945100.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.29296875,
+      "dense_1000": 20.4375,
+      "medium_100": 20.32421875,
+      "medium_1000": 20.32421875,
+      "sparse_100": 20.30078125,
+      "sparse_1000": 20.3046875,
+      "disjoint_100": 20.3125,
+      "disjoint_1000": 20.28515625,
+      "asymmetric_100": 20.31640625,
+      "asymmetric_1000": 20.3203125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 3933689.5194584075,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "f87938de5d2da41cad68db76387eef0b21672eae8d0e8cb3caaad12d73e6ad8b",
+    "families": [
+      "rolling row dynamic programming"
+    ],
+    "features": [
+      "single in-place row",
+      "shorter-prefix row",
+      "saved diagonal and left values",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'row = [0] * (n + 1)'; saves 'upper = row[j]'; selects diagonal-plus-one or maximum of left and upper; writes 'row[j] = value'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B034",
+    "arm": "M",
+    "block": 4,
+    "candidate": "bit_parallel",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 37260.0,
+      "dense_1000": 448600.0,
+      "medium_100": 38780.0,
+      "medium_1000": 494700.0,
+      "sparse_100": 25440.0,
+      "sparse_1000": 329700.0,
+      "disjoint_100": 20360.0,
+      "disjoint_1000": 216900.0,
+      "asymmetric_100": 11920.0,
+      "asymmetric_1000": 235400.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.26171875,
+      "dense_1000": 20.2734375,
+      "medium_100": 20.29296875,
+      "medium_1000": 20.3671875,
+      "sparse_100": 20.3359375,
+      "sparse_1000": 20.359375,
+      "disjoint_100": 20.3046875,
+      "disjoint_1000": 20.375,
+      "asymmetric_100": 20.3125,
+      "asymmetric_1000": 20.24609375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 89594.38503378602,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "c7301f08fa21e50c28a93fd5bb6f070da255130c12d4867d05ce4a605e14a912",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "indexed mask construction",
+      "shorter-prefix bit masks",
+      "skip absent characters",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "Builds masks with `1 << j`; updates `state = merged & ~(merged - (state << 1 | 1))`; returns `state.bit_count()`.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B030",
+    "arm": "M",
+    "block": 4,
+    "candidate": "hunt_szymanski",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 197320.0,
+      "dense_1000": 31265900.0,
+      "medium_100": 40400.0,
+      "medium_1000": 1710400.0,
+      "sparse_100": 26660.0,
+      "sparse_1000": 295200.0,
+      "disjoint_100": 21920.0,
+      "disjoint_1000": 208600.0,
+      "asymmetric_100": 17480.0,
+      "asymmetric_1000": 297000.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.27734375,
+      "dense_1000": 20.34765625,
+      "medium_100": 20.2578125,
+      "medium_1000": 20.28515625,
+      "sparse_100": 20.24609375,
+      "sparse_1000": 20.43359375,
+      "disjoint_100": 20.1796875,
+      "disjoint_1000": 20.34375,
+      "asymmetric_100": 20.31640625,
+      "asymmetric_1000": 20.2578125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 195036.11271984442,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "c1561b9e706c6356fcb2c2acaf9afd681c6f1da8cc5aeeace1acd30d023ee27b",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "shorter-prefix postings",
+      "reverse match traversal",
+      "binary-search tails",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "Builds position lists; executes `reversed(positions.get(X[i], ()))`, `bisect_left(tails, p)`, and tail append or replacement.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B005",
+    "arm": "M",
+    "block": 4,
+    "candidate": "rolling_dp",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 713940.0,
+      "dense_1000": 85826300.0,
+      "medium_100": 643780.0,
+      "medium_1000": 75998100.0,
+      "sparse_100": 626160.0,
+      "sparse_1000": 72502700.0,
+      "disjoint_100": 654520.0,
+      "disjoint_1000": 73903800.0,
+      "asymmetric_100": 73860.0,
+      "asymmetric_1000": 6988900.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.3125,
+      "dense_1000": 20.3046875,
+      "medium_100": 20.2890625,
+      "medium_1000": 20.203125,
+      "sparse_100": 20.36328125,
+      "sparse_1000": 20.2734375,
+      "disjoint_100": 20.2734375,
+      "disjoint_1000": 20.35546875,
+      "asymmetric_100": 20.21484375,
+      "asymmetric_1000": 20.2734375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 4499113.654510316,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "e792a6f92b32e591823f19d2729e805fdd8d637607e91c136de885ca27124071",
+    "families": [
+      "rolling row dynamic programming"
+    ],
+    "features": [
+      "single in-place row",
+      "saved diagonal",
+      "conditional left propagation",
+      "shorter-prefix row",
+      "empty-prefix fast path"
+    ],
+    "evidence": "Saves \"upper = row[j]\"; sets \"row[j] = diagonal + 1\" on equality or \"row[j] = row[j - 1]\" when larger. Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B041",
+    "arm": "D",
+    "block": 5,
+    "candidate": "bit_parallel",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 35400.0,
+      "dense_1000": 439000.0,
+      "medium_100": 37640.0,
+      "medium_1000": 451300.0,
+      "sparse_100": 22780.0,
+      "sparse_1000": 302700.0,
+      "disjoint_100": 19020.0,
+      "disjoint_1000": 198200.0,
+      "asymmetric_100": 10200.0,
+      "asymmetric_1000": 199800.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.30078125,
+      "dense_1000": 20.19140625,
+      "medium_100": 20.1796875,
+      "medium_1000": 20.38671875,
+      "sparse_100": 20.359375,
+      "sparse_1000": 20.3828125,
+      "disjoint_100": 20.296875,
+      "disjoint_1000": 20.26953125,
+      "asymmetric_100": 20.23828125,
+      "asymmetric_1000": 20.3125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 82142.11274226976,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "d4bdd0fbd597c9b24fa0c4f1d2f6eb771b77e050146f27fb9fae3e84c2432a3d",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "prefix slicing",
+      "shorter-prefix bit masks",
+      "skip absent characters",
+      "population-count result",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'for i, c in enumerate(a)'; 'state = union & ~(union - (state << 1 | 1))'; 'return state.bit_count()'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B016",
+    "arm": "D",
+    "block": 5,
+    "candidate": "hunt_szymanski",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 200300.0,
+      "dense_1000": 24321700.0,
+      "medium_100": 38560.0,
+      "medium_1000": 2295800.0,
+      "sparse_100": 23700.0,
+      "sparse_1000": 252900.0,
+      "disjoint_100": 16440.0,
+      "disjoint_1000": 156100.0,
+      "asymmetric_100": 13660.0,
+      "asymmetric_1000": 267900.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.265625,
+      "dense_1000": 20.41015625,
+      "medium_100": 20.27734375,
+      "medium_1000": 20.31640625,
+      "sparse_100": 20.40234375,
+      "sparse_1000": 20.33203125,
+      "disjoint_100": 20.36328125,
+      "disjoint_1000": 20.46484375,
+      "asymmetric_100": 20.29296875,
+      "asymmetric_1000": 20.33203125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 173187.73235588506,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "0dd0c46bf1704ec1304dd3b69198b6a2848f1315deb5709eebcaef4261e39eaa",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "character position lists",
+      "reverse match traversal",
+      "binary-search tails",
+      "absent-character skipping",
+      "indexes shorter prefix"
+    ],
+    "evidence": "Builds position lists, iterates 'for p in reversed(matches)', and uses 'bisect_left(tails, p)' to append or replace tails. Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B036",
+    "arm": "D",
+    "block": 5,
+    "candidate": "adaptive_hybrid",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 46700.0,
+      "dense_1000": 516000.0,
+      "medium_100": 63260.0,
+      "medium_1000": 570500.0,
+      "sparse_100": 40140.0,
+      "sparse_1000": 406300.0,
+      "disjoint_100": 23800.0,
+      "disjoint_1000": 174900.0,
+      "asymmetric_100": 27820.0,
+      "asymmetric_1000": 284400.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.57421875,
+      "dense_1000": 20.57421875,
+      "medium_100": 20.59375,
+      "medium_1000": 20.59765625,
+      "sparse_100": 20.61328125,
+      "sparse_1000": 20.73046875,
+      "disjoint_100": 20.578125,
+      "disjoint_1000": 20.6171875,
+      "asymmetric_100": 20.33984375,
+      "asymmetric_1000": 20.6171875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 116665.62428581595,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [],
+    "code_sha256": "b5139494fe6c2966224241c59b45769c668168cd878be56898922b4f9488a87e",
+    "families": [
+      "sparse matching subsequence algorithm",
+      "bitset LCS"
+    ],
+    "features": [
+      "match-count adaptive dispatch",
+      "frequency-based pair estimate",
+      "no-match fast path",
+      "shorter-prefix indexing",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "Dispatches on `pairs * len(a).bit_length() <= 3 * (len(a) + len(b))`; uses reversed matches with `bisect_left`, otherwise bitset subtraction updates and `state.bit_count()`.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B033",
+    "arm": "A",
+    "block": 5,
+    "candidate": "bit_parallel",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 42440.0,
+      "dense_1000": 471300.0,
+      "medium_100": 37500.0,
+      "medium_1000": 488300.0,
+      "sparse_100": 24580.0,
+      "sparse_1000": 372700.0,
+      "disjoint_100": 23660.0,
+      "disjoint_1000": 221700.0,
+      "asymmetric_100": 12240.0,
+      "asymmetric_1000": 212700.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.29296875,
+      "dense_1000": 20.3671875,
+      "medium_100": 20.25,
+      "medium_1000": 20.375,
+      "sparse_100": 20.30859375,
+      "sparse_1000": 20.40234375,
+      "disjoint_100": 20.23828125,
+      "disjoint_1000": 20.3359375,
+      "asymmetric_100": 20.28125,
+      "asymmetric_1000": 20.32421875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 92492.41985810385,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "e272388f70fdaa34a01f9332b3dac05d5a741540ffada5280142aa7d12ea1b61",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "incrementally shifted mask bit",
+      "shorter-prefix bit masks",
+      "skip absent characters",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "Builds masks using `bit <<= 1`; updates `state = union & ~(union - (state << 1 | 1))`; returns `state.bit_count()`.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B022",
+    "arm": "A",
+    "block": 5,
+    "candidate": "hunt_szymanski",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 201900.0,
+      "dense_1000": 24619500.0,
+      "medium_100": 42560.0,
+      "medium_1000": 1713900.0,
+      "sparse_100": 27760.0,
+      "sparse_1000": 403400.0,
+      "disjoint_100": 21860.0,
+      "disjoint_1000": 194700.0,
+      "asymmetric_100": 20500.0,
+      "asymmetric_1000": 309200.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.22265625,
+      "dense_1000": 20.34375,
+      "medium_100": 20.30078125,
+      "medium_1000": 20.296875,
+      "sparse_100": 20.19921875,
+      "sparse_1000": 20.37890625,
+      "disjoint_100": 20.30859375,
+      "disjoint_1000": 20.40234375,
+      "asymmetric_100": 20.2578125,
+      "asymmetric_1000": 20.1796875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 201352.36993886603,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "8413edc561d23953d7f93483ee219d414049fe9800d56b413db2114452df4b76",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "character-position index",
+      "reverse match traversal",
+      "binary-search tails",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'positions.setdefault(Y[j], []).append(j)'; traverses 'reversed(positions.get(X[i], ()))'; uses 'k = bisect_left(tails, p)' and appends or replaces tails.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B013",
+    "arm": "A",
+    "block": 5,
+    "candidate": "rolling_row",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 729660.0,
+      "dense_1000": 83273400.0,
+      "medium_100": 651200.0,
+      "medium_1000": 78193000.0,
+      "sparse_100": 605220.0,
+      "sparse_1000": 70931300.0,
+      "disjoint_100": 698340.0,
+      "disjoint_1000": 76754000.0,
+      "asymmetric_100": 75140.0,
+      "asymmetric_1000": 6577000.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.36328125,
+      "dense_1000": 20.30078125,
+      "medium_100": 20.25390625,
+      "medium_1000": 20.30859375,
+      "sparse_100": 20.25,
+      "sparse_1000": 20.32421875,
+      "disjoint_100": 20.296875,
+      "disjoint_1000": 20.26171875,
+      "asymmetric_100": 20.15234375,
+      "asymmetric_1000": 20.296875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 4514739.808735045,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "62292e964aa1393d5ce53fe4e2b0bf2a710e37d1aef6d0801c7957de77680cdc",
+    "families": [
+      "rolling row dynamic programming"
+    ],
+    "features": [
+      "single in-place row",
+      "saved diagonal",
+      "shorter-prefix columns",
+      "empty-prefix fast path"
+    ],
+    "evidence": "Maintains 'row = [0] * (n + 1)' and updates with 'row[j] = diagonal + 1' or 'row[j] = row[j - 1]'. Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B020",
+    "arm": "M",
+    "block": 5,
+    "candidate": "rolling_dp",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 719840.0,
+      "dense_1000": 83821400.0,
+      "medium_100": 664360.0,
+      "medium_1000": 76564200.0,
+      "sparse_100": 613320.0,
+      "sparse_1000": 71052400.0,
+      "disjoint_100": 647580.0,
+      "disjoint_1000": 74626500.0,
+      "asymmetric_100": 76900.0,
+      "asymmetric_1000": 6670100.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.39453125,
+      "dense_1000": 20.2421875,
+      "medium_100": 20.296875,
+      "medium_1000": 20.3125,
+      "sparse_100": 20.3046875,
+      "sparse_1000": 20.10546875,
+      "disjoint_100": 20.1484375,
+      "disjoint_1000": 20.26953125,
+      "asymmetric_100": 20.359375,
+      "asymmetric_1000": 20.24609375
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 4488002.783941817,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "e792a6f92b32e591823f19d2729e805fdd8d637607e91c136de885ca27124071",
+    "families": [
+      "rolling row dynamic programming"
+    ],
+    "features": [
+      "single in-place row",
+      "shorter-prefix row",
+      "saved diagonal",
+      "provisional AI review",
+      "human_reviewed=false"
+    ],
+    "evidence": "'row = [0] * (n + 1)'; saves 'upper = row[j]'; updates 'row[j] = diagonal + 1' or 'row[j] = row[j - 1]'.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B008",
+    "arm": "M",
+    "block": 5,
+    "candidate": "sparse_postings",
+    "selected": false,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 196720.0,
+      "dense_1000": 24128000.0,
+      "medium_100": 40660.0,
+      "medium_1000": 1706400.0,
+      "sparse_100": 25520.0,
+      "sparse_1000": 296100.0,
+      "disjoint_100": 20340.0,
+      "disjoint_1000": 203400.0,
+      "asymmetric_100": 16940.0,
+      "asymmetric_1000": 306800.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.2578125,
+      "dense_1000": 20.44921875,
+      "medium_100": 20.19921875,
+      "medium_1000": 20.3359375,
+      "sparse_100": 20.28515625,
+      "sparse_1000": 20.55078125,
+      "disjoint_100": 20.29296875,
+      "disjoint_1000": 20.34375,
+      "asymmetric_100": 20.24609375,
+      "asymmetric_1000": 20.3046875
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 187430.72248594006,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "c1561b9e706c6356fcb2c2acaf9afd681c6f1da8cc5aeeace1acd30d023ee27b",
+    "families": [
+      "sparse matching subsequence algorithm"
+    ],
+    "features": [
+      "shorter-prefix position index",
+      "reverse match traversal",
+      "binary-search tails",
+      "empty-prefix fast path"
+    ],
+    "evidence": "Builds \"positions.setdefault(Y[j], []).append(j)\"; traverses \"reversed(positions.get(X[i], ()))\"; updates tails using \"bisect_left(tails, p)\". Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  },
+  {
+    "id": "B014",
+    "arm": "M",
+    "block": 5,
+    "candidate": "bit_parallel",
+    "selected": true,
+    "correct": true,
+    "cell_times_ns": {
+      "dense_100": 39300.0,
+      "dense_1000": 460300.0,
+      "medium_100": 39740.0,
+      "medium_1000": 482800.0,
+      "sparse_100": 24380.0,
+      "sparse_1000": 334300.0,
+      "disjoint_100": 23160.0,
+      "disjoint_1000": 225300.0,
+      "asymmetric_100": 12820.0,
+      "asymmetric_1000": 221300.0
+    },
+    "cell_peak_mib": {
+      "dense_100": 20.3125,
+      "dense_1000": 20.3203125,
+      "medium_100": 20.2890625,
+      "medium_1000": 20.328125,
+      "sparse_100": 20.36328125,
+      "sparse_1000": 20.43359375,
+      "disjoint_100": 20.23046875,
+      "disjoint_1000": 20.35546875,
+      "asymmetric_100": 20.27734375,
+      "asymmetric_1000": 20.30078125
+    },
+    "measurement_status": {
+      "dense_100": "pass",
+      "dense_1000": "pass",
+      "medium_100": "pass",
+      "medium_1000": "pass",
+      "sparse_100": "pass",
+      "sparse_1000": "pass",
+      "disjoint_100": "pass",
+      "disjoint_1000": "pass",
+      "asymmetric_100": "pass",
+      "asymmetric_1000": "pass"
+    },
+    "aggregate_ns": 91663.57500593609,
+    "task": "T9",
+    "mbpp_id": 187,
+    "config_version": "v9-t9-fixed-three",
+    "phase": "new",
+    "available_source_ids": [
+      "S_LINE",
+      "S_POSTINGS"
+    ],
+    "code_sha256": "905e857ab143b437838ba5e977e00703f2eb3686a73a4a016c2201ff58392adb",
+    "families": [
+      "bitset LCS"
+    ],
+    "features": [
+      "per-character integer masks",
+      "shorter-prefix bit width",
+      "skips absent characters",
+      "population-count result"
+    ],
+    "evidence": "Builds 'masks[c] = masks.get(c, 0) | bit'; updates 'frontier = merged & ~(merged - (frontier << 1 | 1))'; returns 'frontier.bit_count()'. Provisional AI review; human_reviewed=false.",
+    "human_reviewed": false
+  }
+]

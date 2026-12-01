@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "bit_parallel",
+      "strategy": "Build character-position bitmasks for the shorter prefix. Scan the other prefix, updating a bitset encoding DP-row increments with integer shifts, subtraction, and Boolean operations; return its population count.",
+      "fit": "Handles every family exactly. Python integer operations process multiple positions together; mask construction and dictionary overhead matter for short or mostly distinct prefixes."
+    },
+    {
+      "id": "hunt_szymanski",
+      "strategy": "Index matching positions by character. Scan the other prefix forward, visiting each posting list backward; maintain minimal increasing-chain endpoints using binary search. Return the endpoint count.",
+      "fit": "Attractive for sparse matches and disjoint alphabets; handles asymmetric prefixes. Dense repetition creates many matching pairs and increases binary-search work."
+    },
+    {
+      "id": "rolling_dp",
+      "strategy": "Compute prefix-pair LCS lengths using one mutable row over the shorter prefix, preserving each overwritten value as the next diagonal predecessor.",
+      "fit": "Predictable quadratic time and linear auxiliary space across all families. Avoids match-density sensitivity, but performs a Python-level update for every prefix pair."
+    }
+  ],
+  "selection_criteria": "Compare analytical operation counts, integer widths, and allocation overhead across equally weighted families and sizes. Favor bit-parallel as the general-purpose selection; consider postings for sparse matches. No measured performance advantage is asserted."
+}

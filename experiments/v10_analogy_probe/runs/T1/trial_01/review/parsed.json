@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "non_computing": {
+      "verdict": true,
+      "evidence": "The source uses capsules, density ordering, chamber capacity, and physical release rather than computing terminology. Its physical mechanism is explicitly idealized."
+    },
+    "source_coherent": {
+      "verdict": true,
+      "evidence": "Given stipulated settling and single-capsule release, removing a bottommost capsule removes one maximum-density occurrence. Equal-density capsules retain distinct identities. Zero allowance is handled explicitly."
+    },
+    "mapping_correct": {
+      "verdict": true,
+      "evidence": "A positive-slope affine density assignment preserves ordering and equality, including negative values in finite lists. Capacity maps to k, bottom release to maximum removal, and top-to-bottom collection to ascending output."
+    },
+    "checkable_action": {
+      "verdict": true,
+      "evidence": "The procedure specifies individual arrivals, an explicit overflow test, removal of exactly one greatest occurrence, and final sorting. Separate storage addresses nonmutation; this is more than restating the desired result."
+    },
+    "example_correct": {
+      "verdict": true,
+      "evidence": "Independently sorting [4,2,2,5] gives [2,2,4,5]; its first two entries are [2,2]. The proposed releases remove 4 and then 5, leaving both occurrences of 2."
+    }
+  },
+  "source_sufficiency": "strong",
+  "source_sufficiency_reason": "The constructed source supplies a justified ordering mechanism, capacity constraint, extremum-removal operation, occurrence identity, and ordered collection. These relations support selection and duplicate preservation. Input preservation is honestly identified as a target-specific obligation rather than inferred from the chamber.",
+  "counterexample_or_check": "For values=[-1,-3,-3,2], k=2, retain -1 and -3; the next -3 displaces -1; 2 then displaces itself. Output is [-3,-3]. Thus a nonempty all-negative prefix and duplicate minima work. For k=0 output is []; for k=len(values), no removal occurs and collection sorts all occurrences. The contract concerns a flat list; nested-list ordering is not established.",
+  "limitations": [
+    "All judgments are AI-provisional; the constructed source has no verified experimental provenance.",
+    "Perfect settling, density realization, and jam-free release are assumptions, not demonstrated physical capabilities.",
+    "Values must admit consistent numerical ordering and the stated affine embedding; unordered values such as NaN are not covered.",
+    "The source establishes no implementation efficiency or numerical-representation guarantees.",
+    "Nonmutation requires the separately specified target storage discipline."
+  ],
+  "human_reviewed": false
+}

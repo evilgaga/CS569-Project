@@ -1,0 +1,43 @@
+{
+  "source_domain": "Planning specimen collection in a hypothetical ecological field study",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Choose at least one sampling station along a transect to maximize total scientific benefit after collection costs, without sampling neighboring stations because their collection zones overlap.",
+  "source_objects": "An ordered row of sampling stations, each assigned an integer net benefit that may be negative; notebooks recording the best achievable benefit under explicit collection conditions.",
+  "source_relations": "Only consecutive stations have overlapping collection zones. Different stations can have identical benefits but remain distinct locations. Benefits add across selected stations.",
+  "source_actions": "Examine stations from one end. For each new station, compare plans that omit it with plans that collect there. A collecting plan either starts at that station or extends a nonempty plan ending before its immediate neighbor.",
+  "source_invariant": "After examining any nonempty initial stretch, the recorded overall benefit is the greatest benefit of any permitted nonempty collection plan in that stretch.",
+  "mappings": [
+    {
+      "source_relation": "Consecutive stations cannot both be sampled.",
+      "target_relation": "Selected input positions cannot be adjacent.",
+      "justification": "Conflict depends on original position, not benefit or value. Equal integers at different positions remain separate choices; selected positions retain input order."
+    },
+    {
+      "source_relation": "A plan collecting at the current station cannot collect at the preceding station.",
+      "target_relation": "Selecting the current element allows extension only from a prefix ending two positions earlier.",
+      "justification": "Every valid selection containing the current position is either that position alone or that position plus a nonempty valid selection from the earlier prefix. These possibilities are exhaustive."
+    },
+    {
+      "source_relation": "Every collection plan either uses the current station or omits it.",
+      "target_relation": "Compare the best permitted sum including the current position with the best nonempty sum in the preceding prefix.",
+      "justification": "The two cases cover every permitted result. Ties need no special handling because only the maximum integer sum is returned, not a particular selection."
+    }
+  ],
+  "checkable_target_action": "For empty A, return 0. Otherwise initialize the best nonempty prefix sum to A[0]. At each later position, compare that previous best with the current value alone and, when a prefix ending two positions earlier exists, its best nonempty sum plus the current value. Preserve the older prefix sums before updating them. Return the final best.",
+  "target_only_deductions": "Nonempty input never admits an empty selection, so all-negative input returns its largest element. Adjacency exclusion is strict: a gap of one position is forbidden; a gap of two is allowed. Read values without changing A. Integer additions and comparisons produce an int using only local state and no external operations.",
+  "transfer_boundary": "The study is invented, not an empirical claim. Transfer requires additive benefits and conflicts only between immediate neighbors; actual ecological interactions may violate both assumptions.",
+  "worked_example": {
+    "target_input": [
+      -4,
+      -2,
+      -4
+    ],
+    "steps": [
+      "First prefix: best nonempty sum is -4.",
+      "Second prefix: compare -4 and -2; retain -2.",
+      "Third prefix: compare -2, -4, and -4 + -4; retain -2."
+    ],
+    "expected_result": -2
+  },
+  "limitations": "This returns only the optimal sum, not selected positions. Nonadditive rewards or longer-range exclusions require a different decision model."
+}

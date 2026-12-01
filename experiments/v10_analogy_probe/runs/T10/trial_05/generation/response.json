@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNaGm6kOIXykKTzZw0mrSLxnH6py",
+  "object": "chat.completion",
+  "created": 1796152420,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"source_domain\": \"Planning a staged exposure study\",\n  \"source_status\": \"constructed_thought_experiment\",\n  \"source_goal\": \"Before running a study, identify the greatest number of progressively stronger exposure sessions that an announced schedule could support, while avoiding unnecessary candidate protocols.\",\n  \"source_objects\": \"A chronological schedule of available exposure sessions, their measured intensities, and cards recording candidate protocols.\",\n  \"source_relations\": \"A protocol may attend only chronologically later sessions, and every new exposure must be stronger than its preceding exposure. Among equally long protocols, a lower final intensity leaves at least as many future sessions eligible.\",\n  \"source_actions\": \"Read sessions chronologically. Keep one representative card for each achievable protocol length: the card with the lowest final intensity. A new session can create a longer protocol or improve the final intensity of an existing representative.\",\n  \"source_invariant\": \"After any schedule prefix, each retained card represents a feasible protocol, and its final intensity is the smallest achievable for that protocol length. Cards of different lengths need not describe compatible histories.\",\n  \"mappings\": [\n    {\n      \"source_relation\": \"Sessions must follow their scheduled chronology.\",\n      \"target_relation\": \"Subsequence elements must preserve input order.\",\n      \"justification\": \"Considering each entry only after earlier entries prevents using a future value as an earlier subsequence member.\"\n    },\n    {\n      \"source_relation\": \"A new exposure must be strictly stronger.\",\n      \"target_relation\": \"Only a strictly larger value may extend a subsequence.\",\n      \"justification\": \"An equal intensity cannot advance the study; correspondingly, an equal integer must not increase the returned length.\"\n    },\n    {\n      \"source_relation\": \"A lower ending exposure dominates a higher ending exposure for protocols of equal length.\",\n      \"target_relation\": \"Retain the smallest attainable ending value for each subsequence length.\",\n      \"justification\": \"Every future value exceeding the higher ending also exceeds the lower one. Replacement therefore loses no possible future extension and retains an actually achievable length.\"\n    }\n  ],\n  \"checkable_target_action\": \"Maintain a separate ordered list of representative endings. For each input value, locate the first ending greater than or equal to it. Replace that ending, or append if none exists. Return the number of endings as an integer. Read but never modify the input.\",\n  \"target_only_deductions\": \"Replacement uses a subsequence from the preceding prefix of length one less, whose ending is strictly smaller. Appending establishes a new achievable length. Conversely, any newly achievable length must extend such a shorter subsequence, so no possible improvement is missed. With no entries, there are no representatives and the result is 0. The procedure needs no external resources.\",\n  \"transfer_boundary\": \"This is a constructed planning analogy, not a claim about actual exposure-study practice. Biological carryover, safety limits, and participant differences are excluded; including them could invalidate the dominance relation.\",\n  \"worked_example\": {\n    \"target_input\": [3, 1, 2, 2, 4],\n    \"steps\": [\n      \"3: endings become [3].\",\n      \"1: replace 3, giving [1].\",\n      \"2: append, giving [1, 2].\",\n      \"2: replace the equal ending; length stays 2.\",\n      \"4: append, giving [1, 2, 4].\"\n    ],\n    \"expected_result\": 3\n  },\n  \"limitations\": \"Representative endings are not necessarily one subsequence. This design returns only a length, not a witness or count of optimal subsequences.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 302,
+    "completion_tokens": 963,
+    "total_tokens": 1265,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 206,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

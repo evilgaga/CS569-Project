@@ -1,0 +1,44 @@
+{
+  "source_domain": "A proposed laboratory study using paired control samples",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Fit as many valid paired controls as possible into one experimental run while keeping their connecting tubes from crossing.",
+  "source_objects": "Two parallel racks of sample vials, each arranged in collection order; exact reagent labels on the vials; single-use connecting tubes.",
+  "source_relations": "A tube may join only identically labeled vials. Each vial accepts at most one tube. Tubes must preserve left-to-right order between racks, so they cannot cross.",
+  "source_actions": "Leave a vial unused, or connect two eligible vials. After connecting a pair, place further connections strictly to their right.",
+  "source_invariant": "Every completed arrangement consists of distinct, identically labeled pairs whose positions increase strictly along both racks.",
+  "mappings": [
+    {
+      "source_relation": "Rack order follows collection order.",
+      "target_relation": "Character positions retain their original order.",
+      "justification": "Strictly increasing positions in both strings are precisely what makes the selected characters a common subsequence rather than an unordered collection."
+    },
+    {
+      "source_relation": "Connections require exactly identical labels.",
+      "target_relation": "Selected characters must have exact, case-sensitive code point equality.",
+      "justification": "Similarity, capitalization changes, and visual resemblance cannot authorize a match."
+    },
+    {
+      "source_relation": "A vial is used at most once, but separate vials may carry identical labels.",
+      "target_relation": "Each character occurrence is usable once; duplicate characters remain separate opportunities.",
+      "justification": "Strictly advancing both positions prevents reusing an occurrence without discarding legitimate duplicates."
+    }
+  ],
+  "checkable_target_action": "For prefixes of lengths i and j, compare the best result after omitting X's last occurrence, after omitting Y's last occurrence, and, only if those occurrences are equal, after pairing them and adding one to the best result for lengths i−1 and j−1. Keep the largest value. An empty prefix has value zero.",
+  "target_only_deductions": "This decision is exhaustive: if a pairing does not join the two final occurrences, at least one final occurrence is unused. Otherwise both would be paired to earlier positions, producing a crossing. Pairing equal final occurrences leaves exactly the two shorter prefixes. Thus each candidate is valid and every optimum is covered. Evaluating shorter prefixes first yields an integer length without modifying either input.",
+  "transfer_boundary": "The racks motivate the constraints, not a claim about real laboratory practice. Only X[:m] and Y[:n] participate. Unicode equality is taken from the target contract, not from physical label appearance.",
+  "worked_example": {
+    "target_input": {
+      "X": "aAa",
+      "Y": "aa",
+      "m": 3,
+      "n": 2
+    },
+    "steps": [
+      "For X prefix lengths 0, 1, 2, 3, the best lengths against Y[:1] are 0, 1, 1, 1.",
+      "Against Y[:2], they are 0, 1, 1, 2.",
+      "The final pairing uses X positions 1 and 3 with Y positions 1 and 2; uppercase A does not match lowercase a."
+    ],
+    "expected_result": 2
+  },
+  "limitations": "This is a constructed study apparatus, not a verified experimental method. It explains correctness but does not establish implementation speed or memory use."
+}

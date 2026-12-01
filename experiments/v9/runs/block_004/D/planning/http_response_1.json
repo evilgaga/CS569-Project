@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNhdizXEBNtHs2ciq488LQIcRe9K",
+  "object": "chat.completion",
+  "created": 1796152877,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"bit_parallel\",\n      \"strategy\": \"Build character bitmasks over the shorter prefix. Scan the longer prefix using integer bitwise operations and subtraction to update a packed LCS frontier; return its population count.\",\n      \"fit\": \"General-purpose choice, especially for dense and medium alphabets. Python arbitrary-precision integers process multiple frontier positions per operation. Handles asymmetric prefixes naturally.\"\n    },\n    {\n      \"id\": \"sparse_matches\",\n      \"strategy\": \"Use Hunt–Szymanski: index positions by character in one prefix, traverse matching positions in descending order for each character of the other, and maintain increasing-subsequence tails with binary search.\",\n      \"fit\": \"Targets sparse alphabets and asymmetric inputs with few matching position pairs. Disjoint inputs return zero when no matching positions exist; dense inputs can generate many updates.\"\n    },\n    {\n      \"id\": \"adaptive_dispatch\",\n      \"strategy\": \"Count prefix character frequencies and matching position pairs. Return zero for no overlap; otherwise select Hunt–Szymanski or bit-parallel LCS using a conservative analytical work estimate.\",\n      \"fit\": \"One implementation covers the mixture by reserving sparse processing for clearly low match counts and using packed integer updates otherwise. Frequency analysis introduces additional linear preprocessing.\"\n    }\n  ],\n  \"selection_criteria\": \"Prefer adaptive_dispatch when estimated sparse-update savings justify preprocessing; otherwise select bit_parallel for simplicity and broad coverage. Compare analytical operation counts and memory costs across all families and sizes; claim no measured advantage.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 433,
+    "completion_tokens": 321,
+    "total_tokens": 754,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

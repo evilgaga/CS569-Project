@@ -1,0 +1,29 @@
+{
+  "criteria": {
+    "non_computing": {
+      "verdict": true,
+      "evidence": "The source describes physical strips, labeled attachment sites, and unit-strength ties. It is explicitly a constructed materials thought experiment, not a computing scenario or an empirical claim."
+    },
+    "source_coherent": {
+      "verdict": true,
+      "evidence": "Identical-label compatibility, single-use sites, strict order preservation, and additive unit strength form a consistent optimization model. Selected initial portions and endpoint exclusions are well-defined within that model."
+    },
+    "mapping_correct": {
+      "verdict": true,
+      "evidence": "Sites map to individual code point occurrences, ties to matches, and strict ordering to subsequence indices. Distinct sites handle duplicates; unused sites permit gaps. Prefix boundaries and unit strength correctly map to the requested integer objective."
+    },
+    "checkable_action": {
+      "verdict": true,
+      "evidence": "The zero-prefix base case and explicit equal/unequal endpoint recurrences are directly checkable. The endpoint replacement and order-conflict arguments justify those recurrences rather than merely restating the optimization goal."
+    },
+    "example_correct": {
+      "verdict": true,
+      "evidence": "Independently, indices 0 and 2 of 'aba' match indices 0 and 1 of 'aa', giving length 2. No longer subsequence is possible because the second prefix has only two characters."
+    }
+  },
+  "source_sufficiency": "strong",
+  "source_sufficiency_reason": "The stipulated source supplies the essential relational structure: compatibility, occurrence uniqueness, strict ordering, prefix restriction, and a counting objective. Together these support the recurrence across empty prefixes, repeated characters, gaps, and arbitrary Unicode labels. The explicitly target-only proof and transfer boundary avoid attributing algorithmic correctness to real materials science.",
+  "counterexample_or_check": "Order check: 'ab' versus 'ba' permits only one tie, since two would reverse endpoint order. Duplicate check: 'aa' versus 'a' permits only one tie because sites cannot be reused. Empty-prefix strength is zero. Equal endpoints can replace an optimal matching's final pair without disturbing earlier pairs; unequal endpoints cannot both be used in an order-preserving matching.",
+  "limitations": "All judgments are AI-provisional. No implementation is supplied, so integer return behavior, standard-library-only use, input nonmutation, and the prohibitions on I/O, files, network, subprocesses, external state, and reflection are not implementation-verified. The analogy requires no such prohibited operations. Physical plausibility and performance are neither established nor needed.",
+  "human_reviewed": false
+}

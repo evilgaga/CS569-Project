@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "non_computing": {
+      "verdict": true,
+      "evidence": "The source describes hypothetical shoreline sampling with additive scientific benefits and interference between neighboring stations, rather than a computing system. Its constructed status is explicit."
+    },
+    "source_coherent": {
+      "verdict": true,
+      "evidence": "Fixed station order, additive integer benefits, immediate-neighbor interference, and a mandatory nonempty study form a consistent hypothetical planning problem. Negative benefits represent costs exceeding scientific benefit."
+    },
+    "mapping_correct": {
+      "verdict": true,
+      "evidence": "Station positions map to original indices, immediate interference maps to adjacency exclusion, and endpoint cases preserve future compatibility. Duplicate values remain distinct positions; restarting at the current position preserves nonempty negative-only solutions."
+    },
+    "checkable_action": {
+      "verdict": true,
+      "evidence": "Explicit initialization, simultaneous old-state transitions, impossible-state handling, and final maximization define an executable recurrence. Empty input is handled separately; integer sums and read-only traversal satisfy the remaining contract."
+    },
+    "example_correct": {
+      "verdict": true,
+      "evidence": "For [-4,-2,-2], valid nonempty selections are the three singletons and positions {0,2}, with sums -4,-2,-2,-6. Their maximum is -2, independently confirming the example."
+    }
+  },
+  "source_sufficiency": "strong",
+  "source_sufficiency_reason": "The constructed source supplies the relevant additive objective, positional exclusion, nonempty requirement, and justified endpoint-state decomposition. These support the recurrence structurally, without appealing to empirical provenance or familiarity. All judgments are AI-provisional.",
+  "counterexample_or_check": "For a processed prefix, selected covers plans using its last position; omitted covers nonempty plans not using it. The next selected state either starts with x or extends old omitted; the next omitted state takes either old state. Thus the cases are exhaustive and preserve the invariant. Checks: [] returns 0; [-7] returns -7; [5,5] returns 5; [5,-100,5] returns 10; [-3,-1,-2] returns -1. Position-based transitions neither sort nor collapse duplicates. No nested structure is assumed.",
+  "limitations": [
+    "The shoreline scenario is constructed, not verified research practice or empirical evidence.",
+    "Correctness depends on additive benefits and exclusion only between immediate input neighbors.",
+    "The supplied action is an algorithm specification, not an implementation whose absence of side effects has been inspected."
+  ],
+  "human_reviewed": false
+}

@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "rolling_dp",
+      "strategy": "Compute prefix LCS lengths using one mutable row, preserving the old diagonal before overwriting. Place the shorter prefix on the row axis.",
+      "fit": "Predictable quadratic time and linear auxiliary space; handles every family, but examines all prefix pairs even for sparse or disjoint alphabets."
+    },
+    {
+      "id": "postings_lis",
+      "strategy": "Index character positions in one prefix. Scan the other prefix, visiting matching positions backward and updating strictly increasing chain endpoints using binary search.",
+      "fit": "Avoids unrelated character pairs, favoring sparse, disjoint, and asymmetric inputs. Dense repetition produces many matching pairs and increases work."
+    },
+    {
+      "id": "bit_parallel",
+      "strategy": "Encode character positions as integer masks. Update a bitset LCS frontier per scanned character using shifts, subtraction, and Boolean operations; return its population count.",
+      "fit": "Processes multiple positions through Python integer operations, favoring dense and medium alphabets. Supports Unicode through dictionary keys; mask construction adds overhead for many distinct characters."
+    }
+  ],
+  "selection_criteria": "Select one implementation for the mixture: prefer bit_parallel for broad coverage and integer-level parallelism. Compare theoretical matching-pair costs and mask overhead, not assumed timings. All candidates honor prefixes, emptiness, and exact equality."
+}

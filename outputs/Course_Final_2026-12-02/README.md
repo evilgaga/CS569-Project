@@ -45,4 +45,22 @@ Important local records:
 - `C:/Users/nalon/OneDrive/Desktop/ME517_design/experiments/v8/final_audit.json`
 - `C:/Users/nalon/OneDrive/Desktop/ME517_design/experiments/v8/resume_check.json`
 
-Submission preparation uses no new model calls or timing. Mechanism/novelty labels remain provisional. No claim of universal ineffectiveness, exact actual-cost matching, independent human approval or completed autonomous extraction is made. No credential is included in this source package.
+The original pre-supplement submission preparation used no new model calls or timing. A separately frozen December 1 supplement adds v9 T9 measurements and the v10 five-task analogy-generation probe; both are explicitly separated from original v8. Mechanism/novelty labels remain provisional. No claim of universal ineffectiveness, exact actual-cost matching, independent human approval or completed autonomous extraction is made. No credential is included in this source package.
+
+## December 1 supplement
+
+The current 9-page PDF includes two new figures and a five-task analogy-generation table. Raw records and detailed Chinese analysis are in `../../experiments/v9/README.md` and `../../experiments/v10_analogy_probe/README.md`. The original report/PDF/source ZIP are preserved in `../Course_Final_PreSupplement_2026-12-01/`.
+
+T9: all 30 frozen candidates and all 45 new candidates pass; strategy coverage D/A/M=2.2/3.0/2.8 families per run, competitive coverage=2/2/2; pool speedups A/D=0.967, M/D=0.927; committed speedups=1.011/1.042. Only two of five paired selections favor A or M. Candidate-pool best is diagnostic, never substituted for pre-test selection.
+
+Analogy probe: 25/25 structurally effective under provisional AI inspection, with 25/25 example answers checked by independent oracles. All sources self-identify as constructed thought experiments; independent external provenance is unverified. Original T7 placeholder-input records are retained as setup-invalid and uniformly repeated with the approved contract.
+
+Offline rebuild after cloning:
+```bash
+python experiments/v9/analyze.py report
+python experiments/v10_analogy_probe/check_examples.py
+python experiments/v10_analogy_probe/report.py
+python experiments/v9/write_reports.py
+python outputs/Course_Final_2026-12-02/align_template.py
+python outputs/Course_Final_2026-12-02/build_pdf.py
+```

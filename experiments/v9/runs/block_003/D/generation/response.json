@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNgVvBSY5xdYfg1yNWijfUOCLSfr",
+  "object": "chat.completion",
+  "created": 1796152807,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"candidates\": [\n    {\n      \"id\": \"bitset\",\n      \"strategy\": \"Retained: integer-bitset LCS with the shorter prefix represented by position masks.\",\n      \"mechanism\": \"Each matching character updates a bitset encoding increases in the dynamic-programming row. Unmatched characters are skipped. The final population count is the LCS length.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    if not m or not n:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if len(a) > len(b):\\n        a, b = b, a\\n    masks = {}\\n    for i, ch in enumerate(a):\\n        masks[ch] = masks.get(ch, 0) | (1 << i)\\n    state = 0\\n    for ch in b:\\n        mask = masks.get(ch, 0)\\n        if mask:\\n            merged = state | mask\\n            state = merged & ~(merged - ((state << 1) | 1))\\n    return state.bit_count()\"\n    },\n    {\n      \"id\": \"hunt_szymanski\",\n      \"strategy\": \"Retained: sparse matching-position enumeration with binary-search subsequence tails.\",\n      \"mechanism\": \"Index the shorter prefix. Visit each matching-position list backwards so one scanned character cannot extend the subsequence repeatedly. Binary-search tails track the longest strictly increasing sequence of matched positions.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    from bisect import bisect_left\\n    if not m or not n:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if len(a) > len(b):\\n        a, b = b, a\\n    positions = {}\\n    for i, ch in enumerate(a):\\n        positions.setdefault(ch, []).append(i)\\n    tails = []\\n    for ch in b:\\n        for pos in reversed(positions.get(ch, ())):\\n            k = bisect_left(tails, pos)\\n            if k == len(tails):\\n                tails.append(pos)\\n            else:\\n                tails[k] = pos\\n    return len(tails)\"\n    },\n    {\n      \"id\": \"adaptive\",\n      \"strategy\": \"Retained: deterministic dispatch between sparse matching and bitsets. Changed: reuse indexed position lists to construct bit masks only when selected.\",\n      \"mechanism\": \"Count matching pairs exactly. Return zero for disjoint prefixes. Choose sparse enumeration when its comparison-budget estimate is conservative; otherwise use bitset updates. The threshold is an analytical heuristic, not a measured performance claim.\",\n      \"code\": \"def longest_common_subsequence(X, Y, m, n):\\n    from bisect import bisect_left\\n    if not m or not n:\\n        return 0\\n    a, b = X[:m], Y[:n]\\n    if len(a) > len(b):\\n        a, b = b, a\\n    positions = {}\\n    for i, ch in enumerate(a):\\n        positions.setdefault(ch, []).append(i)\\n    matches = 0\\n    for ch in b:\\n        matches += len(positions.get(ch, ()))\\n    if not matches:\\n        return 0\\n    if matches * len(a).bit_length() <= len(a) + len(b):\\n        tails = []\\n        for ch in b:\\n            for pos in reversed(positions.get(ch, ())):\\n                k = bisect_left(tails, pos)\\n                if k == len(tails):\\n                    tails.append(pos)\\n                else:\\n                    tails[k] = pos\\n        return len(tails)\\n    masks = {}\\n    for ch, indices in positions.items():\\n        mask = 0\\n        for pos in indices:\\n            mask |= 1 << pos\\n        masks[ch] = mask\\n    state = 0\\n    for ch in b:\\n        mask = masks.get(ch, 0)\\n        if mask:\\n            merged = state | mask\\n            state = merged & ~(merged - ((state << 1) | 1))\\n    return state.bit_count()\"\n    }\n  ],\n  \"selected_id\": \"bitset\",\n  \"selection_reason\": \"Commit to bitset for all ten cells. It avoids match enumeration in dense cases, skips nonmatches in sparse and disjoint cases, and keeps asymmetric bitsets short. Reject adaptive dispatch for selection: its extra indexing, counting, and heuristic uncertainty are not justified analytically at these sizes.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 768,
+    "completion_tokens": 1168,
+    "total_tokens": 1936,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 159,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

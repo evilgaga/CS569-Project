@@ -1,0 +1,48 @@
+{
+  "source_domain": "A constructed longitudinal microscopy study",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Obtain the largest set of comparable slide pairs from two subjects while preserving each subject’s sampling chronology.",
+  "source_objects": "Two chronological trays of slides. Each slide bears one precisely defined morphology label. Labels may repeat. Only a designated initial portion of each tray is eligible.",
+  "source_relations": "A comparable pair contains one slide from each tray with exactly identical labels. If one selected slide precedes another in the first tray, its partner must also precede the other partner in the second tray. No slide may be reused.",
+  "source_actions": "Researchers may exclude a slide or pair two eligible slides with identical labels. They count pairs, rather than label types, because repeated observations represent distinct sampling occasions.",
+  "source_invariant": "Every accepted collection consists of distinct, identically labeled pairs with strictly increasing positions in both trays.",
+  "mappings": [
+    {
+      "source_relation": "Eligible initial tray portions",
+      "target_relation": "X[:m] and Y[:n]",
+      "justification": "Only the specified prefixes participate; later characters cannot contribute."
+    },
+    {
+      "source_relation": "Exact label identity",
+      "target_relation": "Case-sensitive Unicode code point equality",
+      "justification": "Matching is literal, not based on visual resemblance, normalization, or semantic similarity."
+    },
+    {
+      "source_relation": "Distinct sampling occasions in increasing chronology",
+      "target_relation": "Strictly increasing character indices in each string",
+      "justification": "Repeated characters remain separate available occurrences, but no occurrence can be reused. Gaps are permitted."
+    },
+    {
+      "source_relation": "Exclude a final slide, or pair both final slides when their labels agree",
+      "target_relation": "Compare solutions excluding either final character, and additionally consider pairing the final characters when equal",
+      "justification": "If both final occurrences are used, they must pair together: pairing them separately would reverse order. Otherwise at least one is unused. These alternatives therefore cover every valid solution."
+    }
+  ],
+  "checkable_target_action": "Maintain integer counts C(i,j) for prefix lengths. Set C(0,j) and C(i,0) to 0. For positive i,j, take the maximum of C(i-1,j) and C(i,j-1); if X[i-1] equals Y[j-1], also consider C(i-1,j-1)+1. Evaluate smaller prefixes before larger ones and return C(m,n). This can be implemented using only local standard Python values, without mutation of the inputs or external effects.",
+  "target_only_deductions": "Each candidate constructs a valid subsequence, and the exhaustive alternatives ensure none longer is missed. Consequently the returned integer satisfies the contract. A rectangular table requires O(mn) time and space.",
+  "transfer_boundary": "The study is hypothetical. Real morphology assessment may involve uncertainty; the target permits only exact code point equality.",
+  "worked_example": {
+    "target_input": {
+      "X": "ABA",
+      "Y": "AA",
+      "m": 3,
+      "n": 2
+    },
+    "steps": [
+      "The count rows for successive X prefixes, across Y prefix lengths 0, 1, 2, are [0,0,0], [0,1,1], [0,1,1], [0,1,2].",
+      "The two A occurrences can both contribute; B is skipped."
+    ],
+    "expected_result": 2
+  },
+  "limitations": "The analogy supplies no empirical evidence about research practice or implementation performance."
+}

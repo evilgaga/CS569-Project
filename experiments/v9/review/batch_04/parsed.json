@@ -1,0 +1,132 @@
+{
+  "items": [
+    {
+      "id": "B028",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "shorter-prefix bit masks",
+        "skip absent characters",
+        "population-count result",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "Character masks feed `state = merged & ~(merged - (state << 1 | 1))`; returns `state.bit_count()`."
+    },
+    {
+      "id": "B029",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "shorter-prefix postings",
+        "reverse match traversal",
+        "binary-search tails",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "Builds `postings.setdefault(Y[j], []).append(j)`; traverses `reversed(positions)` and updates tails using `bisect_left(tails, p)`."
+    },
+    {
+      "id": "B030",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "shorter-prefix postings",
+        "reverse match traversal",
+        "binary-search tails",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "Builds position lists; executes `reversed(positions.get(X[i], ()))`, `bisect_left(tails, p)`, and tail append or replacement."
+    },
+    {
+      "id": "B031",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "shorter-prefix bit masks",
+        "skip absent characters",
+        "population-count result",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "Builds masks with `1 << j`; updates `state = union & ~(union - (state << 1 | 1))`; returns `state.bit_count()`."
+    },
+    {
+      "id": "B032",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "single in-place row",
+        "saved diagonal and left values",
+        "shorter-prefix row",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "Allocates `row = [0] * (n + 1)`; computes `diagonal + 1` or maximum of left and upper; overwrites `row[j]`."
+    },
+    {
+      "id": "B033",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "incrementally shifted mask bit",
+        "shorter-prefix bit masks",
+        "skip absent characters",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "Builds masks using `bit <<= 1`; updates `state = union & ~(union - (state << 1 | 1))`; returns `state.bit_count()`."
+    },
+    {
+      "id": "B034",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "indexed mask construction",
+        "shorter-prefix bit masks",
+        "skip absent characters",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "Builds masks with `1 << j`; updates `state = merged & ~(merged - (state << 1 | 1))`; returns `state.bit_count()`."
+    },
+    {
+      "id": "B035",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "shorter-prefix postings",
+        "reverse match traversal",
+        "binary-search tails",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "Builds `positions.setdefault(ch, []).append(i)`; traverses reversed matching positions and appends or replaces tails via `bisect_left(tails, pos)`."
+    },
+    {
+      "id": "B036",
+      "families": [
+        "sparse matching subsequence algorithm",
+        "bitset LCS"
+      ],
+      "features": [
+        "match-count adaptive dispatch",
+        "frequency-based pair estimate",
+        "no-match fast path",
+        "shorter-prefix indexing",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "Dispatches on `pairs * len(a).bit_length() <= 3 * (len(a) + len(b))`; uses reversed matches with `bisect_left`, otherwise bitset subtraction updates and `state.bit_count()`."
+    }
+  ]
+}

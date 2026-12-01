@@ -1,0 +1,551 @@
+[
+  {
+    "id": "T1_01",
+    "example": {
+      "target_input": {
+        "values": [
+          4,
+          2,
+          2,
+          5
+        ],
+        "k": 2
+      },
+      "steps": [
+        "Retain [4].",
+        "Retain [4,2].",
+        "Add 2; discard 4.",
+        "Add 5; discard 5.",
+        "Read ascending."
+      ],
+      "expected_result": [
+        2,
+        2
+      ]
+    },
+    "oracle_expected": [
+      2,
+      2
+    ],
+    "claimed_expected": [
+      2,
+      2
+    ],
+    "correct": true
+  },
+  {
+    "id": "T1_02",
+    "example": {
+      "target_input": {
+        "values": [
+          4,
+          1,
+          2,
+          1
+        ],
+        "k": 3
+      },
+      "steps": [
+        "The two occurrences of 1 cross together and occupy two places.",
+        "The occurrence of 2 fills the last place; 4 is excluded.",
+        "Copy values in crossing order without changing the input."
+      ],
+      "expected_result": [
+        1,
+        1,
+        2
+      ]
+    },
+    "oracle_expected": [
+      1,
+      1,
+      2
+    ],
+    "claimed_expected": [
+      1,
+      1,
+      2
+    ],
+    "correct": true
+  },
+  {
+    "id": "T1_03",
+    "example": {
+      "target_input": {
+        "values": [
+          3,
+          1,
+          1,
+          2
+        ],
+        "k": 3
+      },
+      "steps": [
+        "Capsule radii are [3, 1, 1, 2].",
+        "The two radius-1 capsules contribute [1, 1].",
+        "The radius-2 capsule contributes 2; the allowance is exhausted."
+      ],
+      "expected_result": [
+        1,
+        1,
+        2
+      ]
+    },
+    "oracle_expected": [
+      1,
+      1,
+      2
+    ],
+    "claimed_expected": [
+      1,
+      1,
+      2
+    ],
+    "correct": true
+  },
+  {
+    "id": "T1_04",
+    "example": {
+      "target_input": {
+        "values": [
+          4,
+          2,
+          2,
+          1
+        ],
+        "k": 3
+      },
+      "steps": [
+        "Select positions 0, 1, 2: values 4, 2, 2.",
+        "Exchange selected 4 for unselected 1.",
+        "The only unselected value is 4, so no improving exchange remains.",
+        "Emit selected values ascending; retain both occurrences of 2."
+      ],
+      "expected_result": [
+        1,
+        2,
+        2
+      ]
+    },
+    "oracle_expected": [
+      1,
+      2,
+      2
+    ],
+    "claimed_expected": [
+      1,
+      2,
+      2
+    ],
+    "correct": true
+  },
+  {
+    "id": "T1_05",
+    "example": {
+      "target_input": {
+        "values": [
+          4,
+          1,
+          1,
+          3
+        ],
+        "k": 3
+      },
+      "steps": [
+        "Choose the occurrence of 1 at the second position.",
+        "Choose the separate occurrence of 1 at the third position.",
+        "Choose 3; stop after three choices. The input remains unchanged."
+      ],
+      "expected_result": [
+        1,
+        1,
+        3
+      ]
+    },
+    "oracle_expected": [
+      1,
+      1,
+      3
+    ],
+    "claimed_expected": [
+      1,
+      1,
+      3
+    ],
+    "correct": true
+  },
+  {
+    "id": "T4_01",
+    "example": {
+      "target_input": "([)]",
+      "steps": [
+        "Introduce a round-family capsule.",
+        "Introduce a square-family capsule inside it.",
+        "The round-family lid cannot fit the accessible square-family capsule: reject."
+      ],
+      "expected_result": false
+    },
+    "oracle_expected": false,
+    "claimed_expected": false,
+    "correct": true
+  },
+  {
+    "id": "T4_02",
+    "example": {
+      "target_input": "([)]",
+      "steps": [
+        "( corresponds to applying A.",
+        "[ corresponds to applying B over A.",
+        ") requests peeling A, but B is exposed: reject."
+      ],
+      "expected_result": false
+    },
+    "oracle_expected": false,
+    "claimed_expected": false,
+    "correct": true
+  },
+  {
+    "id": "T4_03",
+    "example": {
+      "target_input": "([)]",
+      "steps": [
+        "( installs one layer.",
+        "[ installs another outside it.",
+        ") requests removal of the first type, but the exposed layer represents [; reject."
+      ],
+      "expected_result": false
+    },
+    "oracle_expected": false,
+    "claimed_expected": false,
+    "correct": true
+  },
+  {
+    "id": "T4_04",
+    "example": {
+      "target_input": "([)]",
+      "steps": [
+        "( applies amber.",
+        "[ applies blue over amber.",
+        ") requests amber removal, but blue is exposed: reject."
+      ],
+      "expected_result": false
+    },
+    "oracle_expected": false,
+    "claimed_expected": false,
+    "correct": true
+  },
+  {
+    "id": "T4_05",
+    "example": {
+      "target_input": "([)]",
+      "steps": [
+        "( applies felt.",
+        "[ applies foil outside felt.",
+        ") requests felt removal while foil is exposed, so reject immediately."
+      ],
+      "expected_result": false
+    },
+    "oracle_expected": false,
+    "claimed_expected": false,
+    "correct": true
+  },
+  {
+    "id": "T7_01",
+    "example": {
+      "target_input": [
+        -4,
+        -2,
+        -2
+      ],
+      "steps": [
+        "First position: selected=-4, omitted=impossible.",
+        "Second: selected=-2, omitted=-4.",
+        "Third: selected=max(-2,-4-2)=-2, omitted=max(-2,-4)=-2."
+      ],
+      "expected_result": -2
+    },
+    "oracle_expected": -2,
+    "claimed_expected": -2,
+    "correct": true
+  },
+  {
+    "id": "T7_02",
+    "example": {
+      "target_input": [
+        -2,
+        4,
+        4
+      ],
+      "steps": [
+        "First position: selected=-2; omitted=unavailable.",
+        "Second: selected=4; omitted=-2.",
+        "Third: selected=max(4,-2+4)=4; omitted=max(4,-2)=4."
+      ],
+      "expected_result": 4
+    },
+    "oracle_expected": 4,
+    "claimed_expected": 4,
+    "correct": true
+  },
+  {
+    "id": "T7_03",
+    "example": {
+      "target_input": [
+        -4,
+        -2,
+        -4
+      ],
+      "steps": [
+        "First prefix: best nonempty sum is -4.",
+        "Second prefix: compare -4 and -2; retain -2.",
+        "Third prefix: compare -2, -4, and -4 + -4; retain -2."
+      ],
+      "expected_result": -2
+    },
+    "oracle_expected": -2,
+    "claimed_expected": -2,
+    "correct": true
+  },
+  {
+    "id": "T7_04",
+    "example": {
+      "target_input": [
+        -4,
+        -2,
+        -2
+      ],
+      "steps": [
+        "Position 0: best nonempty sum is -4.",
+        "Position 1: compare -4 and -2; retain -2.",
+        "Position 2: compare previous best -2, this value alone -2, and -4 + -2 = -6; retain -2."
+      ],
+      "expected_result": -2
+    },
+    "oracle_expected": -2,
+    "claimed_expected": -2,
+    "correct": true
+  },
+  {
+    "id": "T7_05",
+    "example": {
+      "target_input": [
+        -2,
+        4,
+        4
+      ],
+      "steps": [
+        "After -2: including = -2; excluding = impossible.",
+        "After the first 4: including = 4; excluding = -2.",
+        "After the second 4: including = 4; excluding = 4. The two 4s cannot both be selected."
+      ],
+      "expected_result": 4
+    },
+    "oracle_expected": 4,
+    "claimed_expected": 4,
+    "correct": true
+  },
+  {
+    "id": "T9_01",
+    "example": {
+      "target_input": {
+        "X": "ABA",
+        "Y": "AA",
+        "m": 3,
+        "n": 2
+      },
+      "steps": [
+        "The count rows for successive X prefixes, across Y prefix lengths 0, 1, 2, are [0,0,0], [0,1,1], [0,1,1], [0,1,2].",
+        "The two A occurrences can both contribute; B is skipped."
+      ],
+      "expected_result": 2
+    },
+    "oracle_expected": 2,
+    "claimed_expected": 2,
+    "correct": true
+  },
+  {
+    "id": "T9_02",
+    "example": {
+      "target_input": "X='aab', Y='aba', m=3, n=2",
+      "steps": [
+        "The relevant prefixes are 'aab' and 'ab'.",
+        "Their final 'b' characters match.",
+        "The remaining prefixes 'aa' and 'a' permit one pair, not two.",
+        "Adding the final pair gives two."
+      ],
+      "expected_result": 2
+    },
+    "oracle_expected": 2,
+    "claimed_expected": 2,
+    "correct": true
+  },
+  {
+    "id": "T9_03",
+    "example": {
+      "target_input": {
+        "X": "aAa",
+        "Y": "aa",
+        "m": 3,
+        "n": 2
+      },
+      "steps": [
+        "For X prefix lengths 0, 1, 2, 3, the best lengths against Y[:1] are 0, 1, 1, 1.",
+        "Against Y[:2], they are 0, 1, 1, 2.",
+        "The final pairing uses X positions 1 and 3 with Y positions 1 and 2; uppercase A does not match lowercase a."
+      ],
+      "expected_result": 2
+    },
+    "oracle_expected": 2,
+    "claimed_expected": 2,
+    "correct": true
+  },
+  {
+    "id": "T9_04",
+    "example": {
+      "target_input": {
+        "X": "aba",
+        "Y": "aa",
+        "m": 3,
+        "n": 2
+      },
+      "steps": [
+        "The final characters agree, contributing one match.",
+        "The remaining prefixes are 'ab' and 'a', whose maximum count is 1.",
+        "The two 'a' occurrences use distinct positions and preserve order."
+      ],
+      "expected_result": 2
+    },
+    "oracle_expected": 2,
+    "claimed_expected": 2,
+    "correct": true
+  },
+  {
+    "id": "T9_05",
+    "example": {
+      "target_input": {
+        "X": "aba",
+        "Y": "aa",
+        "m": 3,
+        "n": 2
+      },
+      "steps": [
+        "The final 'a' characters match: count 1 plus the count for 'ab' and 'a'.",
+        "Their endings differ: compare 'a' versus 'a' (1) with 'ab' versus empty (0).",
+        "Total: 1 + 1."
+      ],
+      "expected_result": 2
+    },
+    "oracle_expected": 2,
+    "claimed_expected": 2,
+    "correct": true
+  },
+  {
+    "id": "T10_01",
+    "example": {
+      "target_input": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "steps": [
+        "3 establishes summaries [3].",
+        "1 improves the same-length endpoint: [1].",
+        "The second 1 replaces an equal endpoint: [1], without extension.",
+        "2 extends the earlier 1: [1, 2]."
+      ],
+      "expected_result": 2
+    },
+    "oracle_expected": 2,
+    "claimed_expected": 2,
+    "correct": true
+  },
+  {
+    "id": "T10_02",
+    "example": {
+      "target_input": [
+        3,
+        1,
+        2,
+        2,
+        4
+      ],
+      "steps": [
+        "3: [3]",
+        "1: [1]",
+        "2: [1, 2]",
+        "2: [1, 2], unchanged length",
+        "4: [1, 2, 4]"
+      ],
+      "expected_result": 3
+    },
+    "oracle_expected": 3,
+    "claimed_expected": 3,
+    "correct": true
+  },
+  {
+    "id": "T10_03",
+    "example": {
+      "target_input": [
+        2,
+        1,
+        1,
+        3
+      ],
+      "steps": [
+        "2: length 1 has endpoint 2.",
+        "1: improve length 1 to endpoint 1.",
+        "1: no extension; equality is insufficient.",
+        "3: extend length 1 to length 2."
+      ],
+      "expected_result": 2
+    },
+    "oracle_expected": 2,
+    "claimed_expected": 2,
+    "correct": true
+  },
+  {
+    "id": "T10_04",
+    "example": {
+      "target_input": [
+        3,
+        1,
+        1,
+        2
+      ],
+      "steps": [
+        "3: summary [3].",
+        "1: replace 3, giving [1].",
+        "1: replace the equal endpoint, still [1].",
+        "2: append, giving [1, 2]."
+      ],
+      "expected_result": 2
+    },
+    "oracle_expected": 2,
+    "claimed_expected": 2,
+    "correct": true
+  },
+  {
+    "id": "T10_05",
+    "example": {
+      "target_input": [
+        3,
+        1,
+        2,
+        2,
+        4
+      ],
+      "steps": [
+        "3: endings become [3].",
+        "1: replace 3, giving [1].",
+        "2: append, giving [1, 2].",
+        "2: replace the equal ending; length stays 2.",
+        "4: append, giving [1, 2, 4]."
+      ],
+      "expected_result": 3
+    },
+    "oracle_expected": 3,
+    "claimed_expected": 3,
+    "correct": true
+  }
+]

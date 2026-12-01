@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNcSBBnRiakJpCDDUrJCEysnVr55",
+  "object": "chat.completion",
+  "created": 1796152556,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"criteria\": {\n    \"non_computing\": {\n      \"verdict\": true,\n      \"evidence\": \"The source describes harvesting trees with signed research values and stipulated neighbor interference. Although its planning procedure mirrors dynamic programming, its objects, goal, and exclusion relation are expressed outside computing.\"\n    },\n    \"source_coherent\": {\n      \"verdict\": true,\n      \"evidence\": \"An ordered orchard row, additive signed values, mandatory nonempty harvesting, and immediate-neighbor interference form a coherent constructed scenario. Unavailable states consistently represent impossible nonempty harvests.\"\n    },\n    \"mapping_correct\": {\n      \"verdict\": true,\n      \"evidence\": \"Tree order maps to input position, not value. Selecting excludes the preceding position; omission permits either preceding condition. Starting alone preserves negative-list correctness. Duplicate values remain distinct positions, and no nesting assumption is introduced.\"\n    },\n    \"checkable_action\": {\n      \"verdict\": true,\n      \"evidence\": \"Initialization, simultaneous state updates, unavailable-state handling, and final maximization specify an executable recurrence. The two states retain exactly the positional compatibility information needed for future choices, rather than merely restating the optimization goal.\"\n    },\n    \"example_correct\": {\n      \"verdict\": true,\n      \"evidence\": \"For [-2, 4, 4], legal nonempty position sets are {0}, {1}, {2}, and {0,2}, with sums -2, 4, 4, and 2. The maximum is independently verified as 4.\"\n    }\n  },\n  \"source_sufficiency\": \"strong\",\n  \"source_sufficiency_reason\": \"The constructed source supplies the relevant ordered exclusion structure, signed additive objective, nonempty requirement, state invariant, and justified transitions. Its strength is structural, not empirical provenance; implementation constraints are honestly addressed as target-only deductions.\",\n  \"counterexample_or_check\": \"No counterexample found in the supplied recurrence. Empty input returns 0; a singleton [-5] returns -5; [-5,-2,-7] returns -2; [4,4,4] returns 8 by selecting positions 0 and 2. Simultaneous updates prevent accidentally using the current state as a preceding state.\",\n  \"limitations\": [\n    \"All judgments are AI-provisional; the constructed orchard scenario has no verified empirical provenance.\",\n    \"Correctness depends on additive values and interference only between immediate neighbors in one ordered row.\",\n    \"Input preservation and prohibited side effects remain implementation obligations; an analogy alone cannot certify unseen code.\"\n  ],\n  \"human_reviewed\": false\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1050,
+    "completion_tokens": 544,
+    "total_tokens": 1594,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1047,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

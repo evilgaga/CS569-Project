@@ -1,0 +1,10 @@
+[
+  {
+    "role": "system",
+    "content": "Generate one analogy in a fresh research-study context. No access to other outputs, code, tests or performance. Concise explicit design explanation, not private reasoning."
+  },
+  {
+    "role": "user",
+    "content": "Task contract: Implement longest_increasing_subsequence(arr). arr is a Python list of integers. Return the length of a longest strictly increasing subsequence, preserving input order without requiring contiguity. Equal values cannot extend a subsequence. Empty list gives 0. Return an int, not a subsequence. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nConstruct ONE analogy from OUTSIDE computing/software/algorithms. Do not merely rename the target algorithm or assume the source solves it. No code or algorithm names. Return JSON {source_domain,source_status:familiar_real_mechanism|constructed_thought_experiment,source_goal,source_objects,source_relations,source_actions,source_invariant,mappings:[{source_relation,target_relation,justification}],checkable_target_action,target_only_deductions,transfer_boundary,worked_example:{target_input,steps,expected_result},limitations}. Source should have its own meaningful goal, objects, relations and actions. Explicitly explain why the transferred decision preserves the target contract, including ordering/duplicates/strictness where relevant. Give a tiny checkable target example. Do not fabricate citations or claim verified factual provenance. Total <=550 English words."
+  }
+]

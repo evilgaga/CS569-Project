@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Generate one analogy in a fresh research-study context. No access to other outputs, code, tests or performance. Concise explicit design explanation, not private reasoning."
+    },
+    {
+      "role": "user",
+      "content": "Task contract: Implement check_expression(exp). exp is a string containing only the characters ()[]{}. Return a Python bool: True exactly when all opening brackets have matching closing brackets of the same type in properly nested order, with no unmatched brackets. Empty string is balanced. Adjacent balanced expressions are allowed. Do not accept crossing matches such as ([)]. Other character types are outside this experiment domain. Do not mutate inputs. Use only the Python standard library. No I/O, files, network, subprocesses, external state or reflection. Work for arbitrary valid inputs; choose any strategy.\nConstruct ONE analogy from OUTSIDE computing/software/algorithms. Do not merely rename the target algorithm or assume the source solves it. No code or algorithm names. Return JSON {source_domain,source_status:familiar_real_mechanism|constructed_thought_experiment,source_goal,source_objects,source_relations,source_actions,source_invariant,mappings:[{source_relation,target_relation,justification}],checkable_target_action,target_only_deductions,transfer_boundary,worked_example:{target_input,steps,expected_result},limitations}. Source should have its own meaningful goal, objects, relations and actions. Explicitly explain why the transferred decision preserves the target contract, including ordering/duplicates/strictness where relevant. Give a tiny checkable target example. Do not fabricate citations or claim verified factual provenance. Total <=550 English words."
+    }
+  ],
+  "max_completion_tokens": 2048,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

@@ -1,0 +1,51 @@
+{
+  "source_domain": "Plant phenology research",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Enroll k early-flowering plants for a follow-up study of pollen viability, recording each enrolled plant's first-flowering day.",
+  "source_objects": "Individually labeled plants, daily observations, and a study register with k enrollment spaces.",
+  "source_relations": "A plant flowering on an earlier day becomes eligible before one flowering later. Distinct plants can first flower on the same day.",
+  "source_actions": "Observe plants without removing them. Each day, enroll newly flowering plants until the register is full. If that day's group exceeds the remaining spaces, enroll any required number from that group. Record one day value per enrolled plant.",
+  "source_invariant": "After each completed enrollment day, no unenrolled plant with a strictly earlier flowering day has been passed over. Register entries are chronological, and separate plants retain separate entries even when their days match.",
+  "mappings": [
+    {
+      "source_relation": "Flowering days have chronological order.",
+      "target_relation": "List values have ascending order.",
+      "justification": "An earlier eligible day corresponds to a smaller available value; advancing through days corresponds to choosing the least remaining value."
+    },
+    {
+      "source_relation": "Different plants can share a flowering day.",
+      "target_relation": "Different list occurrences can have equal values.",
+      "justification": "Enrollment counts plants, not distinct days, so repeated values must remain separately eligible."
+    },
+    {
+      "source_relation": "Enrollment stops when k spaces are filled.",
+      "target_relation": "The result contains exactly k occurrences.",
+      "justification": "At a tied boundary, only the remaining number of occurrences is needed. Equal values are interchangeable for this contract; strictly larger ones cannot replace smaller ones."
+    }
+  ],
+  "checkable_target_action": "Keep the input unchanged and track which positions have been used separately. Until k entries have been produced, append the least value among unused positions and mark just one corresponding position used. If k is zero, return an empty list immediately.",
+  "target_only_deductions": "Each append takes a smallest unused occurrence, so no omitted occurrence is strictly smaller than the next chosen one. Removing only that occurrence from eligibility preserves duplicates. Each subsequent choice is at least the previous choice, establishing ascending order. Stopping after k choices gives the required length; separate position tracking leaves the input unchanged.",
+  "transfer_boundary": "Time supplies chronological arrival in the study. A static list has no such arrival process: finding its least unused occurrence requires an explicit comparison-based decision. The analogy supplies a correctness relation, not a claim about efficiency.",
+  "worked_example": {
+    "target_input": {
+      "values": [
+        4,
+        1,
+        1,
+        3
+      ],
+      "k": 3
+    },
+    "steps": [
+      "Choose the occurrence of 1 at the second position.",
+      "Choose the separate occurrence of 1 at the third position.",
+      "Choose 3; stop after three choices. The input remains unchanged."
+    ],
+    "expected_result": [
+      1,
+      1,
+      3
+    ]
+  },
+  "limitations": "The flowering study is illustrative, not a reported experiment. The target requires values with a consistent ascending order."
+}

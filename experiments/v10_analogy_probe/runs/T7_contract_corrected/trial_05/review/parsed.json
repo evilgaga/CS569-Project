@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "non_computing": {
+      "verdict": true,
+      "evidence": "The stipulated source concerns physical sampling stations, scientific value, and collection-zone interference. Its optimization procedure is computational, but the source objects and constraints are non-computing."
+    },
+    "source_coherent": {
+      "verdict": true,
+      "evidence": "Additive integer benefits, immediate-neighbor interference, and mandatory sampling form a consistent constructed study-design problem. No empirical authenticity is claimed."
+    },
+    "mapping_correct": {
+      "verdict": true,
+      "evidence": "Station order maps to original input positions; interference maps to adjacency; additive benefits map to sums. Distinct equal-valued stations preserve duplicates, and separate empty/nonempty conditions enforce mandatory selection."
+    },
+    "checkable_action": {
+      "verdict": true,
+      "evidence": "Explicit initialization, simultaneous include/exclude transitions, impossible-state handling, and final selection define an executable recurrence rather than restating the objective. Empty input is handled separately."
+    },
+    "example_correct": {
+      "verdict": true,
+      "evidence": "For [-2, 4, 4], legal nonempty index selections yield sums -2, 4, 4, and 2 from indices {0,2}. The maximum is independently verified as 4."
+    }
+  },
+  "source_sufficiency": "strong",
+  "source_sufficiency_reason": "The constructed source supplies the decisive relational structure: ordered distinct choices, exclusively adjacent conflicts, additive values, mandatory nonempty selection, and sufficient boundary states. The target-only proof honestly explains exhaustiveness and invariant preservation without appealing to empirical provenance.",
+  "counterexample_or_check": "Initialization gives including=-5 and excluding=impossible for [-5], returning -5. For [-5,-2,-7], final including=-7 and excluding=-2, returning -2 rather than 0. For [4,1,4], the recurrence returns 8, confirming that equal values at nonadjacent original positions remain independently selectable. Updates must use old states simultaneously.",
+  "limitations": [
+    "All judgments are AI-provisional; the constructed source has no verified empirical provenance.",
+    "The transfer requires additive values and conflicts only between immediately adjacent original positions; broader interactions invalidate these boundary states.",
+    "Impossible conditions must be represented distinctly, not by zero, to preserve nonempty negative-input behavior.",
+    "No implementation is supplied to audit, although the prescribed recurrence requires only local state, integer operations, and read-only traversal, with no prohibited facilities."
+  ],
+  "human_reviewed": false
+}

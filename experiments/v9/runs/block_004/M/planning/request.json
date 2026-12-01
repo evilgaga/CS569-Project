@@ -1,0 +1,22 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Controlled software experiment. Use only this fresh context. Provide concise design justifications, not private reasoning. No measured claims. Known efficient algorithms, adaptive dispatch and constant-factor variants are allowed. Do not force a novel family or an unsuitable mapping. No test feedback or repair."
+    },
+    {
+      "role": "user",
+      "content": "Task: Implement longest_common_subsequence(X,Y,m,n). X,Y are Python Unicode strings. m,n are integers with 0<=m<=len(X), 0<=n<=len(Y). Return the length of a longest common subsequence of X[:m] and Y[:n]. A subsequence preserves order but need not be contiguous. Exact case-sensitive code point equality; return an int, not a sequence. Empty prefix gives 0. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nInterface: longest_common_subsequence(X, Y, m, n)\nExamples: [\"assert longest_common_subsequence(\\\"AGGTAB\\\" , \\\"GXTXAYB\\\", 6, 7) == 4\", \"assert longest_common_subsequence(\\\"ABCDGH\\\" , \\\"AEDFHR\\\", 6, 6) == 3\", \"assert longest_common_subsequence(\\\"AXYT\\\" , \\\"AYZX\\\", 4, 4) == 2\"]\nPublic workload: equal-weight geometric runtime over five families and both sizes 100 and 1000. Both string prefixes have size n except asymmetric Y has n//10. Families: dense random common alphabet size4; medium common alphabet64; sparse common alphabet4096 with at least one match; disjoint alphabets size4 each; asymmetric common alphabet64 with at least one match. No measured results or exact evaluation inputs are available. One selected implementation serves the entire distribution.\nOptional mechanism material: [{\"id\": \"S_LINE\", \"mechanism\": \"Use rolling-row dynamic programming for the two specified prefixes. Define D(i,j) as their prefix-pair LCS length, with D(i,0)=D(0,j)=0; on exact character equality, D(i,j)=D(i-1,j-1)+1; otherwise D(i,j)=max(D(i-1,j),D(i,j-1)). Maintain one row and a saved diagonal. At each left-to-right update, the unmodified entry is the upper predecessor, the preceding updated entry is the left predecessor, and the scalar is the previous diagonal. Save the upper value before replacement and carry it forward. Select the left candidate only when it is strictly greater than the upper candidate; ties preserve the length. The mechanism uses O((m+1)(n+1)) time and O(n+1) auxiliary space. Empty prefixes yield zero. Access only X[:m] and Y[:n] logically, without requiring substring copies. Return the final integer length, not a reconstructed sequence. Keep all state local and inputs unchanged. This derivation assumes valid prefix bounds and makes no measured-speed claim.\"}, {\"id\": \"S_POSTINGS\", \"mechanism\": \"Use Hunt\\u2013Szymanski with a local character-to-position-list mapping for Y[:n]. Scan X[:m] forward and visit each matching position list backward. Maintain minimal endpoints for strictly increasing chains: the entry for a given length records the smallest Y position that can end such a chain. For a position p, use a lower-bound search for the first endpoint >= p; replace that endpoint or append if none exists. Extensions require a previous endpoint < p. Backward visits prevent two matches from the same X occurrence from extending each other, and strict endpoint growth prevents reuse of a Y position. With r matching position pairs, the cost is O(m+n+r log(n+1)) time and O(n+1) auxiliary space. Dense repetition can give r=mn. Use exact Unicode character equality and standard-library binary search, without constructing the entire match stream. Empty prefixes or absent matches yield zero. Return the endpoint-list length, keep inputs unchanged, and use no external state.\"}]"
+    },
+    {
+      "role": "user",
+      "content": "Plan exactly THREE candidate implementations for the entire workload mixture. Return JSON {plans:[{id,strategy,fit}],selection_criteria}. Existing strategy variants are allowed; distinct names alone do not count as different algorithms. Each field <=35 words. No code."
+    }
+  ],
+  "max_completion_tokens": 1024,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

@@ -1,0 +1,131 @@
+{
+  "items": [
+    {
+      "id": "B019",
+      "families": [
+        "bitset LCS"
+      ],
+      "features": [
+        "shorter-prefix bit masks",
+        "skip absent characters",
+        "population-count result",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "Builds character masks with 'masks.get(c, 0) | 1 << i'; updates 'state = merged & ~(merged - (state << 1 | 1))'; returns 'state.bit_count()'."
+    },
+    {
+      "id": "B020",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "single in-place row",
+        "shorter-prefix row",
+        "saved diagonal",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'row = [0] * (n + 1)'; saves 'upper = row[j]'; updates 'row[j] = diagonal + 1' or 'row[j] = row[j - 1]'."
+    },
+    {
+      "id": "B021",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "character-position index",
+        "reverse match traversal",
+        "binary-search tails",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'positions.setdefault(Y[j], []).append(j)'; traverses 'reversed(positions.get(X[i], ()))'; uses 'k = bisect_left(tails, p)' and appends or replaces tails."
+    },
+    {
+      "id": "B022",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "character-position index",
+        "reverse match traversal",
+        "binary-search tails",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'positions.setdefault(Y[j], []).append(j)'; traverses 'reversed(positions.get(X[i], ()))'; uses 'k = bisect_left(tails, p)' and appends or replaces tails."
+    },
+    {
+      "id": "B023",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "single in-place row",
+        "shorter-prefix row",
+        "saved diagonal and left values",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'row = [0] * (m + 1)'; saves 'above = row[j]'; computes 'left = diagonal + 1' or retains maximum; writes 'row[j] = left'."
+    },
+    {
+      "id": "B024",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "single in-place row",
+        "shorter-prefix row",
+        "saved diagonal and left values",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'row = [0] * (n + 1)'; saves 'upper = row[j]'; selects diagonal-plus-one or maximum of left and upper; writes 'row[j] = value'."
+    },
+    {
+      "id": "B025",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "shorter-prefix position index",
+        "reverse match traversal",
+        "binary-search tails",
+        "early return at shorter-prefix length",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'positions.setdefault(X[i], []).append(i)'; traverses reversed matching positions; uses 'bisect_left(tails, p)'; returns early with 'if len(tails) == m: return m'."
+    },
+    {
+      "id": "B026",
+      "families": [
+        "sparse matching subsequence algorithm"
+      ],
+      "features": [
+        "character-position index",
+        "reverse match traversal",
+        "binary-search tails",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'positions.setdefault(Y[j], []).append(j)'; traverses 'reversed(positions.get(X[i], ()))'; uses 'k = bisect_left(tails, p)' and appends or replaces tails."
+    },
+    {
+      "id": "B027",
+      "families": [
+        "rolling row dynamic programming"
+      ],
+      "features": [
+        "single in-place row",
+        "shorter-prefix row",
+        "saved diagonal and left values",
+        "provisional AI review",
+        "human_reviewed=false"
+      ],
+      "evidence": "'row = [0] * (n + 1)'; computes 'value = diagonal + 1' or 'value = left if left > upper else upper'; writes 'row[j] = value'."
+    }
+  ]
+}

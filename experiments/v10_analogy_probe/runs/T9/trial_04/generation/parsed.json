@@ -1,0 +1,49 @@
+{
+  "source_domain": "A hypothetical materials-research study of reinforcement between two layered strips",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Determine the greatest reinforcement available from ties between two specimen strips, where each installed tie contributes one unit of strength.",
+  "source_objects": "Two strips bearing ordered attachment sites. Each site has a chemical-type label. Ties can join sites on opposite strips.",
+  "source_relations": "A tie is permitted only between identical labels. Each site supports at most one tie. Ties must preserve site order: if one tie starts earlier on the first strip, it must also end earlier on the second strip.",
+  "source_actions": "Study selected initial portions of the strips. Either connect their final sites, when compatible, or exclude a final site from consideration. Compare the maximum reinforcement attainable under the resulting choices.",
+  "source_invariant": "Every retained arrangement consists of distinct, identically labeled site pairs in strictly increasing order on both strips. Its strength equals its number of ties.",
+  "mappings": [
+    {
+      "source_relation": "The selected initial strip portions contain m and n sites.",
+      "target_relation": "Only X[:m] and Y[:n] participate.",
+      "justification": "Sites beyond these boundaries cannot contribute."
+    },
+    {
+      "source_relation": "Chemical labels must be identical.",
+      "target_relation": "Characters must have exact, case-sensitive Unicode code point equality.",
+      "justification": "Similarity, case folding, and visual equivalence do not qualify."
+    },
+    {
+      "source_relation": "Ties use distinct sites and preserve strict order.",
+      "target_relation": "Matched character indices strictly increase in both strings.",
+      "justification": "Repeated labels remain separate occurrences; no occurrence is reused. Unconnected sites allow gaps."
+    },
+    {
+      "source_relation": "Maximize total unit-strength ties.",
+      "target_relation": "Return the maximum number of matched characters as an integer.",
+      "justification": "The objective counts matches, not their labels or spacing."
+    }
+  ],
+  "checkable_target_action": "For each pair of prefix lengths, record the greatest count. If either length is zero, record 0. If the final characters agree, record one plus the count for both shortened prefixes. Otherwise, record the larger count obtained by shortening either prefix individually.",
+  "target_only_deductions": "Equal final characters can safely be paired: in any nonempty optimal matching, replace its final pair with these two endpoints. Earlier pairs remain strictly earlier. Removing that endpoint pair leaves a matching within both shortened prefixes, proving the stated count exactly. If final characters differ, they cannot both participate: separate matches involving both endpoints would reverse order. Thus every valid matching omits at least one endpoint, and the larger shortened-prefix count is exact. Reading characters and recording counts need not mutate either string.",
+  "transfer_boundary": "The physical study is invented, not an empirical claim. Real chemistry and strength measurements do not justify the target rules; the explicitly stipulated compatibility and ordering constraints do.",
+  "worked_example": {
+    "target_input": {
+      "X": "aba",
+      "Y": "aa",
+      "m": 3,
+      "n": 2
+    },
+    "steps": [
+      "The final characters agree, contributing one match.",
+      "The remaining prefixes are 'ab' and 'a', whose maximum count is 1.",
+      "The two 'a' occurrences use distinct positions and preserve order."
+    ],
+    "expected_result": 2
+  },
+  "limitations": "This analogy establishes the decision rules, not performance measurements or implementation details."
+}

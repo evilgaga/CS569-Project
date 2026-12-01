@@ -1,0 +1,40 @@
+{
+  "criteria": {
+    "non_computing": {
+      "verdict": true,
+      "evidence": "The source describes a physical frost-front thought experiment with capsules, radial exposure, and destructive examination, rather than a computing task. Its constructed status is explicit."
+    },
+    "source_coherent": {
+      "verdict": true,
+      "evidence": "An outward front encounters radii monotonically, with simultaneous exposure at equal radii. Explicit partial-group examination makes the exact budget coherent. Conservation must mean avoiding examination, not necessarily preventing frost damage."
+    },
+    "mapping_correct": {
+      "verdict": true,
+      "evidence": "The radius transformation preserves order and equality for finite real values, including negatives. Separate capsules preserve occurrences; partial-group selection handles boundary duplicates. Input preservation is supplied honestly by the separate working collection."
+    },
+    "checkable_action": {
+      "verdict": true,
+      "evidence": "Repeated minimum selection, append, and removal from a separate collection is executable and inspectable, not merely a desired-output statement. Stopping after k selections enforces length without mutating the input."
+    },
+    "example_correct": {
+      "verdict": true,
+      "evidence": "Independently ordering the occurrences of [3, 1, 1, 2] gives [1, 1, 2, 3]; taking three gives [1, 1, 2]. Minimum 1 makes the stated radii correct."
+    }
+  },
+  "source_sufficiency": "strong",
+  "source_sufficiency_reason": "The source supplies justified relationships for ascending order, occurrence multiplicity, and exact truncation within ties. These support nested prefixes as k increases. Efficiency and input preservation are appropriately distinguished from what the physical analogy explains.",
+  "counterexample_or_check": {
+    "negative_values": "For values [-5, -2, -5] and k=2, radii are [1, 4, 1]; the selected values are [-5, -5]. Negative inputs cause no difficulty.",
+    "boundary_tie": "For [2, 2, 2] and k=2, examining any two capsules returns [2, 2], preserving the required multiplicity.",
+    "empty_and_endpoints": "For [] with k=0, immediate return avoids evaluating minimum on an empty list. For k=len(values), every occurrence is selected in ascending order.",
+    "nesting": "Increasing k retains the earlier value prefix; changing which tied occurrence is selected cannot change that prefix's values."
+  },
+  "limitations": [
+    "All judgments are provisional AI assessments; constructed familiarity is not verified provenance.",
+    "The target's list domain is broader than the stated numeric mapping unless numeric inputs are intended.",
+    "The radius formula assumes finite real values and ideal arithmetic. Ordered infinities can produce undefined subtraction, and floating-point overflow or rounding can undermine the physical representation.",
+    "The source explains selection order, not efficient minimum discovery.",
+    "Unexamined capsules may still experience frost; conserving them cannot unambiguously mean keeping them undamaged."
+  ],
+  "human_reviewed": false
+}

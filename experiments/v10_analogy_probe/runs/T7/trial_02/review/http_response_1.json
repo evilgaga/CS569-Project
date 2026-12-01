@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNXlIBnhuZLLbgLnZUc00UcrjUUa",
+  "object": "chat.completion",
+  "created": 1796152265,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"criteria\": {\n    \"non_computing\": {\n      \"verdict\": \"uncertain\",\n      \"evidence\": \"No source domain, objects, relations, or actions are supplied; the constructed-thought-experiment label alone cannot establish a non-computing source.\"\n    },\n    \"source_coherent\": {\n      \"verdict\": \"uncertain\",\n      \"evidence\": \"The source is unspecified, so there is no relational structure whose internal coherence can be assessed.\"\n    },\n    \"mapping_correct\": {\n      \"verdict\": \"uncertain\",\n      \"evidence\": \"Mappings are empty and the target contract is a placeholder. No source-to-target correspondence can be verified or contradicted.\"\n    },\n    \"checkable_action\": {\n      \"verdict\": false,\n      \"evidence\": \"The checkable target action is null. No executable operation, observable prediction, or independently testable transfer is provided.\"\n    },\n    \"example_correct\": {\n      \"verdict\": \"uncertain\",\n      \"evidence\": \"The worked example has null input, no steps, and null expected result. There is no target instance to verify independently.\"\n    }\n  },\n  \"source_sufficiency\": \"invalid\",\n  \"source_sufficiency_reason\": \"As submitted, this is an explicit abstention rather than an evaluable analogy. Neither a source structure nor a target specification is available; honest boundaries do not supply the missing transfer.\",\n  \"counterexample_or_check\": \"Direct inspection confirms empty source relations, actions, mappings, and example steps. Independent target verification is impossible without valid inputs and required outputs; no substantive counterexample can be constructed without inventing the contract.\",\n  \"limitations\": \"All judgments are AI-provisional. Missing specifications prevent assessment of generality, hidden assumptions, nesting, ordering, duplicates, strictness, and nonempty negative-list constraints. Their absence is not evidence that any such constraints are satisfied.\",\n  \"human_reviewed\": false\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 420,
+    "completion_tokens": 409,
+    "total_tokens": 829,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

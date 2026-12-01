@@ -1,0 +1,40 @@
+{
+  "source_domain": "A constructed sediment-core correlation study",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Build the largest internally consistent set of proposed shared depositional horizons between two laboratory sediment columns, using exact tracer labels and respecting layer order.",
+  "source_objects": "Two columns of ordered layers, exact tracer labels attached to layers, and removable threads proposing correspondences between layers.",
+  "source_relations": "A thread may join only identically labeled layers. Each layer supports at most one thread. Threads must preserve vertical order: a higher layer in one column cannot correspond to a lower layer while a lower layer corresponds to a higher one.",
+  "source_actions": "Inspect the exposed uppermost layers, provisionally connect matching labels, or set aside an exposed layer. Compare alternative arrangements by their number of threads.",
+  "source_invariant": "Every accepted arrangement pairs distinct, identically labeled layers in consistent order. Setting layers aside does not change the relative order of those remaining.",
+  "mappings": [
+    {
+      "source_relation": "Layers ordered from bottom to top",
+      "target_relation": "Character occurrences ordered by increasing index within the requested prefixes",
+      "justification": "Both require strict positional increase in each sequence; unused positions are permitted."
+    },
+    {
+      "source_relation": "Identical tracer labels permit a thread",
+      "target_relation": "Only exactly equal Unicode code points may be paired",
+      "justification": "Labels represent exact identities, not visual resemblance, case-insensitive equality, or normalized text."
+    },
+    {
+      "source_relation": "Distinct layers may carry repeated labels but each supports only one thread",
+      "target_relation": "Duplicate characters remain separate occurrences, each usable at most once",
+      "justification": "Counting positions rather than distinct labels preserves multiplicity without reusing an occurrence."
+    }
+  ],
+  "checkable_target_action": "Consider the last positions of the current prefixes. If either prefix is empty, its best count is zero. If the last characters differ, compare the best count after omitting the last position from either prefix and keep the larger count. If they match, take one plus the best count after omitting both last positions. Retain smaller-prefix results so each can be reused.",
+  "target_only_deductions": "Unequal endpoints cannot both participate: pairing each with an earlier opposite position would reverse order. Thus at least one endpoint must be omitted. For equal endpoints, an optimal pairing can be made to pair them: replace any pair involving one endpoint with the endpoint pair, or append that pair if neither is used. Both endpoints cannot already belong to separate pairs without reversing order. Removing their pair leaves exactly the smaller-prefix problem. These decisions therefore preserve the maximum count. Return only that integer; restrict all comparisons to X[:m] and Y[:n], without modifying either string.",
+  "transfer_boundary": "The sediment study is a thought experiment, not a claim that real stratigraphic correlation uses exact labels or maximizes thread count. Only its stated pairing constraints transfer.",
+  "worked_example": {
+    "target_input": "X='aab', Y='aba', m=3, n=2",
+    "steps": [
+      "The relevant prefixes are 'aab' and 'ab'.",
+      "Their final 'b' characters match.",
+      "The remaining prefixes 'aa' and 'a' permit one pair, not two.",
+      "Adding the final pair gives two."
+    ],
+    "expected_result": 2
+  },
+  "limitations": "The analogy supplies no runtime guarantee or biological interpretation. The implementation must manage storage and computation within available resources."
+}

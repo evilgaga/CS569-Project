@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNgqLkD6VkncSLOZapLXL9RYRKR9",
+  "object": "chat.completion",
+  "created": 1796152828,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"bit_parallel\",\n      \"strategy\": \"Build character-position bitmasks for the shorter prefix. Scan the longer prefix using the bit-parallel LCS recurrence with Python integers; return the final state's population count.\",\n      \"fit\": \"Processes dense and medium alphabets without enumerating matching pairs; shorter-prefix orientation limits integer width. Unicode characters serve as dictionary keys, and absent characters have zero masks.\"\n    },\n    {\n      \"id\": \"hunt_szymanski\",\n      \"strategy\": \"Map characters to positions in one prefix. Scan the other prefix, processing matching positions backward and maintaining increasing-chain endpoints through binary search. Return the endpoint count.\",\n      \"fit\": \"Sparse and asymmetric families limit matching pairs. Disjoint inputs produce no endpoint updates. Dense repetition can require quadratic match processing, making this candidate less attractive for dense families.\"\n    },\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Compute the standard LCS recurrence with one row over the shorter prefix and a saved diagonal. Return the final cell; handle empty prefixes immediately.\",\n      \"fit\": \"Uniformly applicable with linear auxiliary space and quadratic time. Avoids match-density sensitivity but performs a Python-level update for every prefix-position pair, including disjoint inputs.\"\n    }\n  ],\n  \"selection_criteria\": \"Select bit_parallel for the entire mixture: integer operations aggregate recurrence updates without dense match enumeration. Compare theoretical operation structure, preprocessing, and storage across all families and sizes; make no measured-performance claim.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 890,
+    "completion_tokens": 318,
+    "total_tokens": 1208,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

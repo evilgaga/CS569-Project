@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNkJoDNpFsf9yyToRWnK0t6t0QIO",
+  "object": "chat.completion",
+  "created": 1796153043,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B019\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"shorter-prefix bit masks\", \"skip absent characters\", \"population-count result\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"Builds character masks with 'masks.get(c, 0) | 1 << i'; updates 'state = merged & ~(merged - (state << 1 | 1))'; returns 'state.bit_count()'.\"\n    },\n    {\n      \"id\": \"B020\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"single in-place row\", \"shorter-prefix row\", \"saved diagonal\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"'row = [0] * (n + 1)'; saves 'upper = row[j]'; updates 'row[j] = diagonal + 1' or 'row[j] = row[j - 1]'.\"\n    },\n    {\n      \"id\": \"B021\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"character-position index\", \"reverse match traversal\", \"binary-search tails\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"'positions.setdefault(Y[j], []).append(j)'; traverses 'reversed(positions.get(X[i], ()))'; uses 'k = bisect_left(tails, p)' and appends or replaces tails.\"\n    },\n    {\n      \"id\": \"B022\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"character-position index\", \"reverse match traversal\", \"binary-search tails\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"'positions.setdefault(Y[j], []).append(j)'; traverses 'reversed(positions.get(X[i], ()))'; uses 'k = bisect_left(tails, p)' and appends or replaces tails.\"\n    },\n    {\n      \"id\": \"B023\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"single in-place row\", \"shorter-prefix row\", \"saved diagonal and left values\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"'row = [0] * (m + 1)'; saves 'above = row[j]'; computes 'left = diagonal + 1' or retains maximum; writes 'row[j] = left'.\"\n    },\n    {\n      \"id\": \"B024\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"single in-place row\", \"shorter-prefix row\", \"saved diagonal and left values\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"'row = [0] * (n + 1)'; saves 'upper = row[j]'; selects diagonal-plus-one or maximum of left and upper; writes 'row[j] = value'.\"\n    },\n    {\n      \"id\": \"B025\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"shorter-prefix position index\", \"reverse match traversal\", \"binary-search tails\", \"early return at shorter-prefix length\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"'positions.setdefault(X[i], []).append(i)'; traverses reversed matching positions; uses 'bisect_left(tails, p)'; returns early with 'if len(tails) == m: return m'.\"\n    },\n    {\n      \"id\": \"B026\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"character-position index\", \"reverse match traversal\", \"binary-search tails\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"'positions.setdefault(Y[j], []).append(j)'; traverses 'reversed(positions.get(X[i], ()))'; uses 'k = bisect_left(tails, p)' and appends or replaces tails.\"\n    },\n    {\n      \"id\": \"B027\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"single in-place row\", \"shorter-prefix row\", \"saved diagonal and left values\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"'row = [0] * (n + 1)'; computes 'value = diagonal + 1' or 'value = left if left > upper else upper'; writes 'row[j] = value'.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1910,
+    "completion_tokens": 977,
+    "total_tokens": 2887,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1907,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

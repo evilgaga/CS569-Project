@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNf5IgdgQHxfCRmwSO0Q2SR3w0PO",
+  "object": "chat.completion",
+  "created": 1796152719,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"plans\": [\n    {\n      \"id\": \"rolling_dp\",\n      \"strategy\": \"Use one-row dynamic programming over the shorter prefix, preserving the previous diagonal while updating LCS lengths.\",\n      \"fit\": \"Simple exact baseline for every family; quadratic time and linear auxiliary space, but does not exploit sparse matches.\"\n    },\n    {\n      \"id\": \"hunt_szymanski\",\n      \"strategy\": \"Index matching positions in one prefix. Scan the other, processing each position list backward and maintaining minimal increasing-chain endpoints using binary search.\",\n      \"fit\": \"Exploits sparse and disjoint alphabets; dense repetition increases matching-pair processing substantially. Handles asymmetric prefixes naturally.\"\n    },\n    {\n      \"id\": \"bit_parallel\",\n      \"strategy\": \"Encode character positions in integer masks over the shorter prefix. Update a bitset LCS frontier using shifts, subtraction, and Boolean operations; return its population count.\",\n      \"fit\": \"Supports every family with exact Unicode-keyed masks. Packs frontier updates into integer operations; absent-character rows can be skipped.\"\n    }\n  ],\n  \"selection_criteria\": \"Select bit_parallel for the entire mixture: it avoids enumerating dense matches while exploiting packed integer operations. Compare candidates analytically by matching-pair count, prefix dimensions, preprocessing, and integer-operation costs; no measured ranking is claimed.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 890,
+    "completion_tokens": 280,
+    "total_tokens": 1170,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

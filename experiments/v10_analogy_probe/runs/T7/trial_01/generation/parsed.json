@@ -1,0 +1,73 @@
+{
+  "source_domain": "A constructed laboratory study of peak water levels during simulated storm surges",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Measure which surge observations establish a new peak without continuously recording every water level.",
+  "source_objects": [
+    "A tank with a controlled water surface",
+    "A floating platform",
+    "A vertical marker that the platform can push upward",
+    "An ideal one-way brake that prevents the marker from descending",
+    "An observer sampling at designated times"
+  ],
+  "source_relations": [
+    "The platform follows the water surface.",
+    "The platform raises the marker only when it rises above the marker's existing height.",
+    "A falling or equally high surface leaves the marker unchanged."
+  ],
+  "source_actions": [
+    "At the first observation, set the marker to the platform's height and record that observation.",
+    "At each later observation, record it only if the platform raises the marker."
+  ],
+  "source_invariant": "After each observation, the marker indicates the greatest water height observed so far.",
+  "mappings": [
+    {
+      "source_relation": "Successive sampled water heights",
+      "target_relation": "Values in a finite, nonempty sequence, considered in their original order",
+      "justification": "Sampling order corresponds to sequence order; neither may be rearranged."
+    },
+    {
+      "source_relation": "The retained marker height",
+      "target_relation": "The greatest previously encountered value",
+      "justification": "Both retain a peak despite subsequent decreases."
+    },
+    {
+      "source_relation": "A sample raises the marker only by exceeding its height",
+      "target_relation": "Retain a later value only if it strictly exceeds every earlier value",
+      "justification": "Equality produces no upward movement, so duplicate peaks are excluded."
+    }
+  ],
+  "checkable_target_action": "For the explicitly selected target contract—retain the first value and every later strict new high—compare each later value with the greatest earlier value. Retain it and replace that reference only when it is greater.",
+  "target_only_deductions": [
+    "The retained values are strictly increasing.",
+    "Their original relative order is preserved.",
+    "A repeated value cannot qualify after its first occurrence."
+  ],
+  "transfer_boundary": "The mechanism motivates the decision, not its correctness by itself. Correctness follows because the retained reference equals the greatest earlier value: exceeding it is equivalent to exceeding every earlier value. Retaining the first value establishes this condition; retaining a larger value updates it; rejecting an equal or smaller value leaves it true.",
+  "worked_example": {
+    "target_input": [
+      3,
+      1,
+      3,
+      5,
+      4,
+      6
+    ],
+    "steps": [
+      "Keep 3; reference becomes 3.",
+      "Reject 1 and the repeated 3.",
+      "Keep 5; reference becomes 5.",
+      "Reject 4.",
+      "Keep 6."
+    ],
+    "expected_result": [
+      3,
+      5,
+      6
+    ]
+  },
+  "limitations": [
+    "No target contract was supplied beyond its pending label, so this response explicitly selects one rather than claiming to address an unspecified target.",
+    "The apparatus is idealized; friction, measurement noise, and unsampled water peaks are outside the analogy.",
+    "The target assumes ordinary comparable numbers, not missing or unordered values."
+  ]
+}

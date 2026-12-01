@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "non_computing": {
+      "verdict": true,
+      "evidence": "The source is an explicitly constructed physical thought experiment involving binding sites, occupancy, and additive energy, rather than a computing task disguised by terminology."
+    },
+    "source_coherent": {
+      "verdict": true,
+      "evidence": "Single-site occupancy, additive energies, and strictly energy-lowering transfers are mutually consistent. Finitely many occupancy patterns and strict decrease establish termination without assuming actual physical convergence."
+    },
+    "mapping_correct": {
+      "verdict": true,
+      "evidence": "Sites represent occurrences, preserving duplicate multiplicities. At termination every selected value is at most every unselected value, establishing the smallest-k multiset. Sorting and input preservation are honestly identified as separate obligations."
+    },
+    "checkable_action": {
+      "verdict": true,
+      "evidence": "Selecting positions, finding an improving selected–unselected pair, exchanging membership, and sorting the selected values are executable, independently checkable steps, not merely a restatement of the desired answer."
+    },
+    "example_correct": {
+      "verdict": true,
+      "evidence": "Independently sorting [4, 2, 2, 1] yields [1, 2, 2, 4]; its first three values are [1, 2, 2]. The described exchange selects exactly that multiset."
+    }
+  },
+  "source_sufficiency": "strong",
+  "source_sufficiency_reason": "The source supplies substantive occupancy, exchange, conservation, and termination relations. The exchange condition proves global smallest-k selection, not merely local improvement. Output ordering and nonmutation are appropriately supplied as target-only requirements. All judgments are AI-provisional.",
+  "counterexample_or_check": "No counterexample under a consistent total ordering. For values [-2, -5, -5, -1] and k=2, terminal selection must contain both -5 occurrences, producing [-5, -5]. Negative energies do not affect the argument. For k=0 the result is []; for k=len(values), all occurrences are emitted sorted. The empty input permits only k=0.",
+  "limitations": [
+    "Requires consistently totally ordered values; NaN-like or incomparable values invalidate the terminal-order inference.",
+    "The source is constructed, not verified empirical provenance; familiarity would not establish provenance.",
+    "The argument establishes correctness and finite termination, not an efficiency bound or a particular implementation.",
+    "Ascending emission and nonmutation require the stated target-side bookkeeping and output steps."
+  ],
+  "human_reviewed": false
+}

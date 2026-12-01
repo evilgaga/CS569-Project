@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "id": "rolling_dp",
+      "strategy": "Use one dynamic-programming row indexed by the shorter prefix. Time is O(mn); auxiliary space is O(min(m,n)).",
+      "mechanism": "Retained S_LINE's storage-lifetime invariant: save the upper value before overwriting it so it becomes the next diagonal. Rejected S_POSTINGS for this candidate.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    a, b = X[:m], Y[:n]\n    row = [0] * (n + 1)\n    for c in a:\n        diagonal = 0\n        left = 0\n        for j, d in enumerate(b, 1):\n            upper = row[j]\n            if c == d:\n                value = diagonal + 1\n            else:\n                value = left if left > upper else upper\n            row[j] = value\n            diagonal = upper\n            left = value\n    return row[n]"
+    },
+    {
+      "id": "bit_parallel",
+      "strategy": "Represent character positions and adjacent LCS-length differences as Python integers. Process the longer prefix with bit-parallel updates and return the final population count.",
+      "mechanism": "Changed S_LINE's retained row into a bitset of adjacent length differences. Character masks provide exact membership, but S_POSTINGS's descending-position chain updates are rejected.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    masks = {}\n    for j, c in enumerate(Y[:n]):\n        masks[c] = masks.get(c, 0) | (1 << j)\n    state = 0\n    for c in X[:m]:\n        matches = masks.get(c, 0)\n        if matches:\n            union = state | matches\n            state = union & ~(union - ((state << 1) | 1))\n    return state.bit_count()"
+    },
+    {
+      "id": "adaptive_postings",
+      "strategy": "Count matching position pairs, then choose descending-posting endpoint searches for sparse matches or integer-bitset updates otherwise. Immediately return zero for disjoint prefixes.",
+      "mechanism": "Retained S_POSTINGS's descending visits and strict endpoint ordering. Changed S_LINE's row representation to bit-parallel differences in the dense branch. Dispatch uses a deterministic work heuristic, not measured timings.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n    from collections import Counter\n\n    if not m or not n:\n        return 0\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    a, b = X[:m], Y[:n]\n    postings = {}\n    for j, c in enumerate(b):\n        postings.setdefault(c, []).append(j)\n    counts = Counter(a)\n    pairs = sum(counts.get(c, 0) * len(positions)\n                for c, positions in postings.items())\n    if not pairs:\n        return 0\n\n    search_work = pairs * n.bit_length()\n    bit_work = m * (2 + (n + 63) // 64)\n    if search_work <= bit_work:\n        endpoints = []\n        for c in a:\n            for position in reversed(postings.get(c, ())):\n                k = bisect_left(endpoints, position)\n                if k == len(endpoints):\n                    endpoints.append(position)\n                else:\n                    endpoints[k] = position\n        return len(endpoints)\n\n    masks = {}\n    for c, positions in postings.items():\n        if c in counts:\n            mask = 0\n            for position in positions:\n                mask |= 1 << position\n            masks[c] = mask\n    state = 0\n    for c in a:\n        matches = masks.get(c, 0)\n        if matches:\n            union = state | matches\n            state = union & ~(union - ((state << 1) | 1))\n    return state.bit_count()"
+    }
+  ],
+  "selected_id": "adaptive_postings",
+  "selection_reason": "Committed before tests or timings for the equal-weight aggregate across all ten cells. Sparse and disjoint inputs receive match-sensitive handling, while dense inputs use packed integer operations. The dispatch threshold is heuristic; it does not affect correctness."
+}

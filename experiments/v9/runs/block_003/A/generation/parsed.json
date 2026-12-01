@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "id": "bit_parallel",
+      "strategy": "Use integer bitsets over the shorter prefix, scanning the longer prefix.",
+      "mechanism": "Changed S_LINE: retain DP-row increments as bits rather than explicit lengths. Rejected S_POSTINGS for this candidate. Integer subtraction propagates the dependencies needed to update the increment bitset; its population count is the LCS length.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    masks = {}\n    bit = 1\n    for j in range(n):\n        c = Y[j]\n        masks[c] = masks.get(c, 0) | bit\n        bit <<= 1\n    state = 0\n    for i in range(m):\n        matches = masks.get(X[i], 0)\n        if matches:\n            union = state | matches\n            state = union & ~(union - ((state << 1) | 1))\n    return state.bit_count()"
+    },
+    {
+      "id": "hunt_szymanski",
+      "strategy": "Index positions in the shorter prefix and maintain minimal endpoints of increasing matching-position chains.",
+      "mechanism": "Retained S_POSTINGS, including descending posting visits and lower-bound endpoint replacement. Descending visits prevent reusing a scanned character; strictly increasing chains prevent reusing indexed positions. Rejected S_LINE because no DP row is maintained.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n    if not m or not n:\n        return 0\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    positions = {}\n    for j in range(n):\n        positions.setdefault(Y[j], []).append(j)\n    tails = []\n    for i in range(m):\n        for p in reversed(positions.get(X[i], ())):\n            k = bisect_left(tails, p)\n            if k == len(tails):\n                tails.append(p)\n            else:\n                tails[k] = p\n    return len(tails)"
+    },
+    {
+      "id": "rolling_dp",
+      "strategy": "Compute the standard LCS recurrence using one mutable row over the shorter prefix.",
+      "mechanism": "Retained S_LINE: save each overwritten upper value as the next diagonal, and replace the upper candidate with the left only when strictly larger. Rejected S_POSTINGS. This uses quadratic time and linear auxiliary space.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    row = [0] * (n + 1)\n    for i in range(m):\n        c = X[i]\n        diagonal = 0\n        left = 0\n        for j in range(1, n + 1):\n            upper = row[j]\n            if c == Y[j - 1]:\n                value = diagonal + 1\n            elif left > upper:\n                value = left\n            else:\n                value = upper\n            row[j] = value\n            diagonal = upper\n            left = value\n    return row[n]"
+    }
+  ],
+  "selected_id": "bit_parallel",
+  "selection_reason": "Committed before tests or timings for all ten workload cells. Bit-parallel updates avoid Python-level work per prefix pair or matching pair, while absent-character skipping supports disjoint and sparse inputs. Shorter-prefix masks limit integer widths; no measured performance advantage is asserted."
+}

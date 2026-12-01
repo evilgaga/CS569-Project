@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "bit_parallel",
+      "strategy": "Encode positions of each character in the shorter prefix as integer masks. Update a bitset LCS frontier per character using shifts, subtraction, and Boolean operations; return its population count.",
+      "fit": "Handles the entire mixture exactly. Python integer operations process multiple positions together; sparse Unicode alphabets require only masks for observed characters. Disjoint inputs naturally yield zero."
+    },
+    {
+      "id": "hunt_szymanski",
+      "strategy": "Index character positions in one prefix. Scan the other forward, process matching positions backward, and maintain minimal increasing-chain endpoints using binary search. Return the endpoint count.",
+      "fit": "Handles all families, favoring sparse matches and disjoint alphabets. Dense repetition generates many matching pairs, making this candidate less attractive for the four-character family."
+    },
+    {
+      "id": "rolling_row",
+      "strategy": "Compute prefix-pair LCS lengths with one mutable row over the shorter prefix, preserving the previous diagonal before overwriting. Equal characters extend the diagonal; otherwise retain the larger upper or left value.",
+      "fit": "Predictable quadratic time and linear auxiliary space across all families. Avoids match-density dependence but performs Python-level work for every prefix-position pair."
+    }
+  ],
+  "selection_criteria": "Prefer bit-parallel for the balanced mixture; consider Hunt–Szymanski when matching pairs are scarce. Rolling-row provides a straightforward baseline. Compare analytical operation counts, preprocessing costs, and memory without assuming measured performance."
+}

@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "id": "rolling_dp",
+      "strategy": "One-row dynamic programming on the shorter prefix.",
+      "mechanism": "Retained S_LINE. Each update saves the upper predecessor and carries the old diagonal; equality extends the diagonal, otherwise the larger upper/left value wins. Time O(mn), auxiliary space O(min(m,n)).",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n    row = [0] * (n + 1)\n    for i in range(m):\n        diagonal = 0\n        a = X[i]\n        for j in range(1, n + 1):\n            upper = row[j]\n            if a == Y[j - 1]:\n                row[j] = diagonal + 1\n            elif row[j - 1] > upper:\n                row[j] = row[j - 1]\n            diagonal = upper\n    return row[n]"
+    },
+    {
+      "id": "hunt_szymanski",
+      "strategy": "Maintain minimal increasing-chain endpoints over matching positions.",
+      "mechanism": "Retained S_POSTINGS, indexing the shorter prefix. Reverse position visits prevent reuse of one scanned character; lower-bound replacement preserves strictly increasing chains. Time O(m+n+r log(min(m,n)+1)) for r matching pairs, with linear auxiliary space.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n    if not m or not n:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n    positions = {}\n    for j in range(n):\n        positions.setdefault(Y[j], []).append(j)\n    tails = []\n    for i in range(m):\n        for p in reversed(positions.get(X[i], ())):\n            k = bisect_left(tails, p)\n            if k == len(tails):\n                tails.append(p)\n            else:\n                tails[k] = p\n    return len(tails)"
+    },
+    {
+      "id": "bit_parallel",
+      "strategy": "Represent the LCS row's adjacent differences as bits in a Python integer.",
+      "mechanism": "Uses the planned bit-parallel alternative rather than S_LINE or S_POSTINGS. Unicode-keyed masks identify matches. Shift, subtraction, and Boolean operations update the frontier exactly; its population count is the LCS length. Missing-character updates are skipped.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if not m or not n:\n        return 0\n    if n > m:\n        X, Y, m, n = Y, X, n, m\n    masks = {}\n    bit = 1\n    for j in range(n):\n        c = Y[j]\n        masks[c] = masks.get(c, 0) | bit\n        bit <<= 1\n    state = 0\n    for i in range(m):\n        matches = masks.get(X[i], 0)\n        if matches:\n            union = state | matches\n            state = union & ~(union - ((state << 1) | 1))\n    return state.bit_count()"
+    }
+  ],
+  "selected_id": "bit_parallel",
+  "selection_reason": "Committed for all ten workload cells without timings. Packed frontier updates avoid both quadratic Python-level DP loops and dense matching-pair enumeration. Shorter-prefix masks accommodate asymmetry, while absent-character skipping handles disjoint inputs. This is an analytical selection, not a measured ranking."
+}

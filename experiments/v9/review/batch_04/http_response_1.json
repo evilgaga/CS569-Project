@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNkbkn4zOmJBg5YQVPgdlg23EpH9",
+  "object": "chat.completion",
+  "created": 1796153061,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"items\": [\n    {\n      \"id\": \"B028\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"shorter-prefix bit masks\", \"skip absent characters\", \"population-count result\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"Character masks feed `state = merged & ~(merged - (state << 1 | 1))`; returns `state.bit_count()`.\"\n    },\n    {\n      \"id\": \"B029\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"shorter-prefix postings\", \"reverse match traversal\", \"binary-search tails\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"Builds `postings.setdefault(Y[j], []).append(j)`; traverses `reversed(positions)` and updates tails using `bisect_left(tails, p)`.\"\n    },\n    {\n      \"id\": \"B030\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"shorter-prefix postings\", \"reverse match traversal\", \"binary-search tails\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"Builds position lists; executes `reversed(positions.get(X[i], ()))`, `bisect_left(tails, p)`, and tail append or replacement.\"\n    },\n    {\n      \"id\": \"B031\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"shorter-prefix bit masks\", \"skip absent characters\", \"population-count result\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"Builds masks with `1 << j`; updates `state = union & ~(union - (state << 1 | 1))`; returns `state.bit_count()`.\"\n    },\n    {\n      \"id\": \"B032\",\n      \"families\": [\"rolling row dynamic programming\"],\n      \"features\": [\"single in-place row\", \"saved diagonal and left values\", \"shorter-prefix row\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"Allocates `row = [0] * (n + 1)`; computes `diagonal + 1` or maximum of left and upper; overwrites `row[j]`.\"\n    },\n    {\n      \"id\": \"B033\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"incrementally shifted mask bit\", \"shorter-prefix bit masks\", \"skip absent characters\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"Builds masks using `bit <<= 1`; updates `state = union & ~(union - (state << 1 | 1))`; returns `state.bit_count()`.\"\n    },\n    {\n      \"id\": \"B034\",\n      \"families\": [\"bitset LCS\"],\n      \"features\": [\"indexed mask construction\", \"shorter-prefix bit masks\", \"skip absent characters\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"Builds masks with `1 << j`; updates `state = merged & ~(merged - (state << 1 | 1))`; returns `state.bit_count()`.\"\n    },\n    {\n      \"id\": \"B035\",\n      \"families\": [\"sparse matching subsequence algorithm\"],\n      \"features\": [\"shorter-prefix postings\", \"reverse match traversal\", \"binary-search tails\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"Builds `positions.setdefault(ch, []).append(i)`; traverses reversed matching positions and appends or replaces tails via `bisect_left(tails, pos)`.\"\n    },\n    {\n      \"id\": \"B036\",\n      \"families\": [\"sparse matching subsequence algorithm\", \"bitset LCS\"],\n      \"features\": [\"match-count adaptive dispatch\", \"frequency-based pair estimate\", \"no-match fast path\", \"shorter-prefix indexing\", \"provisional AI review\", \"human_reviewed=false\"],\n      \"evidence\": \"Dispatches on `pairs * len(a).bit_length() <= 3 * (len(a) + len(b))`; uses reversed matches with `bisect_left`, otherwise bitset subtraction updates and `state.bit_count()`.\"\n    }\n  ]\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2086,
+    "completion_tokens": 915,
+    "total_tokens": 3001,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 2083,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

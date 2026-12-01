@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EqNagrE6YpRFekoorbb7KxXDS5wbR",
+  "object": "chat.completion",
+  "created": 1796152446,
+  "model": "gpt-6.1-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"source_domain\": \"A proposed laboratory study using paired control samples\",\n  \"source_status\": \"constructed_thought_experiment\",\n  \"source_goal\": \"Fit as many valid paired controls as possible into one experimental run while keeping their connecting tubes from crossing.\",\n  \"source_objects\": \"Two parallel racks of sample vials, each arranged in collection order; exact reagent labels on the vials; single-use connecting tubes.\",\n  \"source_relations\": \"A tube may join only identically labeled vials. Each vial accepts at most one tube. Tubes must preserve left-to-right order between racks, so they cannot cross.\",\n  \"source_actions\": \"Leave a vial unused, or connect two eligible vials. After connecting a pair, place further connections strictly to their right.\",\n  \"source_invariant\": \"Every completed arrangement consists of distinct, identically labeled pairs whose positions increase strictly along both racks.\",\n  \"mappings\": [\n    {\n      \"source_relation\": \"Rack order follows collection order.\",\n      \"target_relation\": \"Character positions retain their original order.\",\n      \"justification\": \"Strictly increasing positions in both strings are precisely what makes the selected characters a common subsequence rather than an unordered collection.\"\n    },\n    {\n      \"source_relation\": \"Connections require exactly identical labels.\",\n      \"target_relation\": \"Selected characters must have exact, case-sensitive code point equality.\",\n      \"justification\": \"Similarity, capitalization changes, and visual resemblance cannot authorize a match.\"\n    },\n    {\n      \"source_relation\": \"A vial is used at most once, but separate vials may carry identical labels.\",\n      \"target_relation\": \"Each character occurrence is usable once; duplicate characters remain separate opportunities.\",\n      \"justification\": \"Strictly advancing both positions prevents reusing an occurrence without discarding legitimate duplicates.\"\n    }\n  ],\n  \"checkable_target_action\": \"For prefixes of lengths i and j, compare the best result after omitting X's last occurrence, after omitting Y's last occurrence, and, only if those occurrences are equal, after pairing them and adding one to the best result for lengths i−1 and j−1. Keep the largest value. An empty prefix has value zero.\",\n  \"target_only_deductions\": \"This decision is exhaustive: if a pairing does not join the two final occurrences, at least one final occurrence is unused. Otherwise both would be paired to earlier positions, producing a crossing. Pairing equal final occurrences leaves exactly the two shorter prefixes. Thus each candidate is valid and every optimum is covered. Evaluating shorter prefixes first yields an integer length without modifying either input.\",\n  \"transfer_boundary\": \"The racks motivate the constraints, not a claim about real laboratory practice. Only X[:m] and Y[:n] participate. Unicode equality is taken from the target contract, not from physical label appearance.\",\n  \"worked_example\": {\n    \"target_input\": {\"X\": \"aAa\", \"Y\": \"aa\", \"m\": 3, \"n\": 2},\n    \"steps\": [\n      \"For X prefix lengths 0, 1, 2, 3, the best lengths against Y[:1] are 0, 1, 1, 1.\",\n      \"Against Y[:2], they are 0, 1, 1, 2.\",\n      \"The final pairing uses X positions 1 and 3 with Y positions 1 and 2; uppercase A does not match lowercase a.\"\n    ],\n    \"expected_result\": 2\n  },\n  \"limitations\": \"This is a constructed study apparatus, not a verified experimental method. It explains correctness but does not establish implementation speed or memory use.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 332,
+    "completion_tokens": 1007,
+    "total_tokens": 1339,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 242,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

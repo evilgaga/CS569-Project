@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "id": "rolling_dp",
+      "strategy": "Use rolling-row dynamic programming with the shorter prefix as the row dimension.",
+      "mechanism": "Retained S_LINE, with inputs locally swapped to minimize row storage. Each update preserves the old upper value as the next diagonal. Exact character comparisons implement the standard LCS recurrence.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    if n == 0:\n        return 0\n    row = [0] * (n + 1)\n    for i in range(m):\n        diagonal = 0\n        ch = X[i]\n        for j in range(1, n + 1):\n            upper = row[j]\n            if ch == Y[j - 1]:\n                row[j] = diagonal + 1\n            elif row[j - 1] > upper:\n                row[j] = row[j - 1]\n            diagonal = upper\n    return row[n]"
+    },
+    {
+      "id": "hunt_szymanski",
+      "strategy": "Process matching position pairs as strictly increasing chains, without materializing the match stream.",
+      "mechanism": "Retained S_POSTINGS, indexing the shorter prefix. Reverse traversal of each posting list prevents reuse of one scanned character. Lower-bound replacement maintains the smallest possible endpoint for each attainable chain length.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    from bisect import bisect_left\n\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    if n == 0:\n        return 0\n    positions = {}\n    for j in range(n):\n        positions.setdefault(Y[j], []).append(j)\n    tails = []\n    for i in range(m):\n        for p in reversed(positions.get(X[i], ())):\n            k = bisect_left(tails, p)\n            if k == len(tails):\n                tails.append(p)\n            else:\n                tails[k] = p\n    return len(tails)"
+    },
+    {
+      "id": "bit_parallel",
+      "strategy": "Represent the LCS row's unit increases as bits in a Python integer, indexing the shorter prefix.",
+      "mechanism": "Neither S_LINE nor S_POSTINGS is used here. Character masks identify matching columns; subtraction propagates frontier updates across columns. The frontier's population count equals the LCS length. Python's exact integers support arbitrary prefix lengths and Unicode dictionary keys preserve code-point equality.",
+      "code": "def longest_common_subsequence(X, Y, m, n):\n    if m < n:\n        X, Y, m, n = Y, X, n, m\n    if n == 0:\n        return 0\n    masks = {}\n    bit = 1\n    for j in range(n):\n        ch = Y[j]\n        masks[ch] = masks.get(ch, 0) | bit\n        bit <<= 1\n    frontier = 0\n    for i in range(m):\n        matches = masks.get(X[i], 0)\n        if matches:\n            combined = frontier | matches\n            frontier = combined & ~(combined - ((frontier << 1) | 1))\n    return frontier.bit_count()"
+    }
+  ],
+  "selected_id": "bit_parallel",
+  "selection_reason": "Committed before tests or timings for all ten cells. Integer-wide frontier updates avoid Python-level quadratic loops on dense inputs; absent-character skipping handles disjoint inputs, and shorter-prefix indexing accommodates asymmetry. Sparse postings remain attractive, but this selects one balanced implementation rather than workload-specific winners."
+}

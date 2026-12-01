@@ -1,0 +1,22 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Controlled software experiment. Use only this fresh context. Provide concise design justifications, not private reasoning. No measured claims. Known efficient algorithms, adaptive dispatch and constant-factor variants are allowed. Do not force a novel family or an unsuitable mapping. No test feedback or repair."
+    },
+    {
+      "role": "user",
+      "content": "Task: Implement longest_common_subsequence(X,Y,m,n). X,Y are Python Unicode strings. m,n are integers with 0<=m<=len(X), 0<=n<=len(Y). Return the length of a longest common subsequence of X[:m] and Y[:n]. A subsequence preserves order but need not be contiguous. Exact case-sensitive code point equality; return an int, not a sequence. Empty prefix gives 0. Do not mutate inputs. Use only Python standard library. No I/O, files, network, subprocesses, external state or reflection. Choose any strategy.\nInterface: longest_common_subsequence(X, Y, m, n)\nExamples: [\"assert longest_common_subsequence(\\\"AGGTAB\\\" , \\\"GXTXAYB\\\", 6, 7) == 4\", \"assert longest_common_subsequence(\\\"ABCDGH\\\" , \\\"AEDFHR\\\", 6, 6) == 3\", \"assert longest_common_subsequence(\\\"AXYT\\\" , \\\"AYZX\\\", 4, 4) == 2\"]\nPublic workload: equal-weight geometric runtime over five families and both sizes 100 and 1000. Both string prefixes have size n except asymmetric Y has n//10. Families: dense random common alphabet size4; medium common alphabet64; sparse common alphabet4096 with at least one match; disjoint alphabets size4 each; asymmetric common alphabet64 with at least one match. No measured results or exact evaluation inputs are available. One selected implementation serves the entire distribution."
+    },
+    {
+      "role": "user",
+      "content": "Planning output: {\"plans\": [{\"id\": \"bit_parallel\", \"strategy\": \"Build character bitmasks over the shorter prefix. Scan the longer prefix using integer bitwise operations and subtraction to update a packed LCS frontier; return its population count.\", \"fit\": \"General-purpose choice, especially for dense and medium alphabets. Python arbitrary-precision integers process multiple frontier positions per operation. Handles asymmetric prefixes naturally.\"}, {\"id\": \"sparse_matches\", \"strategy\": \"Use Hunt\\u2013Szymanski: index positions by character in one prefix, traverse matching positions in descending order for each character of the other, and maintain increasing-subsequence tails with binary search.\", \"fit\": \"Targets sparse alphabets and asymmetric inputs with few matching position pairs. Disjoint inputs return zero when no matching positions exist; dense inputs can generate many updates.\"}, {\"id\": \"adaptive_dispatch\", \"strategy\": \"Count prefix character frequencies and matching position pairs. Return zero for no overlap; otherwise select Hunt\\u2013Szymanski or bit-parallel LCS using a conservative analytical work estimate.\", \"fit\": \"One implementation covers the mixture by reserving sparse processing for clearly low match counts and using packed integer updates otherwise. Frequency analysis introduces additional linear preprocessing.\"}], \"selection_criteria\": \"Prefer adaptive_dispatch when estimated sparse-update savings justify preprocessing; otherwise select bit_parallel for simplicity and broad coverage. Compare analytical operation counts and memory costs across all families and sizes; claim no measured advantage.\"}\nReturn JSON {candidates:[{id,strategy,mechanism,code}],selected_id,selection_reason}. Exactly THREE complete Python standard-library implementations, each implementing longest_common_subsequence(X,Y,m,n). Same core strategy with genuinely different implementation is allowed; do not force three algorithm families. Concise code; no tests, I/O or external state. Each explanation <=45 words. Declare retained/changed/rejected supplied mechanisms if any. Commit ONE candidate for equal-weight aggregate performance over ALL ten workload cells, before seeing tests/timings."
+    }
+  ],
+  "max_completion_tokens": 4096,
+  "reasoning_effort": "low",
+  "store": false,
+  "service_tier": "default",
+  "temperature": 1.0
+}

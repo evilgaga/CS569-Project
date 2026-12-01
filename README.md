@@ -4,6 +4,39 @@ Course artifact by Changqing Li. **Start here** to reproduce the results present
 
 ## Results presented in class
 
+### Supplement frozen on December 1, 2026
+
+The original v8 results below are preserved. Two separate supplementary studies are documented in:
+
+- [`experiments/v9/README.md`](experiments/v9/README.md): all 30 existing T9 candidates on expanded dense/medium/sparse/disjoint/asymmetric inputs, followed by 15 fresh D/A/M solver runs requesting exactly three implementations each. All 45 new candidates pass correctness. Figures distinguish strategy coverage, measured pool-best performance, and the model's pre-test committed choice. Five solver runs per condition remain the independent units.
+- [`experiments/v10_analogy_probe/README.md`](experiments/v10_analogy_probe/README.md): five fresh analogy generations for each of T1/T4/T7/T9/T10. All 25 retained outputs provisionally pass structural checks and their tiny worked examples pass independent executable oracles. All sources self-identify as constructed thought experiments; no autonomous retrieval or independently documented source discovery is established. T7's legacy placeholder-input round is retained as setup-invalid and uniformly repeated with the approved contract.
+
+Summary of the T9 supplement:
+
+| T9 supplement | D | A | M |
+|---|---:|---:|---:|
+| Correct candidates | 15/15 | 15/15 | 15/15 |
+| Mean families per run | 2.2 | 3.0 | 2.8 |
+| Mean competitive families | 2.0 | 2.0 | 2.0 |
+| Pool-best speedup vs paired D pool | 1.000 | 0.967 | 0.927 |
+| Precommitted speedup vs paired D choice | 1.000 | 1.011 | 1.042 |
+
+Both A and M beat the committed D choice in only 2/5 blocks. All groups cover the same three known families across their five runs. Sparse matching is useful on sparse nonzero inputs, but added coverage does not automatically improve the candidate pool or deployment selection. These are exploratory observations, not a confirmed narrative-specific benefit.
+
+Offline supplement commands (no key or API calls):
+
+```bash
+python experiments/v9/reproduce.py --stage extension
+python experiments/v9/reproduce.py --stage new
+python experiments/v9/analyze.py report
+python experiments/v10_analogy_probe/check_examples.py
+python experiments/v10_analogy_probe/report.py
+```
+
+Fresh serial timing in a separate directory is available with `python experiments/v9/reproduce.py --stage new --benchmark --out reproduction_runs/v9_fresh`; add `--limit 1` for a smoke test. Only Windows peak working set is comparable with the archived memory measurements. `generate`, `grade`, and `review` commands initiate paid calls and are unnecessary for offline reproduction. The cumulative budget snapshot is `experiments/v9/budget_final.json`; all experiments remain under the original $10 ceiling. The previous compiled report/source are retained in `outputs/Course_Final_PreSupplement_2026-12-01/`.
+
+### Original historical exploration and v8 pilot
+
 1. **Ten-task historical exploration:** one designated version per MBPP task, 150 scheduled trials. Direct generation C0 and computing-domain analogy C1 each pass 50/50; random distant concept C2 passes 45/50. These are descriptive counts across documented versions, not a pooled causal effect.
 2. **Final v8 pilot:** T9 longest common subsequence and T10 strictly increasing subsequence. Five independent solver runs per condition/task: D direct multi-strategy planning, A grounded analogy, M equivalent target-side mechanism hint. All 30 committed selections and all 50 candidate implementations pass. Selection is committed before testing/timing.
 3. **Code and literature analysis:** strong source correspondence does not establish causal use or runtime improvement. The post-hoc candidate-pool diagnosis is separate from the precommitted primary results.

@@ -1,0 +1,52 @@
+{
+  "source_domain": "A thought-experiment study of particles occupying binding sites",
+  "source_status": "constructed_thought_experiment",
+  "source_goal": "Study the lowest possible total binding energy of a fixed population of particles.",
+  "source_objects": "Distinct binding sites, each with a specified energy; k identical particles; an apparatus permitting particle transfers and measuring energy changes.",
+  "source_relations": "Each site holds at most one particle. Total energy is the sum of occupied-site energies. Moving a particle from energy a to energy b changes total energy by b-a.",
+  "source_actions": "Initially occupy any k sites. Permit a transfer from an occupied site to an empty site only when it strictly lowers total energy. Continue until no such transfer exists.",
+  "source_invariant": "Exactly k distinct sites remain occupied, and every permitted transfer strictly decreases total energy. Because there are finitely many occupancy patterns, transfers eventually stop.",
+  "mappings": [
+    {
+      "source_relation": "Distinct sites can have equal energies.",
+      "target_relation": "Distinct list occurrences can have equal values.",
+      "justification": "Give every occurrence its own site; equal values are not collapsed, so duplicates remain eligible independently."
+    },
+    {
+      "source_relation": "An occupied energy a can be replaced by an empty energy b whenever b<a.",
+      "target_relation": "Replace a selected occurrence with an unselected occurrence having a strictly smaller value.",
+      "justification": "The selected count stays k. At termination, no unselected value is smaller than any selected value; otherwise another permitted replacement would exist. Consequently the selected occurrences have the required smallest-value multiset."
+    },
+    {
+      "source_relation": "Equal-energy transfers do not reduce energy and are unnecessary.",
+      "target_relation": "Equal-valued occurrences need not replace one another.",
+      "justification": "The contract concerns returned values, not which equal-valued occurrences supply them. Strict comparison prevents pointless equal-value exchanges without losing required multiplicity."
+    }
+  ],
+  "checkable_target_action": "For k>0, select any k occurrence positions without modifying values. While a selected value exceeds an unselected value, exchange their selected status. Finally, emit the selected values in nondecreasing order.",
+  "target_only_deductions": "For k=0 return [] immediately. For k=len(values), every occurrence is selected. Selection alone does not establish output order: ascending emission is a separate obligation. Keep selection bookkeeping and output separate from the input so it remains unchanged.",
+  "transfer_boundary": "Energy minimization explains which occurrences belong in the result, not their output order. This is an idealized finite model, not a claim that actual particles reliably reach such a state.",
+  "worked_example": {
+    "target_input": {
+      "values": [
+        4,
+        2,
+        2,
+        1
+      ],
+      "k": 3
+    },
+    "steps": [
+      "Select positions 0, 1, 2: values 4, 2, 2.",
+      "Exchange selected 4 for unselected 1.",
+      "The only unselected value is 4, so no improving exchange remains.",
+      "Emit selected values ascending; retain both occurrences of 2."
+    ],
+    "expected_result": [
+      1,
+      2,
+      2
+    ]
+  },
+  "limitations": "Assumes consistently comparable values. The analogy supplies a correctness argument, not an efficiency guarantee or an implementation prescription."
+}
